@@ -437,14 +437,17 @@
   summary: 按 90 分钟完整睡眠周期与入睡缓冲，推算最佳入睡或起床时间点。
   keywords: 睡眠周期 起床时间 入睡时间 90分钟 深度睡眠 作息
 - slug: pomodoro-timer
-  title: 番茄钟专注计时
+  title: 番茄时钟
   category: datetime
   category_name: 日期与时间
   module: life
   icon: av_timer
-  summary: 本地番茄工作法计时器，支持专注、短休、长休切换与柔和完成提示音。
-  keywords: 番茄钟 专注 计时器 倒计时 Pomodoro 效率 工作法
+  summary: 用可调节的专注与休息节奏完成一轮高质量工作，支持提示音与白噪音。
+  keywords: 番茄时钟 番茄钟 专注 计时器 白噪音 棕噪音 休息 效率 Pomodoro
   featured: true
+  pre_scripts:
+    - pomodoro-timer
+    - pomodoro-app
 - slug: image-watermark
   title: 图片加水印
   category: media-fun
@@ -453,3 +456,15 @@
   icon: branding_watermark
   summary: 在浏览器本地为图片添加自定义文字平铺或单点水印，支持预览与导出。
   keywords: 图片 水印 证件打码 防盗图 平铺水印 Canvas 本地
+- slug: common-sizes
+  title: 常用尺寸查询
+  category: media-fun
+  category_name: 图像与趣味
+  module: life
+  icon: photo_size_select_large
+  summary: 查询证件照、照片和纸张尺寸，并换算像素与打印排版。
+  keywords: 证件照 一寸 二寸 照片 纸张 A4 尺寸 像素 DPI 排版
+  pre_scripts:
+    - common-sizes-data
+    - common-sizes-app
+  disclaimer: 常见照片名称仅作日常参考；正式证件请以办理机构的最新采集和受理要求为准。

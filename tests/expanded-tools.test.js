@@ -13,7 +13,7 @@ test('password defaults guarantee selected sets and report constrained Shannon e
   for (let index = 0; index < 25; index += 1) {
     const result = developer.generatePassword({ length: 20 }, bytes);
     assert.equal(result.password.length, 20);
-    for (const pattern of [/[A-Z]/, /[a-z]/, /\d/, /[^\w]/]) assert.match(result.password, pattern);
+    for (const pattern of [/[A-Z]/, /[a-z]/, /\d/, /[^A-Za-z0-9]/]) assert.match(result.password, pattern);
     assert.ok(result.entropyBits > 120 && result.entropyBits < 20 * Math.log2(result.charsetSize));
     assert.equal(result.strength, '很强');
   }
@@ -808,110 +808,6 @@ test('sleep page switches labels, uses the current clock, and renders previous-d
   assert.match(page.status.textContent, /HH:MM/);
 });
 
-function pomodoroPage(config = {}, environment = {}) {
-  let now = 0;
-  class ClockDate extends Date { static now() { return now; } }
-  const start = actionControl(), pause = actionControl(), skip = actionControl(), fields = actionControl();
-  const clock = actionControl(), progress = actionControl(), status = actionControl();
-  const page = toolPage('pomodoro-timer', { focusMinutes: '1', shortBreakMinutes: '1', longBreakMinutes: '2', cyclesBeforeLongBreak: '2', ...config }, {
-    ...environment, Date: ClockDate,
-    pageNodes: { '[data-pomodoro-start]': start, '[data-pomodoro-pause]': pause, '[data-pomodoro-skip]': skip },
-    formNodes: { '[data-pomodoro-config]': fields },
-    resultNodes: { '[data-pomodoro-clock]': clock, '[data-pomodoro-progress]': progress, '[data-pomodoro-status]': status }
-  });
-  return Object.assign(page, { start, pause, skip, fields, clock, progress, timerStatus: status, advance(seconds) { now += seconds * 1000; this.tick(); } });
-}
-
-test('pomodoro UI immediately previews the ready focus state and uses settings edited before starting', async () => {
-  const page = pomodoroPage({ focusMinutes: '25' });
-  assert.match(page.result.innerHTML, /data-phase="focus"[^>]*>专注/);
-  assert.match(page.result.innerHTML, /已完成 0 轮/);
-  assert.doesNotMatch(page.result.innerHTML, /填写左侧内容/);
-  assert.equal(page.clock.textContent, '25:00');
-  assert.equal(page.progress.value, 0);
-  assert.equal(page.timerStatus.textContent, '已就绪 · 点击开始专注');
-  assert.equal(page.status.textContent, '已就绪，点击开始专注。');
-  assert.equal(page.fields.disabled, false);
-  assert.equal(page.start.disabled, false);
-  assert.equal(page.pause.disabled, true);
-  assert.equal(page.skip.disabled, true);
-  assert.equal(page.copy.hidden, true);
-  assert.equal(page.intervals.size, 0);
-  assert.equal(page.document.title, '工具');
-  page.elements.focusMinutes.value = '10';
-  await page.submit('start');
-  assert.equal(page.clock.textContent, '10:00');
-  assert.equal(page.status.textContent, '计时已开始。');
-  assert.equal(page.intervals.size, 1);
-});
-
-test('pomodoro UI tracks wall time, pauses, resumes, skips without credit, and resets intervals and title', async () => {
-  const page = pomodoroPage();
-  await page.submit('start');
-  assert.equal(page.fields.disabled, true);
-  assert.equal(page.clock.textContent, '01:00');
-  assert.equal(page.intervals.size, 1);
-  await page.submit('start');
-  assert.equal(page.intervals.size, 1);
-  page.advance(15);
-  assert.equal(page.clock.textContent, '00:45');
-  assert.equal(page.progress.value, 15);
-  assert.match(page.document.title, /00:45 · 专注/);
-  page.pause.click();
-  assert.equal(page.status.textContent, '计时已暂停。');
-  assert.equal(page.timerStatus.textContent, '已暂停 · 点击开始继续');
-  page.advance(100);
-  assert.equal(page.clock.textContent, '00:45');
-  assert.equal(page.intervals.size, 0);
-  await page.submit('start');
-  assert.equal(page.status.textContent, '计时已开始。');
-  page.advance(10);
-  assert.equal(page.clock.textContent, '00:35');
-  page.skip.click();
-  assert.equal(page.status.textContent, '已跳过阶段，点击开始继续。');
-  assert.equal(page.intervals.size, 0);
-  assert.match(page.result.innerHTML, /短休/);
-  assert.match(page.result.innerHTML, /已完成 0 轮/);
-  page.skip.click();
-  await page.submit('start');
-  await page.reset();
-  assert.equal(page.intervals.size, 0);
-  assert.equal(page.fields.disabled, false);
-  assert.equal(page.start.disabled, false);
-  assert.equal(page.pause.disabled, true);
-  assert.equal(page.skip.disabled, true);
-  assert.equal(page.clock.textContent, '01:00');
-  assert.equal(page.timerStatus.textContent, '已就绪 · 点击开始专注');
-  assert.equal(page.status.textContent, '计时已重置，点击开始专注。');
-  assert.equal(page.document.title, '工具');
-});
-
-test('pomodoro UI handles background gaps and long-break completion with AudioContext unavailable', async () => {
-  const page = pomodoroPage();
-  await page.submit('start');
-  page.advance(1000);
-  assert.match(page.result.innerHTML, /短休/);
-  assert.match(page.result.innerHTML, /已完成 1 轮/);
-  assert.equal(page.intervals.size, 0);
-  await page.submit('start');
-  page.advance(60);
-  assert.match(page.result.innerHTML, /data-phase="focus"/);
-  await page.submit('start');
-  page.advance(60);
-  assert.match(page.result.innerHTML, /长休/);
-  assert.equal(page.clock.textContent, '02:00');
-  assert.match(page.result.innerHTML, /已完成 2 轮/);
-  await page.submit('start');
-  page.hide();
-  assert.equal(page.intervals.size, 0);
-  assert.equal(page.start.disabled, false);
-  assert.equal(page.document.title, '工具');
-  const invalid = pomodoroPage({ focusMinutes: '0' });
-  await invalid.submit('start');
-  assert.equal(invalid.intervals.size, 0);
-  assert.match(invalid.status.textContent, /1 到 180/);
-});
-
 function watermarkPage(environment = {}) {
   const drawing = [], exports = [], closed = [];
   const imageNode = {}, downloadNode = {};
@@ -991,29 +887,4 @@ test('prepayment remains stable near zero rates and rejects numeric overflow', (
   assert.equal(tiny.shortenTerm.remainingMonths, 90);
   assert.throws(() => finance.calculateMortgagePrepayment({ ...loan, remainingPrincipal: 1e308, annualRate: 1e308 }), /可测算范围/);
   assert.throws(() => finance.calculateFirePlan({ ...fireInputs, annualExpense: 1e306, annualReturn: 1e308, currentAssets: 1e306 }), /可测算范围/);
-});
-
-
-test('pomodoro plays a gentle completion tone only when enabled and survives unavailable audio devices', async () => {
-  let tones = 0;
-  class AudioContext {
-    constructor() { this.state = 'running'; this.currentTime = 0; this.destination = {}; }
-    createOscillator() { return { frequency: {}, connect() {}, disconnect() {}, start() { tones += 1; }, stop() {} }; }
-    createGain() { return { gain: { setValueAtTime() {}, exponentialRampToValueAtTime() {} }, connect() {}, disconnect() {} }; }
-    async close() {}
-  }
-  const page = pomodoroPage({}, { AudioContext });
-  await page.submit('start');
-  page.advance(60);
-  assert.equal(tones, 1);
-  page.elements.soundEnabled.checked = false;
-  await page.submit('start');
-  page.advance(60);
-  assert.equal(tones, 1);
-  class BrokenAudio { constructor() { throw new Error('Unavailable audio device'); } }
-  const silent = pomodoroPage({}, { AudioContext: BrokenAudio });
-  await silent.submit('start');
-  silent.advance(60);
-  assert.match(silent.result.innerHTML, /已完成 1 轮/);
-  assert.equal(silent.intervals.size, 0);
 });

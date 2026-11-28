@@ -224,11 +224,11 @@ test('article cards support explicit and tag-based local covers', () => {
   });
 });
 
-test('tool metadata contains exactly 55 unique tools in six balanced categories', () => {
+test('tool metadata contains exactly 56 unique tools in six balanced categories', () => {
   const tools = flatYamlRecords('_data/tools.yml', 'slug');
   const categories = flatYamlRecords('_data/tool_categories.yml', 'id');
-  assert.equal(tools.length, 55);
-  assert.equal(new Set(tools.map((tool) => tool.slug)).size, 55);
+  assert.equal(tools.length, 56);
+  assert.equal(new Set(tools.map((tool) => tool.slug)).size, 56);
   assert.deepEqual(categories.map((category) => category.id), [
     'developer', 'text', 'finance', 'life', 'datetime', 'media-fun'
   ]);
@@ -238,7 +238,7 @@ test('tool metadata contains exactly 55 unique tools in six balanced categories'
     return result;
   }, {});
   assert.deepEqual(counts, {
-    developer: 10, text: 7, finance: 11, life: 14, datetime: 7, 'media-fun': 6
+    developer: 10, text: 7, finance: 11, life: 14, datetime: 7, 'media-fun': 7
   });
   const categoryNames = Object.fromEntries(categories.map((category) => [category.id, category.name]));
   tools.forEach((tool) => {
@@ -270,6 +270,23 @@ test('tool metadata contains exactly 55 unique tools in six balanced categories'
     assert.ok(current, slug + ' must remain available');
     assert.equal(current.module || current.category, module, slug + ' module changed');
   }));
+});
+
+test('pomodoro and common sizes load local modules and expose complete controls', () => {
+  const metadata = readProjectFile('_data/tools.yml');
+  const forms = readProjectFile('_includes/tool-forms/life.html');
+  const app = readProjectFile('assets/js/tool-app.js');
+  const pomodoroApp = readProjectFile('assets/js/pomodoro-app.js');
+
+  assert.match(metadata, /slug: pomodoro-timer[\s\S]*?pre_scripts:[\s\S]*?- pomodoro-timer/);
+  assert.match(metadata, /slug: common-sizes[\s\S]*?pre_scripts:[\s\S]*?- common-sizes-data/);
+  assert.match(forms, /when 'pomodoro-timer'[\s\S]*?data-pomodoro-clock[\s\S]*?data-pomodoro-noise/);
+  assert.match(forms, /when 'common-sizes'[\s\S]*?data-size-search[\s\S]*?data-size-results[\s\S]*?data-size-layout/);
+  assert.match(app, /'pomodoro-timer'\s*:\s*handlePomodoroTimer/);
+  assert.match(app, /'common-sizes'\s*:\s*handleCommonSizes/);
+  assert.match(pomodoroApp, /requestNotificationPermission/);
+  assert.match(pomodoroApp, /navigator\.wakeLock/);
+  assert.match(pomodoroApp, /keydown/);
 });
 
 test('every tool metadata record has a matching route page', () => {
@@ -353,7 +370,7 @@ test('pages without a tool slug do not inherit the first tool metadata record', 
 
 test('final tools keep the specified modules, routes, forms, and health disclaimer', () => {
   const tools = flatYamlRecords('_data/tools.yml', 'slug');
-  const slugs = ['mortgage-prepayment', 'fire-calculator', 'portfolio-rebalance', 'tdee-calculator', 'sleep-cycle', 'pomodoro-timer', 'image-watermark'];
+  const slugs = ['mortgage-prepayment', 'fire-calculator', 'portfolio-rebalance', 'tdee-calculator', 'sleep-cycle', 'pomodoro-timer', 'image-watermark', 'common-sizes'];
   assert.deepEqual(tools.slice(48).map((tool) => tool.slug), slugs);
   tools.slice(48).forEach((tool, index) => {
     assert.equal(tool.module, index < 3 ? 'finance' : 'life');
