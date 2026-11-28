@@ -11,4 +11,19 @@
 <form class="tool-form" data-tool-form><label>转换格式<select name="mode"><option value="upper">全部大写</option><option value="lower">全部小写</option><option value="sentence">句首大写</option><option value="title">英文标题格式</option><option value="camel">camelCase</option><option value="pascal">PascalCase</option><option value="snake">snake_case</option><option value="kebab">kebab-case</option></select></label><label>文本内容<textarea name="source" rows="12" placeholder="输入需要转换的文本" required></textarea></label><div class="tool-actions"><button class="button button--primary" name="action" value="convert">转换</button><button class="tool-reset" type="button" data-tool-swap>交换</button><button class="tool-reset" type="reset">清空</button></div></form>
 {% when 'list-cleaner' %}
 <form class="tool-form" data-tool-form><label>每行一项<textarea name="source" rows="12" placeholder="苹果&#10;香蕉&#10;苹果" required></textarea></label><div class="tool-fields tool-fields--2"><label>排列方式<select name="sort"><option value="keep">保持原顺序</option><option value="asc">自然升序</option><option value="desc">自然降序</option><option value="reverse">反转顺序</option></select></label><label class="tool-check"><input name="caseSensitive" type="checkbox">去重时区分大小写</label></div><div class="tool-option-grid"><label class="tool-check"><input name="trim" type="checkbox" checked>清理首尾空格</label><label class="tool-check"><input name="removeEmpty" type="checkbox" checked>移除空行</label><label class="tool-check"><input name="dedupe" type="checkbox" checked>移除重复项</label></div><div class="tool-actions"><button class="button button--primary" name="action" value="clean">整理列表</button><button class="tool-reset" type="reset">重置</button></div></form>
+{% when 'text-diff' %}
+<form class="tool-form" data-tool-form>
+<label>原文<textarea name="leftText" rows="8" spellcheck="false" placeholder=""></textarea></label><label>新文<textarea name="rightText" rows="8" spellcheck="false" placeholder=""></textarea></label><label class="tool-check"><input name="ignoreWhitespace" type="checkbox">忽略空白差异</label>
+<div class="tool-actions"><button class="button button--primary" name="action" value="calculate">对比文本</button><button class="tool-reset" type="reset">重置</button></div><p class="tool-hint">逐行对比；为保证页面响应，请将大型文件分段处理。</p>
+</form>
+{% when 'copy-formatter' %}
+<form class="tool-form" data-tool-form>
+<label>待整理文本<textarea name="source" rows="12" spellcheck="false" placeholder=""></textarea></label><label class="tool-check"><input name="normalizePunctuation" type="checkbox">将全角标点与弯引号统一为半角</label><label class="tool-check"><input name="trimTrailing" type="checkbox" checked>清理行尾空格</label><label class="tool-check"><input name="collapseBlankLines" type="checkbox" checked>最多保留一个空行</label>
+<div class="tool-actions"><button class="button button--primary" name="action" value="calculate">整理排版</button><button class="tool-reset" type="reset">重置</button></div>
+</form>
+{% when 'markdown-preview' %}
+<form class="tool-form" data-tool-form>
+<label>Markdown 内容<textarea name="source" rows="16" spellcheck="false" placeholder="# 标题&#10;&#10;在这里输入 Markdown"></textarea></label>
+<div class="tool-actions"><button class="button button--primary" name="action" value="calculate">更新预览</button><button class="tool-reset" type="reset">重置</button></div><p class="tool-hint">输入后自动预览；原始 HTML 会作为文本显示，仅允许安全链接。</p>
+</form>
 {% endcase %}

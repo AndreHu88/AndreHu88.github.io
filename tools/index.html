@@ -16,7 +16,7 @@ permalink: /tools/
     <label class="tools-search"><span class="material-symbols-rounded">search</span><input type="search" placeholder="搜索工具，例如：吃什么、预算、时间" autocomplete="off" data-tool-search-input><kbd>{{ tool_count }} 个工具</kbd></label>
     <div class="tools-filters" role="group" aria-label="按分类筛选">
       <button class="is-active" type="button" data-tool-filter="all" aria-pressed="true">全部</button>
-      {% for category in site.data.tool_categories %}<button type="button" data-tool-filter="{{ category.id }}" aria-pressed="false">{{ category.name }}</button>{% endfor %}
+      {% for category in site.data.tool_categories %}{% assign category_tools = site.data.tools | where: "category", category.id %}<button type="button" data-tool-filter="{{ category.id }}" aria-pressed="false">{{ category.name }} <span class="tools-count">({{ category_tools | size }})</span></button>{% endfor %}
     </div>
     <p class="tools-filter-status" data-tool-filter-status aria-live="polite">显示全部 {{ tool_count }} 个工具</p>
   </section>
@@ -24,7 +24,7 @@ permalink: /tools/
   {% for category in site.data.tool_categories %}
     {% assign category_tools = site.data.tools | where: "category", category.id %}
     <section class="tool-category" data-tool-section="{{ category.id }}">
-      <div class="tool-category__heading"><span>{{ forloop.index | prepend: "0" }}</span><div><h2>{{ category.name }}</h2><p>{{ category.description }}</p></div></div>
+      <div class="tool-category__heading"><span>{{ forloop.index | prepend: "0" }}</span><div><h2>{{ category.name }} <small class="tools-count" data-category-count>{{ category_tools | size }} 个工具</small></h2><p>{{ category.description }}</p></div></div>
       <div class="tool-card-grid">
         {% for tool in category_tools %}<a class="tool-card" href="{{ site.baseurl }}/tools/{{ tool.slug }}/" data-tool-card data-tool-category="{{ tool.category }}" data-tool-search="{{ tool.title }} {{ tool.summary }} {{ tool.keywords }}">
           <span class="tool-icon material-symbols-rounded">{{ tool.icon }}</span><div><h3>{{ tool.title }}</h3><p>{{ tool.summary }}</p></div><span class="material-symbols-rounded">arrow_forward</span>

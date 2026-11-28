@@ -2,6 +2,8 @@
 layout: default
 ---
 
+<div class="reading-progress" data-reading-progress aria-hidden="true"><span></span></div>
+
 <article class="article-page">
   <header class="article-hero">
     <a class="article-back" href="{{ site.baseurl }}/"><span class="material-symbols-rounded">arrow_back</span>返回文章列表</a>
@@ -9,9 +11,25 @@ layout: default
       {% for tag in page.tags %}<li><a href="{{ site.baseurl }}/tags/#{{ tag }}">{{ tag }}</a></li>{% endfor %}
     </ul>
     <h1>{{ page.title }}</h1>
-    <div class="article-byline"><span>Jack Hu</span><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y-%m-%d" }}</time></div>
+    {% assign article_word_count = content | strip_html | strip_newlines | size %}
+    <div class="article-byline">
+      <span>Jack Hu</span>
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y-%m-%d" }}</time>
+      <span>{{ article_word_count | divided_by: 350 | plus: 1 }} 分钟阅读</span>
+      <span>约 {{ article_word_count }} 字</span>
+    </div>
   </header>
-  <div class="article-content entry">{{ content }}</div>
+  <div class="article-layout">
+    <details class="article-toc-mobile" data-article-toc-mobile hidden>
+      <summary>文章目录</summary>
+      <nav data-toc-mobile-list aria-label="文章目录"></nav>
+    </details>
+    <div class="article-content entry">{{ content }}</div>
+    <aside class="article-toc" data-article-toc aria-label="文章目录" hidden>
+      <h2>目录</h2>
+      <nav data-toc-list></nav>
+    </aside>
+  </div>
   <div class="article-end"><span class="material-symbols-rounded">flare</span><p>保持好奇，继续思考。</p></div>
   {% include disqus.html %}
 </article>

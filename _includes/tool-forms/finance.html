@@ -103,4 +103,43 @@
   <div class="tool-actions"><button class="button button--ghost" type="button" data-add-travel-expense>添加费用</button><button class="button button--primary" name="action" value="calculate">汇总旅行预算</button><button class="tool-reset" type="reset">重置</button></div>
   <p class="tool-hint">每项金额会按照计价范围乘以人数和天数，统一换算为整趟总额；最多添加 30 项。</p>
 </form>
+{% when 'mortgage-prepayment' %}
+<form class="tool-form" data-tool-form>
+  <div class="tool-fields tool-fields--2">
+    <label>剩余本金（元）<input name="remainingPrincipal" type="number" min="0.01" step="any" value="800000" required></label>
+    <label>年利率（%）<input name="annualRate" type="number" min="0" step="any" value="3.5" required></label>
+    <label>剩余期数（月）<input name="remainingMonths" type="number" min="1" max="1200" step="1" value="240" required></label>
+    <label>提前还款金额（元）<input name="prepaymentAmount" type="number" min="0" step="any" value="200000" required></label>
+  </div>
+  <label>还款方式<select name="repaymentMethod"><option value="equal-payment">等额本息</option><option value="equal-principal">等额本金</option></select></label>
+  <div class="tool-actions"><button class="button button--primary" name="action" value="calculate">对比提前还贷方案</button><button class="tool-reset" type="reset">重置</button></div>
+  <p class="tool-hint">按现在立即还款、下期开始执行计算，不含违约金。等额本息缩期保持月供，等额本金缩期保持每期本金，月供仍递减；最后一期按实际余额结清。</p>
+</form>
+{% when 'fire-calculator' %}
+<form class="tool-form" data-tool-form>
+  <div class="tool-fields tool-fields--2">
+    <label>年支出（元）<input name="annualExpense" type="number" min="0.01" step="any" value="120000" required></label>
+    <label>安全提取率（%）<input name="withdrawalRate" type="number" min="0.01" max="100" step="any" value="4" required></label>
+    <label>当前资产（元）<input name="currentAssets" type="number" min="0" step="any" value="500000" required></label>
+    <label>每月储蓄（元）<input name="monthlySavings" type="number" min="0" step="any" value="8000" required></label>
+    <label>预期年化收益率（%）<input name="annualReturn" type="number" min="-100" step="any" value="5" required></label>
+  </div>
+  <div class="tool-actions"><button class="button button--primary" name="action" value="calculate">测算财务自由目标</button><button class="tool-reset" type="reset">重置</button></div>
+  <p class="tool-hint">按固定支出、月末储蓄、年化收益折算月收益率投影，最长 100 年。未计通胀、税费和市场波动，提取率是测算假设。</p>
+</form>
+{% when 'portfolio-rebalance' %}
+<form class="tool-form" data-tool-form>
+  <div class="repeat-list" data-portfolio-items>
+    {% assign starter_assets = '股票,债券,现金' | split: ',' %}
+    {% for asset in starter_assets %}
+    <fieldset class="repeat-row" data-repeat-row><legend>资产 {{ forloop.index }}</legend>
+      <label>资产名称<input name="assetName" type="text" maxlength="40" value="{{ asset }}" required></label>
+      <div class="tool-fields tool-fields--2"><label>当前市值（元）<input name="currentValue" type="number" min="0" step="any" value="{% if forloop.first %}60000{% else %}20000{% endif %}" required></label><label>目标权重（%）<input name="targetWeight" type="number" min="0" max="100" step="any" value="{% if forloop.first %}50{% elsif forloop.index == 2 %}30{% else %}20{% endif %}" required></label></div>
+    </fieldset>
+    {% endfor %}
+  </div>
+  <label>新增资金（元）<input name="extraContribution" type="number" min="0" step="any" value="0" required></label>
+  <div class="tool-actions"><button class="button button--ghost" type="button" data-add-portfolio>添加资产</button><button class="button button--primary" name="action" value="calculate">计算调仓金额</button><button class="tool-reset" type="reset">重置</button></div>
+  <p class="tool-hint">目标权重合计为 100%，允许 0.01% 误差并归一化。金额按连续市值计算，未计交易单位、税费或手续费。</p>
+</form>
 {% endcase %}

@@ -379,7 +379,118 @@
     }).finally(function () { clearTimeout(timer); });
   }
 
+  function summarizePrepayment(schedule, baseline) {
+    var interest = schedule.reduce(function (sum, row) { return sum + row.interest; }, 0);
+    return {
+      totalInterest: interest, savedInterest: Math.max(0, baseline.totalInterest - interest),
+      monthsSaved: baseline.remainingMonths - schedule.length, remainingMonths: schedule.length,
+      monthlyPayment: schedule.length ? schedule[0].payment : 0, schedule: schedule
+    };
+  }
+
+  function prepaymentSchedule(principal, annualRate, months, method, originalPlan) {
+    if (principal === 0) return [];
+    var monthlyRate = annualRate / 1200;
+    var fixedPayment = originalPlan ? originalPlan.monthlyPayment : monthlyRate === 0 ? principal / months : principal * monthlyRate / -Math.expm1(-months * Math.log1p(monthlyRate));
+    var principalInstallment = originalPlan ? originalPlan.schedule[0].principal : principal / months;
+    var remaining = principal;
+    var schedule = [];
+    for (var month = 1; month <= months && remaining > 0; month += 1) {
+      var interest = remaining * monthlyRate;
+      var principalPayment = Math.min(remaining, method === 'equal-principal' ? principalInstallment : fixedPayment - interest);
+      if (![interest, principalPayment].every(Number.isFinite) || principalPayment <= 0) throw new Error('贷款金额或利率超出可测算范围。');
+      if (month === months) principalPayment = remaining;
+      remaining = Math.max(0, remaining - principalPayment);
+      if (remaining < Math.max(1e-10, principal * Number.EPSILON * 4)) { principalPayment += remaining; remaining = 0; }
+      schedule.push({ month: month, payment: principalPayment + interest, principal: principalPayment, interest: interest, remaining: remaining });
+    }
+    return schedule;
+  }
+
+  function calculateMortgagePrepayment(values) {
+    var principal = values.remainingPrincipal;
+    var months = values.remainingMonths;
+    var rate = values.annualRate;
+    var amount = values.prepaymentAmount;
+    var method = values.repaymentMethod;
+    if (![principal, rate, amount].every(Number.isFinite) || principal <= 0 || rate < 0 || amount < 0) throw new Error('本金需大于零，利率和提前还款金额不能为负。');
+    if (!Number.isInteger(months) || months < 1 || months > 1200) throw new Error('剩余期数需为 1 到 1200 的整数。');
+    if (['equal-payment', 'equal-principal'].indexOf(method) === -1) throw new Error('请选择有效的还款方式。');
+    var originalSchedule = prepaymentSchedule(principal, rate, months, method);
+    var baseline = { totalInterest: originalSchedule.reduce(function (sum, row) { return sum + row.interest; }, 0), remainingMonths: months };
+    if (!Number.isFinite(baseline.totalInterest)) throw new Error('贷款金额或利率超出可测算范围。');
+    baseline = summarizePrepayment(originalSchedule, baseline);
+    var remaining = Math.max(0, principal - amount);
+    // 等额本金保留原每期本金；等额本息保留原月供，最后一期按剩余本金结清。
+    return {
+      prepaymentAmount: Math.min(amount, principal), baseline: baseline,
+      shortenTerm: summarizePrepayment(prepaymentSchedule(remaining, rate, months, method, baseline), baseline),
+      reducePayment: summarizePrepayment(prepaymentSchedule(remaining, rate, months, method), baseline)
+    };
+  }
+
+  function calculateFirePlan(values) {
+    var expense = values.annualExpense;
+    var withdrawal = values.withdrawalRate;
+    var assets = values.currentAssets;
+    var savings = values.monthlySavings;
+    var annualReturn = values.annualReturn;
+    if (![expense, withdrawal, assets, savings, annualReturn].every(Number.isFinite) || expense <= 0 || withdrawal <= 0 || withdrawal > 100 || assets < 0 || savings < 0 || annualReturn < -100) throw new Error('支出和提取率需大于零，资产与储蓄不能为负，收益率不能低于 -100%。');
+    var target = expense / (withdrawal / 100);
+    if (!Number.isFinite(target)) throw new Error('目标金额过大，请调整支出或提取率。');
+    var monthlyRate = Math.pow(1 + annualReturn / 100, 1 / 12) - 1;
+    var projection = [{ year: 0, months: 0, assets: assets, contributed: assets }];
+    var month = 0;
+    var balance = assets;
+    var capMonths = 1200;
+    while (balance < target && month < capMonths) {
+      balance = balance * (1 + monthlyRate) + savings;
+      if (!Number.isFinite(balance)) throw new Error('预测资产超出可测算范围，请调整金额或收益率。');
+      month += 1;
+      if (month % 12 === 0 || balance >= target) projection.push({ year: month / 12, months: month, assets: balance, contributed: assets + savings * month });
+    }
+    var status = assets >= target ? 'already-reached' : balance >= target ? 'reachable' : 'unreachable';
+    var reason = status !== 'unreachable' ? null : (monthlyRate <= 0 && savings + assets * monthlyRate <= 0 ? 'no-growth' : monthlyRate < 0 && savings / -monthlyRate <= target ? 'return-limit' : 'projection-cap');
+    return {
+      target: target, progressPercent: Math.min(100, assets / target * 100), status: status, reason: reason,
+      monthsToFire: status === 'unreachable' ? null : month,
+      yearsToFire: status === 'unreachable' ? null : month / 12,
+      capYears: capMonths / 12, projection: projection
+    };
+  }
+
+  function calculatePortfolioRebalance(items, extraContribution) {
+    if (!Array.isArray(items) || items.length < 1 || items.length > 30 || !Number.isFinite(extraContribution) || extraContribution < 0) throw new Error('请填写 1 到 30 项资产，新增资金不能为负。');
+    var currentTotal = 0;
+    var weightTotal = 0;
+    items.forEach(function (item) {
+      if (!item || ![item.currentValue, item.targetWeight].every(Number.isFinite) || item.currentValue < 0 || item.targetWeight < 0 || item.targetWeight > 100) throw new Error('资产市值不能为负，目标权重需在 0% 到 100% 之间。');
+      currentTotal += item.currentValue;
+      weightTotal += item.targetWeight;
+    });
+    if (Math.abs(weightTotal - 100) > 0.01 + 1e-10) throw new Error('目标权重合计必须为 100%（允许 0.01% 误差）。');
+    var total = currentTotal + extraContribution;
+    if (!Number.isFinite(total)) throw new Error('资产总额过大，请检查输入。');
+    // 容差内的权重归一化，确保买卖净额严格对应新增资金。
+    var assets = items.map(function (item, index) {
+      var targetWeight = item.targetWeight / weightTotal * 100;
+      var targetValue = total * (targetWeight / 100);
+      return {
+        name: String(item.name || '').trim() || '资产 ' + (index + 1), currentValue: item.currentValue,
+        currentWeight: currentTotal === 0 ? 0 : item.currentValue / currentTotal * 100,
+        targetWeight: targetWeight, targetValue: targetValue, delta: targetValue - item.currentValue,
+        postWeight: total === 0 ? 0 : targetWeight
+      };
+    });
+    var totalBuy = assets.reduce(function (sum, item) { return sum + Math.max(0, item.delta); }, 0);
+    var totalSell = assets.reduce(function (sum, item) { return sum + Math.max(0, -item.delta); }, 0);
+    return { items: assets, currentTotal: currentTotal, total: total, totalBuy: totalBuy, totalSell: totalSell, turnover: totalBuy + totalSell };
+  }
+
   return {
+    calculateMortgagePrepayment: calculateMortgagePrepayment,
+    calculateFirePlan: calculateFirePlan,
+    calculatePortfolioRebalance: calculatePortfolioRebalance,
     mortgageComponent: mortgageComponent,
     mortgagePlan: mortgagePlan,
     mortgageAdjustmentPlan: mortgageAdjustmentPlan,

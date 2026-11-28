@@ -59,4 +59,51 @@
 </form>
 {% when 'image-compressor' %}
 <form class="tool-form" data-tool-form><label>选择图片<input name="image" type="file" accept="image/jpeg,image/png,image/webp" required></label><div class="tool-fields tool-fields--2"><label>最大宽度（像素）<input name="maxWidth" type="number" min="1" max="12000" step="1" placeholder="保持原宽"></label><label>最大高度（像素）<input name="maxHeight" type="number" min="1" max="12000" step="1" placeholder="保持原高"></label><label>输出格式<select name="format"><option value="image/jpeg">JPEG</option><option value="image/webp">WebP</option><option value="image/png">PNG</option></select></label><label data-image-quality>压缩质量（10–100）<input name="quality" type="number" min="10" max="100" step="1" value="82" required></label></div><p class="tool-hint" data-image-quality-note hidden>PNG 为无损格式，压缩质量设置不适用，体积主要由输出尺寸决定。</p><div class="tool-actions"><button class="button button--primary" name="action" value="compress">压缩并预览</button><button class="tool-reset" type="reset">重新选择</button></div><p class="tool-hint">图片只在本机浏览器中处理。导出图片不会保留 EXIF 或定位信息。</p></form>
+{% when 'tdee-calculator' %}
+<form class="tool-form" data-tool-form>
+  <div class="tool-fields tool-fields--2">
+    <label>公式使用的生理性别<select name="sex"><option value="male">男</option><option value="female">女</option></select></label>
+    <label>年龄（岁）<input name="age" type="number" min="18" max="120" step="1" value="30" required></label>
+    <label>身高（厘米）<input name="heightCm" type="number" min="100" max="250" step="any" value="175" required></label>
+    <label>体重（千克）<input name="weightKg" type="number" min="25" max="400" step="any" value="70" required></label>
+  </div>
+  <label>活动水平<select name="activityLevel"><option value="sedentary">久坐，基本不运动（1.2）</option><option value="light">轻度活动，每周运动 1–3 天（1.375）</option><option value="moderate" selected>中度活动，每周运动 3–5 天（1.55）</option><option value="active">高强度活动，每周运动 6–7 天（1.725）</option><option value="very-active">体力工作与高强度训练（1.9）</option></select></label>
+  <div class="tool-actions"><button class="button button--primary" name="action" value="calculate">计算热量参考</button><button class="tool-reset" type="reset">重置</button></div>
+  <p class="tool-hint">热量为公式估算。营养素按维持热量分别给出范围，各项上下限不能直接组合为同一餐单。</p>
+</form>
+{% when 'sleep-cycle' %}
+<form class="tool-form" data-tool-form>
+  <label>计算方式<select name="mode"><option value="wake-at">按起床时间推算入睡时间</option><option value="sleep-now">按上床时间推算起床时间</option></select></label>
+  <label><span data-sleep-time-label>目标起床时间</span><input name="time" type="time" value="07:00" required></label>
+  <label>入睡缓冲（分钟）<input name="fallAsleepMinutes" type="number" min="0" max="180" step="1" value="15" required></label>
+  <div class="tool-actions"><button class="button button--primary" name="action" value="calculate">推算时间</button><button class="button button--ghost" type="button" data-sleep-now>使用当前时间</button><button class="tool-reset" type="reset">重置</button></div>
+  <p class="tool-hint">每周期按 90 分钟估算，实际睡眠周期因人而异。较短方案仅供时间对照，不代表建议的睡眠时长。</p>
+</form>
+{% when 'pomodoro-timer' %}
+<form class="tool-form" data-tool-form>
+  <fieldset data-pomodoro-config><legend>计时设置</legend><div class="tool-fields tool-fields--2">
+    <label>专注（分钟）<input name="focusMinutes" type="number" min="1" max="180" step="1" value="25" required></label>
+    <label>短休（分钟）<input name="shortBreakMinutes" type="number" min="1" max="180" step="1" value="5" required></label>
+    <label>长休（分钟）<input name="longBreakMinutes" type="number" min="1" max="180" step="1" value="15" required></label>
+    <label>每几轮专注后长休<input name="cyclesBeforeLongBreak" type="number" min="1" max="12" step="1" value="4" required></label>
+  </div></fieldset>
+  <label class="tool-check"><input name="soundEnabled" type="checkbox" checked>阶段完成时播放柔和提示音</label>
+  <div class="tool-actions"><button class="button button--primary" name="action" value="start" data-pomodoro-start>开始</button><button class="button button--ghost" type="button" data-pomodoro-pause disabled>暂停</button><button class="button button--ghost" type="button" data-pomodoro-skip disabled>跳过阶段</button><button class="tool-reset" type="reset">重置</button></div>
+  <p class="tool-hint">阶段结束后自动暂停，点击开始进入下一阶段。修改时长请先重置；跳过专注不计入已完成轮数。关闭页面即停止。</p>
+</form>
+{% when 'image-watermark' %}
+<form class="tool-form" data-tool-form>
+  <label>选择图片<input name="image" type="file" accept="image/jpeg,image/png,image/webp" required></label>
+  <label>水印文字<input name="watermarkText" type="text" maxlength="100" value="仅供本人使用" required></label>
+  <div class="tool-fields tool-fields--2">
+    <label>水印位置<select name="mode"><option value="tile">平铺</option><option value="corner">右下角</option><option value="center">居中</option></select></label>
+    <label>字号（像素）<input name="fontSize" type="number" min="1" max="512" step="1" value="32" required></label>
+    <label>透明度（0–1）<input name="opacity" type="number" min="0" max="1" step="0.01" value="0.25" required></label>
+    <label>旋转角度（度）<input name="angle" type="number" min="-180" max="180" step="1" value="-30" required></label>
+    <label>文字颜色<input name="color" type="color" value="#ffffff"></label>
+    <label>输出格式<select name="format"><option value="image/png">PNG</option><option value="image/jpeg">JPEG</option><option value="image/webp">WebP</option></select></label>
+  </div>
+  <div class="tool-actions"><button class="button button--primary" name="action" value="preview">预览并生成下载</button><button class="tool-reset" type="reset">重新选择</button></div>
+  <p class="tool-hint">选择图片后自动预览。图片完全在本地处理，最大 4000 万像素；JPEG 的透明区域使用白底，导出不保留原图元数据。</p>
+</form>
 {% endcase %}

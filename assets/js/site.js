@@ -18,6 +18,146 @@
     });
   }
 
+  function savedTheme() {
+    try {
+      var preference = localStorage.getItem('theme');
+      return preference === 'light' || preference === 'dark' ? preference : null;
+    } catch (error) {
+      return null;
+    }
+  }
+
+  function setupTheme() {
+    var systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+    var preference = savedTheme();
+    var buttons = document.querySelectorAll('[data-theme-toggle]');
+
+    function applyTheme(theme) {
+      document.documentElement.dataset.theme = theme;
+      buttons.forEach(function (button) {
+        button.setAttribute('aria-pressed', String(theme === 'dark'));
+        button.querySelector('.material-symbols-rounded').textContent = theme === 'dark' ? 'light_mode' : 'dark_mode';
+      });
+      var themeColor = document.querySelector('meta[name="theme-color"]');
+      if (themeColor) themeColor.setAttribute('content', theme === 'dark' ? '#0B0F17' : '#F8F9FB');
+    }
+
+    applyTheme(preference || (systemTheme.matches ? 'dark' : 'light'));
+    buttons.forEach(function (button) {
+      button.addEventListener('click', function () {
+        preference = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        try { localStorage.setItem('theme', preference); } catch (error) { /* Keep the in-page choice when storage is blocked. */ }
+        applyTheme(preference);
+      });
+    });
+    function followSystemTheme(event) {
+      if (!preference) applyTheme(event.matches ? 'dark' : 'light');
+    }
+    if (systemTheme.addEventListener) systemTheme.addEventListener('change', followSystemTheme);
+    else systemTheme.addListener(followSystemTheme);
+    window.addEventListener('storage', function (event) {
+      if (event.key !== 'theme' && event.key !== null) return;
+      preference = savedTheme();
+      applyTheme(preference || (systemTheme.matches ? 'dark' : 'light'));
+    });
+  }
+
+  function setupArticleToc(content) {
+    var layout = content.closest('.article-layout');
+    var headings = Array.from(content.querySelectorAll('h2, h3'));
+    var containers = document.querySelectorAll('[data-article-toc], [data-article-toc-mobile]');
+    if (headings.length < 2) {
+      if (layout) layout.classList.add('article-layout--no-toc');
+      return function () {};
+    }
+
+    // Reserve existing anchors before generating IDs for headings that lack one.
+    var usedIds = new Set();
+    var outsideIds = new Set();
+    document.querySelectorAll('[id]').forEach(function (element) {
+      usedIds.add(element.id);
+      if (headings.indexOf(element) === -1) outsideIds.add(element.id);
+    });
+    var lists = document.querySelectorAll('[data-toc-list], [data-toc-mobile-list]');
+    var links = [];
+    headings.forEach(function (heading, index) {
+      var baseId = heading.id || heading.textContent.trim().toLowerCase().replace(/[^\p{L}\p{N}_-]+/gu, '-').replace(/^-+|-+$/g, '') || 'section-' + (index + 1);
+      var id = heading.id;
+      if (!id || outsideIds.has(id) || document.getElementById(id) !== heading) {
+        id = baseId;
+        var suffix = 2;
+        while (usedIds.has(id)) id = baseId + '-' + suffix++;
+      }
+      heading.id = id;
+      usedIds.add(id);
+      lists.forEach(function (list) {
+        var link = document.createElement('a');
+        link.href = '#' + encodeURIComponent(id);
+        link.textContent = heading.textContent;
+        link.className = heading.tagName === 'H2' ? 'toc-level-2' : 'toc-level-3';
+        list.appendChild(link);
+        links.push({ element: link, heading: heading });
+      });
+    });
+    containers.forEach(function (container) { container.hidden = false; });
+
+    var activeHeading;
+    function updateActiveHeading() {
+      var offset = (header ? header.getBoundingClientRect().height : 0) + 48;
+      var current = headings[0];
+      headings.forEach(function (heading) {
+        if (heading.getBoundingClientRect().top <= offset) current = heading;
+      });
+      if (current === activeHeading) return;
+      activeHeading = current;
+      links.forEach(function (link) {
+        var active = link.heading === current;
+        link.element.classList.toggle('is-active', active);
+        if (active) link.element.setAttribute('aria-current', 'location');
+        else link.element.removeAttribute('aria-current');
+      });
+    }
+    if ('IntersectionObserver' in window) {
+      var observer = new IntersectionObserver(updateActiveHeading, { rootMargin: '-15% 0px -65% 0px', threshold: 0 });
+      headings.forEach(function (heading) { observer.observe(heading); });
+    }
+    return updateActiveHeading;
+  }
+
+  function setupArticleReading() {
+    var content = document.querySelector('.article-content');
+    if (!content) return;
+    var progress = document.querySelector('[data-reading-progress] span');
+    var updateActiveHeading = setupArticleToc(content);
+    var framePending = false;
+
+    function updateReading() {
+      framePending = false;
+      if (progress) {
+        var bounds = content.getBoundingClientRect();
+        var headerHeight = header ? header.getBoundingClientRect().height : 0;
+        var distance = bounds.height - window.innerHeight + headerHeight;
+        var fraction = distance > 0 ? (headerHeight - bounds.top) / distance : (bounds.top <= headerHeight ? 1 : 0);
+        progress.style.width = Math.min(100, Math.max(0, fraction * 100)) + '%';
+      }
+      updateActiveHeading();
+    }
+    function requestReadingUpdate() {
+      if (framePending) return;
+      framePending = true;
+      window.requestAnimationFrame(updateReading);
+    }
+    window.addEventListener('scroll', requestReadingUpdate, { passive: true });
+    window.addEventListener('resize', requestReadingUpdate);
+    window.addEventListener('hashchange', requestReadingUpdate);
+    window.addEventListener('load', requestReadingUpdate);
+    if ('ResizeObserver' in window) new ResizeObserver(requestReadingUpdate).observe(content);
+    requestReadingUpdate();
+  }
+
+  setupTheme();
+  setupArticleReading();
+
   function loadSearchIndex() {
     if (searchIndexPromise) return searchIndexPromise;
     searchIndexPromise = Promise.all([

@@ -24,6 +24,9 @@
     </nav>
 
     <div class="header-actions">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换深浅色模式" aria-pressed="false">
+        <span class="material-symbols-rounded" aria-hidden="true">dark_mode</span>
+      </button>
       <button class="search-trigger js-search-open" type="button" aria-label="搜索全站内容">
         <span class="material-symbols-rounded" aria-hidden="true">search</span>
         <span>搜索</span>
@@ -42,6 +45,9 @@
     <a{% if active_section == 'tools' %} class="is-active" aria-current="page"{% endif %} href="{{ site.baseurl }}/tools/">工具</a>
     <a href="{{ site.baseurl }}/book/">知识库</a>
     <a{% if active_section == 'about' %} class="is-active" aria-current="page"{% endif %} href="{{ site.baseurl }}/about/">关于</a>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换深浅色模式" aria-pressed="false">
+        <span class="material-symbols-rounded" aria-hidden="true">dark_mode</span>
+      </button>
     <button class="js-search-open" type="button"><span class="material-symbols-rounded">search</span>搜索全站</button>
   </nav>
 </header>

@@ -41,6 +41,8 @@
         }
       });
       section.hidden = sectionCount === 0;
+      var count = section.querySelector('[data-category-count]');
+      if (count) count.textContent = sectionCount + ' 个工具';
     });
     empty.hidden = visibleCount !== 0;
     status.textContent = visibleCount ? '找到 ' + visibleCount + ' 个工具' : '没有匹配的工具';

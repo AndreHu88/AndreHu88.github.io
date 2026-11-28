@@ -1230,10 +1230,460 @@
   function initializeTool() {
     initializeExistingTool();
     initializeExpandedTool();
+    initializeFinalTools();
     applyToolState();
   }
 
+  function handlePasswordUuid(action) {
+    if (action === 'uuid') {
+      var uuids = core.generateUuidV4(Number(form.elements.count.value));
+      setResult(resultText(uuids.join('\n')), uuids.join('\n'));
+      return;
+    }
+    var settings = { length: Number(form.elements.passwordLength.value) };
+    ['uppercase', 'lowercase', 'digits', 'symbols', 'excludeAmbiguous'].forEach(function (name) { settings[name] = form.elements[name].checked; });
+    var generated = core.generatePassword(settings);
+    setResult(summaryCards([{ label: '熵值', value: generated.entropyBits.toFixed(1) + ' bits' }, { label: '强度', value: generated.strength }]) + resultText(generated.password), generated.password);
+  }
+
+  var regexWorker = null;
+  var regexTimeout = null;
+  var regexWorkerUrl = null;
+
+  function stopRegexWorker() {
+    if (regexWorker) regexWorker.terminate();
+    if (regexTimeout) window.clearTimeout(regexTimeout);
+    if (regexWorkerUrl) URL.revokeObjectURL(regexWorkerUrl);
+    regexWorker = null; regexTimeout = null; regexWorkerUrl = null;
+  }
+
+  function renderRegexResult(data) {
+    var highlights = data.segments.map(function (segment) { return segment.matched ? '<mark class="regex-match">' + escapeHtml(segment.text || '∅') + '</mark>' : escapeHtml(segment.text); }).join('');
+    var html = summaryCards([{ label: '匹配数量', value: data.count }]) + '<pre class="regex-preview">' + highlights + '</pre>';
+    if (data.matches.length) html += resultTable(['位置', '匹配内容', '捕获组'], data.matches.map(function (match) {
+      return [match.index, match.value || '∅', JSON.stringify({ groups: match.groups, named: match.namedGroups })];
+    }));
+    if (data.replacement !== null) html += '<h3>替换预览</h3>' + resultText(data.replacement);
+    setResult(html, data.replacement === null ? data.matches.map(function (match) { return match.value; }).join('\n') : data.replacement);
+  }
+
+  function handleRegex() {
+    stopRegexWorker();
+    if (typeof Worker === 'undefined') throw new Error('当前浏览器不支持隔离的正则测试。');
+    var args = [form.elements.pattern.value, form.elements.flags.value, form.elements.source.value];
+    if (form.elements.replaceEnabled.checked) args.push(form.elements.replacement.value);
+    // 在独立线程执行用户表达式，超时可终止灾难性回溯，避免阻塞页面。
+    var script = 'var testRegex = ' + core.testRegex.toString() + '; onmessage = function(event) { try { postMessage({ result: testRegex.apply(null, event.data) }); } catch(error) { postMessage({ error: error.message }); } };';
+    regexWorkerUrl = URL.createObjectURL(new Blob([script], { type: 'text/javascript' }));
+    regexWorker = new Worker(regexWorkerUrl);
+    regexWorker.onmessage = function (event) {
+      stopRegexWorker();
+      if (event.data.error) showError(new Error(event.data.error));
+      else renderRegexResult(event.data.result);
+    };
+    regexWorker.onerror = function () { stopRegexWorker(); showError(new Error('正则测试线程启动失败，请重试。')); };
+    regexTimeout = window.setTimeout(function () { stopRegexWorker(); showError(new Error('正则执行超过 800 毫秒，已停止。请简化表达式。')); }, 800);
+    regexWorker.postMessage(args);
+  }
+
+  function handleJwt() {
+    var decoded = core.decodeJwt(form.elements.source.value);
+    var status = { expired: '已过期', 'not-yet-active': '尚未生效', active: '时间有效（未验证签名）' }[decoded.status];
+    var timestamps = Object.keys(decoded.timestamps).map(function (key) { return [key, decoded.timestamps[key].local, decoded.timestamps[key].iso]; });
+    var text = 'Header\n' + decoded.headerJson + '\n\nPayload\n' + decoded.payloadJson;
+    setResult(summaryCards([{ label: '时间状态', value: status }]) + '<h3>Header</h3>' + resultText(decoded.headerJson) + '<h3>Payload</h3>' + resultText(decoded.payloadJson) + resultTable(['字段', '本地时间', 'UTC'], timestamps), text);
+  }
+
+  function handleCron() {
+    var parsed = core.parseCron(form.elements.source.value, form.elements.baseDate.value || undefined);
+    var dates = parsed.nextDates.map(function (date) { return date.toLocaleString('zh-CN', { timeZoneName: 'short' }); });
+    setResult('<p class="tool-result-note">' + escapeHtml(parsed.description) + '</p>' + resultTable(['次序', '未来触发时间'], dates.map(function (date, index) { return [index + 1, date]; })), parsed.description + '\n' + dates.join('\n'));
+  }
+
+  function handleRadix(action) {
+    var rows;
+    if (action === 'storage') {
+      var storage = core.convertStorageBytes(form.elements.storageValue.value, form.elements.unit.value);
+      rows = Object.keys(storage.conversions).map(function (unit) { return [unit, storage.conversions[unit].toLocaleString('en-US', { maximumSignificantDigits: 15, useGrouping: false })]; });
+    } else {
+      var converted = core.convertRadix(form.elements.source.value, form.elements.fromBase.value);
+      rows = [['二进制', converted.binary], ['八进制', converted.octal], ['十进制', converted.decimal], ['十六进制', converted.hexadecimal]];
+    }
+    setResult(resultTable(['格式', '结果'], rows), rows.map(function (row) { return row.join(': '); }).join('\n'));
+  }
+
+  function handleTextDiff() {
+    var diff = core.diffLines(form.elements.leftText.value, form.elements.rightText.value, { ignoreWhitespace: form.elements.ignoreWhitespace.checked });
+    var rows = diff.ops.map(function (op) {
+      return '<div class="diff-row diff-row--' + op.type + '"><span class="diff-line-number">' + (op.oldLine || '·') + '</span><span class="diff-line-number">' + (op.newLine || '·') + '</span><span aria-label="' + { equal: '保留', insert: '新增', delete: '删除' }[op.type] + '">' + { equal: ' ', insert: '+', delete: '−' }[op.type] + '</span><code>' + escapeHtml(op.text) + '</code></div>';
+    }).join('');
+    setResult(summaryCards([{ label: '新增', value: diff.counts.added }, { label: '删除', value: diff.counts.removed }, { label: '保留', value: diff.counts.unchanged }]) + '<div class="diff-preview" aria-label="逐行差异">' + rows + '</div>', diff.unified || '文本一致');
+  }
+
+  function handleCopyFormatter() {
+    var formatted = core.formatChineseCopy(form.elements.source.value, { normalizePunctuation: form.elements.normalizePunctuation.checked, trimTrailing: form.elements.trimTrailing.checked, collapseBlankLines: form.elements.collapseBlankLines.checked });
+    var counts = formatted.changes;
+    setResult(summaryCards([{ label: '补齐空格', value: counts.spaces }, { label: '规整标点', value: counts.punctuation }, { label: '清理行尾字符', value: counts.trailingSpaces }, { label: '移除空行', value: counts.blankLines }]) + resultText(formatted.value), formatted.value);
+  }
+
+  function handleMarkdown() {
+    var html = core.renderMarkdownSafe(form.elements.source.value);
+    setResult('<div class="markdown-preview" aria-label="Markdown 排版预览">' + html + '</div><details class="markdown-source"><summary>HTML 源码（复制按钮复制此内容）</summary>' + resultText(html, 'html') + '</details>', html);
+  }
+
+  var livePreviewTimer = null;
+  if (tool === 'regex-tester' || tool === 'markdown-preview') {
+    form.addEventListener('input', function () {
+      window.clearTimeout(livePreviewTimer);
+      if (tool === 'regex-tester') stopRegexWorker();
+      livePreviewTimer = window.setTimeout(function () { Promise.resolve().then(function () { return run('calculate'); }).catch(showError); }, 250);
+    });
+    form.addEventListener('reset', function () { window.clearTimeout(livePreviewTimer); stopRegexWorker(); });
+  }
+
+  function numericFields(names) {
+    return names.reduce(function (values, name) { values[name] = Number(form.elements[name].value); return values; }, {});
+  }
+
+  function handleMortgagePrepayment() {
+    var values = numericFields(['remainingPrincipal', 'annualRate', 'remainingMonths', 'prepaymentAmount']);
+    values.repaymentMethod = form.elements.repaymentMethod.value;
+    var comparison = core.calculateMortgagePrepayment(values);
+    var plans = [comparison.baseline, comparison.shortenTerm, comparison.reducePayment];
+    var rows = [
+      ['下期月供（元）'].concat(plans.map(function (plan) { return moneyFormatter.format(plan.monthlyPayment); })),
+      ['剩余期数（月）'].concat(plans.map(function (plan) { return plan.remainingMonths; })),
+      ['剩余利息（元）'].concat(plans.map(function (plan) { return moneyFormatter.format(plan.totalInterest); })),
+      ['节省利息（元）'].concat(plans.map(function (plan) { return moneyFormatter.format(plan.savedInterest); })),
+      ['缩短期数（月）'].concat(plans.map(function (plan) { return plan.monthsSaved; }))
+    ];
+    setResult(summaryCards([
+      { label: '缩期方案节省利息', value: moneyFormatter.format(comparison.shortenTerm.savedInterest), className: 'is-saving' },
+      { label: '减月供方案节省利息', value: moneyFormatter.format(comparison.reducePayment.savedInterest), className: 'is-saving' }
+    ]) + resultTable(['方案', '原计划', '缩短年限', '减少月供'], rows) + '<p class="tool-result-note">实际提前还款 ' + escapeHtml(moneyFormatter.format(comparison.prepaymentAmount)) + '。下期月供不含本次提前还款；等额本金月供逐期递减。</p>');
+  }
+
+  function handleFireCalculator() {
+    var plan = core.calculateFirePlan(numericFields(['annualExpense', 'withdrawalRate', 'currentAssets', 'monthlySavings', 'annualReturn']));
+    var duration = plan.status === 'already-reached' ? '已达到目标' : plan.status === 'unreachable' ? '100 年内无法达到' : Math.floor(plan.monthsToFire / 12) + ' 年 ' + plan.monthsToFire % 12 + ' 个月';
+    var reason = { 'no-growth': '当前储蓄与收益无法带来资产增长。', 'return-limit': '负收益下的资产增长上限不超过目标。', 'projection-cap': '测算已达到 100 年上限，未在此期间达到目标。' }[plan.reason] || '';
+    var rows = plan.projection.map(function (row) { return [displayNumber(row.year, 2), moneyFormatter.format(row.assets), moneyFormatter.format(row.contributed), displayNumber(row.assets / plan.target * 100, 1) + '%']; });
+    setResult(summaryCards([{ label: 'FIRE 目标', value: moneyFormatter.format(plan.target) }, { label: '当前进度', value: displayNumber(plan.progressPercent, 1) + '%' }, { label: '预计达成时间', value: duration }]) + (reason ? '<p class="tool-result-note">' + escapeHtml(reason) + '</p>' : '') + resultTable(['年数', '预计资产', '累计本金与储蓄', '目标进度'], rows));
+  }
+
+  function handlePortfolioRebalance() {
+    var items = Array.prototype.map.call(form.querySelectorAll('[data-repeat-row]'), function (row) {
+      return { name: row.querySelector('[name="assetName"]').value, currentValue: Number(row.querySelector('[name="currentValue"]').value), targetWeight: Number(row.querySelector('[name="targetWeight"]').value) };
+    });
+    var plan = core.calculatePortfolioRebalance(items, Number(form.elements.extraContribution.value));
+    var rows = plan.items.map(function (item) {
+      var action = item.delta > 0.005 ? '买入 ' : item.delta < -0.005 ? '卖出 ' : '无需调整 ';
+      var changeClass = item.delta > 0.005 ? 'is-increase' : item.delta < -0.005 ? 'is-saving' : '';
+      var cells = [item.name, moneyFormatter.format(item.currentValue), displayNumber(item.currentWeight, 2) + '%', moneyFormatter.format(item.targetValue)];
+      return '<tr>' + cells.map(function (cell) { return '<td>' + escapeHtml(cell) + '</td>'; }).join('') + '<td class="portfolio-delta ' + changeClass + '">' + action + escapeHtml(moneyFormatter.format(Math.abs(item.delta))) + '</td><td>' + displayNumber(item.postWeight, 2) + '%</td></tr>';
+    }).join('');
+    setResult(summaryCards([{ label: '调仓后总额', value: moneyFormatter.format(plan.total) }, { label: '买卖总额', value: moneyFormatter.format(plan.turnover) }, { label: '需买入', value: moneyFormatter.format(plan.totalBuy), className: 'is-increase' }, { label: '需卖出', value: moneyFormatter.format(plan.totalSell), className: 'is-saving' }]) + '<div class="tool-table-wrap"><table><thead><tr><th>资产</th><th>当前市值</th><th>当前权重</th><th>目标市值</th><th>调仓金额</th><th>调仓后权重</th></tr></thead><tbody>' + rows + '</tbody></table></div>');
+  }
+
+  function addPortfolioRow() {
+    var container = form.querySelector('[data-portfolio-items]');
+    if (container.children.length >= 30) { showError(new Error('最多添加 30 项资产。')); return; }
+    var row = container.querySelector('[data-repeat-row]').cloneNode(true);
+    var remove = row.querySelector('.repeat-remove');
+    if (remove) remove.remove();
+    row.querySelector('[name="assetName"]').value = '';
+    row.querySelector('[name="currentValue"]').value = '0';
+    row.querySelector('[name="targetWeight"]').value = '0';
+    Array.prototype.forEach.call(row.querySelectorAll('[aria-invalid]'), function (control) { control.removeAttribute('aria-invalid'); });
+    container.appendChild(row);
+    refreshRows(container, '资产', 1);
+    row.querySelector('input').focus();
+  }
+
+  function handleTdeeCalculator() {
+    var values = numericFields(['age', 'heightCm', 'weightKg']);
+    values.sex = form.elements.sex.value;
+    values.activityLevel = form.elements.activityLevel.value;
+    var plan = core.calculateTdee(values);
+    var labels = { mildFatLoss: '温和减脂（−10%）', standardFatLoss: '标准减脂（−20%）', maintenance: '维持体重', leanBulk: '温和增肌（+10%）' };
+    var targets = Object.keys(labels).map(function (key) { return [labels[key], Math.round(plan.targets[key]) + ' kcal / 天']; });
+    var macros = ['protein', 'carbs', 'fat'].map(function (key, index) { return [['蛋白质', '碳水化合物', '脂肪'][index], Math.round(plan.macros[key].min) + '–' + Math.round(plan.macros[key].max) + ' 克 / 天']; });
+    setResult(summaryCards([{ label: '基础代谢 BMR', value: Math.round(plan.bmr) + ' kcal / 天' }, { label: '每日总消耗 TDEE', value: Math.round(plan.tdee) + ' kcal / 天' }]) + resultTable(['目标', '热量参考'], targets) + '<h3>维持热量下的营养素范围</h3>' + resultTable(['营养素', '每日参考'], macros) + '<p class="tool-result-note">蛋白质按体重 1.2–2 克/千克，碳水按维持热量 45%–65%，脂肪按 20%–35% 分别估算；各项范围不宜直接拼成一份餐单。</p>');
+  }
+
+  function updateSleepLabel() {
+    page.querySelector('[data-sleep-time-label]').textContent = form.elements.mode.value === 'wake-at' ? '目标起床时间' : '准备上床时间';
+  }
+
+  function handleSleepCycle() {
+    var recommendations = core.calculateSleepCycles({ mode: form.elements.mode.value, time: form.elements.time.value, fallAsleepMinutes: Number(form.elements.fallAsleepMinutes.value) });
+    var bedtime = form.elements.mode.value === 'wake-at';
+    var cards = recommendations.map(function (item) {
+      var day = item.dayOffset < 0 ? '前一天' : item.dayOffset > 0 ? '次日' : '当天';
+      return '<article class="sleep-cycle-card' + (item.cycles >= 5 ? ' is-recommended' : '') + '"><span>' + item.cycles + ' 个周期 · 睡眠 ' + item.sleepMinutes / 60 + ' 小时</span><strong>' + item.time + '</strong><small>' + day + (bedtime ? '上床' : '起床') + '</small></article>';
+    }).join('');
+    setResult('<div class="sleep-cycle-grid">' + cards + '</div><p class="tool-result-note">已包含 ' + escapeHtml(form.elements.fallAsleepMinutes.value) + ' 分钟入睡缓冲；仅为固定周期的时间参考。</p>');
+  }
+
+  var pomodoroState = null;
+  var pomodoroTimer = null;
+  var pomodoroDeadline = 0;
+  var originalTitle = document.title;
+  var pomodoroAudio = null;
+  var pomodoroLabels = { focus: '专注', 'short-break': '短休', 'long-break': '长休' };
+
+  function stopPomodoroTimer() {
+    if (pomodoroTimer !== null) window.clearInterval(pomodoroTimer);
+    pomodoroTimer = null;
+  }
+
+  function preparePomodoroAudio() {
+    if (!form.elements.soundEnabled.checked) return;
+    try {
+      var AudioContext = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContext) return;
+      if (!pomodoroAudio) pomodoroAudio = new AudioContext();
+      if (pomodoroAudio.state === 'suspended') Promise.resolve(pomodoroAudio.resume()).catch(function () {});
+    } catch (error) { pomodoroAudio = null; }
+  }
+
+  function playPomodoroSound() {
+    if (!form.elements.soundEnabled.checked || !pomodoroAudio || pomodoroAudio.state !== 'running') return;
+    try {
+      var oscillator = pomodoroAudio.createOscillator();
+      var gain = pomodoroAudio.createGain();
+      var now = pomodoroAudio.currentTime;
+      oscillator.type = 'sine';
+      oscillator.frequency.value = 660;
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.05, now + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.7);
+      oscillator.connect(gain);
+      gain.connect(pomodoroAudio.destination);
+      oscillator.onended = function () { oscillator.disconnect(); gain.disconnect(); };
+      oscillator.start(now);
+      oscillator.stop(now + 0.75);
+    } catch (error) { /* 提示音不可用时仍保持计时正常。 */ }
+  }
+
+  function renderPomodoro() {
+    var state = pomodoroState || core.createPomodoroState(numericFields(['focusMinutes', 'shortBreakMinutes', 'longBreakMinutes', 'cyclesBeforeLongBreak']));
+    var phase = pomodoroLabels[state.phase];
+    setResult('<div class="pomodoro-display"><span class="pomodoro-phase" data-phase="' + state.phase + '" role="status">' + phase + '</span><strong class="pomodoro-clock" data-pomodoro-clock aria-live="off"></strong><progress class="pomodoro-progress" data-pomodoro-progress max="' + state.totalSeconds + '" value="0" aria-label="当前阶段进度"></progress><p>已完成 ' + state.completedFocusCount + ' 轮专注</p><p data-pomodoro-status></p></div>', '');
+    updatePomodoroDisplay(state);
+    if (!pomodoroState) setFormStatus('已就绪，点击开始专注。', 'success');
+  }
+
+  function updatePomodoroDisplay(state) {
+    state = state || pomodoroState;
+    var clock = core.formatClockSeconds(state.remainingSeconds);
+    result.querySelector('[data-pomodoro-clock]').textContent = clock;
+    result.querySelector('[data-pomodoro-progress]').value = state.totalSeconds - state.remainingSeconds;
+    result.querySelector('[data-pomodoro-status]').textContent = pomodoroTimer !== null ? '计时中' : pomodoroState ? '已暂停 · 点击开始继续' : '已就绪 · 点击开始专注';
+    page.querySelector('[data-pomodoro-start]').disabled = pomodoroTimer !== null;
+    page.querySelector('[data-pomodoro-pause]').disabled = pomodoroTimer === null;
+    page.querySelector('[data-pomodoro-skip]').disabled = !pomodoroState;
+    document.title = pomodoroState ? clock + ' · ' + pomodoroLabels[state.phase] + ' · ' + originalTitle : originalTitle;
+  }
+
+  function tickPomodoro() {
+    if (pomodoroTimer === null) return;
+    // 用实际截止时间计算，后台标签页节流不会使倒计时逐秒漂移。
+    pomodoroState.remainingSeconds = Math.max(0, Math.ceil((pomodoroDeadline - Date.now()) / 1000));
+    if (pomodoroState.remainingSeconds > 0) { updatePomodoroDisplay(); return; }
+    stopPomodoroTimer();
+    playPomodoroSound();
+    pomodoroState = core.advancePomodoroPhase(pomodoroState);
+    renderPomodoro();
+    setFormStatus('阶段已完成，请点击开始进入' + pomodoroLabels[pomodoroState.phase] + '。', 'success');
+  }
+
+  function handlePomodoroTimer() {
+    if (pomodoroTimer !== null) return;
+    if (!pomodoroState) {
+      pomodoroState = core.createPomodoroState(numericFields(['focusMinutes', 'shortBreakMinutes', 'longBreakMinutes', 'cyclesBeforeLongBreak']));
+      form.querySelector('[data-pomodoro-config]').disabled = true;
+      renderPomodoro();
+    }
+    preparePomodoroAudio();
+    pomodoroDeadline = Date.now() + pomodoroState.remainingSeconds * 1000;
+    pomodoroTimer = window.setInterval(tickPomodoro, 1000);
+    updatePomodoroDisplay();
+    setFormStatus('计时已开始。', 'success');
+  }
+
+  function pausePomodoro() {
+    tickPomodoro();
+    if (pomodoroTimer === null) return;
+    stopPomodoroTimer();
+    updatePomodoroDisplay();
+    setFormStatus('计时已暂停。', 'success');
+  }
+
+  function skipPomodoro() {
+    if (!pomodoroState) return;
+    stopPomodoroTimer();
+    var previous = pomodoroState;
+    pomodoroState = core.advancePomodoroPhase(previous);
+    if (previous.phase === 'focus') {
+      pomodoroState.completedFocusCount = previous.completedFocusCount;
+      pomodoroState.phase = 'short-break';
+      pomodoroState.totalSeconds = previous.config.shortBreakMinutes * 60;
+      pomodoroState.remainingSeconds = pomodoroState.totalSeconds;
+    }
+    renderPomodoro();
+    setFormStatus('已跳过阶段，点击开始继续。', 'success');
+  }
+
+  function resetPomodoro() {
+    stopPomodoroTimer();
+    pomodoroState = null;
+    document.title = originalTitle;
+    form.querySelector('[data-pomodoro-config]').disabled = false;
+    page.querySelector('[data-pomodoro-start]').disabled = false;
+    page.querySelector('[data-pomodoro-pause]').disabled = true;
+    page.querySelector('[data-pomodoro-skip]').disabled = true;
+  }
+
+  var watermarkVersion = 0;
+  var watermarkPreviewTimer = null;
+
+  function watermarkOptions() {
+    var options = numericFields(['fontSize', 'opacity', 'angle']);
+    options.mode = form.elements.mode.value;
+    options.color = form.elements.color.value;
+    options.text = form.elements.watermarkText.value.trim();
+    options.format = form.elements.format.value;
+    if (!options.text) throw new Error('请填写水印文字。');
+    if (!/^image\/(png|jpeg|webp)$/.test(options.format)) throw new Error('请选择有效的导出格式。');
+    return options;
+  }
+
+  function drawWatermark(context, width, height, layout, text) {
+    context.font = layout.fontSize + 'px sans-serif';
+    context.textAlign = 'center';
+    context.textBaseline = 'middle';
+    context.fillStyle = layout.color;
+    context.globalAlpha = layout.opacity;
+    var textWidth = context.measureText(text).width;
+    var cos = Math.abs(Math.cos(layout.rotation));
+    var sin = Math.abs(Math.sin(layout.rotation));
+    var rotatedWidth = textWidth * cos + layout.fontSize * 1.4 * sin;
+    var rotatedHeight = textWidth * sin + layout.fontSize * 1.4 * cos;
+    var scale = Math.min(1, width * 0.9 / Math.max(1, rotatedWidth), height * 0.9 / Math.max(1, rotatedHeight));
+    layout.positions.forEach(function (point) {
+      var halfWidth = rotatedWidth * scale / 2;
+      var halfHeight = rotatedHeight * scale / 2;
+      var x = Math.max(halfWidth, Math.min(width - halfWidth, point.x * width));
+      var y = Math.max(halfHeight, Math.min(height - halfHeight, point.y * height));
+      context.save();
+      context.translate(x, y);
+      context.rotate(layout.rotation);
+      context.scale(scale, scale);
+      context.fillText(text, 0, 0);
+      context.restore();
+    });
+    context.globalAlpha = 1;
+  }
+
+  async function handleImageWatermark() {
+    window.clearTimeout(watermarkPreviewTimer);
+    var version = ++watermarkVersion;
+    var file = form.elements.image.files[0];
+    if (!file) throw new Error('请先选择图片。');
+    if (!/^image\/(jpeg|png|webp)$/.test(file.type) || file.size > 20 * 1024 * 1024) throw new Error('请选择不超过 20 MB 的 JPEG、PNG 或 WebP 图片。');
+    var options = watermarkOptions();
+    var loaded = null;
+    try {
+      loaded = await loadImageSource(file);
+      if (version !== watermarkVersion) return;
+      if (loaded.width * loaded.height > 40000000) throw new Error('图片超过 4000 万像素，请先缩小图片。');
+      var layout = core.buildWatermarkLayout(loaded.width, loaded.height, options);
+      var canvas = document.createElement('canvas');
+      canvas.width = loaded.width;
+      canvas.height = loaded.height;
+      var context = canvas.getContext('2d');
+      if (!context) throw new Error('当前浏览器无法创建图片处理画布。');
+      if (options.format === 'image/jpeg') { context.fillStyle = '#ffffff'; context.fillRect(0, 0, canvas.width, canvas.height); }
+      context.drawImage(loaded.source, 0, 0);
+      drawWatermark(context, canvas.width, canvas.height, layout, options.text);
+      var blob = await canvasBlob(canvas, options.format, 0.92);
+      if (version !== watermarkVersion) return;
+      var extension = { 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp' }[options.format];
+      var url = URL.createObjectURL(blob);
+      setResult('<div class="image-preview"><img alt="添加水印后的图片预览"></div>' + summaryCards([{ label: '图片尺寸', value: canvas.width + ' × ' + canvas.height }, { label: '导出体积', value: fileSize(blob.size) }]) + '<a class="tool-download" download="watermarked.' + extension + '">下载水印图片</a>', '');
+      result._downloadUrl = url;
+      result.querySelector('.image-preview img').src = url;
+      result.querySelector('.tool-download').href = url;
+    } catch (error) {
+      if (version === watermarkVersion) throw error;
+    } finally { if (loaded) loaded.close(); }
+  }
+
+  function scheduleWatermarkPreview() {
+    watermarkVersion += 1;
+    window.clearTimeout(watermarkPreviewTimer);
+    if (result._downloadUrl) URL.revokeObjectURL(result._downloadUrl);
+    result._downloadUrl = '';
+    resetResult('正在等待有效图片和水印设置。');
+    if (!form.elements.image.files.length || !form.checkValidity()) return;
+    watermarkPreviewTimer = window.setTimeout(function () { handleImageWatermark().catch(showError); }, 200);
+  }
+
+  var portfolioStarterRows = tool === 'portfolio-rebalance' ? form.querySelector('[data-portfolio-items]').innerHTML : '';
+
+  function initializeFinalTools() {
+    if (tool === 'portfolio-rebalance') {
+      refreshRows(form.querySelector('[data-portfolio-items]'), '资产', 1);
+      page.querySelector('[data-add-portfolio]').addEventListener('click', addPortfolioRow);
+    }
+    if (tool === 'sleep-cycle') {
+      form.elements.mode.addEventListener('change', updateSleepLabel);
+      page.querySelector('[data-sleep-now]').addEventListener('click', function () {
+        form.elements.mode.value = 'sleep-now';
+        form.elements.time.value = localDateTimeValue(new Date()).slice(11);
+        updateSleepLabel();
+      });
+    }
+    if (tool === 'pomodoro-timer') {
+      result.setAttribute('aria-live', 'off');
+      try { renderPomodoro(); } catch (error) { showError(error); }
+      page.querySelector('[data-pomodoro-pause]').addEventListener('click', pausePomodoro);
+      page.querySelector('[data-pomodoro-skip]').addEventListener('click', skipPomodoro);
+      form.elements.soundEnabled.addEventListener('change', preparePomodoroAudio);
+      document.addEventListener('visibilitychange', tickPomodoro);
+    }
+    if (tool === 'image-watermark') {
+      form.addEventListener('input', scheduleWatermarkPreview);
+      form.addEventListener('change', scheduleWatermarkPreview);
+    }
+    if (tool === 'pomodoro-timer' || tool === 'image-watermark') window.addEventListener('pagehide', function (event) {
+      if (pomodoroState) pausePomodoro();
+      document.title = originalTitle;
+      if (event && event.persisted) return;
+      watermarkVersion += 1;
+      window.clearTimeout(watermarkPreviewTimer);
+      if (result._downloadUrl) URL.revokeObjectURL(result._downloadUrl);
+      if (pomodoroAudio) { Promise.resolve(pomodoroAudio.close()).catch(function () {}); pomodoroAudio = null; }
+    });
+  }
+
   var toolHandlers = {
+    'mortgage-prepayment': handleMortgagePrepayment,
+    'fire-calculator': handleFireCalculator,
+    'portfolio-rebalance': handlePortfolioRebalance,
+    'tdee-calculator': handleTdeeCalculator,
+    'sleep-cycle': handleSleepCycle,
+    'pomodoro-timer': handlePomodoroTimer,
+    'image-watermark': handleImageWatermark,
+    'password-uuid': handlePasswordUuid,
+    'regex-tester': handleRegex,
+    'jwt-decoder': handleJwt,
+    'cron-parser': handleCron,
+    'radix-converter': handleRadix,
+    'text-diff': handleTextDiff,
+    'copy-formatter': handleCopyFormatter,
+    'markdown-preview': handleMarkdown,
     'base64': handleBase64,
     'text-stats': renderTextStats,
     'url-codec': handleUrl,
@@ -1294,6 +1744,8 @@
   form.addEventListener('change', updateInputStatus);
   form.addEventListener('click', handleMealDynamicClick);
   form.addEventListener('reset', function () {
+    if (tool === 'pomodoro-timer') resetPomodoro();
+    if (tool === 'image-watermark') { watermarkVersion += 1; window.clearTimeout(watermarkPreviewTimer); }
     window.setTimeout(function () {
       if (countdownTimer) { window.clearInterval(countdownTimer); countdownTimer = null; }
       if (result._downloadUrl) URL.revokeObjectURL(result._downloadUrl);
@@ -1304,12 +1756,22 @@
       Array.prototype.forEach.call(form.querySelectorAll('[aria-invalid="true"]'), function (input) { input.removeAttribute('aria-invalid'); });
       setFormStatus('', '');
       resetDynamicRows();
+      if (tool === 'portfolio-rebalance') {
+        var portfolio = form.querySelector('[data-portfolio-items]');
+        portfolio.innerHTML = portfolioStarterRows;
+        refreshRows(portfolio, '资产', 1);
+      }
+      if (tool === 'sleep-cycle') updateSleepLabel();
       if (tool === 'age-calculator') form.elements.asOfDate.value = localDateValue(new Date());
       if (tool === 'timezone-converter') populateTimeZones();
       if (tool === 'workday') { form.elements.startDate.value = localDateValue(new Date()); form.elements.endDate.value = localDateValue(new Date()); }
       applyToolState();
       if (tool === 'mortgage') resetResult(mortgagePlaceholder());
       if (tool === 'text-stats') renderTextStats();
+      if (tool === 'pomodoro-timer') {
+        renderPomodoro();
+        setFormStatus('计时已重置，点击开始专注。', 'success');
+      }
       if (tool === 'meal-picker' && mealApp) mealApp.resetHistory();
     }, 0);
   });

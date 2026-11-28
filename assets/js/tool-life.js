@@ -407,7 +407,94 @@
     return result;
   }
 
+  var activityMultipliers = { sedentary: 1.2, light: 1.375, moderate: 1.55, active: 1.725, 'very-active': 1.9 };
+
+  function calculateTdee(values) {
+    if (['male', 'female'].indexOf(values.sex) === -1 || !Number.isInteger(values.age) || values.age < 18 || values.age > 120 || !Number.isFinite(values.heightCm) || values.heightCm < 100 || values.heightCm > 250 || !Number.isFinite(values.weightKg) || values.weightKg < 25 || values.weightKg > 400) throw new Error('请填写有效的成人年龄（18–120 岁）、身高（100–250 厘米）和体重（25–400 千克）。');
+    var multiplier = activityMultipliers[values.activityLevel];
+    if (typeof multiplier !== 'number') throw new Error('请选择有效的活动水平。');
+    var bmr = 10 * values.weightKg + 6.25 * values.heightCm - 5 * values.age + (values.sex === 'male' ? 5 : -161);
+    if (bmr <= 0) throw new Error('这些身体数据超出公式适用范围，请检查输入。');
+    var tdee = bmr * multiplier;
+    return {
+      bmr: bmr, tdee: tdee, multiplier: multiplier,
+      targets: { mildFatLoss: tdee * 0.9, standardFatLoss: tdee * 0.8, maintenance: tdee, leanBulk: tdee * 1.1 },
+      macros: {
+        protein: { min: values.weightKg * 1.2, max: values.weightKg * 2 },
+        carbs: { min: tdee * 0.45 / 4, max: tdee * 0.65 / 4 },
+        fat: { min: tdee * 0.2 / 9, max: tdee * 0.35 / 9 }
+      }
+    };
+  }
+
+  function calculateSleepCycles(values) {
+    if (['wake-at', 'sleep-now'].indexOf(values.mode) === -1 || !/^([01]\d|2[0-3]):[0-5]\d$/.test(values.time)) throw new Error('请选择计算方式，并填写 HH:MM 格式的有效时间。');
+    if (!Number.isInteger(values.fallAsleepMinutes) || values.fallAsleepMinutes < 0 || values.fallAsleepMinutes > 180) throw new Error('入睡缓冲需为 0 到 180 分钟的整数。');
+    var parts = values.time.split(':').map(Number);
+    var startMinutes = parts[0] * 60 + parts[1];
+    return [6, 5, 4, 3].map(function (cycles) {
+      var duration = cycles * 90;
+      var minutes = startMinutes + (values.mode === 'wake-at' ? -1 : 1) * (duration + values.fallAsleepMinutes);
+      var dayOffset = Math.floor(minutes / 1440);
+      var clockMinutes = ((minutes % 1440) + 1440) % 1440;
+      return {
+        cycles: cycles, sleepMinutes: duration, dayOffset: dayOffset,
+        time: String(Math.floor(clockMinutes / 60)).padStart(2, '0') + ':' + String(clockMinutes % 60).padStart(2, '0')
+      };
+    });
+  }
+
+  function createPomodoroState(config) {
+    config = Object.assign({ focusMinutes: 25, shortBreakMinutes: 5, longBreakMinutes: 15, cyclesBeforeLongBreak: 4 }, config || {});
+    ['focusMinutes', 'shortBreakMinutes', 'longBreakMinutes'].forEach(function (name) {
+      if (!Number.isInteger(config[name]) || config[name] < 1 || config[name] > 180) throw new Error('专注和休息时长需为 1 到 180 分钟的整数。');
+    });
+    if (!Number.isInteger(config.cyclesBeforeLongBreak) || config.cyclesBeforeLongBreak < 1 || config.cyclesBeforeLongBreak > 12) throw new Error('长休间隔需为 1 到 12 轮的整数。');
+    return { config: config, phase: 'focus', completedFocusCount: 0, remainingSeconds: config.focusMinutes * 60, totalSeconds: config.focusMinutes * 60 };
+  }
+
+  function advancePomodoroPhase(state) {
+    if (!state || ['focus', 'short-break', 'long-break'].indexOf(state.phase) === -1 || !Number.isInteger(state.completedFocusCount) || state.completedFocusCount < 0) throw new Error('番茄钟状态无效。');
+    var config = createPomodoroState(state.config).config;
+    var completed = state.completedFocusCount + (state.phase === 'focus' ? 1 : 0);
+    var phase = state.phase === 'focus' ? (completed % config.cyclesBeforeLongBreak === 0 ? 'long-break' : 'short-break') : 'focus';
+    var seconds = config[phase === 'focus' ? 'focusMinutes' : phase === 'short-break' ? 'shortBreakMinutes' : 'longBreakMinutes'] * 60;
+    return { config: config, phase: phase, completedFocusCount: completed, remainingSeconds: seconds, totalSeconds: seconds };
+  }
+
+  function formatClockSeconds(seconds) {
+    if (!Number.isFinite(seconds)) throw new Error('倒计时秒数必须是有限数值。');
+    seconds = Math.max(0, Math.floor(seconds));
+    return String(Math.floor(seconds / 60)).padStart(2, '0') + ':' + String(seconds % 60).padStart(2, '0');
+  }
+
+  function buildWatermarkLayout(width, height, options) {
+    if (![width, height].every(function (value) { return Number.isInteger(value) && value > 0 && value <= 32000; })) throw new Error('图片尺寸需为 1 到 32000 像素的整数。');
+    options = Object.assign({ mode: 'tile', fontSize: 32, opacity: 0.25, angle: -30, color: '#ffffff' }, options || {});
+    if (['tile', 'corner', 'center'].indexOf(options.mode) === -1) throw new Error('请选择有效的水印位置。');
+    if (![options.fontSize, options.opacity, options.angle].every(Number.isFinite)) throw new Error('水印字号、透明度和角度必须是有限数值。');
+    if (!/^#[0-9a-f]{6}$/i.test(options.color)) throw new Error('请选择有效的水印颜色。');
+    var fontSize = Math.max(1, Math.min(512, Math.min(width, height) / 4, options.fontSize));
+    var angle = Math.max(-180, Math.min(180, options.angle));
+    var positions = [];
+    if (options.mode === 'tile') {
+      var textLength = Array.from(String(options.text || '')).length;
+      var columns = Math.min(64, Math.max(1, Math.ceil(width / (fontSize * Math.max(10, textLength)))));
+      var rows = Math.min(64, Math.max(1, Math.ceil(height / (fontSize * 5))));
+      for (var row = 0; row < rows; row += 1) {
+        for (var column = 0; column < columns; column += 1) positions.push({ x: (column + 0.5) / columns, y: (row + 0.5) / rows });
+      }
+    } else positions.push({ x: options.mode === 'corner' ? 0.9 : 0.5, y: options.mode === 'corner' ? 0.9 : 0.5 });
+    return { mode: options.mode, fontSize: fontSize, opacity: Math.max(0, Math.min(1, options.opacity)), angle: angle, rotation: angle * Math.PI / 180, color: options.color, positions: positions };
+  }
+
   return {
+    calculateTdee: calculateTdee,
+    calculateSleepCycles: calculateSleepCycles,
+    createPomodoroState: createPomodoroState,
+    advancePomodoroPhase: advancePomodoroPhase,
+    formatClockSeconds: formatClockSeconds,
+    buildWatermarkLayout: buildWatermarkLayout,
     unitCategories: unitCategories,
     commonTimeZones: commonTimeZones,
     convertUnit: convertUnit,

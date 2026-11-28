@@ -224,14 +224,13 @@ test('article cards support explicit and tag-based local covers', () => {
   });
 });
 
-test('tool metadata contains exactly 40 unique tools in the refined categories', () => {
+test('tool metadata contains exactly 55 unique tools in six balanced categories', () => {
   const tools = flatYamlRecords('_data/tools.yml', 'slug');
   const categories = flatYamlRecords('_data/tool_categories.yml', 'id');
-  assert.equal(tools.length, 40);
-  assert.equal(new Set(tools.map((tool) => tool.slug)).size, 40);
+  assert.equal(tools.length, 55);
+  assert.equal(new Set(tools.map((tool) => tool.slug)).size, 55);
   assert.deepEqual(categories.map((category) => category.id), [
-    'finance-loan', 'finance-investment', 'finance-consumer', 'finance-currency', 'date-time',
-    'food-health', 'home-travel', 'utility', 'random', 'text', 'developer'
+    'developer', 'text', 'finance', 'life', 'datetime', 'media-fun'
   ]);
 
   const counts = tools.reduce((result, tool) => {
@@ -239,9 +238,7 @@ test('tool metadata contains exactly 40 unique tools in the refined categories',
     return result;
   }, {});
   assert.deepEqual(counts, {
-    text: 6, developer: 3, 'finance-loan': 2, 'finance-investment': 3,
-    'finance-consumer': 5, 'finance-currency': 3, 'date-time': 6,
-    'food-health': 3, 'home-travel': 4, utility: 3, random: 2
+    developer: 10, text: 7, finance: 11, life: 14, datetime: 7, 'media-fun': 6
   });
   const categoryNames = Object.fromEntries(categories.map((category) => [category.id, category.name]));
   tools.forEach((tool) => {
@@ -249,8 +246,8 @@ test('tool metadata contains exactly 40 unique tools in the refined categories',
     assert.ok(['text', 'developer', 'finance', 'life', 'fun'].includes(tool.module || tool.category), `${tool.slug} has an unknown script module`);
   });
   assert.deepEqual(
-    tools.slice(-8).map((tool) => tool.slug),
-    ['meal-picker', 'time-calculator', 'countdown', 'rmb-uppercase', 'tax-converter', 'travel-budget', 'dimensional-weight', 'renovation-estimator']
+    tools.slice(40, 48).map((tool) => tool.slug),
+    ['password-uuid', 'regex-tester', 'jwt-decoder', 'cron-parser', 'radix-converter', 'text-diff', 'copy-formatter', 'markdown-preview']
   );
   tools.forEach((tool) => {
     ['title', 'category', 'category_name', 'icon', 'summary', 'keywords'].forEach((field) => {
@@ -259,7 +256,20 @@ test('tool metadata contains exactly 40 unique tools in the refined categories',
   });
   assert.deepEqual(tools.filter((tool) => tool.networked === 'true').map((tool) => tool.slug), ['exchange-rate']);
   assert.deepEqual(tools.filter((tool) => tool.extra_script).map((tool) => tool.slug), ['qr-generator']);
-  assert.equal(tools.some((tool) => Object.prototype.hasOwnProperty.call(tool, 'featured')), false);
+  assert.deepEqual(tools.filter((tool) => tool.featured === 'true').map((tool) => tool.slug).sort(), ['json-formatter', 'password-uuid', 'regex-tester', 'text-diff', 'mortgage', 'mortgage-prepayment', 'pomodoro-timer', 'meal-picker'].sort());
+  ['base64', 'url-codec'].forEach((slug) => assert.equal(tools.find((tool) => tool.slug === slug).module, 'text'));
+  const existingModules = {
+    text: 'base64 url-codec json-formatter text-stats case-converter list-cleaner',
+    developer: 'timestamp hash color-converter date-difference',
+    finance: 'mortgage compound-interest cagr recurring-investment savings-goal exchange-rate rmb-uppercase tax-converter discount bill-split unit-price percentage travel-budget',
+    life: 'unit-converter age-calculator timezone-converter fuel-cost electricity-cost recipe-scaler bmi workday image-compressor time-calculator countdown dimensional-weight renovation-estimator',
+    fun: 'qr-generator random-picker dice-roller meal-picker'
+  };
+  Object.entries(existingModules).forEach(([module, slugs]) => slugs.split(' ').forEach((slug) => {
+    const current = tools.find((tool) => tool.slug === slug);
+    assert.ok(current, slug + ' must remain available');
+    assert.equal(current.module || current.category, module, slug + ' module changed');
+  }));
 });
 
 test('every tool metadata record has a matching route page', () => {
@@ -315,6 +325,8 @@ test('tools hub provides data-driven categories, search, filtering and local-fir
   assert.match(hub, /data-tool-search-input/);
   assert.match(hub, /data-tool-filter=/);
   assert.match(hub, /data-tool-filter-status/);
+  assert.match(hub, /category_tools \| size/);
+  assert.match(hub, /data-category-count/);
   assert.match(hub, /data-tools-empty/);
   assert.match(hub, /assign tool_count = site\.data\.tools \| size/);
   assert.match(hub, /\{\{ tool_count \}\} 个工具/);
@@ -336,4 +348,20 @@ test('pages without a tool slug do not inherit the first tool metadata record', 
   const meta = readProjectFile('_includes/meta.html');
   assert.match(head, /if page\.tool[\s\S]*assign head_tool/);
   assert.match(meta, /if page\.tool[\s\S]*assign meta_tool/);
+});
+
+
+test('final tools keep the specified modules, routes, forms, and health disclaimer', () => {
+  const tools = flatYamlRecords('_data/tools.yml', 'slug');
+  const slugs = ['mortgage-prepayment', 'fire-calculator', 'portfolio-rebalance', 'tdee-calculator', 'sleep-cycle', 'pomodoro-timer', 'image-watermark'];
+  assert.deepEqual(tools.slice(48).map((tool) => tool.slug), slugs);
+  tools.slice(48).forEach((tool, index) => {
+    assert.equal(tool.module, index < 3 ? 'finance' : 'life');
+    const source = readProjectFile('_includes/tool-forms/' + tool.module + '.html');
+    const branch = source.split("{% when '" + tool.slug + "' %}")[1].split(/{% (?:when|endcase)/)[0];
+    assert.match(branch, /<form[^>]+data-tool-form/);
+    assert.match(branch, /<label[\s>]/);
+    assert.match(branch, /type="reset"/);
+  });
+  assert.equal(tools.find((tool) => tool.slug === 'tdee-calculator').disclaimer, '热量与营养素结果仅供健康成人日常饮食参考，不能替代专业营养师或医疗建议。');
 });
