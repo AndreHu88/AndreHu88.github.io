@@ -19,16 +19,22 @@
       document.querySelector('meta[name="theme-color"]').setAttribute('content', theme === 'dark' ? '#0B0F17' : '#F8F9FB');
     })();
   </script>
-  {% include fonts.html %}
+  {% unless page.local_only %}{% include fonts.html %}{% endunless %}
 
+  {% unless page.local_only %}
   <!--[if lt IE 9]>
     <script src="http://html5shiv.googlecode.com/svn/trunk/html5.js"></script>
   <![endif]-->
+  {% endunless %}
 
   <link rel="stylesheet" type="text/css" href="{{ site.baseurl }}/style.css?v={{ site.time | date: '%s' }}" />
   <link rel="alternate" type="application/rss+xml" title="{{ site.name }} - {{ site.description }}" href="{{ site.baseurl }}/feed.xml" />
+  {% if page.local_only %}
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232563eb'/%3E%3Cpath d='M12 7v14q0 7-7 3m7-9h13M20 7v18' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+  {% else %}
   <link rel="shortcut icon" href="{{ site.favicon }}">
   <script src="https://kit.fontawesome.com/56f7faf3f4.js" crossorigin="anonymous"></script>
+  {% endif %}
   <script defer src="{{ site.baseurl }}/assets/js/site.js"></script>
 
 

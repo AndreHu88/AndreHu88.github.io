@@ -1,0 +1,86 @@
+---
+layout: default
+title: 给你 10 个亿怎么花
+description: 自定义预算、身份与定居城市，从还清房贷到极限运动，挑选 67 种理想生活，打印你的专属购物小票。
+permalink: /lab/spend-billion/
+local_only: true
+---
+<div class="sb-page" data-sb-app>
+  <header class="sb-hero">
+    <nav class="sb-breadcrumb" aria-label="面包屑"><a href="{{ site.baseurl }}/lab/">实验室</a><span aria-hidden="true">/</span><span data-sb-page-title>给你 10 亿怎么花</span></nav>
+    <span class="eyebrow">一场关于钱的白日梦</span>
+    <h1>给你 <em data-sb-hero-budget>10 亿</em>怎么花<span>？</span></h1>
+    <p data-sb-hero-subtitle>刚把工牌放回桌上，先喘口气再花钱。在大理，过一场苍山洱海慢生活。</p>
+    <small>价格为脑洞设定，不代表市场报价。进度只保存在这台设备。</small>
+  </header>
+
+  <details class="sb-profile" open>
+    <summary><strong>你的开局设定</strong><span data-sb-profile-summary>10 亿 · 普通打工人 · 大理</span><span class="sb-profile__toggle" aria-hidden="true"></span></summary>
+    <div class="sb-profile__body">
+      <fieldset class="sb-profile__group"><legend>预算金额</legend><div class="sb-profile__options" role="group" aria-label="预算金额预设" data-sb-budgets></div>
+        <form class="sb-profile__custom" data-sb-budget-form novalidate>
+          <label for="sb-custom-budget">自定义（万元）</label><input id="sb-custom-budget" type="number" inputmode="decimal" min="1" max="10000000" step="0.0001" placeholder="如 50 或 3000" aria-describedby="sb-budget-hint sb-budget-status" data-sb-custom-budget><button class="sb-button" type="submit">应用</button>
+          <small id="sb-budget-hint">1 万至 1,000 亿；调低预算时，按商品顺序保留买得起的数量。</small>
+        </form>
+        <p class="sb-profile__status" id="sb-budget-status" role="status" data-sb-profile-status></p>
+      </fieldset>
+      <fieldset class="sb-profile__group"><legend>我的身份</legend><div class="sb-profile__options" data-sb-roles></div></fieldset>
+      <fieldset class="sb-profile__group"><legend>定居城市</legend><div class="sb-profile__options" data-sb-cities></div></fieldset>
+    </div>
+  </details>
+
+  <section class="sb-hud" aria-label="预算余额" data-sb-hud>
+    <div class="sb-hud__balance"><span data-sb-balance-label>10 亿预算 · 你的余额</span><strong data-sb-balance>¥1,000,000,000</strong></div>
+    <div class="sb-hud__detail"><p>已花 <b data-sb-spent>¥0</b><span data-sb-percent>0%</span></p><progress data-sb-progress max="100" value="0" aria-label="预算已花比例">0%</progress><p class="sb-hud__metric" data-sb-metric>按月薪 ¥10,000、不吃不喝攒钱算，剩余够攒 8,333.3 年。</p></div>
+    <div class="sb-hud__actions"><a class="sb-button sb-button--primary" href="#sb-receipt-section">查看小票与报告 <span aria-hidden="true">↓</span></a><button class="sb-button sb-button--quiet" type="button" data-sb-reset>清空重来</button></div>
+  </section>
+
+  <section class="sb-shop" aria-labelledby="sb-shop-title">
+    <div class="sb-shop__heading"><h2 id="sb-shop-title">今天，买点什么？</h2><span data-sb-filter-status aria-live="polite">67 件想象，任你挑选</span></div>
+    <div class="sb-filters" role="group" aria-label="按商品分类筛选" data-sb-filters></div>
+    <div class="sb-toolbar">
+      <div class="sb-toolbar__play"><button class="sb-button sb-button--primary" type="button" data-sb-random>随机狂花 <span aria-hidden="true">↗</span></button><div class="sb-presets" role="group" aria-label="一键换人生剧本" data-sb-presets></div></div>
+      <p class="sb-toolbar__hint">随机加购 2–4 种，单种最多 100 件；人生剧本会按当前预算替换购物车。</p>
+      <div class="sb-toolbar__view" role="group" aria-label="商品展示方式">
+        <label class="sb-sort">排序 <select data-sb-sort><option value="default">默认推荐</option><option value="price-asc">价格从低到高</option><option value="price-desc">价格从高到低</option></select></label>
+        <button class="sb-pill" type="button" aria-pressed="false" data-sb-affordable-only>只看买得起</button><button class="sb-pill" type="button" aria-pressed="false" data-sb-purchased-only>只看已购</button>
+      </div>
+    </div>
+    <p class="sb-empty" data-sb-catalog-empty hidden>没有符合条件的商品。试试其他分类，或关闭筛选。</p>
+    <div class="sb-grid" data-sb-grid></div>
+    <noscript><p class="sb-empty">开启 JavaScript，就能自定义预算，开始这场购物之旅。</p></noscript>
+  </section>
+
+  <section class="sb-results" id="sb-receipt-section" aria-labelledby="sb-results-title" tabindex="-1">
+    <div class="sb-results__heading"><span class="eyebrow">钱花在哪，人就在哪</span><h2 id="sb-results-title" data-sb-results-title>你的 10 亿人生，已打单。</h2><p>小票记下选择，报告负责胡说八道。</p></div>
+    <section class="sb-achievements" aria-labelledby="sb-achievements-title">
+      <div class="sb-achievements__heading"><h3 id="sb-achievements-title">理想人生 · 成就收集册</h3><span data-sb-achievement-count>已解锁 0 / 15</span></div>
+      <p>按当前购物车解锁；「随机狂花」记录会保留到清空重来。</p>
+      <ul class="sb-achievements__grid" data-sb-achievements></ul>
+    </section>
+    <div class="sb-results__grid">
+      <article class="sb-receipt" aria-labelledby="sb-receipt-title">
+        <header><span class="sb-receipt__brand" data-sb-receipt-branch>人生百货 · 大理分店</span><h3 id="sb-receipt-title" data-sb-receipt-title>10 亿购物小票</h3><p>非真实交易 · 快乐无需发票</p></header>
+        <p class="sb-receipt__customer" data-sb-receipt-customer>顾客：普通打工人</p>
+        <div class="sb-receipt__meta"><span data-sb-serial></span><time data-sb-date></time></div>
+        <div data-sb-receipt-items><p class="sb-empty">小票还是空的。<br>先买个煎饼，给理想生活开个头。</p></div>
+        <dl class="sb-receipt__totals"><div><dt>合计支出</dt><dd data-sb-receipt-spent>¥0</dd></div><div><dt>账户余额</dt><dd data-sb-receipt-remaining>¥1,000,000,000</dd></div></dl>
+        <footer><p data-sb-receipt-note>钱是虚拟的，纠结是真的。</p><div class="sb-barcode" aria-hidden="true"></div><small>THANK YOU FOR DREAMING BIG</small></footer>
+      </article>
+      <aside class="sb-persona" aria-labelledby="sb-persona-title">
+        <span class="eyebrow">消费人格诊断</span><p class="sb-persona__intro" data-sb-persona-intro>定居大理的「普通打工人」</p><div class="sb-persona__badge" data-sb-persona-badge>存</div><h3 id="sb-persona-title" data-sb-persona-title>人间清醒守财奴</h3><p class="sb-persona__comment" data-sb-persona-comment>预算到账，先按兵不动。连白日梦都要货比三家。</p>
+        <div class="sb-category-bars" data-sb-category-bars></div>
+        <p class="sb-highlight" data-sb-highlight>第一笔消费，会暴露一点点你的理想生活。</p>
+        <div class="sb-persona__actions"><button class="sb-button sb-button--primary" type="button" data-sb-export disabled>保存高清 PNG 海报</button><button class="sb-button" type="button" data-sb-copy disabled>复制战绩文案</button></div>
+        <p class="sb-status" role="status" data-sb-status>买点什么，就能生成你的专属海报。</p>
+        <textarea class="sb-share-fallback" data-sb-share-fallback readonly aria-label="战绩文案，可手动复制" hidden></textarea>
+        <small class="sb-persona__footnote">纯属娱乐。花钱的姿势，没有高低之分。</small>
+      </aside>
+    </div>
+  </section>
+  <div class="sb-toast" role="status" aria-live="polite" aria-atomic="true" data-sb-toast hidden></div>
+</div>
+<script defer src="{{ site.baseurl }}/assets/js/spend-billion-data.js"></script>
+<script defer src="{{ site.baseurl }}/assets/js/spend-billion-engine.js"></script>
+<script defer src="{{ site.baseurl }}/assets/js/spend-billion-poster.js"></script>
+<script defer src="{{ site.baseurl }}/assets/js/spend-billion-app.js"></script>

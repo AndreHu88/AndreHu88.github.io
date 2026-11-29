@@ -104,6 +104,7 @@ test('desktop navigation exposes article destinations without a drawer', () => {
     ['/archive/', '时间归档'],
     ['/tags/', '全部标签'],
     ['/tools/', '工具'],
+    ['/lab/', '实验室'],
     ['/book/', '知识库'],
     ['/about/', '关于']
   ].forEach(([href, label]) => {
@@ -111,6 +112,10 @@ test('desktop navigation exposes article destinations without a drawer', () => {
   });
   assert.doesNotMatch(header, /data-nav-trigger|data-nav-popover|article-popover/);
   assert.match(header, /active_section == 'tools'/);
+  assert.match(header, /active_section == 'lab'/);
+  assert.match(header, /elsif page.url contains '\/lab\/'/);
+  assert.equal((header.match(/href="\{\{ site.baseurl \}\}\/lab\/"/g) || []).length, 2);
+  assert.match(readProjectFile('_includes/footer.html'), /\/lab\/">实验室/);
   assert.doesNotMatch(header, /nav-link--library/);
   assert.doesNotMatch(readProjectFile('assets/js/site.js'), /setArticleMenu|data-nav-trigger|data-nav-popover/);
 });
@@ -381,4 +386,33 @@ test('final tools keep the specified modules, routes, forms, and health disclaim
     assert.match(branch, /type="reset"/);
   });
   assert.equal(tools.find((tool) => tool.slug === 'tdee-calculator').disclaimer, '热量与营养素结果仅供健康成人日常饮食参考，不能替代专业营养师或医疗建议。');
+});
+
+
+test('lab registry maps every experience to a local route and the search index', () => {
+  const labs = flatYamlRecords('_data/labs.yml', 'slug');
+  assert.ok(labs.length > 0);
+  assert.equal(new Set(labs.map((lab) => lab.slug)).size, labs.length);
+  labs.forEach((lab) => {
+    ['title', 'subtitle', 'summary', 'tag', 'keywords', 'icon', 'status'].forEach((field) => assert.ok(lab[field]));
+    const page = readProjectFile(`lab/${lab.slug}.html`);
+    assert.ok(page.includes(`permalink: /lab/${lab.slug}/`));
+    assert.match(page, /layout: default/);
+    assert.match(page, /local_only: true/);
+  });
+  assert.match(readProjectFile('lab/index.html'), /site\.data\.labs/);
+  assert.match(readProjectFile('search.json'), /for lab in site\.data\.labs/);
+  assert.match(readProjectFile('search.json'), /"source": "实验室"/);
+  assert.match(readProjectFile('search.json'), /has_search_entry/);
+});
+
+test('lab experience loads four local modules and suppresses inherited online assets', () => {
+  const page = readProjectFile('lab/spend-billion.html');
+  ['data', 'engine', 'poster', 'app'].forEach((module) => {
+    assert.ok(page.includes(`/assets/js/spend-billion-${module}.js`));
+  });
+  assert.doesNotMatch(page, /<script[^>]+src="https?:|<img[^>]+src="https?:/);
+  assert.match(readProjectFile('_includes/head.html'), /unless page\.local_only/);
+  assert.match(readProjectFile('_layouts/default.html'), /unless page\.local_only.*include analytics/);
+  assert.match(readProjectFile('style.scss'), /@use "reset";\s*@use "lab";/);
 });

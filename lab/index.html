@@ -1,0 +1,26 @@
+---
+layout: default
+title: 实验室
+description: 一些可以动手玩的脑洞。本地优先，无广告，纯粹好玩。
+permalink: /lab/
+local_only: true
+---
+<section class="lab-hub">
+  <header class="lab-hub__hero">
+    <span class="eyebrow">Jack 的实验室</span>
+    <h1>认真生活，偶尔胡思乱想。</h1>
+    <p>把「要是……会怎样」做成能玩的东西。没有标准答案，点开就知道。</p>
+    <div class="lab-trust">本地优先 · 无广告 · 纯粹好玩</div>
+  </header>
+  <div class="lab-card-grid">
+    {% for lab in site.data.labs %}{% if lab.status == 'live' %}
+    <a class="lab-card" href="{{ site.baseurl }}/lab/{{ lab.slug }}/">
+      <div class="lab-card__art" aria-hidden="true">
+        <svg viewBox="0 0 320 180" fill="none"><g stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="44" y="46" width="196" height="94" rx="10" fill="var(--accent-soft)"/><path d="M58 70a12 12 0 0 0 12-12h144a12 12 0 0 0 12 12v46a12 12 0 0 0-12 12H70a12 12 0 0 0-12-12Z"/><circle cx="143" cy="93" r="25"/><path d="m131 80 12 14 12-14m-24 17h24m-24 8h24m-12-11v20"/><path d="M226 62h52v96l-5-5-6 5-6-5-6 5-6-5-6 5-6-5-6 5-5-5Z" fill="var(--surface)"/><path d="M237 80h30m-30 12h30m-30 12h18m-18 18h30m-30 9h30"/><path d="m62 27 3-8m-23 20-8-3m222-3 7-6"/></g></svg>
+      </div>
+      <div class="lab-card__content"><span class="eyebrow">{{ lab.tag }}</span><h2>{{ lab.title }}</h2><p class="lab-card__subtitle">{{ lab.subtitle }}</p><p>{{ lab.summary }}</p><span class="lab-card__link">开玩 <span aria-hidden="true">↗</span></span></div>
+    </a>
+    {% endif %}{% endfor %}
+  </div>
+  <aside class="lab-next"><h2>后续脑洞</h2><p>下一次突发奇想，正在路上。先把这十个亿花明白。</p></aside>
+</section>

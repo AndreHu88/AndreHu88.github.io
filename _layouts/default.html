@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hans">
   {% include head.html %}
-  <body class="{% if page.url == '/' %}home-page{% else %}inner-page{% endif %}">
+  <body class="{% if page.url == '/' %}home-page{% else %}inner-page{% endif %}{% if page.local_only %} local-page{% endif %}">
     {% include site-header.html %}
 
     <main id="main" class="site-main" role="main">
@@ -13,6 +13,6 @@
     </footer>
 
     {% include search-overlay.html %}
-    {% include analytics.html %}
+    {% unless page.local_only %}{% include analytics.html %}{% endunless %}
   </body>
 </html>

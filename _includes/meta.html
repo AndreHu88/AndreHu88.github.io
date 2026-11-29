@@ -11,6 +11,9 @@
     {% if meta_tool %}
     <meta name="description" content="{{ meta_tool.summary }}" />
     <meta property="og:description" content="{{ meta_tool.summary }}" />
+    {% elsif page.description %}
+    <meta name="description" content="{{ page.description | escape }}" />
+    <meta property="og:description" content="{{ page.description | escape }}" />
     {% elsif page.excerpt %}
     <meta name="description" content="{{ page.excerpt| strip_html }}" />
     <meta property="og:description" content="{{ page.excerpt| strip_html }}" />
