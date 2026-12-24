@@ -1,0 +1,751 @@
+/* ==========================================================================
+   /models/jargon/ AI Weekly Jargon Radar & Plain-Human Dictionary
+   ========================================================================== */
+
+.ai-jargon {
+  --jargon-human-bg: rgba(245, 158, 11, 0.085);
+  --jargon-human-border: rgba(217, 119, 6, 0.26);
+  --jargon-human-accent: #B45309;
+  --jargon-formal-bg: var(--surface-subtle);
+  --jargon-surge-bg: rgba(225, 29, 72, 0.10);
+  --jargon-surge-ink: #BE123C;
+  --jargon-rise-bg: rgba(15, 118, 110, 0.10);
+  --jargon-rise-ink: #0F766E;
+}
+
+[data-theme="dark"] .ai-jargon {
+  --jargon-human-bg: rgba(251, 191, 36, 0.09);
+  --jargon-human-border: rgba(251, 191, 36, 0.28);
+  --jargon-human-accent: #FBBF24;
+  --jargon-surge-bg: rgba(251, 113, 133, 0.14);
+  --jargon-surge-ink: #FB7185;
+  --jargon-rise-bg: rgba(52, 211, 153, 0.14);
+  --jargon-rise-ink: #34D399;
+}
+
+.ai-jargon [hidden] {
+  display: none !important;
+}
+
+/* Hero & Barometer */
+.jargon-hero__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 28px;
+  align-items: center;
+}
+
+.jargon-hero__main h1 {
+  margin: 0 0 10px;
+}
+
+.jargon-hero__main p {
+  margin: 0 0 18px;
+  max-width: 600px;
+  color: var(--ink-soft);
+  font-size: 15px;
+}
+
+.jargon-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.jargon-hero__actions .button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.jargon-barometer {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.jargon-stat {
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  text-align: left;
+}
+
+.jargon-stat:last-child {
+  grid-column: 1 / -1;
+}
+
+.jargon-stat--btn {
+  cursor: pointer;
+  transition: border-color 0.16s ease, transform 0.16s ease;
+}
+
+.jargon-stat--btn:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.jargon-stat__label {
+  display: block;
+  font: 500 11.5px/1.3 var(--mono);
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.jargon-stat strong {
+  display: block;
+  font: 700 22px/1.2 var(--mono);
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.jargon-stat strong small {
+  display: inline;
+  margin-top: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--jargon-human-accent);
+}
+
+.jargon-stat small {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+/* Controls */
+.jargon-controls {
+  margin: 26px 0 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.jargon-controls__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.jargon-search {
+  position: relative;
+  flex: 1 1 320px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px;
+  height: 42px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+}
+
+.jargon-search:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.jargon-search .material-symbols-rounded {
+  color: var(--muted);
+  font-size: 19px;
+}
+
+.jargon-search input {
+  border: 0;
+  background: transparent;
+  width: 100%;
+  outline: none;
+  font-size: 14px;
+}
+
+.jargon-search__count {
+  font: 600 12px/1 var(--mono);
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: var(--surface-subtle);
+  color: var(--ink-soft);
+}
+
+.jargon-sort {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+}
+
+.jargon-sort button {
+  padding: 6px 12px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  transition: all 0.15s ease;
+}
+
+.jargon-sort button.is-active {
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+}
+
+.jargon-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.jargon-categories button {
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 13px;
+  color: var(--ink-soft);
+  transition: all 0.15s ease;
+}
+
+.jargon-categories button.is-active,
+.jargon-categories button:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 500;
+}
+
+/* Dictionary Cards */
+.jargon-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.jargon-card {
+  padding: 20px 22px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  scroll-margin-top: 96px;
+  transition: border-color 0.18s ease, box-shadow 0.25s ease;
+}
+
+.jargon-card:hover {
+  border-color: var(--border-strong);
+}
+
+.jargon-card.is-spotlight {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.jargon-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.jargon-card__badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.jargon-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.jargon-tag--cat {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.jargon-tag--wave {
+  font-family: var(--mono);
+  background: var(--surface-subtle);
+  color: var(--muted);
+}
+
+.jargon-hype {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: 2px;
+}
+
+.jargon-hype__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--border-strong);
+}
+
+.jargon-hype__dot.is-on {
+  background: var(--jargon-human-accent);
+}
+
+.jargon-card__term {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 12px;
+  font-size: 20px;
+  line-height: 1.3;
+}
+
+.jargon-card__term a:hover {
+  color: var(--accent);
+}
+
+.jargon-card__zh {
+  font-family: var(--serif);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+
+.jargon-card__radar-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+}
+
+.jargon-sparkline {
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+}
+
+.jargon-metric {
+  text-align: right;
+  line-height: 1.15;
+}
+
+.jargon-metric strong {
+  display: block;
+  font: 700 16px/1.1 var(--mono);
+  color: var(--ink);
+}
+
+.jargon-metric span {
+  font-size: 10.5px;
+  color: var(--muted);
+}
+
+.jargon-trend {
+  padding: 3px 8px;
+  border-radius: 999px;
+  font: 600 11px/1.2 var(--mono);
+  white-space: nowrap;
+}
+
+.jargon-trend--surging {
+  background: var(--jargon-surge-bg);
+  color: var(--jargon-surge-ink);
+}
+
+.jargon-trend--rising {
+  background: var(--jargon-rise-bg);
+  color: var(--jargon-rise-ink);
+}
+
+.jargon-trend--cooling {
+  background: var(--surface);
+  color: var(--muted);
+}
+
+.jargon-trend--steady,
+.jargon-trend--new {
+  background: var(--surface);
+  color: var(--ink-soft);
+  border: 1px solid var(--border);
+}
+
+/* Dual-column comparison */
+.jargon-card__compare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.ai-jargon.is-human-only .jargon-card__compare {
+  grid-template-columns: 1fr;
+}
+
+.ai-jargon.is-human-only .jargon-pane--formal {
+  display: none;
+}
+
+.jargon-pane {
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+}
+
+.jargon-pane--formal {
+  background: var(--jargon-formal-bg);
+}
+
+.jargon-pane--human {
+  background: var(--jargon-human-bg);
+  border-color: var(--jargon-human-border);
+}
+
+.jargon-pane__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--muted);
+}
+
+.jargon-pane--human .jargon-pane__label {
+  color: var(--jargon-human-accent);
+}
+
+.jargon-pane__label .material-symbols-rounded {
+  font-size: 16px;
+}
+
+.jargon-pane p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--ink);
+}
+
+.jargon-pane--human p {
+  font-weight: 500;
+}
+
+/* Card Footer */
+.jargon-card__foot {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.jargon-card__scene {
+  margin: 0;
+  flex: 1 1 380px;
+  font-size: 13px;
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+
+.jargon-card__scene-tag {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.jargon-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.jargon-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  font-size: 12px;
+  color: var(--ink-soft);
+  transition: all 0.15s ease;
+}
+
+.jargon-copy-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.jargon-copy-btn .material-symbols-rounded {
+  font-size: 15px;
+}
+
+.jargon-evidence {
+  position: relative;
+}
+
+.jargon-evidence summary {
+  list-style: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+.jargon-evidence summary::-webkit-details-marker {
+  display: none;
+}
+
+.jargon-evidence summary .material-symbols-rounded {
+  font-size: 15px;
+}
+
+.jargon-evidence[open] summary {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.jargon-evidence__list {
+  margin: 8px 0 0;
+  padding: 10px 12px;
+  list-style: none;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 460px;
+}
+
+.jargon-evidence__list li {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.jargon-evidence__list a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 2px;
+}
+
+.jargon-evidence__list a:hover {
+  color: var(--accent);
+}
+
+.jargon-src-badge {
+  flex-shrink: 0;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font: 600 10px/1.4 var(--mono);
+  letter-spacing: 0.04em;
+}
+
+.jargon-src-badge--github {
+  background: rgba(99, 102, 241, 0.14);
+  color: #6366F1;
+}
+
+.jargon-src-badge--hn {
+  background: rgba(249, 115, 22, 0.14);
+  color: #EA580C;
+}
+
+.jargon-src-badge--hf {
+  background: rgba(234, 179, 8, 0.16);
+  color: #A16207;
+}
+
+[data-theme="dark"] .jargon-src-badge--github { color: #A5B4FC; }
+[data-theme="dark"] .jargon-src-badge--hn { color: #FDBA74; }
+[data-theme="dark"] .jargon-src-badge--hf { color: #FDE047; }
+
+.jargon-empty {
+  padding: 36px 20px;
+  text-align: center;
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--border-strong);
+  color: var(--ink-soft);
+}
+
+/* Emerging Buzzwords Radar */
+.jargon-emerging {
+  margin-top: 48px;
+  padding-top: 32px;
+  border-top: 1px solid var(--border-strong);
+}
+
+.jargon-emerging__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.jargon-emerging__head h2 {
+  margin: 4px 0 6px;
+  font-size: 24px;
+}
+
+.jargon-emerging__head p {
+  margin: 0;
+  max-width: 680px;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.jargon-emerging__head .button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.jargon-emerging__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.emerging-card {
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.emerging-card__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.emerging-card__top h3 {
+  margin: 0;
+  font-size: 16px;
+  font-family: var(--mono);
+  word-break: break-word;
+}
+
+.emerging-card__count {
+  flex-shrink: 0;
+  font: 600 11.5px/1.2 var(--mono);
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+
+.emerging-card__sources {
+  display: flex;
+  gap: 6px;
+}
+
+.emerging-card__samples {
+  margin: 0;
+  padding-left: 16px;
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.emerging-card__samples a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.emerging-card__contribute {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--jargon-human-accent);
+  margin-top: 2px;
+}
+
+.emerging-card__contribute:hover {
+  text-decoration: underline;
+}
+
+/* Toast */
+.jargon-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  transform: translateX(-50%);
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+  z-index: 60;
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .jargon-hero__row {
+    grid-template-columns: 1fr;
+  }
+  .jargon-emerging__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .jargon-card {
+    padding: 16px;
+  }
+  .jargon-card__compare {
+    grid-template-columns: 1fr;
+  }
+  .jargon-barometer {
+    grid-template-columns: 1fr;
+  }
+  .jargon-emerging__grid {
+    grid-template-columns: 1fr;
+  }
+}

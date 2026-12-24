@@ -156,6 +156,7 @@ layout: default
       <h2>Skill 广场</h2>
       <a class="knowledge-strip__all" href="{{ site.baseurl }}/skills/">全部 Skills ({{ site.data.skills | size }})</a>
       <a class="knowledge-strip__all" href="{{ site.baseurl }}/models/cost/">AI 成本罗盘</a>
+      <a class="knowledge-strip__all" href="{{ site.baseurl }}/models/jargon/">AI 黑话辞典 ({{ site.data.ai_jargon | size }})</a>
     </div>
     {% assign featured_skills = site.data.skills | where: "featured", true | slice: 0, 3 %}
     {% if featured_skills.size == 0 %}

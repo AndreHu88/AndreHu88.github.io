@@ -58,4 +58,15 @@ layout: null
     "source": "AI 模型"
   }
 {% endfor %}
+{% for item in site.data.ai_jargon %}
+  {% if has_search_entry %},{% endif %}{% assign has_search_entry = true %}
+  {
+    "title": {{ item.term | append: " · " | append: item.zh | jsonify }},
+    "url": {{ "/models/jargon/#" | append: item.id | prepend: site.baseurl | jsonify }},
+    "date": {{ item.first_wave | jsonify }},
+    "tags": {{ item.category_name | append: " " | append: item.aliases | join: " " | jsonify }},
+    "body": {{ "说人话：" | append: item.human | append: "｜正经解释：" | append: item.formal | jsonify }},
+    "source": "AI 黑话"
+  }
+{% endfor %}
 ]

@@ -1,0 +1,250 @@
+---
+layout: default
+title: AI 圈黑话雷达 & 说人话辞典
+description: 每周自动扫描 GitHub、Hacker News 与 Hugging Face 高频 AI 热词，追踪 12 周词频飙升曲线，用「正经解释 vs 说人话翻译」双栏辞典帮你一眼看穿 AI 圈新黑话。
+permalink: /models/jargon/
+---
+{% assign jargon_list = site.data.ai_jargon %}
+{% assign radar = site.data.ai_jargon_radar %}
+{% assign summary = radar.summary %}
+{% assign term_count = jargon_list | size %}
+{% assign top_hot_item = jargon_list | where: "id", summary.top_hot_id | first %}
+{% assign top_hot_meta = radar.terms[summary.top_hot_id] %}
+{% assign top_rising_item = jargon_list | where: "id", summary.top_rising_id | first %}
+{% assign top_rising_meta = radar.terms[summary.top_rising_id] %}
+
+<section class="ai-hub ai-jargon" data-ai-jargon-app data-baseurl="{{ site.baseurl }}">
+  {% include ai-subnav.html active="jargon" %}
+
+  <header class="ai-hero ai-hero--jargon">
+    <div class="jargon-hero__row">
+      <div class="jargon-hero__main">
+        <div class="ai-hero__kicker">
+          <span class="ai-live-dot" aria-hidden="true"></span>
+          <span>JARGON RADAR · {{ radar.week_id }} · 每周一自动扫描三源热帖</span>
+        </div>
+        <h1>AI 圈黑话雷达 &amp; 说人话辞典</h1>
+        <p>半年不看 AI 圈就听不懂周报了？GitHub Actions 每周自动扫一遍 GitHub、Hacker News 与 Hugging Face 标题追踪词频飙升，左边讲清正经定义，右边直接翻成大白话。</p>
+        <div class="jargon-hero__actions">
+          <div class="ai-segmented" role="group" aria-label="辞典阅读模式" data-jargon-mode-group>
+            <button type="button" class="is-active" data-jargon-mode="dual" aria-pressed="true">双栏对照</button>
+            <button type="button" data-jargon-mode="human" aria-pressed="false">纯说人话模式</button>
+          </div>
+          <button type="button" class="button button--primary" data-jargon-random>
+            <span class="material-symbols-rounded" aria-hidden="true">casino</span>
+            <span>抽个黑话</span>
+          </button>
+          <a class="button button--ghost" href="#emerging-radar">
+            <span class="material-symbols-rounded" aria-hidden="true">radar</span>
+            <span>野生新词 ({{ summary.emerging_count | default: 0 }})</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="jargon-barometer" aria-label="本周黑话晴雨表">
+        <div class="jargon-stat">
+          <span class="jargon-stat__label">本周扫描样本</span>
+          <strong>{{ summary.scanned_docs | default: 0 }}</strong>
+          <small>GH {{ radar.sources.github.docs | default: 0 }} · HN {{ radar.sources.hn.docs | default: 0 }} · HF {{ radar.sources.hf.docs | default: 0 }}</small>
+        </div>
+        <button type="button" class="jargon-stat jargon-stat--btn" data-jump-term="{{ summary.top_hot_id }}">
+          <span class="jargon-stat__label">本周霸榜热词</span>
+          <strong>{% if top_hot_item %}{{ top_hot_item.term | split: " (" | first }}{% else %}—{% endif %}</strong>
+          <small>本周被提及 {{ top_hot_meta.mentions_7d | default: 0 }} 次 · 点击定位</small>
+        </button>
+        <div class="jargon-stat">
+          <span class="jargon-stat__label">辞典收录 / 野生候选</span>
+          <strong>{{ term_count }}<small> + {{ summary.emerging_count | default: 0 }}</small></strong>
+          <small>12 周滚动窗口 · 同步于 {{ radar.snapshot_date }}</small>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="jargon-controls" aria-label="检索与筛选">
+    <div class="jargon-controls__top">
+      <label class="jargon-search">
+        <span class="material-symbols-rounded" aria-hidden="true">search</span>
+        <input type="search" placeholder="搜索黑话、中文名、吐槽关键词（如 MCP、Vibe、甩锅、套壳）" autocomplete="off" data-jargon-search>
+        <span class="jargon-search__count" data-jargon-visible-count>{{ term_count }}</span>
+      </label>
+
+      <div class="jargon-sort" role="group" aria-label="排序方式" data-jargon-sort-group>
+        <button type="button" class="is-active" data-jargon-sort="hot" aria-pressed="true">本周最热</button>
+        <button type="button" data-jargon-sort="rising" aria-pressed="false">飙升最快</button>
+        <button type="button" data-jargon-sort="hype" aria-pressed="false">装逼指数</button>
+        <button type="button" data-jargon-sort="alpha" aria-pressed="false">A–Z</button>
+      </div>
+    </div>
+
+    <div class="jargon-categories" role="group" aria-label="按领域筛选" data-jargon-category-group>
+      <button type="button" class="is-active" data-jargon-category="all" aria-pressed="true">全部 ({{ term_count }})</button>
+      <button type="button" data-jargon-category="agent" aria-pressed="false">Agent 与编排</button>
+      <button type="button" data-jargon-category="coding" aria-pressed="false">AI 编程范式</button>
+      <button type="button" data-jargon-category="reasoning" aria-pressed="false">推理与新架构</button>
+      <button type="button" data-jargon-category="memory" aria-pressed="false">检索与记忆</button>
+      <button type="button" data-jargon-category="training" aria-pressed="false">训练与对齐</button>
+      <button type="button" data-jargon-category="infra" aria-pressed="false">基建与商业黑话</button>
+    </div>
+  </section>
+
+  <section class="jargon-grid" data-jargon-grid aria-label="AI 黑话双栏辞典">
+    {% for item in jargon_list %}
+      {% assign meta = radar.terms[item.id] %}
+      {% assign mentions = meta.mentions_7d | default: 0 %}
+      {% assign delta = meta.delta_wow %}
+      {% assign trend = meta.trend_status | default: "new" %}
+      <article
+        class="jargon-card"
+        id="{{ item.id }}"
+        data-jargon-card
+        data-id="{{ item.id }}"
+        data-category="{{ item.category }}"
+        data-mentions="{{ mentions }}"
+        data-delta="{{ delta | default: -9999 }}"
+        data-hype="{{ item.hype_level }}"
+        data-term="{{ item.term | escape }}"
+        data-zh="{{ item.zh | escape }}"
+        data-human="{{ item.human | escape }}"
+        data-search="{{ item.term | downcase | escape }} {{ item.zh | downcase | escape }} {{ item.aliases | join: ' ' | downcase | escape }} {{ item.formal | downcase | escape }} {{ item.human | downcase | escape }} {{ item.scene | downcase | escape }}"
+      >
+        <header class="jargon-card__head">
+          <div class="jargon-card__title-wrap">
+            <div class="jargon-card__badges">
+              <span class="jargon-tag jargon-tag--cat">{{ item.category_name }}</span>
+              <span class="jargon-tag jargon-tag--wave">{{ item.first_wave }}</span>
+              <span class="jargon-hype" title="黑话装逼指数 {{ item.hype_level }}/5" aria-label="装逼指数 {{ item.hype_level }} 级">
+                {% for n in (1..5) %}<span class="jargon-hype__dot{% if n <= item.hype_level %} is-on{% endif %}" aria-hidden="true"></span>{% endfor %}
+              </span>
+            </div>
+            <h2 class="jargon-card__term">
+              <a href="#{{ item.id }}">{{ item.term }}</a>
+              <span class="jargon-card__zh">{{ item.zh }}</span>
+            </h2>
+          </div>
+
+          <div class="jargon-card__radar-pill">
+            <div class="jargon-sparkline" data-sparkline-id="{{ item.id }}" aria-hidden="true"></div>
+            <div class="jargon-metric">
+              <strong>{{ mentions }}</strong>
+              <span>本周提及</span>
+            </div>
+            {% if trend == "surging" %}
+              <span class="jargon-trend jargon-trend--surging">飙升 +{{ meta.delta_pct }}%</span>
+            {% elsif trend == "rising" %}
+              <span class="jargon-trend jargon-trend--rising">升温 +{{ delta }}</span>
+            {% elsif trend == "cooling" %}
+              <span class="jargon-trend jargon-trend--cooling">退烧 {{ delta }}</span>
+            {% elsif trend == "steady" %}
+              <span class="jargon-trend jargon-trend--steady">持平</span>
+            {% else %}
+              <span class="jargon-trend jargon-trend--new">首周建档</span>
+            {% endif %}
+          </div>
+        </header>
+
+        <div class="jargon-card__compare">
+          <div class="jargon-pane jargon-pane--formal">
+            <div class="jargon-pane__label">
+              <span class="material-symbols-rounded" aria-hidden="true">menu_book</span>
+              <span>正经解释</span>
+            </div>
+            <p>{{ item.formal }}</p>
+          </div>
+
+          <div class="jargon-pane jargon-pane--human">
+            <div class="jargon-pane__label">
+              <span class="material-symbols-rounded" aria-hidden="true">translate</span>
+              <span>说人话翻译</span>
+            </div>
+            <p>{{ item.human }}</p>
+          </div>
+        </div>
+
+        <footer class="jargon-card__foot">
+          <p class="jargon-card__scene">
+            <span class="jargon-card__scene-tag">真实实景</span>
+            <span>{{ item.scene }}</span>
+          </p>
+
+          <div class="jargon-card__actions">
+            {% if meta and meta.evidence and meta.evidence.size > 0 %}
+              <details class="jargon-evidence">
+                <summary>
+                  <span class="material-symbols-rounded" aria-hidden="true">link</span>
+                  <span>本周出处 ({{ meta.evidence.size }})</span>
+                </summary>
+                <ul class="jargon-evidence__list">
+                  {% for ev in meta.evidence %}
+                    <li>
+                      <span class="jargon-src-badge jargon-src-badge--{{ ev.source }}">{{ ev.source | upcase }}</span>
+                      <a href="{{ ev.url }}" target="_blank" rel="noopener noreferrer">{{ ev.title }}</a>
+                    </li>
+                  {% endfor %}
+                </ul>
+              </details>
+            {% endif %}
+            <button type="button" class="jargon-copy-btn" data-copy-quote>
+              <span class="material-symbols-rounded" aria-hidden="true">content_copy</span>
+              <span>复制金句</span>
+            </button>
+          </div>
+        </footer>
+      </article>
+    {% endfor %}
+  </section>
+
+  <p class="jargon-empty" data-jargon-empty hidden>没有找到匹配的黑话，换个关键词或点「重置筛选」看看。</p>
+
+  <section class="jargon-emerging" id="emerging-radar" aria-labelledby="jargon-emerging-title">
+    <div class="jargon-emerging__head">
+      <div>
+        <span class="eyebrow">WEEKLY EMERGING BUZZWORDS · ZERO-LLM N-GRAM RADAR</span>
+        <h2 id="jargon-emerging-title">本周野生冒头新词雷达</h2>
+        <p>由 GitHub Actions 纯统计算法从本周 {{ summary.scanned_docs | default: 0 }} 条 GitHub / HN / HF 标题里自动捞出的未收录高频词组——它们很可能下个月就出现在你的周报里。</p>
+      </div>
+      <a class="button button--ghost" href="https://github.com/AndreHu88/AndreHu88.github.io/issues/new?title=%5BAI%E9%BB%91%E8%AF%9D%E6%8A%95%E7%A8%BF%5D+%E6%96%B0%E8%AF%8D%E6%8F%90%E5%90%8D&body=%E8%AF%8D%E6%9D%A1%EF%BC%9A%0A%E6%AD%A3%E7%BB%8F%E8%A7%A3%E9%87%8A%EF%BC%9A%0A%E8%AF%B4%E4%BA%BA%E8%AF%9D%E7%BF%BB%E8%AF%91%EF%BC%9A%0A" target="_blank" rel="noopener noreferrer">
+        <span class="material-symbols-rounded" aria-hidden="true">add_comment</span>
+        <span>投稿新词 / 毒舌翻译</span>
+      </a>
+    </div>
+
+    {% if radar.emerging and radar.emerging.size > 0 %}
+      <div class="jargon-emerging__grid">
+        {% for item in radar.emerging %}
+          <article class="emerging-card">
+            <div class="emerging-card__top">
+              <h3>{{ item.phrase }}</h3>
+              <span class="emerging-card__count">{{ item.count }} 次提及</span>
+            </div>
+            <div class="emerging-card__sources">
+              {% for src in item.sources %}
+                <span class="jargon-src-badge jargon-src-badge--{{ src }}">{{ src | upcase }}</span>
+              {% endfor %}
+            </div>
+            {% if item.samples and item.samples.size > 0 %}
+              <ul class="emerging-card__samples">
+                {% for s in item.samples %}
+                  <li><a href="{{ s.url }}" target="_blank" rel="noopener noreferrer">{{ s.title }}</a></li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+            <a class="emerging-card__contribute" href="https://github.com/AndreHu88/AndreHu88.github.io/issues/new?title={{ '[AI黑话投稿] ' | append: item.phrase | uri_escape }}&body={{ '词条：' | append: item.phrase | append: '
+正经解释：
+说人话翻译：' | uri_escape }}" target="_blank" rel="noopener noreferrer">
+              <span>帮它写一句说人话翻译 →</span>
+            </a>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="jargon-empty">本周暂未检测到显著的野生冒头新词。</p>
+    {% endif %}
+  </section>
+
+  <div class="jargon-toast" data-jargon-toast role="status" aria-live="polite" hidden></div>
+
+  <script type="application/json" id="ai-jargon-radar-data">{{ radar.terms | jsonify }}</script>
+</section>
+
+<script src="{{ site.baseurl }}/assets/js/ai-jargon.js" defer></script>

@@ -1,0 +1,1496 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-25T09:35:20.956Z",
+  "snapshot_date": "2026-12-25",
+  "week_id": "2026-W52",
+  "sources": {
+    "github": {
+      "ok": true,
+      "docs": 105
+    },
+    "hn": {
+      "ok": true,
+      "docs": 106
+    },
+    "hf": {
+      "ok": true,
+      "docs": 100
+    }
+  },
+  "summary": {
+    "total_terms": 42,
+    "scanned_docs": 311,
+    "succeeded_sources": 3,
+    "total_mentions_7d": 209,
+    "top_hot_id": "agentic-coding",
+    "top_rising_id": "agentic-coding",
+    "emerging_count": 12
+  },
+  "terms": {
+    "mcp": {
+      "mentions_7d": 12,
+      "by_source": {
+        "github": 12,
+        "hn": 0,
+        "hf": 0
+      },
+      "delta_wow": null,
+      "delta_pct": null,
+      "trend_status": "new",
+      "weekly_history": {
+        "2026-W52": 12
+      },
+      "evidence": [
+        {
+          "source": "github",
+          "title": "n8n-io/n8n",
+          "url": "https://github.com/n8n-io/n8n",
+          "score": 215482
+        },
+        {
+          "source": "github",
+          "title": "D4Vinci/Scrapling",
+          "url": "https://github.com/D4Vinci/Scrapling",
+          "score": 110515
+        },
+        {
+          "source": "github",
+          "title": "google-gemini/gemini-cli",
+          "url": "https://github.com/google-gemini/gemini-cli",
+          "score": 110251
+        }
+      ]
+    },
+    "agent-harness": {
+      "mentions_7d": 7,
+      "by_source": {
+        "github": 6,
+        "hn": 0,
+        "hf": 1
+      },
+      "delta_wow": null,
+      "delta_pct": null,
+      "trend_status": "new",
+      "weekly_history": {
+        "2026-W52": 7
+      },
+      "evidence": [
+        {
+          "source": "github",
+          "title": "affaan-m/ECC",
+          "url": "https://github.com/affaan-m/ECC",
+          "score": 328398
+        },
+        {
+          "source": "github",
+          "title": "infiniflow/ragflow",
+          "url": "https://github.com/infiniflow/ragflow",
+          "score": 95878
+        },
+        {
+          "source": "github",
+          "title": "ruvnet/ruflo",
+          "url": "https://github.com/ruvnet/ruflo",
+          "score": 85170
+        }
+      ]
+    },
+    "multi-agent-orchestration": {
+      "mentions_7d": 19,
+      "by_source": {
+        "github": 16,
+        "hn": 0,
+        "hf": 3
+      },
+      "delta_wow": null,
+      "delta_pct": null,
+      "trend_status": "new",
+      "weekly_history": {
+        "2026-W52": 19
+      },
+      "evidence": [
+        {
+          "source": "github",
+          "title": "Significant-Gravitas/AutoGPT",
+          "url": "https://github.com/Significant-Gravitas/AutoGPT",
+          "score": 188721
+        },
+        {
+          "source": "github",
+          "title": "langgenius/dify",
+          "url": "https://github.com/langgenius/dify",
+          "score": 163694
+        },
+        {
+          "source": "github",
+          "title": "paperclipai/paperclip",
+          "url": "https://github.com/paperclipai/paperclip",
+          "score": 124259
+        }
+      ]
+    },
+    "tool-calling": {
+      "mentions_7d": 3,
+      "by_source": {
+        "github": 0,
+        "hn": 0,
+        "hf": 3
+      },
+      "delta_wow": null,
+      "delta_pct": null,
+      "trend_status": "new",
+      "weekly_history": {
+        "2026-W52": 3
+      },
+      "evidence": [
+        {
+          "source": "hf",
+          "title": "RSI-Galaxy: Evolve, Scale and Internalize Harness for General Agents",
+          "url": "https://huggingface.co/papers/2612.41368",
+          "score": 26
+        },
+        {
+          "source": "hf",
+          "title": "CADFlow: Evaluating Multimodal Agents on Productivity Tasks via Professional CAD Workflows",
+          "url": "https://huggingface.co/papers/2612.41332",
+          "score": 7
+        },
+        {
+          "source": "hf",
+          "title": "SpaceNeXt: Spatial Understanding Is All About Language-Geometry Consistency",
+          "url": "https://huggingface.co/papers/2612.30876",
+          "score": 3
+        }
+      ]
+    },
+    "computer-use": {
+      "mentions_7d": 2,
+      "by_source": {
+        "github": 2,
+        "hn": 0,
+        "hf": 0
+      },
+      "delta_wow": null,
+      "delta_pct": null,
+      "trend_status": "new",
+      "weekly_history": {
+        "2026-W52": 2
+      },
+      "evidence": [
+        {
+          "source": "github",
+          "title": "browser-use/browser-use",
+          "url": "https://github.com/browser-use/browser-use",
+          "score": 124308
+        },
+        {
+          "source": "github",
+          "title": "Mintplex-Labs/anything-llm",
+          "url": "https://github.com/Mintplex-Labs/anything-llm",
+          "score": 69595
+        }
+      ]
+    },
+    "subagent": {
+      "mentions_7d": 4,
+      "by_source": {
+        "github": 4,
+        "hn": 0,
+        "hf": 0
+      },
+      "delta_wow": null,
+      "delta_pct": null,
+      "trend_status": "new",
+      "weekly_history": {
+        "2026-W52": 4
+      },
+      "evidence": [
+        {
+          "source": "github",
+          "title": "obra/superpowers",
+          "url": "https://github.com/obra/superpowers",
+          "score": 343479
+        },
+        {
+          "source": "github",
+          "title": "bytedance/deer-flow",
+          "url": "https://github.com/bytedance/deer-flow",
+          "score": 86774
+        },
+        {
+          "source": "github",
+          "title": "LibreChat-AI/LibreChat",
+          "url": "https://github.com/LibreChat-AI/LibreChat",
+          "score": 48587
+        }
+      ]
+    },
+    "a2a": {
+      "mentions_7d": 0,
+      "by_source": {
+        "github": 0,
+        "hn": 0,
+        "hf": 0
+      },
+      "delta_wow": null,
+      "delta_pct": null,
+      "trend_status": "new",
+      "weekly_history": {
+        "2026-W52": 0
+      },
+      "evidence": []
+    },
+    "vibe-coding": {
+      "mentions_7d": 4,
+      "by_source": {
+        "github": 4,
+        "hn": 0,
+        "hf": 0
+      },
+      "delta_wow": null,
+      "delta_pct": null,
+      "trend_status": "new",
+      "weekly_history": {
+        "2026-W52": 4
+      },
+      "evidence": [
+        {
+          "source": "github",
+          "title": "pingdotgg/t3code",
+          "url": "https://github.com/pingdotgg/t3code",
+          "score": 111461
+        },
+        {
+          "source": "github",
+          "title": "shanraisshan/claude-code-best-practice",
+          "url": "https://github.com/shanraisshan/claude-code-best-practice",
+          "score": 75772
+        },
+        {
+          "source": "github",
+          "title": "upstash/context7",
+          "url": "https://github.com/upstash/context7",
+          "score": 66935
+        }
+      ]
+    },
+    "context-engineering": {
+      "mentions_7d": 10,
+      "by_source": {
+        "github": 8,
+        "hn": 0,
+        "hf": 2
+      },
+      "delta_wow": null,
+      "delta_pct": null,
+      "trend_status": "new",
+      "weekly_history": {
+        "2026-W52": 10
+      },
+      "evidence": [
+        {
+          "source": "github",
+          "title": "Snailclimb/JavaGuide",
+          "url": "https://github.com/Snailclimb/JavaGuide",
+          "score": 159991
+        },
+        {
+          "source": "github",
+          "title": "infiniflow/ragflow",
+          "url": "https://github.com/infiniflow/ragflow",
+          "score": 95878
+        },
+        {
+          "source": "github",
+          "title": "headroomlabs-ai/headroom",
+          "url": "https://github.com/headroomlabs-ai/headroom",
+          "score": 82565
+        }
+      ]
+    },
+    "spec-driven-dev": {
+      "mentions_7d": 3,
+      "by_source": {
+        "github": 3,
+        "hn": 0,
+        "hf": 0
+      },
+      "delta_wow": null,
+      "delta_pct": null,
+      "trend_status": "new",
+      "weekly_history": {
+        "2026-W52": 3
+      },
+      "evidence": [
+        {
+          "source": "github",
+          "title": "github/spec-kit",
+          "url": "https://github.com/github/spec-kit",
+          "score": 156875
+        },
+        {
+          "source": "github",
+          "title": "Fission-AI/OpenSpec",
+          "url": "https://github.com/Fission-AI/OpenSpec",
+          "score": 77808
+        },
+        {
+          "source": "github",
+          "title": "bmad-code-org/BMAD-METHOD",
+          "url": "https://github.com/bmad-code-org/BMAD-METHOD",
+          "score": 57343
+        }
+      ]
+    },
+    "evals": {
+      "mentions_7d": 12,
+      "by_source": {
+        "github": 1,
+        "hn": 1,
+        "hf": 10
+      },
+      "delta_wow": null,
+      "delta_pct": null,
+      "trend_status": "new",
+      "weekly_history": {
+        "2026-W52": 12
+      },
+      "evidence": [
+        {
+          "source": "github",
+          "title": "wshobson/agents",
+          "url": "https://github.com/wshobson/agents",
+          "score": 44102
+        },
+        {
+          "source": "hf",
+          "title": "WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?",
+          "url": "https://huggingface.co/papers/2612.39766",
+          "score": 215
+        },
+        {
+          "source": "hn",
+          "title": "Show HN: A benchmark for Libc string/memory functions",
+          "url": "https://github.com/ClickHouse/libcBench",
+          "score": 50
+        }
+      ]
+    },
+    "ai-slop": {
+      "mentions_7d": 2,
+      "by_source": {
+        "github": 2,
+        "hn": 0,
+        "hf": 0
+      },
+      "delta_wow": null,
+      "delta_pct": null,
+      "trend_status": "new",
+      "weekly_history": {
+        "2026-W52": 2
+      },
+      "evidence": [
+        {
+          "source": "github",
+          "title": "Leonxlnx/taste-skill",
+          "url": "https://github.com/Leonxlnx/taste-skill",
+          "score": 133398
+        },
+        {
+          "source": "github",
+          "title": "pbakaus/impeccable",
+          "url": "https://github.com/pbakaus/impeccable",
+          "score": 130749
+        }
+      ]
+    },
+    "prompt-engineering": {
+      "mentions_7d": 9,
+      "by_source": {
+        "github": 8,
+        "hn": 0,
+        "hf": 1
+      },
+      "delta_wow": null,
+      "delta_pct": null,
+      "trend_status": "new",
+      "weekly_history": {
+        "2026-W52": 9
+      },
+      "evidence": [
+        {
+          "source": "github",
+          "title": "f/prompts.chat",
+          "url": "https://github.com/f/prompts.chat",
+          "score": 181426
+        },
+        {
+          "source": "github",
+          "title": "JuliusBrussee/caveman",
+          "url": "https://github.com/JuliusBrussee/caveman",
+          "score": 128666
+        },
+        {
+          "source": "github",
+          "title": "microsoft/generative-ai-for-beginners",
+          "url": "https://github.com/microsoft/generative-ai-for-beginners",
+          "score": 125954
+        }
+      ]
+    },
+    "agentic-coding": {
+      "mentions_7d": 39,
+      "by_source": {
+        "github": 32,
+        "hn": 3,
+        "hf": 4
+      },
+      "delta_wow": null,
+      "delta_pct": null,
+      "trend_status": "new",
+      "weekly_history": {
+        "2026-W52": 39
+      },
+      "evidence": [
+        {
+          "source": "github",
+          "title": "morluto/rea",
+          "url": "https://github.com/morluto/rea",
+          "score": 510297
+        },
+        {
+          "source": "github",
+          "title": "affaan-m/ECC",
+          "url": "https://github.com/affaan-m/ECC",
+          "score": 328398
+        },
+        {
+          "source": "github",
+          "title": "NousResearch/hermes-agent",
+          "url": "https://github.com/NousResearch/hermes-agent",
+          "score": 276081
+        }
+      ]
+    },
+    "test-time-compute": {
+      "mentions_7d": 1,
+      "by_source": {
+        "github": 0,
+        "hn": 0,
+        "hf": 1
+      },
+      "delta_wow": null,
+      "delta_pct": null,
+      "trend_status": "new",
+      "weekly_history": {
+        "2026-W52": 1
+      },
+      "evidence": [
+        {
+          "source": "hf",
+          "title": "Did Your LLM Really Forget? Measuring Factual Recall During LLM Post-Training",
+          "url": "https://huggingface.co/papers/2612.38888",
+          "score": 20
+        }
+      ]
+    },
+    "reasoning-model": {
+      "mentions_7d": 1,
+      "by_source": {
+        "github": 0,
+        "hn": 0,
+        "hf": 1
+      },
+      "delta_wow": null,
+      "delta_pct": null,
+      "trend_status": "new",
+      "weekly_history": {
+        "2026-W52": 1
+      },
+      "evidence": [
+        {
+          "source": "hf",
+          "title": "Context, Not Craft: Situational Context Outweighs Prompting Techniques in LLM Decision Support",
+          "url": "https://huggingface.co/papers/2612.36623",
+          "score": 14
+        }
+      ]
+    },
+    "world-model": {
+      "mentions_7d": 7,
+      "by_source": {
+        "github": 0,
+        "hn": 0,
+        "hf": 7
+      },
+      "delta_wow": null,
+      "delta_pct": null,
+      "trend_status": "new",
+      "weekly_history": {
+        "2026-W52": 7
+      },
+      "evidence": [
+        {
+          "source": "hf",
+          "title": "WorldRUA: Zero-Shot Robot-Use Agents with a Built-in World Model",
+          "url": "https://huggingface.co/papers/2612.38306",
+          "score": 31
+        },
+        {
+          "source": "hf",
+          "title": "SunyaWM: Dissolving Platonic Forms into Co-Arising State-Action Flow",
+          "url": "https://huggingface.co/papers/2612.38982",
+          "score": 9
+        },
+        {
+          "source": "hf",
+          "title": "VoxWM: A Self-Evolving Voxel World Model",
+          "url": "https://huggingface.co/papers/2612.37697",
+          "score": 5
+        }
+      ]
+    },
+    "moe": {
+      "mentions_7d": 2,
+      "by_source": {
+        "github": 0,
+        "hn": 1,
+        "hf": 1
+      },
+      "delta_wow": null,
+      "delta_pct": null,
+      "trend_status": "new",
+      "weekly_history": {
+        "2026-W52": 2
+      },
+      "evidence": [
+        {
+          "source": "hn",
+          "title": "Show HN: Inferrax – Rust and Metal 4.1 LLM engine running 95B MoE in 23 GiB",
+          "url": "https://github.com/erfanzar/inferrex",
+          "score": 335
+        },
+        {
+          "source": "hf",
+          "title": "A Gated MLP Is a Mixture of Rank-1 Experts",
+          "url": "https://huggingface.co/papers/2612.23584",
+          "score": 4
+        }
+      ]
+    },
+    "kv-cache": {
+      "mentions_7d": 2,
+      "by_source": {
+        "github": 0,
+        "hn": 0,
+        "hf": 2
+      },
+      "delta_wow": null,
+      "delta_pct": null,
+      "trend_status": "new",
+      "weekly_history": {
+        "2026-W52": 2
+      },
+      "evidence": [
+        {
+          "source": "hf",
+          "title": "ReSink: Why Retaining Recurrent State Breaks Attention Sinks in Hybrid LLM",
+          "url": "https://huggingface.co/papers/2612.32186",
+          "score": 55
+        },
+        {
+          "source": "hf",
+          "title": "The 2KB Token: Attending Directly to a Shared Cross-Layer KV Cache",
+          "url": "https://huggingface.co/papers/2612.40502",
+          "score": 3
+        }
+      ]
+    },
+    "distillation": {
+      "mentions_7d": 4,
+      "by_source": {
+        "github": 0,
+        "hn": 0,
+        "hf": 4
+      },
+      "delta_wow": null,
+      "delta_pct": null,
+      "trend_status": "new",
+      "weekly_history": {
+        "2026-W52": 4
+      },
+      "evidence": [
+        {
+          "source": "hf",
+          "title": "Learning What to Remember: Dedicated Memory Writers for Long-Term AI Agents",
+          "url": "https://huggingface.co/papers/2612.37536",
+          "score": 213
+        },
+        {
+          "source": "hf",
+          "title": "PixRenderer: VAE-Free Streaming Generative Reference Rendering",
+          "url": "https://huggingface.co/papers/2612.41443",
+          "score": 22
+        },
+        {
+          "source": "hf",
+          "title": "Environment-Free Learning from Agent Trajectories with Bottleneck Upsampling",
+          "url": "https://huggingface.co/papers/2612.38896",
+          "score": 10
+        }
+      ]
+    },
+    "synthetic-data": {
+      "mentions_7d": 0,
+      "by_source": {
+        "github": 0,
+        "hn": 0,
+        "hf": 0
+      },
+      "delta_wow": null,
+      "delta_pct": null,
+      "trend_status": "new",
+      "weekly_history": {
+        "2026-W52": 0
+      },
+      "evidence": []
+    },
+    "rag": {
+      "mentions_7d": 7,
+      "by_source": {
+        "github": 6,
+        "hn": 0,
+        "hf": 1
+      },
+      "delta_wow": null,
+      "delta_pct": null,
+      "trend_status": "new",
+      "weekly_history": {
+        "2026-W52": 7
+      },
+      "evidence": [
+        {
+          "source": "github",
+          "title": "langgenius/dify",
+          "url": "https://github.com/langgenius/dify",
+          "score": 163694
+        },
+        {
+          "source": "github",
+          "title": "infiniflow/ragflow",
+          "url": "https://github.com/infiniflow/ragflow",
+          "score": 95878
+        },
+        {
+          "source": "github",
+          "title": "ruvnet/ruflo",
+          "url": "https://github.com/ruvnet/ruflo",
+          "score": 85170
+        }
+      ]
+    },
+    "agentic-rag": {
+      "mentions_7d": 1,
+      "by_source": {
+        "github": 1,
+        "hn": 0,
+        "hf": 0
+      },
+      "delta_wow": null,
+      "delta_pct": null,
+      "trend_status": "new",
+      "weekly_history": {
+        "2026-W52": 1
+      },
+      "evidence": [
+        {
+          "source": "github",
+          "title": "microsoft/ai-agents-for-beginners",
+          "url": "https://github.com/microsoft/ai-agents-for-beginners",
+          "score": 84067
+        }
+      ]
+    },
+    "graph-rag": {
+      "mentions_7d": 1,
+      "by_source": {
+        "github": 1,
+        "hn": 0,
+        "hf": 0
+      },
+      "delta_wow": null,
+      "delta_pct": null,
+      "trend_status": "new",
+      "weekly_history": {
+        "2026-W52": 1
+      },
+      "evidence": [
+        {
+          "source": "github",
+          "title": "Graphify-Labs/graphify",
+          "url": "https://github.com/Graphify-Labs/graphify",
+          "score": 164778
+        }
+      ]
+    },
+    "long-context": {
+      "mentions_7d": 4,
+      "by_source": {
+        "github": 1,
+        "hn": 0,
+        "hf": 3
+      },
+      "delta_wow": null,
+      "delta_pct": null,
+      "trend_status": "new",
+      "weekly_history": {
+        "2026-W52": 4
+      },
+      "evidence": [
+        {
+          "source": "github",
+          "title": "headroomlabs-ai/headroom",
+          "url": "https://github.com/headroomlabs-ai/headroom",
+          "score": 82565
+        },
+        {
+          "source": "hf",
+          "title": "ReSink: Why Retaining Recurrent State Breaks Attention Sinks in Hybrid LLM",
+          "url": "https://huggingface.co/papers/2612.32186",
+          "score": 55
+        },
+        {
+          "source": "hf",
+          "title": "The 2KB Token: Attending Directly to a Shared Cross-Layer KV Cache",
+          "url": "https://huggingface.co/papers/2612.40502",
+          "score": 3
+        }
+      ]
+    },
+    "memory-layer": {
+      "mentions_7d": 3,
+      "by_source": {
+        "github": 2,
+        "hn": 0,
+        "hf": 1
+      },
+      "delta_wow": null,
+      "delta_pct": null,
+      "trend_status": "new",
+      "weekly_history": {
+        "2026-W52": 3
+      },
+      "evidence": [
+        {
+          "source": "github",
+          "title": "thedotmack/claude-mem",
+          "url": "https://github.com/thedotmack/claude-mem",
+          "score": 124082
+        },
+        {
+          "source": "github",
+          "title": "ruvnet/ruflo",
+          "url": "https://github.com/ruvnet/ruflo",
+          "score": 85170
+        },
+        {
+          "source": "hf",
+          "title": "Learning What to Remember: Dedicated Memory Writers for Long-Term AI Agents",
+          "url": "https://huggingface.co/papers/2612.37536",
+          "score": 213
+        }
+      ]
+    },
+    "embedding": {
+      "mentions_7d": 5,
+      "by_source": {
+        "github": 3,
+        "hn": 0,
+        "hf": 2
+      },
+      "delta_wow": null,
+      "delta_pct": null,
+      "trend_status": "new",
+      "weekly_history": {
+        "2026-W52": 5
+      },
+      "evidence": [
+        {
+          "source": "github",
+          "title": "thedotmack/claude-mem",
+          "url": "https://github.com/thedotmack/claude-mem",
+          "score": 124082
+        },
+        {
+          "source": "github",
+          "title": "supabase/supabase",
+          "url": "https://github.com/supabase/supabase",
+          "score": 116343
+        },
+        {
+          "source": "github",
+          "title": "milvus-io/milvus",
+          "url": "https://github.com/milvus-io/milvus",
+          "score": 46951
+        }
+      ]
+    },
+    "vector-db": {
+      "mentions_7d": 6,
+      "by_source": {
+        "github": 6,
+        "hn": 0,
+        "hf": 0
+      },
+      "delta_wow": null,
+      "delta_pct": null,
+      "trend_status": "new",
+      "weekly_history": {
+        "2026-W52": 6
+      },
+      "evidence": [
+        {
+          "source": "github",
+          "title": "supabase/supabase",
+          "url": "https://github.com/supabase/supabase",
+          "score": 116343
+        },
+        {
+          "source": "github",
+          "title": "Mintplex-Labs/anything-llm",
+          "url": "https://github.com/Mintplex-Labs/anything-llm",
+          "score": 69595
+        },
+        {
+          "source": "github",
+          "title": "meilisearch/meilisearch",
+          "url": "https://github.com/meilisearch/meilisearch",
+          "score": 60319
+        }
+      ]
+    },
+    "rlhf": {
+      "mentions_7d": 0,
+      "by_source": {
+        "github": 0,
+        "hn": 0,
+        "hf": 0
+      },
+      "delta_wow": null,
+      "delta_pct": null,
+      "trend_status": "new",
+      "weekly_history": {
+        "2026-W52": 0
+      },
+      "evidence": []
+    },
+    "rlvr-grpo": {
+      "mentions_7d": 4,
+      "by_source": {
+        "github": 0,
+        "hn": 0,
+        "hf": 4
+      },
+      "delta_wow": null,
+      "delta_pct": null,
+      "trend_status": "new",
+      "weekly_history": {
+        "2026-W52": 4
+      },
+      "evidence": [
+        {
+          "source": "hf",
+          "title": "Confucius4-T3PO: simulTaneous Translation via pareTo Policy Optimization",
+          "url": "https://huggingface.co/papers/2612.36232",
+          "score": 26
+        },
+        {
+          "source": "hf",
+          "title": "Nesterov Policy Optimization",
+          "url": "https://huggingface.co/papers/2612.41057",
+          "score": 7
+        },
+        {
+          "source": "hf",
+          "title": "MedTrace: Step-Verifiable Data and Reinforcement Learning for Medical Image Reasoning",
+          "url": "https://huggingface.co/papers/2612.36561",
+          "score": 6
+        }
+      ]
+    },
+    "post-training": {
+      "mentions_7d": 4,
+      "by_source": {
+        "github": 0,
+        "hn": 0,
+        "hf": 4
+      },
+      "delta_wow": null,
+      "delta_pct": null,
+      "trend_status": "new",
+      "weekly_history": {
+        "2026-W52": 4
+      },
+      "evidence": [
+        {
+          "source": "hf",
+          "title": "Did Your LLM Really Forget? Measuring Factual Recall During LLM Post-Training",
+          "url": "https://huggingface.co/papers/2612.38888",
+          "score": 20
+        },
+        {
+          "source": "hf",
+          "title": "Polyphase Looped Language Models",
+          "url": "https://huggingface.co/papers/2612.39608",
+          "score": 12
+        },
+        {
+          "source": "hf",
+          "title": "Environment-Free Learning from Agent Trajectories with Bottleneck Upsampling",
+          "url": "https://huggingface.co/papers/2612.38896",
+          "score": 10
+        }
+      ]
+    },
+    "lora": {
+      "mentions_7d": 8,
+      "by_source": {
+        "github": 3,
+        "hn": 0,
+        "hf": 5
+      },
+      "delta_wow": null,
+      "delta_pct": null,
+      "trend_status": "new",
+      "weekly_history": {
+        "2026-W52": 8
+      },
+      "evidence": [
+        {
+          "source": "github",
+          "title": "unslothai/unsloth",
+          "url": "https://github.com/unslothai/unsloth",
+          "score": 85150
+        },
+        {
+          "source": "github",
+          "title": "hiyouga/LlamaFactory",
+          "url": "https://github.com/hiyouga/LlamaFactory",
+          "score": 76704
+        },
+        {
+          "source": "github",
+          "title": "run-llama/llama_index",
+          "url": "https://github.com/run-llama/llama_index",
+          "score": 53381
+        }
+      ]
+    },
+    "hallucination": {
+      "mentions_7d": 0,
+      "by_source": {
+        "github": 0,
+        "hn": 0,
+        "hf": 0
+      },
+      "delta_wow": null,
+      "delta_pct": null,
+      "trend_status": "new",
+      "weekly_history": {
+        "2026-W52": 0
+      },
+      "evidence": []
+    },
+    "guardrails": {
+      "mentions_7d": 6,
+      "by_source": {
+        "github": 1,
+        "hn": 2,
+        "hf": 3
+      },
+      "delta_wow": null,
+      "delta_pct": null,
+      "trend_status": "new",
+      "weekly_history": {
+        "2026-W52": 6
+      },
+      "evidence": [
+        {
+          "source": "github",
+          "title": "BerriAI/litellm",
+          "url": "https://github.com/BerriAI/litellm",
+          "score": 65898
+        },
+        {
+          "source": "hn",
+          "title": "Anthropic's Endgame: AI Guardrails Enforced by Law, Verified by Cryptography",
+          "url": "https://danclark.org/blog/anthropic-verified-ai-guardrails",
+          "score": 606
+        },
+        {
+          "source": "hn",
+          "title": "Ask HN: Will \"AI Safety and Guardrails\" ultimately lead us to a dystopia?",
+          "url": "https://news.ycombinator.com/item?id=51020354",
+          "score": 536
+        }
+      ]
+    },
+    "jailbreak": {
+      "mentions_7d": 3,
+      "by_source": {
+        "github": 0,
+        "hn": 0,
+        "hf": 3
+      },
+      "delta_wow": null,
+      "delta_pct": null,
+      "trend_status": "new",
+      "weekly_history": {
+        "2026-W52": 3
+      },
+      "evidence": [
+        {
+          "source": "hf",
+          "title": "One Calibration, Many Requests: Amortized Black-Box Multimodal Jailbreaking via Cross-Model Refusal Coordinates",
+          "url": "https://huggingface.co/papers/2612.30987",
+          "score": 20
+        },
+        {
+          "source": "hf",
+          "title": "Break the Brake, Not the Wheel: Untargeted Jailbreak via Entropy Maximization",
+          "url": "https://huggingface.co/papers/2605.10764",
+          "score": 1
+        },
+        {
+          "source": "hf",
+          "title": "Beyond a Single Agent: Information-Flow Control Against Prompt Infection in Multi-Agent LLM Systems",
+          "url": "https://huggingface.co/papers/2612.37946",
+          "score": 0
+        }
+      ]
+    },
+    "tokens-per-second": {
+      "mentions_7d": 0,
+      "by_source": {
+        "github": 0,
+        "hn": 0,
+        "hf": 0
+      },
+      "delta_wow": null,
+      "delta_pct": null,
+      "trend_status": "new",
+      "weekly_history": {
+        "2026-W52": 0
+      },
+      "evidence": []
+    },
+    "inference-scaling": {
+      "mentions_7d": 2,
+      "by_source": {
+        "github": 0,
+        "hn": 0,
+        "hf": 2
+      },
+      "delta_wow": null,
+      "delta_pct": null,
+      "trend_status": "new",
+      "weekly_history": {
+        "2026-W52": 2
+      },
+      "evidence": [
+        {
+          "source": "hf",
+          "title": "SegScale: Exploring Scaling Laws for Generalizable Medical Image Segmentation",
+          "url": "https://huggingface.co/papers/2612.39464",
+          "score": 7
+        },
+        {
+          "source": "hf",
+          "title": "Count the Books, Not the Words: Scaling Laws for Neural PDE Surrogates in Physics",
+          "url": "https://huggingface.co/papers/2612.25545",
+          "score": 1
+        }
+      ]
+    },
+    "quantization": {
+      "mentions_7d": 2,
+      "by_source": {
+        "github": 2,
+        "hn": 0,
+        "hf": 0
+      },
+      "delta_wow": null,
+      "delta_pct": null,
+      "trend_status": "new",
+      "weekly_history": {
+        "2026-W52": 2
+      },
+      "evidence": [
+        {
+          "source": "github",
+          "title": "unslothai/unsloth",
+          "url": "https://github.com/unslothai/unsloth",
+          "score": 85150
+        },
+        {
+          "source": "github",
+          "title": "hiyouga/LlamaFactory",
+          "url": "https://github.com/hiyouga/LlamaFactory",
+          "score": 76704
+        }
+      ]
+    },
+    "open-weights": {
+      "mentions_7d": 3,
+      "by_source": {
+        "github": 0,
+        "hn": 1,
+        "hf": 2
+      },
+      "delta_wow": null,
+      "delta_pct": null,
+      "trend_status": "new",
+      "weekly_history": {
+        "2026-W52": 3
+      },
+      "evidence": [
+        {
+          "source": "hn",
+          "title": "Upload your agent logs to accelerate open-source LLM research",
+          "url": "https://commontraces.org/",
+          "score": 944
+        },
+        {
+          "source": "hf",
+          "title": "WorldRUA: Zero-Shot Robot-Use Agents with a Built-in World Model",
+          "url": "https://huggingface.co/papers/2612.38306",
+          "score": 31
+        },
+        {
+          "source": "hf",
+          "title": "Beyond a Single Agent: Information-Flow Control Against Prompt Infection in Multi-Agent LLM Systems",
+          "url": "https://huggingface.co/papers/2612.37946",
+          "score": 0
+        }
+      ]
+    },
+    "ai-wrapper": {
+      "mentions_7d": 0,
+      "by_source": {
+        "github": 0,
+        "hn": 0,
+        "hf": 0
+      },
+      "delta_wow": null,
+      "delta_pct": null,
+      "trend_status": "new",
+      "weekly_history": {
+        "2026-W52": 0
+      },
+      "evidence": []
+    },
+    "local-first-llm": {
+      "mentions_7d": 6,
+      "by_source": {
+        "github": 6,
+        "hn": 0,
+        "hf": 0
+      },
+      "delta_wow": null,
+      "delta_pct": null,
+      "trend_status": "new",
+      "weekly_history": {
+        "2026-W52": 6
+      },
+      "evidence": [
+        {
+          "source": "github",
+          "title": "ollama/ollama",
+          "url": "https://github.com/ollama/ollama",
+          "score": 191341
+        },
+        {
+          "source": "github",
+          "title": "open-webui/open-webui",
+          "url": "https://github.com/open-webui/open-webui",
+          "score": 162024
+        },
+        {
+          "source": "github",
+          "title": "debpalash/VoiceStudio",
+          "url": "https://github.com/debpalash/VoiceStudio",
+          "score": 135411
+        }
+      ]
+    },
+    "token-burn": {
+      "mentions_7d": 1,
+      "by_source": {
+        "github": 0,
+        "hn": 1,
+        "hf": 0
+      },
+      "delta_wow": null,
+      "delta_pct": null,
+      "trend_status": "new",
+      "weekly_history": {
+        "2026-W52": 1
+      },
+      "evidence": [
+        {
+          "source": "hn",
+          "title": "Google releases an open-source tool that reduces coding agent token usage",
+          "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner",
+          "score": 117
+        }
+      ]
+    }
+  },
+  "emerging": [
+    {
+      "phrase": "agent-skills",
+      "count": 9,
+      "score": 18,
+      "sources": [
+        "github",
+        "hn"
+      ],
+      "samples": [
+        {
+          "source": "github",
+          "title": "paperclipai/paperclip",
+          "url": "https://github.com/paperclipai/paperclip"
+        },
+        {
+          "source": "github",
+          "title": "blader/humanizer",
+          "url": "https://github.com/blader/humanizer"
+        }
+      ]
+    },
+    {
+      "phrase": "vision-language",
+      "count": 7,
+      "score": 7,
+      "sources": [
+        "hf"
+      ],
+      "samples": [
+        {
+          "source": "hf",
+          "title": "SpaceNeXt: Spatial Understanding Is All About Language-Geometry Consistency",
+          "url": "https://huggingface.co/papers/2612.30876"
+        },
+        {
+          "source": "hf",
+          "title": "SingVL: Strengthening and Unifying Specialist Capabilities in Vision-Language Models",
+          "url": "https://huggingface.co/papers/2612.33738"
+        }
+      ]
+    },
+    {
+      "phrase": "Diffusion Model",
+      "count": 3,
+      "score": 6,
+      "sources": [
+        "github",
+        "hf"
+      ],
+      "samples": [
+        {
+          "source": "github",
+          "title": "Comfy-Org/ComfyUI",
+          "url": "https://github.com/Comfy-Org/ComfyUI"
+        },
+        {
+          "source": "github",
+          "title": "unslothai/unsloth",
+          "url": "https://github.com/unslothai/unsloth"
+        }
+      ]
+    },
+    {
+      "phrase": "Robot-Use Agents",
+      "count": 5,
+      "score": 5,
+      "sources": [
+        "hf"
+      ],
+      "samples": [
+        {
+          "source": "hf",
+          "title": "JevBot: Embodied Decision Models as Efficient Robot-Use Agents",
+          "url": "https://huggingface.co/papers/2612.38446"
+        },
+        {
+          "source": "hf",
+          "title": "WorldRUA: Zero-Shot Robot-Use Agents with a Built-in World Model",
+          "url": "https://huggingface.co/papers/2612.38306"
+        }
+      ]
+    },
+    {
+      "phrase": "agentic-ai",
+      "count": 4,
+      "score": 4,
+      "sources": [
+        "github"
+      ],
+      "samples": [
+        {
+          "source": "github",
+          "title": "shanraisshan/claude-code-best-practice",
+          "url": "https://github.com/shanraisshan/claude-code-best-practice"
+        },
+        {
+          "source": "github",
+          "title": "paperclipai/paperclip",
+          "url": "https://github.com/paperclipai/paperclip"
+        }
+      ]
+    },
+    {
+      "phrase": "Agent Sandboxes",
+      "count": 2,
+      "score": 4,
+      "sources": [
+        "hf",
+        "hn"
+      ],
+      "samples": [
+        {
+          "source": "hn",
+          "title": "Firecracker vs. GVisor for AI Agent Sandboxes",
+          "url": "https://e2b.dev/resources/firecracker-vs-gvisor-for-ai-agent-sandboxes"
+        },
+        {
+          "source": "hf",
+          "title": "Sandswap: Compute-Disk Decoupled tinyVM Pooling for Millisecond AI Agent Sandboxes",
+          "url": "https://huggingface.co/papers/2612.29884"
+        }
+      ]
+    },
+    {
+      "phrase": "Memory System",
+      "count": 2,
+      "score": 4,
+      "sources": [
+        "github",
+        "hf"
+      ],
+      "samples": [
+        {
+          "source": "github",
+          "title": "MemPalace/mempalace",
+          "url": "https://github.com/MemPalace/mempalace"
+        },
+        {
+          "source": "hf",
+          "title": "Learning What to Remember: Dedicated Memory Writers for Long-Term AI Agents",
+          "url": "https://huggingface.co/papers/2612.37536"
+        }
+      ]
+    },
+    {
+      "phrase": "Retrieval-Augmented",
+      "count": 2,
+      "score": 4,
+      "sources": [
+        "github",
+        "hf"
+      ],
+      "samples": [
+        {
+          "source": "github",
+          "title": "infiniflow/ragflow",
+          "url": "https://github.com/infiniflow/ragflow"
+        },
+        {
+          "source": "hf",
+          "title": "MAG: Unifying Retrieval, Reranking, and Search Planning through Shared Parameters",
+          "url": "https://huggingface.co/papers/2612.37124"
+        }
+      ]
+    },
+    {
+      "phrase": "HKUDS",
+      "count": 3,
+      "score": 3,
+      "sources": [
+        "github"
+      ],
+      "samples": [
+        {
+          "source": "github",
+          "title": "HKUDS/Vibe-Trading",
+          "url": "https://github.com/HKUDS/Vibe-Trading"
+        },
+        {
+          "source": "github",
+          "title": "HKUDS/DeepTutor",
+          "url": "https://github.com/HKUDS/DeepTutor"
+        }
+      ]
+    },
+    {
+      "phrase": "real-world",
+      "count": 3,
+      "score": 3,
+      "sources": [
+        "hf"
+      ],
+      "samples": [
+        {
+          "source": "hf",
+          "title": "WEDex: Can Frontier Models Control Two Dexterous Hands in the Real World?",
+          "url": "https://huggingface.co/papers/2612.40532"
+        },
+        {
+          "source": "hf",
+          "title": "EmbodiGrade: Benchmarking Embodied Generalization from Lab Skills to Real-World Works",
+          "url": "https://huggingface.co/papers/2612.34004"
+        }
+      ]
+    },
+    {
+      "phrase": "Robot Policies",
+      "count": 3,
+      "score": 3,
+      "sources": [
+        "hf"
+      ],
+      "samples": [
+        {
+          "source": "hf",
+          "title": "Parallelizing Flows for One-Pass Action Generation",
+          "url": "https://huggingface.co/papers/2612.37079"
+        },
+        {
+          "source": "hf",
+          "title": "Understanding Active Perception in MLLM-Based Robot Policies",
+          "url": "https://huggingface.co/papers/2612.20083"
+        }
+      ]
+    },
+    {
+      "phrase": "Agent Ai-agent",
+      "count": 2,
+      "score": 2,
+      "sources": [
+        "github"
+      ],
+      "samples": [
+        {
+          "source": "github",
+          "title": "HKUDS/Vibe-Trading",
+          "url": "https://github.com/HKUDS/Vibe-Trading"
+        },
+        {
+          "source": "github",
+          "title": "gitroomhq/postiz-app",
+          "url": "https://github.com/gitroomhq/postiz-app"
+        }
+      ]
+    }
+  ]
+}

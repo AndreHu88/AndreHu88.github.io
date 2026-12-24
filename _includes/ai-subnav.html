@@ -1,4 +1,5 @@
 {% assign ai_model_count = site.data.ai_models.models | size %}
+{% assign ai_jargon_count = site.data.ai_jargon | size %}
 <nav class="ai-subnav" aria-label="AI 模型频道切换">
   <a class="ai-subnav__tab{% if include.active == 'models' %} is-active{% endif %}"{% if include.active == 'models' %} aria-current="page"{% endif %} href="{{ site.baseurl }}/models/">
     <span class="material-symbols-rounded" aria-hidden="true">deployed_code</span>
@@ -8,5 +9,10 @@
   <a class="ai-subnav__tab{% if include.active == 'cost' %} is-active{% endif %}"{% if include.active == 'cost' %} aria-current="page"{% endif %} href="{{ site.baseurl }}/models/cost/">
     <span class="material-symbols-rounded" aria-hidden="true">calculate</span>
     <span>成本罗盘</span>
+  </a>
+  <a class="ai-subnav__tab{% if include.active == 'jargon' %} is-active{% endif %}"{% if include.active == 'jargon' %} aria-current="page"{% endif %} href="{{ site.baseurl }}/models/jargon/">
+    <span class="material-symbols-rounded" aria-hidden="true">translate</span>
+    <span>黑话辞典</span>
+    <small>{{ ai_jargon_count }}</small>
   </a>
 </nav>
