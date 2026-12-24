@@ -1,0 +1,179 @@
+---
+layout: default
+title: AI 模型图谱
+description: 覆盖 10 大海内外一线原厂在役主力大模型，每日自动同步官方定价、上下文窗口、多模态能力与上新调价动态，支持一键复制 API Model ID、原厂梯队浏览与规格 PK。
+permalink: /models/
+---
+{% assign catalog = site.data.ai_models %}
+{% assign model_count = catalog.models | size %}
+{% assign provider_count = catalog.providers | size %}
+
+<section class="ai-hub" data-ai-catalog-app data-baseurl="{{ site.baseurl }}">
+  {% include ai-subnav.html active="models" %}
+
+  <header class="ai-hero ai-hero--catalog">
+    <div class="ai-hero__catalog-row">
+      <div class="ai-hero__main">
+        <div class="ai-hero__kicker">
+          <span class="ai-live-dot" aria-hidden="true"></span>
+          <span>MODEL ATLAS · 每日自动同步 · {{ catalog.updated_at | slice: 0, 10 }}</span>
+        </div>
+        <h1>AI 模型图谱</h1>
+        <p>收录 {{ provider_count }} 大海内外一线原厂 {{ model_count }} 款在役主力模型。专注清晰的官方单价、上下文窗口、全模态能力与 API ID 速查，随时一键带入成本罗盘精算月账单。</p>
+        <div class="ai-hero__toolbar">
+          <div class="ai-segmented" role="group" aria-label="计价币种">
+            <button type="button" class="is-active" data-currency="CNY" aria-pressed="true">¥ 人民币</button>
+            <button type="button" data-currency="USD" aria-pressed="false">$ 美元</button>
+          </div>
+          <a class="button button--primary" href="{{ site.baseurl }}/models/cost/">
+            <span class="material-symbols-rounded" aria-hidden="true">calculate</span>
+            <span>打开成本罗盘</span>
+          </a>
+          <span class="ai-fx-pill"><span class="material-symbols-rounded" aria-hidden="true">currency_exchange</span>1 USD = ¥{{ catalog.fx.usd_cny }}</span>
+        </div>
+      </div>
+
+      <div class="ai-catalog-stats" aria-label="模型图谱概览">
+        <div><strong>{{ model_count }}</strong><span>在役主力模型</span></div>
+        <div><strong>{{ provider_count }}</strong><span>海内外一线原厂</span></div>
+        <div><strong>24h</strong><span>自动追踪上新与调价</span></div>
+      </div>
+    </div>
+  </header>
+
+  <section class="ai-spotlights" aria-labelledby="ai-spotlights-title">
+    <div class="ai-section-head">
+      <div>
+        <h2 id="ai-spotlights-title">精选标杆</h2>
+        <p>基于最新快照自动遴选的 4 个维度代表模型，点击查看完整规格或直接带入成本罗盘。</p>
+      </div>
+    </div>
+    <div class="ai-spotlights__grid" data-catalog-spotlights></div>
+  </section>
+
+  <section class="ai-radar" aria-label="上新与调价雷达">
+    <div class="ai-radar__panel">
+      <div class="ai-radar__head">
+        <h2><span class="material-symbols-rounded" aria-hidden="true">new_releases</span>近 30 天上新</h2>
+        <span>点击查看完整规格</span>
+      </div>
+      <div class="ai-radar__chips" data-radar-recent></div>
+    </div>
+    <div class="ai-radar__panel">
+      <div class="ai-radar__head">
+        <h2><span class="material-symbols-rounded" aria-hidden="true">trending_down</span>官方调价雷达</h2>
+        <span>基于 USD 原价自动比对</span>
+      </div>
+      <div class="ai-radar__changes" data-radar-changes></div>
+    </div>
+  </section>
+
+  <section class="ai-controls" aria-label="筛选与视图">
+    <div class="ai-controls__row">
+      <label class="ai-search">
+        <span class="material-symbols-rounded" aria-hidden="true">search</span>
+        <input type="search" placeholder="搜索模型名、API ID 或厂商（如 Claude / DeepSeek / Qwen）" autocomplete="off" data-model-search>
+      </label>
+
+      <select class="ai-select" aria-label="按厂商筛选" data-filter-provider>
+        <option value="all">全部 {{ provider_count }} 家原厂</option>
+        {% for p in catalog.providers %}
+          <option value="{{ p.id }}">{{ p.name }} ({{ p.count }})</option>
+        {% endfor %}
+      </select>
+
+      <select class="ai-select" aria-label="排序方式" data-model-sort>
+        <option value="newest">最新发布优先</option>
+        <option value="blended-asc">综合单价：从低到高</option>
+        <option value="context-desc">上下文窗口：从大到小</option>
+      </select>
+
+      <div class="ai-segmented ai-segmented--compact" role="group" aria-label="浏览视图">
+        <button type="button" class="is-active" data-layout-mode="grid" aria-pressed="true">全部网格</button>
+        <button type="button" data-layout-mode="grouped" aria-pressed="false">按原厂分组</button>
+      </div>
+    </div>
+
+    <div class="ai-controls__pills">
+      <div class="ai-pill-group" role="group" aria-label="地区筛选">
+        <button type="button" class="is-active" data-filter-region="all" aria-pressed="true">全部地区</button>
+        <button type="button" data-filter-region="global" aria-pressed="false">海外原厂</button>
+        <button type="button" data-filter-region="cn" aria-pressed="false">国内原厂</button>
+      </div>
+
+      <div class="ai-pill-group" role="group" aria-label="能力筛选">
+        <button type="button" class="is-active" data-filter-cap="all" aria-pressed="true">不限能力</button>
+        <button type="button" data-filter-cap="reasoning" aria-pressed="false">深度思考</button>
+        <button type="button" data-filter-cap="tool_call" aria-pressed="false">工具调用</button>
+        <button type="button" data-filter-cap="vision" aria-pressed="false">视觉多模态</button>
+        <button type="button" data-filter-cap="cache" aria-pressed="false">支持缓存折扣</button>
+        <button type="button" data-filter-cap="long_ctx" aria-pressed="false">500K+ 大窗口</button>
+        <button type="button" data-filter-cap="recent" aria-pressed="false">近30天上新</button>
+      </div>
+    </div>
+
+    <p class="ai-filter-status" data-model-filter-status aria-live="polite">共 {{ model_count }} 个一线原厂主力模型</p>
+  </section>
+
+  <div class="ai-model-grid" data-catalog-list></div>
+
+  <div class="ai-empty" data-model-empty hidden>
+    <span class="material-symbols-rounded" aria-hidden="true">search_off</span>
+    <h2>没有找到符合条件的模型</h2>
+    <p>试试放宽能力筛选条件或清空搜索关键词。</p>
+    <button type="button" class="button button--ghost" data-reset-filters>重置筛选</button>
+  </div>
+
+  <aside class="ai-compare-dock" data-compare-dock hidden aria-label="已选规格对比模型">
+    <div class="ai-compare-dock__inner">
+      <div class="ai-compare-dock__meta">
+        <strong>规格 PK (<span data-compare-count>0</span>/4)</strong>
+        <div class="ai-compare-dock__chips" data-compare-chips></div>
+      </div>
+      <div class="ai-compare-dock__actions">
+        <button type="button" class="ai-action-btn" data-clear-compare>清空</button>
+        <button type="button" class="button button--primary" data-open-compare disabled>并排对比规格</button>
+      </div>
+    </div>
+  </aside>
+</section>
+
+<dialog class="ai-compare-dialog ai-detail-dialog" data-detail-dialog aria-label="模型完整规格">
+  <div class="ai-compare-dialog__panel">
+    <header class="ai-compare-dialog__head">
+      <div>
+        <h2>模型完整规格与定价</h2>
+        <p>数据源自每日自动同步快照，所有单价为每百万 Token 官方参考价。</p>
+      </div>
+      <button type="button" class="ai-icon-close" data-close-detail aria-label="关闭规格弹窗">
+        <span class="material-symbols-rounded" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <div class="ai-compare-dialog__body" data-detail-body></div>
+  </div>
+</dialog>
+
+<dialog class="ai-compare-dialog" data-compare-dialog aria-labelledby="ai-spec-compare-title">
+  <div class="ai-compare-dialog__panel">
+    <header class="ai-compare-dialog__head">
+      <div>
+        <h2 id="ai-spec-compare-title">多模型规格并排 PK</h2>
+        <p>横向对比官方单价、缓存折扣、上下文窗口与全模态能力。</p>
+      </div>
+      <div class="ai-compare-dialog__tools">
+        <a class="button button--primary" href="{{ site.baseurl }}/models/cost/" data-compare-to-cost>
+          <span class="material-symbols-rounded" aria-hidden="true">calculate</span>
+          <span>带入成本罗盘算月账单 →</span>
+        </a>
+        <button type="button" class="ai-icon-close" data-close-compare aria-label="关闭对比窗口">
+          <span class="material-symbols-rounded" aria-hidden="true">close</span>
+        </button>
+      </div>
+    </header>
+    <div class="ai-compare-dialog__body" data-compare-body></div>
+  </div>
+</dialog>
+
+<script type="application/json" data-ai-models-payload>{{ catalog | jsonify }}</script>
+<script src="{{ site.baseurl }}/assets/js/ai-models-engine.js"></script>
+<script src="{{ site.baseurl }}/assets/js/ai-models-catalog.js"></script>

@@ -41,13 +41,13 @@ layout: default
           <h2>本地工具</h2>
           <p>纯浏览器效率工具箱</p>
         </a>
-        <a class="hero__tile" href="{{ site.baseurl }}/skills/">
+        <a class="hero__tile" href="{{ site.baseurl }}/models/">
           <div class="hero__tile-top">
-            <span class="tool-icon material-symbols-rounded" aria-hidden="true">extension</span>
-            <strong>{{ site.data.skills | size }}</strong>
+            <span class="tool-icon material-symbols-rounded" aria-hidden="true">deployed_code</span>
+            <strong>{{ site.data.ai_models.models | size }}</strong>
           </div>
-          <h2>Skill 广场</h2>
-          <p>{{ site.data.skills | size }} 个开源 Agent 技能</p>
+          <h2>AI 模型</h2>
+          <p>一线原厂图谱与成本罗盘</p>
         </a>
       </nav>
     </div>
@@ -154,7 +154,8 @@ layout: default
   <div class="knowledge-strip">
     <div class="knowledge-strip__intro">
       <h2>Skill 广场</h2>
-      <a class="knowledge-strip__all" href="{{ site.baseurl }}/skills/">浏览全部 {{ site.data.skills | size }} 个</a>
+      <a class="knowledge-strip__all" href="{{ site.baseurl }}/skills/">全部 Skills ({{ site.data.skills | size }})</a>
+      <a class="knowledge-strip__all" href="{{ site.baseurl }}/models/cost/">AI 成本罗盘</a>
     </div>
     {% assign featured_skills = site.data.skills | where: "featured", true | slice: 0, 3 %}
     {% if featured_skills.size == 0 %}

@@ -97,12 +97,13 @@ test('site head declares the responsive mobile viewport', () => {
   assert.match(readProjectFile('_includes/head.html'), /<meta name="viewport" content="width=device-width, initial-scale=1">/);
 });
 
-test('desktop navigation exposes unified 5-item destinations without a drawer', () => {
+test('desktop navigation exposes unified 6-item destinations without a drawer', () => {
   const header = readProjectFile('_includes/site-header.html');
   [
     ['/archive/', '文章'],
     ['/topics/', '体系'],
     ['/tools/', '工具'],
+    ['/models/', 'AI 模型'],
     ['/skills/', 'Skills'],
     ['/about/', '关于']
   ].forEach(([href, label]) => {
@@ -111,10 +112,13 @@ test('desktop navigation exposes unified 5-item destinations without a drawer', 
   assert.doesNotMatch(header, /data-nav-trigger|data-nav-popover|article-popover/);
   assert.match(header, /active_section == 'tools'/);
   assert.match(header, /active_section == 'topics'/);
+  assert.match(header, /active_section == 'models'/);
   assert.match(header, /active_section == 'skills'/);
-  assert.match(header, /page\.url contains '\/lab\/'/);
-  assert.match(readProjectFile('_includes/footer.html'), /\/lab\/">实验室/);
+  assert.doesNotMatch(header, /\/lab\/|\/ai\//);
+  assert.doesNotMatch(readProjectFile('_includes/footer.html'), /\/lab\/|\/ai\//);
   assert.match(readProjectFile('_includes/footer.html'), /\/topics\/">体系/);
+  assert.match(readProjectFile('_includes/footer.html'), /\/models\/">AI 模型/);
+  assert.match(readProjectFile('_includes/footer.html'), /\/models\/cost\/">成本罗盘/);
   assert.match(readProjectFile('_includes/footer.html'), /\/skills\/">Skills/);
   assert.doesNotMatch(header, /nav-link--library/);
   assert.doesNotMatch(readProjectFile('assets/js/site.js'), /setArticleMenu|data-nav-trigger|data-nav-popover/);
@@ -420,32 +424,37 @@ test('final tools keep the specified modules, routes, forms, and health disclaim
 });
 
 
-test('lab registry maps every experience to a local route and the search index', () => {
-  const labs = flatYamlRecords('_data/labs.yml', 'slug');
-  assert.ok(labs.length > 0);
-  assert.equal(new Set(labs.map((lab) => lab.slug)).size, labs.length);
-  labs.forEach((lab) => {
-    ['title', 'subtitle', 'summary', 'tag', 'keywords', 'icon', 'status'].forEach((field) => assert.ok(lab[field]));
-    const page = readProjectFile(`lab/${lab.slug}.html`);
-    assert.ok(page.includes(`permalink: /lab/${lab.slug}/`));
-    assert.match(page, /layout: default/);
-    assert.match(page, /local_only: true/);
+test('legacy /lab/ and /ai/ are removed while /models/ and /models/cost/ are cleanly split', () => {
+  [
+    'lab',
+    'ai',
+    '_data/labs.yml',
+    '_sass/_lab.scss',
+    'assets/js/spend-billion-app.js',
+    'tests/spend-billion.test.js'
+  ].forEach((removedPath) => {
+    assert.equal(fs.existsSync(path.join(projectRoot, removedPath)), false, `${removedPath} should be removed`);
   });
-  assert.match(readProjectFile('lab/index.html'), /site\.data\.labs/);
-  assert.match(readProjectFile('search.json'), /for lab in site\.data\.labs/);
-  assert.match(readProjectFile('search.json'), /"source": "实验室"/);
-  assert.match(readProjectFile('search.json'), /has_search_entry/);
-});
 
-test('lab experience loads four local modules and suppresses inherited online assets', () => {
-  const page = readProjectFile('lab/spend-billion.html');
-  ['data', 'engine', 'poster', 'app'].forEach((module) => {
-    assert.ok(page.includes(`/assets/js/spend-billion-${module}.js`));
-  });
-  assert.doesNotMatch(page, /<script[^>]+src="https?:|<img[^>]+src="https?:/);
-  assert.match(readProjectFile('_includes/head.html'), /unless page\.local_only/);
-  assert.match(readProjectFile('_layouts/default.html'), /unless page\.local_only.*include analytics/);
-  assert.match(readProjectFile('style.scss'), /@use "reset";\s*@use "lab";/);
+  assert.doesNotMatch(readProjectFile('tools/index.html'), /\/lab\//);
+  assert.doesNotMatch(readProjectFile('search.json'), /site\.data\.labs|"实验室"|\/ai\/#/);
+  assert.match(readProjectFile('search.json'), /for model in site\.data\.ai_models\.models/);
+  assert.match(readProjectFile('search.json'), /\/models\/#/);
+  assert.match(readProjectFile('search.json'), /"source": "AI 模型"/);
+  assert.match(readProjectFile('style.scss'), /@use "reset";\s*@use "ai-models";/);
+
+  const modelsPage = readProjectFile('models/index.html');
+  assert.match(modelsPage, /permalink: \/models\//);
+  assert.match(modelsPage, /include ai-subnav\.html active="models"/);
+  assert.match(modelsPage, /assets\/js\/ai-models-catalog\.js/);
+
+  const costPage = readProjectFile('models/cost.html');
+  assert.match(costPage, /permalink: \/models\/cost\//);
+  assert.match(costPage, /include ai-subnav\.html active="cost"/);
+  assert.match(costPage, /assets\/js\/ai-models-app\.js/);
+
+  const skillsPage = readProjectFile('skills/index.html');
+  assert.doesNotMatch(skillsPage, /ai-subnav\.html/);
 });
 
 test('expanded skills plaza covers 6 categories, featured picks, and non-nested copy controls', () => {

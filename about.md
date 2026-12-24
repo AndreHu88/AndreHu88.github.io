@@ -18,6 +18,7 @@ page_class: about-page
   <div><strong>{{ site.posts.size | plus: site.library.size }}</strong><span>篇写作与体系文章</span></div>
   <div><strong>{{ site.data.library_domains | size }}</strong><span>大主题领域</span></div>
   <div><strong>{{ site.data.tools | size }}</strong><span>个本地工具</span></div>
+  <div><strong>{{ site.data.ai_models.models | size }}</strong><span>个一线 AI 模型</span></div>
   <div><strong>{{ site.data.skills | size }}</strong><span>个精选 Skills</span></div>
 </section>
 
@@ -38,8 +39,8 @@ page_class: about-page
 </section>
 
 <section class="about-guide">
-  <div><h2>如何使用这个网站</h2><p>从最新文章获得灵感，沿归档与标签回看思考轨迹；需要系统学习时进入主题体系，日常开发与效率协作可直达工具箱与 Skill 广场。</p></div>
-  <nav aria-label="网站主要入口"><a href="/archive/"><span class="tool-icon material-symbols-rounded" aria-hidden="true">article</span><strong>文章归档</strong><small>按时间与标签回看写作</small></a><a href="/topics/"><span class="tool-icon material-symbols-rounded" aria-hidden="true">auto_stories</span><strong>主题体系</strong><small>六大领域与专题路线</small></a><a href="/tools/"><span class="tool-icon material-symbols-rounded" aria-hidden="true">construction</span><strong>实用工具箱</strong><small>本地运行的实用工具</small></a><a href="/skills/"><span class="tool-icon material-symbols-rounded" aria-hidden="true">extension</span><strong>Skill 广场</strong><small>精选开源 Agent Skills</small></a></nav>
+  <div><h2>如何使用这个网站</h2><p>从最新文章获得灵感，沿归档与标签回看思考轨迹；需要系统学习时进入主题体系，日常开发与 AI 选型可直达工具箱、AI 模型罗盘与 Skill 广场。</p></div>
+  <nav aria-label="网站主要入口"><a href="/archive/"><span class="tool-icon material-symbols-rounded" aria-hidden="true">article</span><strong>文章归档</strong><small>按时间与标签回看写作</small></a><a href="/topics/"><span class="tool-icon material-symbols-rounded" aria-hidden="true">auto_stories</span><strong>主题体系</strong><small>六大领域与专题路线</small></a><a href="/tools/"><span class="tool-icon material-symbols-rounded" aria-hidden="true">construction</span><strong>实用工具箱</strong><small>本地运行的实用工具</small></a><a href="/models/"><span class="tool-icon material-symbols-rounded" aria-hidden="true">deployed_code</span><strong>AI 模型与成本</strong><small>模型图谱与成本罗盘</small></a><a href="/skills/"><span class="tool-icon material-symbols-rounded" aria-hidden="true">extension</span><strong>Skill 广场</strong><small>精选开源 Agent Skills</small></a></nav>
 </section>
 
 <section class="about-site-note">

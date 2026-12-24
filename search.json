@@ -47,15 +47,15 @@ layout: null
     "source": "Skill"
   }
 {% endfor %}
-{% for lab in site.data.labs %}
+{% for model in site.data.ai_models.models %}
   {% if has_search_entry %},{% endif %}{% assign has_search_entry = true %}
   {
-    "title": {{ lab.title | jsonify }},
-    "url": {{ "/lab/" | append: lab.slug | append: "/" | prepend: site.baseurl | jsonify }},
-    "date": "",
-    "tags": {{ lab.keywords | jsonify }},
-    "body": {{ lab.summary | jsonify }},
-    "source": "实验室"
+    "title": {{ model.name | jsonify }},
+    "url": {{ "/models/#" | append: model.anchor | prepend: site.baseurl | jsonify }},
+    "date": {{ model.release_date | jsonify }},
+    "tags": {{ model.provider_name | append: " " | append: model.id | append: " " | append: model.region | jsonify }},
+    "body": {{ model.provider_name | append: " · 输入 $" | append: model.cost.input | append: " / 输出 $" | append: model.cost.output | append: " 每百万 Token" | jsonify }},
+    "source": "AI 模型"
   }
 {% endfor %}
 ]

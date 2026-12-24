@@ -25,6 +25,8 @@ navigation:
     url: /topics/
   - name: 工具
     url: /tools/
+  - name: AI 模型
+    url: /models/
   - name: Skills
     url: /skills/
   - name: 关于

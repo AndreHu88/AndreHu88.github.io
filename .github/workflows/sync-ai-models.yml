@@ -1,0 +1,76 @@
+name: Sync AI models pricing snapshot
+
+on:
+  schedule:
+    # Daily at 00:00 UTC (08:00 Asia/Shanghai)
+    - cron: '0 0 * * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Force refresh snapshot even without material changes'
+        required: false
+        default: 'false'
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: sync-ai-models
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+
+      - name: Sync AI models & FX snapshot
+        run: |
+          if [ "${{ github.event.inputs.force }}" = "true" ]; then
+            node scripts/sync-ai-models.mjs --force
+          else
+            node scripts/sync-ai-models.mjs
+          fi
+
+      - name: Run automated site & model tests
+        run: node --test tests/*.test.js
+
+      - name: Commit updated snapshot if changed
+        id: commit
+        run: |
+          if git diff --quiet -- _data/ai_models.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No material changes in _data/ai_models.json"
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add _data/ai_models.json
+          git commit -m "chore(ai-models): refresh daily pricing snapshot"
+          git pull --rebase origin master
+          git push origin master
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    needs: sync
+    if: needs.sync.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+    uses: ./.github/workflows/pages.yml
+    with:
+      ref: master
+    permissions:
+      contents: read
+      pages: write
+      id-token: write

@@ -1,0 +1,212 @@
+---
+layout: default
+title: AI 成本罗盘
+description: 输入真实业务工作量，实时测算 10 大一线原厂主流大模型的人民币/美元月账单，自动识别 Prompt Cache 折扣与超长上下文阶梯价，支持散点图分析、多模型 PK 与 Markdown 预算表导出。
+permalink: /models/cost/
+---
+{% assign catalog = site.data.ai_models %}
+{% assign model_count = catalog.models | size %}
+{% assign provider_count = catalog.providers | size %}
+
+<section class="ai-hub" data-ai-models-app>
+  {% include ai-subnav.html active="cost" %}
+
+  <header class="ai-hero">
+    <div class="ai-hero__grid">
+      <div class="ai-hero__main">
+        <div class="ai-hero__kicker">
+          <span class="ai-live-dot" aria-hidden="true"></span>
+          <span>COST COMPASS · 实时精算 · {{ catalog.updated_at | slice: 0, 10 }}</span>
+        </div>
+        <h1>AI 成本罗盘</h1>
+        <p>输入真实调用频次、输入输出量与缓存命中率，横向精算 {{ model_count }} 款主流模型的月度账单与性价比甜点区，一键导出团队评审预算表。</p>
+        <div class="ai-hero__toolbar">
+          <div class="ai-segmented" role="group" aria-label="计价币种">
+            <button type="button" class="is-active" data-currency="CNY" aria-pressed="true">¥ 人民币</button>
+            <button type="button" data-currency="USD" aria-pressed="false">$ 美元</button>
+          </div>
+          <button type="button" class="ai-action-btn" data-share-link>
+            <span class="material-symbols-rounded" aria-hidden="true">share</span>
+            <span data-btn-label>复制分享链接</span>
+          </button>
+          <span class="ai-fx-pill"><span class="material-symbols-rounded" aria-hidden="true">currency_exchange</span>1 USD = ¥{{ catalog.fx.usd_cny }}</span>
+        </div>
+      </div>
+
+      <div class="ai-hero__telemetry" aria-label="当前工作量实时遥测">
+        <div class="ai-kpi ai-kpi--accent">
+          <span class="ai-kpi__label">当前场景最省月账单</span>
+          <strong class="ai-kpi__value" data-kpi-cheapest-cost>—</strong>
+          <small class="ai-kpi__sub" data-kpi-cheapest-name>正在计算...</small>
+        </div>
+        <div class="ai-kpi">
+          <span class="ai-kpi__label">全量主力模型中位月账单</span>
+          <strong class="ai-kpi__value" data-kpi-median-cost>—</strong>
+          <small class="ai-kpi__sub" data-kpi-matched-count>覆盖 {{ model_count }} 个主力模型</small>
+        </div>
+        <div class="ai-kpi">
+          <span class="ai-kpi__label">开启缓存最高节省</span>
+          <strong class="ai-kpi__value" data-kpi-max-save>—</strong>
+          <small class="ai-kpi__sub" data-kpi-cache-summary>支持 Prompt Cache 模型</small>
+        </div>
+        <div class="ai-kpi">
+          <span class="ai-kpi__label">近 30 天一线新发布</span>
+          <strong class="ai-kpi__value" data-kpi-recent-count>—</strong>
+          <small class="ai-kpi__sub">{{ provider_count }} 大原厂 · 纯本地零广告</small>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="ai-workload" aria-labelledby="ai-workload-title">
+    <div class="ai-workload__top">
+      <div>
+        <h2 id="ai-workload-title">工作量账单模拟器</h2>
+        <p>选一个典型场景或微调参数，下方散点图与全部模型的月账单实时重算。</p>
+      </div>
+      <div class="ai-presets" role="group" aria-label="预设场景">
+        <button type="button" class="is-active" data-preset-id="coding-agent" aria-pressed="true">代码 Agent</button>
+        <button type="button" data-preset-id="doc-analysis" aria-pressed="false">长文档 / 财报</button>
+        <button type="button" data-preset-id="high-volume" aria-pressed="false">高频批处理</button>
+        <button type="button" data-preset-id="daily-chat" aria-pressed="false">日常问答</button>
+      </div>
+    </div>
+
+    <div class="ai-workload__grid">
+      <label class="ai-field">
+        <span>每日调用次数</span>
+        <input type="number" min="1" max="1000000" step="1" value="80" data-workload-calls>
+        <small>按每月 30 天累计测算</small>
+      </label>
+      <label class="ai-field">
+        <span>单次输入 Token</span>
+        <input type="number" min="100" max="2000000" step="500" value="28000" data-workload-input>
+        <small data-input-hint>约 1.8 万汉字 / 2k 行代码</small>
+      </label>
+      <label class="ai-field">
+        <span>单次输出 Token</span>
+        <input type="number" min="50" max="256000" step="100" value="2500" data-workload-output>
+        <small data-output-hint>约 1,625 汉字 / 179 行代码</small>
+      </label>
+      <label class="ai-field ai-field--range">
+        <span>Prompt Cache 命中率 <strong data-workload-cache-value>75%</strong></span>
+        <input type="range" min="0" max="95" step="5" value="75" data-workload-cache>
+        <small>不支持缓存的模型按原输入价计费</small>
+      </label>
+    </div>
+  </section>
+
+  <section class="ai-scatter-card" aria-labelledby="ai-scatter-title">
+    <div class="ai-scatter-card__head">
+      <div>
+        <h2 id="ai-scatter-title">成本 × 上下文分布图</h2>
+        <p>越靠左上角代表「单价更低且窗口更大」。悬停看详情，点击圆点直接加入 PK 对比。</p>
+      </div>
+      <div class="ai-scatter-tooltip" data-scatter-tooltip hidden></div>
+    </div>
+    <div class="ai-scatter-wrap">
+      <svg class="ai-scatter-svg" data-scatter-svg role="img" aria-label="AI 模型综合成本与上下文窗口分布图"></svg>
+    </div>
+    <div class="ai-scatter-legend" data-scatter-legend aria-label="按厂商筛选"></div>
+  </section>
+
+  <section class="ai-controls" aria-label="筛选与排序">
+    <div class="ai-controls__row">
+      <label class="ai-search">
+        <span class="material-symbols-rounded" aria-hidden="true">search</span>
+        <input type="search" placeholder="搜索模型名、ID 或厂商（如 Claude / DeepSeek / Qwen）" autocomplete="off" data-model-search>
+      </label>
+
+      <select class="ai-select" aria-label="按厂商筛选" data-filter-provider>
+        <option value="all">全部 {{ provider_count }} 家原厂</option>
+        {% for p in catalog.providers %}
+          <option value="{{ p.id }}">{{ p.name }} ({{ p.count }})</option>
+        {% endfor %}
+      </select>
+
+      <select class="ai-select" aria-label="排序方式" data-model-sort>
+        <option value="monthly-asc">预估月成本：从低到高</option>
+        <option value="monthly-desc">预估月成本：从高到低</option>
+        <option value="blended-asc">综合单价：从低到高</option>
+        <option value="context-desc">上下文窗口：从大到小</option>
+        <option value="newest">最新发布优先</option>
+      </select>
+
+      <div class="ai-segmented ai-segmented--compact" role="group" aria-label="展示视图">
+        <button type="button" class="is-active" data-view-mode="cards" aria-pressed="true">卡片</button>
+        <button type="button" data-view-mode="table" aria-pressed="false">表格</button>
+      </div>
+    </div>
+
+    <div class="ai-controls__pills">
+      <div class="ai-pill-group" role="group" aria-label="地区筛选">
+        <button type="button" class="is-active" data-filter-region="all" aria-pressed="true">全部地区</button>
+        <button type="button" data-filter-region="global" aria-pressed="false">海外原厂</button>
+        <button type="button" data-filter-region="cn" aria-pressed="false">国内原厂</button>
+      </div>
+
+      <div class="ai-pill-group" role="group" aria-label="能力筛选">
+        <button type="button" class="is-active" data-filter-cap="all" aria-pressed="true">不限能力</button>
+        <button type="button" data-filter-cap="reasoning" aria-pressed="false">深度思考</button>
+        <button type="button" data-filter-cap="tool_call" aria-pressed="false">工具调用</button>
+        <button type="button" data-filter-cap="vision" aria-pressed="false">视觉多模态</button>
+        <button type="button" data-filter-cap="cache" aria-pressed="false">支持缓存折扣</button>
+        <button type="button" data-filter-cap="long_ctx" aria-pressed="false">500K+ 大窗口</button>
+        <button type="button" data-filter-cap="recent" aria-pressed="false">近30天上新</button>
+      </div>
+    </div>
+
+    <p class="ai-filter-status" data-model-filter-status aria-live="polite">共 {{ model_count }} 个一线原厂主力模型</p>
+  </section>
+
+  <div class="ai-model-grid" data-model-list></div>
+
+  <div class="ai-empty" data-model-empty hidden>
+    <span class="material-symbols-rounded" aria-hidden="true">search_off</span>
+    <h2>没有找到符合条件的模型</h2>
+    <p>试试放宽能力筛选条件或清空搜索关键词。</p>
+    <button type="button" class="button button--ghost" data-reset-filters>重置筛选</button>
+  </div>
+
+  <aside class="ai-compare-dock" data-compare-dock hidden aria-label="已选对比模型">
+    <div class="ai-compare-dock__inner">
+      <div class="ai-compare-dock__meta">
+        <strong>费用 PK (<span data-compare-count>0</span>/4)</strong>
+        <div class="ai-compare-dock__chips" data-compare-chips></div>
+      </div>
+      <div class="ai-compare-dock__actions">
+        <button type="button" class="ai-action-btn" data-clear-compare>清空</button>
+        <button type="button" class="button button--primary" data-open-compare disabled>开始并排对比</button>
+      </div>
+    </div>
+  </aside>
+</section>
+
+<dialog class="ai-compare-dialog" data-compare-dialog aria-labelledby="ai-compare-dialog-title">
+  <div class="ai-compare-dialog__panel">
+    <header class="ai-compare-dialog__head">
+      <div>
+        <h2 id="ai-compare-dialog-title">多模型月成本 PK 对比</h2>
+        <p>基于当前工作量实时测算，自动标出最省方案与倍数差距。</p>
+      </div>
+      <div class="ai-compare-dialog__tools">
+        <button type="button" class="ai-action-btn" data-copy-compare-share>
+          <span class="material-symbols-rounded" aria-hidden="true">link</span>
+          <span data-btn-label>复制分享链接</span>
+        </button>
+        <button type="button" class="button button--primary" data-export-markdown>
+          <span class="material-symbols-rounded" aria-hidden="true">content_copy</span>
+          <span data-btn-label>导出 Markdown 预算表</span>
+        </button>
+        <button type="button" class="ai-icon-close" data-close-compare aria-label="关闭对比窗口">
+          <span class="material-symbols-rounded" aria-hidden="true">close</span>
+        </button>
+      </div>
+    </header>
+    <div class="ai-compare-dialog__body" data-compare-body></div>
+  </div>
+</dialog>
+
+<script type="application/json" data-ai-models-payload>{{ catalog | jsonify }}</script>
+<script src="{{ site.baseurl }}/assets/js/ai-models-engine.js"></script>
+<script src="{{ site.baseurl }}/assets/js/ai-models-app.js"></script>

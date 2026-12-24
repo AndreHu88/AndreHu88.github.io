@@ -1,0 +1,12 @@
+{% assign ai_model_count = site.data.ai_models.models | size %}
+<nav class="ai-subnav" aria-label="AI 模型频道切换">
+  <a class="ai-subnav__tab{% if include.active == 'models' %} is-active{% endif %}"{% if include.active == 'models' %} aria-current="page"{% endif %} href="{{ site.baseurl }}/models/">
+    <span class="material-symbols-rounded" aria-hidden="true">deployed_code</span>
+    <span>模型图谱</span>
+    <small>{{ ai_model_count }}</small>
+  </a>
+  <a class="ai-subnav__tab{% if include.active == 'cost' %} is-active{% endif %}"{% if include.active == 'cost' %} aria-current="page"{% endif %} href="{{ site.baseurl }}/models/cost/">
+    <span class="material-symbols-rounded" aria-hidden="true">calculate</span>
+    <span>成本罗盘</span>
+  </a>
+</nav>

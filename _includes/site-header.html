@@ -4,8 +4,10 @@
     {% assign active_section = 'articles' %}
   {% elsif page.url contains '/topics/' or page.collection == 'library' %}
     {% assign active_section = 'topics' %}
-  {% elsif page.url contains '/tools/' or page.url contains '/lab/' %}
+  {% elsif page.url contains '/tools/' %}
     {% assign active_section = 'tools' %}
+  {% elsif page.url contains '/models/' %}
+    {% assign active_section = 'models' %}
   {% elsif page.url contains '/skills/' %}
     {% assign active_section = 'skills' %}
   {% elsif page.url contains '/about/' %}
@@ -18,6 +20,7 @@
       <a class="nav-link{% if active_section == 'articles' %} is-active{% endif %}"{% if active_section == 'articles' %} aria-current="page"{% endif %} href="{{ site.baseurl }}/archive/">文章</a>
       <a class="nav-link{% if active_section == 'topics' %} is-active{% endif %}"{% if active_section == 'topics' %} aria-current="page"{% endif %} href="{{ site.baseurl }}/topics/">体系</a>
       <a class="nav-link{% if active_section == 'tools' %} is-active{% endif %}"{% if active_section == 'tools' %} aria-current="page"{% endif %} href="{{ site.baseurl }}/tools/">工具</a>
+      <a class="nav-link{% if active_section == 'models' %} is-active{% endif %}"{% if active_section == 'models' %} aria-current="page"{% endif %} href="{{ site.baseurl }}/models/">AI 模型</a>
       <a class="nav-link{% if active_section == 'skills' %} is-active{% endif %}"{% if active_section == 'skills' %} aria-current="page"{% endif %} href="{{ site.baseurl }}/skills/">Skills</a>
       <a class="nav-link{% if active_section == 'about' %} is-active{% endif %}"{% if active_section == 'about' %} aria-current="page"{% endif %} href="{{ site.baseurl }}/about/">关于</a>
     </nav>
@@ -41,6 +44,7 @@
     <a{% if active_section == 'articles' %} class="is-active" aria-current="page"{% endif %} href="{{ site.baseurl }}/archive/">文章</a>
     <a{% if active_section == 'topics' %} class="is-active" aria-current="page"{% endif %} href="{{ site.baseurl }}/topics/">体系</a>
     <a{% if active_section == 'tools' %} class="is-active" aria-current="page"{% endif %} href="{{ site.baseurl }}/tools/">工具</a>
+    <a{% if active_section == 'models' %} class="is-active" aria-current="page"{% endif %} href="{{ site.baseurl }}/models/">AI 模型</a>
     <a{% if active_section == 'skills' %} class="is-active" aria-current="page"{% endif %} href="{{ site.baseurl }}/skills/">Skills</a>
     <a{% if active_section == 'about' %} class="is-active" aria-current="page"{% endif %} href="{{ site.baseurl }}/about/">关于</a>
     <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换深浅色模式" aria-pressed="false">
