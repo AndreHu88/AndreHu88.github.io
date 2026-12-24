@@ -821,3 +821,152 @@ test('skills-hub script supports global leaderboard sorting, archived sinking/hi
   assert.equal(cardC._rankEl.hidden, true);
   assert.equal(cardC._catChipEl.hidden, true);
 });
+
+test('tools-hub matrix supports featured/local toggles, view switching, keyboard navigation, and clear reset', () => {
+  function makeClassList(initial = []) {
+    const set = new Set(initial);
+    return {
+      add(c) { set.add(c); },
+      remove(c) { set.delete(c); },
+      toggle(c, force) {
+        if (force === undefined) {
+          if (set.has(c)) { set.delete(c); return false; }
+          set.add(c); return true;
+        }
+        if (force) set.add(c); else set.delete(c);
+        return Boolean(force);
+      },
+      contains(c) { return set.has(c); }
+    };
+  }
+
+  function makeNode(attrs = {}, opts = {}) {
+    const map = { ...attrs };
+    const listeners = {};
+    let clicked = 0;
+    let focused = 0;
+    const node = {
+      hidden: Boolean(opts.hidden),
+      value: opts.value || '',
+      textContent: opts.textContent || '',
+      classList: makeClassList(opts.classes || []),
+      style: { setProperty() {} },
+      getAttribute(k) { return k in map ? map[k] : null; },
+      setAttribute(k, v) { map[k] = String(v); },
+      addEventListener(type, fn) { (listeners[type] = listeners[type] || []).push(fn); },
+      dispatch(type, evt = {}) { (listeners[type] || []).forEach((fn) => fn(evt)); },
+      click() { clicked += 1; node.dispatch('click', { target: node }); },
+      focus() { focused += 1; },
+      blur() {},
+      scrollIntoView() {},
+      querySelector() { return null; },
+      querySelectorAll() { return []; },
+      get clicked() { return clicked; },
+      get focused() { return focused; }
+    };
+    return node;
+  }
+
+  const cardJson = makeNode({
+    'data-tool-slug': 'json-formatter',
+    'data-tool-title': 'JSON 格式化',
+    'data-tool-icon': 'data_object',
+    'data-tool-category': 'text',
+    'data-tool-featured': 'true',
+    'data-tool-networked': 'false',
+    'data-tool-search': 'JSON 格式化 校验 json-formatter',
+    href: '/tools/json-formatter/'
+  });
+  const cardFx = makeNode({
+    'data-tool-slug': 'exchange-rate',
+    'data-tool-title': '汇率换算',
+    'data-tool-icon': 'currency_exchange',
+    'data-tool-category': 'finance',
+    'data-tool-featured': 'false',
+    'data-tool-networked': 'true',
+    'data-tool-search': '汇率换算 外币 exchange-rate',
+    href: '/tools/exchange-rate/'
+  });
+
+  const countText = makeNode({});
+  const countFinance = makeNode({});
+  const secText = makeNode({ 'data-tool-section': 'text' });
+  secText.querySelector = (s) => (s === '[data-category-count]' ? countText : null);
+  secText.querySelectorAll = (s) => (s === '[data-tool-card]' ? [cardJson] : []);
+  const secFinance = makeNode({ 'data-tool-section': 'finance' });
+  secFinance.querySelector = (s) => (s === '[data-category-count]' ? countFinance : null);
+  secFinance.querySelectorAll = (s) => (s === '[data-tool-card]' ? [cardFx] : []);
+
+  const searchInput = makeNode({});
+  const searchClear = makeNode({}, { hidden: true });
+  const filterAll = makeNode({ 'data-tool-filter': 'all', 'aria-pressed': 'true' }, { classes: ['is-active'] });
+  const filterFinance = makeNode({ 'data-tool-filter': 'finance', 'aria-pressed': 'false' });
+  const viewGrid = makeNode({ 'data-tool-view': 'grid', 'aria-pressed': 'true' }, { classes: ['is-active'] });
+  const viewCompact = makeNode({ 'data-tool-view': 'compact', 'aria-pressed': 'false' });
+  const featuredToggle = makeNode({ 'data-tool-featured-toggle': '', 'aria-pressed': 'false' });
+  const localToggle = makeNode({ 'data-tool-local-toggle': '', 'aria-pressed': 'false' });
+  const statusEl = makeNode({});
+  const emptyEl = makeNode({}, { hidden: true });
+  const clearBtn = makeNode({});
+
+  const hub = makeNode({ 'data-view': 'grid' });
+  hub.querySelector = (sel) => ({
+    '[data-tool-search-input]': searchInput,
+    '[data-tool-search-clear]': searchClear,
+    '[data-tool-featured-toggle]': featuredToggle,
+    '[data-tool-local-toggle]': localToggle,
+    '[data-tool-filter-status]': statusEl,
+    '[data-tools-empty]': emptyEl,
+    '[data-tools-clear]': clearBtn,
+    '[data-tool-section="text"]': secText,
+    '[data-tool-section="finance"]': secFinance
+  }[sel] || null);
+  hub.querySelectorAll = (sel) => {
+    if (sel === '[data-tool-filter]') return [filterAll, filterFinance];
+    if (sel === '[data-tool-view]') return [viewGrid, viewCompact];
+    if (sel === '.tool-category') return [secText, secFinance];
+    if (sel === '[data-tool-card]') return [cardJson, cardFx];
+    if (sel === '[data-tool-card].is-kbd-active') return [cardJson, cardFx].filter((c) => c.classList.contains('is-kbd-active'));
+    return [];
+  };
+
+  const storage = {};
+  const docListeners = {};
+  vm.runInNewContext(readProjectFile('assets/js/tools-hub.js'), {
+    document: {
+      querySelector(sel) { return sel === '[data-tools-hub]' ? hub : null; },
+      addEventListener(type, fn) { (docListeners[type] = docListeners[type] || []).push(fn); }
+    },
+    window: {
+      localStorage: {
+        getItem(k) { return k in storage ? storage[k] : null; },
+        setItem(k, v) { storage[k] = String(v); },
+        removeItem(k) { delete storage[k]; }
+      }
+    }
+  });
+
+  // View switch persists to localStorage
+  viewCompact.dispatch('click');
+  assert.equal(hub.getAttribute('data-view'), 'compact');
+  assert.equal(storage['blog.tools.view'], 'compact');
+
+  // Featured toggle filters to featured cards only
+  featuredToggle.dispatch('click');
+  assert.equal(cardJson.hidden, false);
+  assert.equal(cardFx.hidden, true);
+  assert.equal(secFinance.hidden, true);
+  assert.match(statusEl.textContent, /精选.*找到 1 个工具/);
+
+  // Keyboard ArrowDown + Enter triggers card click
+  docListeners.keydown.forEach((fn) => fn({ key: 'ArrowDown', target: searchInput, preventDefault() {} }));
+  assert.equal(cardJson.classList.contains('is-kbd-active'), true);
+  docListeners.keydown.forEach((fn) => fn({ key: 'Enter', target: searchInput, preventDefault() {} }));
+  assert.equal(cardJson.clicked, 1);
+
+  // Clear button resets filters and restores all cards
+  clearBtn.dispatch('click');
+  assert.equal(cardJson.hidden, false);
+  assert.equal(cardFx.hidden, false);
+  assert.equal(emptyEl.hidden, true);
+});

@@ -4,42 +4,167 @@ title: 实用工具
 permalink: /tools/
 ---
 {% assign tool_count = site.data.tools | size %}
-<section class="tools-hub" data-tools-hub>
+{% assign category_count = site.data.tool_categories | size %}
+{% assign featured_tools = site.data.tools | where: "featured", true %}
+{% assign featured_count = featured_tools | size %}
+{% assign networked_tools = site.data.tools | where: "networked", true %}
+{% assign networked_count = networked_tools | size %}
+{% assign local_count = tool_count | minus: networked_count %}
+{% if tool_count > 0 %}
+  {% assign local_pct = local_count | times: 100 | divided_by: tool_count %}
+{% else %}
+  {% assign local_pct = 100 %}
+{% endif %}
+
+<section class="tools-hub tools-matrix" data-tools-hub data-view="grid">
   <header class="tools-hub__hero">
     <div class="tools-hub__hero-main">
+      <div class="tools-matrix-eyebrow">
+        <span class="tools-matrix-pill">
+          <span class="tools-pulse-dot" aria-hidden="true"></span>
+          <span>LOCAL-FIRST WORKBENCH</span>
+        </span>
+        <span class="tools-matrix-meta">
+          <span class="material-symbols-rounded" aria-hidden="true">shield_lock</span>
+          <span>不上传 · 不保存</span>
+        </span>
+      </div>
       <h1>实用工具箱</h1>
       <p>从文字整理、金融测算到饮食、日期与居家规划。大多数工具完全在浏览器本地运行，汇率工具仅联网请求币种对应的最新参考汇率。</p>
-      <div class="tools-hub__trust"><span class="material-symbols-rounded" aria-hidden="true">shield_lock</span>本地优先 · 不上传 · 不保存</div>
     </div>
-    <label class="tools-search">
-      <span class="material-symbols-rounded" aria-hidden="true">search</span>
-      <input type="search" placeholder="搜索工具，例如：吃什么、预算、时间" autocomplete="off" data-tool-search-input>
-      <kbd>{{ tool_count }} 个工具</kbd>
-    </label>
+
+    <div class="tools-command-box">
+      <label class="tools-search">
+        <span class="material-symbols-rounded" aria-hidden="true">search</span>
+        <input type="search" placeholder="搜索工具、关键词，按 / 快速聚焦" autocomplete="off" data-tool-search-input>
+        <button class="tools-search__clear" type="button" aria-label="清空搜索" data-tool-search-clear hidden>
+          <span class="material-symbols-rounded" aria-hidden="true">close</span>
+        </button>
+        <kbd class="tools-search__shortcut" aria-hidden="true">/</kbd>
+        <kbd class="tools-search__count">{{ tool_count }} 个工具</kbd>
+      </label>
+      <p class="tools-command-hint" aria-hidden="true">
+        <span><kbd>↑</kbd><kbd>↓</kbd> 定位</span>
+        <span><kbd>Enter</kbd> 直达</span>
+        <span><kbd>Esc</kbd> 清空</span>
+      </p>
+    </div>
   </header>
 
-  <section class="tools-discovery" aria-label="按分类筛选工具">
+  <section class="tools-telemetry" aria-label="工具矩阵概览">
+    <div class="telemetry-card telemetry-card--static">
+      <div class="telemetry-card__label">
+        <span class="material-symbols-rounded" aria-hidden="true">apps</span>
+        <span>工具矩阵总量</span>
+      </div>
+      <div class="telemetry-card__value">
+        <span>{{ tool_count }}</span>
+        <span class="telemetry-card__unit">个工具</span>
+      </div>
+      <div class="telemetry-card__sub">覆盖 {{ category_count }} 大常用场景</div>
+    </div>
+
+    <button type="button" class="telemetry-card telemetry-card--local" data-tool-local-toggle aria-pressed="false">
+      <div class="telemetry-card__label">
+        <span class="tools-pulse-dot tools-pulse-dot--sm" aria-hidden="true"></span>
+        <span>纯本地引擎</span>
+      </div>
+      <div class="telemetry-card__value">
+        <span>{{ local_count }}</span>
+        <span class="telemetry-card__unit">/ {{ tool_count }}</span>
+      </div>
+      <div class="telemetry-card__meter" aria-hidden="true">
+        <span class="telemetry-card__meter-fill" style="width: {{ local_pct }}%"></span>
+      </div>
+      <div class="telemetry-card__sub">{{ local_pct }}% 离线可用 · 点击仅看纯本地</div>
+    </button>
+
+    <button type="button" class="telemetry-card telemetry-card--featured" data-tool-featured-toggle aria-pressed="false">
+      <div class="telemetry-card__label">
+        <span class="material-symbols-rounded" aria-hidden="true">auto_awesome</span>
+        <span>高频精选推荐</span>
+      </div>
+      <div class="telemetry-card__value telemetry-card__value--accent">
+        <span>{{ featured_count }}</span>
+        <span class="telemetry-card__unit">款核心</span>
+      </div>
+      <div class="telemetry-card__sub">房贷、JSON、正则、番茄钟等 · 点击筛选</div>
+    </button>
+
+    <a class="telemetry-card telemetry-card--recent" href="#tools-catalog" data-tool-recent-card>
+      <div class="telemetry-card__label">
+        <span class="material-symbols-rounded" aria-hidden="true">history</span>
+        <span>最近使用</span>
+      </div>
+      <div class="telemetry-card__value telemetry-card__value--text" data-tool-recent-title>随开随用</div>
+      <div class="telemetry-card__sub" data-tool-recent-sub>打开任意工具后自动记录到本地</div>
+    </a>
+  </section>
+
+  <section class="tools-recent-bar" data-tools-recent-bar hidden aria-label="最近使用的工具">
+    <div class="tools-recent-bar__label">
+      <span class="material-symbols-rounded" aria-hidden="true">history</span>
+      <span>最近使用</span>
+    </div>
+    <div class="tools-recent-bar__list" data-tools-recent-list></div>
+    <button type="button" class="tools-recent-bar__clear" data-tools-recent-clear>清空</button>
+  </section>
+
+  <section class="tools-discovery" id="tools-catalog" aria-label="按分类筛选与视图切换">
     <div class="tools-filters" role="group" aria-label="按分类筛选">
       <button class="is-active" type="button" data-tool-filter="all" aria-pressed="true">全部</button>
       {% for category in site.data.tool_categories %}{% assign category_tools = site.data.tools | where: "category", category.id %}<button type="button" data-tool-filter="{{ category.id }}" data-tone="{{ category.id }}" aria-pressed="false"><span class="skills-filter-dot" aria-hidden="true"></span>{{ category.name }} <span class="tools-count">({{ category_tools | size }})</span></button>{% endfor %}
     </div>
-    <p class="tools-filter-status" data-tool-filter-status aria-live="polite">显示全部 {{ tool_count }} 个工具</p>
+
+    <div class="tools-controls">
+      <p class="tools-filter-status" data-tool-filter-status aria-live="polite">显示全部 {{ tool_count }} 个工具</p>
+      <div class="tools-view-switch" role="group" aria-label="切换布局视图">
+        <button type="button" class="is-active" data-tool-view="grid" aria-pressed="true" title="网格卡片视图">
+          <span class="material-symbols-rounded" aria-hidden="true">grid_view</span>
+          <span>网格</span>
+        </button>
+        <button type="button" data-tool-view="compact" aria-pressed="false" title="紧凑矩阵视图">
+          <span class="material-symbols-rounded" aria-hidden="true">view_agenda</span>
+          <span>紧凑</span>
+        </button>
+      </div>
+    </div>
   </section>
 
   {% for category in site.data.tool_categories %}
     {% assign category_tools = site.data.tools | where: "category", category.id %}
     <section class="tool-category" data-tool-section="{{ category.id }}" data-tone="{{ category.id }}">
       <div class="tool-category__heading">
-        <h2>{{ category.name }} <small class="tools-count" data-category-count>{{ category_tools | size }} 个工具</small></h2>
+        <div class="tool-category__title-group">
+          <span class="tool-category__indicator" aria-hidden="true"></span>
+          <h2>{{ category.name }} <small class="tools-count" data-category-count>{{ category_tools | size }} 个工具</small></h2>
+        </div>
         <p>{{ category.description }}</p>
       </div>
       <div class="tool-card-grid">
-        {% for tool in category_tools %}<a class="tool-card" href="{{ site.baseurl }}/tools/{{ tool.slug }}/" data-tool-card data-tool-category="{{ tool.category }}" data-tool-search="{{ tool.title }} {{ tool.summary }} {{ tool.keywords }}">
-          <span class="tool-icon material-symbols-rounded" aria-hidden="true">{{ tool.icon }}</span><div><h3>{{ tool.title }}</h3><p>{{ tool.summary }}</p></div>
+        {% for tool in category_tools %}<a class="tool-card{% if tool.featured %} is-featured{% endif %}" href="{{ site.baseurl }}/tools/{{ tool.slug }}/" data-tool-card data-tool-slug="{{ tool.slug }}" data-tool-title="{{ tool.title }}" data-tool-icon="{{ tool.icon }}" data-tool-category="{{ tool.category }}" data-tool-featured="{% if tool.featured %}true{% else %}false{% endif %}" data-tool-networked="{% if tool.networked %}true{% else %}false{% endif %}" data-tool-search="{{ tool.title }} {{ tool.summary }} {{ tool.keywords }} {{ tool.slug }}" data-tone="{{ tool.category }}">
+          <span class="tool-icon material-symbols-rounded" aria-hidden="true">{{ tool.icon }}</span>
+          <div class="tool-card__body">
+            <div class="tool-card__head">
+              <h3>{{ tool.title }}</h3>
+              <span class="tool-card__badges">
+                {% if tool.featured %}<span class="tool-badge tool-badge--featured" title="高频精选">精选</span>{% endif %}
+                {% if tool.networked %}<span class="tool-badge tool-badge--network" title="需联网获取参考汇率">联网</span>{% endif %}
+                <span class="tool-card__arrow material-symbols-rounded" aria-hidden="true">north_east</span>
+              </span>
+            </div>
+            <p>{{ tool.summary }}</p>
+          </div>
         </a>{% endfor %}
       </div>
     </section>
   {% endfor %}
-  <div class="tools-empty" data-tools-empty hidden><span class="material-symbols-rounded" aria-hidden="true">search_off</span><h2>没有找到匹配的工具</h2><p>试试更短的关键词，或者清除分类筛选。</p><button type="button" data-tools-clear>清除筛选</button></div>
+
+  <div class="tools-empty" data-tools-empty hidden>
+    <span class="material-symbols-rounded" aria-hidden="true">search_off</span>
+    <h2>没有找到匹配的工具</h2>
+    <p>试试更短的关键词，或者清除分类与筛选条件。</p>
+    <button type="button" data-tools-clear>清除筛选</button>
+  </div>
 </section>
 <script src="{{ site.baseurl }}/assets/js/tools-hub.js"></script>

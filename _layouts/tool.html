@@ -3,28 +3,61 @@ layout: default
 ---
 {% assign tool = site.data.tools | where: "slug", page.tool | first %}
 {% assign tool_module = tool.module | default: tool.category %}
-<article class="tool-page" data-tool="{{ tool.slug }}">
+{% assign sibling_tools = site.data.tools | where: "category", tool.category %}
+<article class="tool-page tool-workbench" data-tool="{{ tool.slug }}" data-tone="{{ tool.category }}">
   <header class="tool-hero">
-    <a class="tool-back" href="{{ site.baseurl }}/tools/"><span class="material-symbols-rounded" aria-hidden="true">arrow_back</span>全部工具</a>
+    <div class="tool-hero__topbar">
+      <nav class="tool-breadcrumb" aria-label="工具路径">
+        <a class="tool-back" href="{{ site.baseurl }}/tools/">
+          <span class="material-symbols-rounded" aria-hidden="true">arrow_back</span>
+          <span>全部工具</span>
+        </a>
+        <span class="tool-breadcrumb__sep" aria-hidden="true">/</span>
+        <span class="tool-category-pill" data-tone="{{ tool.category }}">
+          <span class="skills-filter-dot" aria-hidden="true"></span>
+          <span>{{ tool.category_name }}</span>
+        </span>
+      </nav>
+      {% if tool.networked %}
+        <p class="tool-privacy tool-privacy--network">
+          <span class="material-symbols-rounded" aria-hidden="true">language</span>
+          <span>仅向汇率服务请求币种组合，输入金额不会发送或保存。</span>
+        </p>
+      {% else %}
+        <p class="tool-privacy">
+          <span class="tools-pulse-dot tools-pulse-dot--sm" aria-hidden="true"></span>
+          <span class="material-symbols-rounded" aria-hidden="true">shield_lock</span>
+          <span>所有输入仅在浏览器本地处理，不会上传或保存。</span>
+        </p>
+      {% endif %}
+    </div>
+
     <div class="tool-hero__title">
       <span class="tool-icon material-symbols-rounded" aria-hidden="true">{{ tool.icon }}</span>
-      <div><h1>{{ tool.title }}</h1><p>{{ tool.summary }}</p></div>
+      <div class="tool-hero__copy">
+        <div class="tool-hero__heading">
+          <h1>{{ tool.title }}</h1>
+          {% if tool.featured %}<span class="tool-badge tool-badge--featured">精选</span>{% endif %}
+        </div>
+        <p>{{ tool.summary }}</p>
+      </div>
     </div>
-    {% if tool.networked %}
-      <p class="tool-privacy tool-privacy--network"><span class="material-symbols-rounded" aria-hidden="true">language</span>仅向汇率服务请求币种组合，输入金额不会发送或保存。</p>
-    {% else %}
-      <p class="tool-privacy"><span class="material-symbols-rounded" aria-hidden="true">shield_lock</span>所有输入仅在浏览器本地处理，不会上传或保存。</p>
-    {% endif %}
   </header>
 
   <div class="tool-workspace">
     <section class="tool-panel tool-panel--input" aria-labelledby="tool-input-title">
-      <div class="tool-panel__heading"><h2 id="tool-input-title">输入与设置</h2></div>
+      <div class="tool-panel__heading">
+        <span class="tool-panel__eyebrow">INPUT</span>
+        <h2 id="tool-input-title">输入与设置</h2>
+      </div>
       {% include tool-form.html tool=tool %}
       <p class="tool-form-status" data-tool-form-status aria-live="polite"></p>
     </section>
     <section class="tool-panel tool-panel--result" aria-labelledby="tool-result-title">
-      <div class="tool-panel__heading"><h2 id="tool-result-title">计算结果</h2></div>
+      <div class="tool-panel__heading">
+        <span class="tool-panel__eyebrow">OUTPUT</span>
+        <h2 id="tool-result-title">计算结果</h2>
+      </div>
       <div class="tool-result" data-tool-result aria-live="polite"><p class="tool-placeholder">填写左侧内容，结果会在这里出现。</p></div>
       <button class="tool-copy-result" type="button" data-copy-result hidden><span class="material-symbols-rounded" aria-hidden="true">content_copy</span>复制结果</button>
     </section>
@@ -33,7 +66,48 @@ layout: default
   {% if tool.disclaimer %}<p class="tool-disclaimer">{{ tool.disclaimer }}</p>
   {% elsif tool_module == 'finance' %}<p class="tool-disclaimer">本工具仅供测算和学习参考，不构成投资、收益承诺或贷款建议，请以实际合同与机构规则为准。</p>{% endif %}
   {% if tool.slug == 'bmi' %}<p class="tool-disclaimer">BMI 仅供成年人日常参考，不能替代体脂、腰围评估或专业医疗判断。</p>{% endif %}
+
+  {% if sibling_tools.size > 1 %}
+  <nav class="tool-siblings" aria-label="同类工具快速切换">
+    <div class="tool-siblings__head">
+      <span class="tool-siblings__title">
+        <span class="skills-filter-dot" aria-hidden="true"></span>
+        <span>同类工具 · {{ tool.category_name }}</span>
+      </span>
+      <a class="tool-siblings__all" href="{{ site.baseurl }}/tools/">查看全部 {{ site.data.tools | size }} 个工具</a>
+    </div>
+    <div class="tool-siblings__list">
+      {% for item in sibling_tools %}
+        <a class="tool-sibling-pill{% if item.slug == tool.slug %} is-current{% endif %}" href="{{ site.baseurl }}/tools/{{ item.slug }}/"{% if item.slug == tool.slug %} aria-current="page"{% endif %}>
+          <span class="material-symbols-rounded" aria-hidden="true">{{ item.icon }}</span>
+          <span>{{ item.title }}</span>
+        </a>
+      {% endfor %}
+    </div>
+  </nav>
+  {% endif %}
 </article>
+<script>
+(function () {
+  try {
+    var key = 'blog.tools.recent';
+    var entry = {
+      slug: {{ tool.slug | jsonify }},
+      title: {{ tool.title | jsonify }},
+      icon: {{ tool.icon | jsonify }},
+      category: {{ tool.category | jsonify }},
+      url: {{ site.baseurl | append: '/tools/' | append: tool.slug | append: '/' | jsonify }}
+    };
+    if (!entry.slug) return;
+    var raw = window.localStorage.getItem(key);
+    var list = raw ? JSON.parse(raw) : [];
+    if (!Array.isArray(list)) list = [];
+    list = list.filter(function (item) { return item && item.slug !== entry.slug; });
+    list.unshift(entry);
+    window.localStorage.setItem(key, JSON.stringify(list.slice(0, 6)));
+  } catch (e) {}
+}());
+</script>
 {% assign asset_version = site.time | date: '%s' %}
 <script src="{{ site.baseurl }}/assets/js/tool-core.js?v={{ asset_version }}"></script>
 {% if tool.extra_script %}<script src="{{ site.baseurl }}/assets/js/vendor/{{ tool.extra_script }}.js?v={{ asset_version }}"></script>{% endif %}
