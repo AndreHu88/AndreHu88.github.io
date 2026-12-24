@@ -11,7 +11,18 @@ layout: null
     "date": {{ post.date | date: "%Y-%m-%d" | jsonify }},
     "tags": {{ post.tags | join: " " | jsonify }},
     "body": {{ post.content | strip_html | strip_newlines | replace: '"', '' | truncate: 360 | jsonify }},
-    "source": "博客"
+    "source": "文章"
+  }
+{% endfor %}
+{% for doc in site.library %}
+  {% if has_search_entry %},{% endif %}{% assign has_search_entry = true %}
+  {
+    "title": {{ doc.title | jsonify }},
+    "url": {{ doc.url | prepend: site.baseurl | jsonify }},
+    "date": "",
+    "tags": {{ doc.domain_title | append: " " | append: doc.section_title | jsonify }},
+    "body": {{ doc.content | strip_html | strip_newlines | replace: '"', '' | truncate: 320 | jsonify }},
+    "source": "体系"
   }
 {% endfor %}
 {% for tool in site.data.tools %}
@@ -23,6 +34,17 @@ layout: null
     "tags": {{ tool.keywords | jsonify }},
     "body": {{ tool.summary | jsonify }},
     "source": "工具"
+  }
+{% endfor %}
+{% for skill in site.data.skills %}
+  {% if has_search_entry %},{% endif %}{% assign has_search_entry = true %}
+  {
+    "title": {{ skill.title | jsonify }},
+    "url": {{ "/skills/#" | append: skill.id | prepend: site.baseurl | jsonify }},
+    "date": "",
+    "tags": {{ skill.tags | join: " " | append: " " | append: skill.category_name | jsonify }},
+    "body": {{ skill.summary | jsonify }},
+    "source": "Skill"
   }
 {% endfor %}
 {% for lab in site.data.labs %}

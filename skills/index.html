@@ -1,0 +1,84 @@
+---
+layout: default
+title: Skill 广场
+permalink: /skills/
+---
+{% assign skill_count = site.data.skills | size %}
+<section class="skills-hub" data-skills-hub>
+  <header class="tools-hub__hero">
+    <span class="eyebrow">CURATED AGENT SKILLS · {{ skill_count }} REPOS</span>
+    <h1>Skill 广场</h1>
+    <p>按领域整理我日常使用并认可的开源 Agent Skills 与协作规范，方便快速检索并直达 GitHub 源仓库查看文档或安装。</p>
+  </header>
+
+  <section class="tools-discovery" aria-label="查找 Skill">
+    <label class="tools-search">
+      <span class="material-symbols-rounded">search</span>
+      <input type="search" placeholder="搜索 Skill 名称、领域、仓库或关键词，例如：React、排障、Playwright" autocomplete="off" data-skill-search-input>
+      <kbd>{{ skill_count }} 个精选</kbd>
+    </label>
+    <div class="tools-filters" role="group" aria-label="按领域筛选">
+      <button class="is-active" type="button" data-skill-filter="all" aria-pressed="true">全部 ({{ skill_count }})</button>
+      {% for cat in site.data.skill_categories %}
+        {% assign cat_skills = site.data.skills | where: "category", cat.id %}
+        {% if cat_skills.size > 0 %}
+          <button type="button" data-skill-filter="{{ cat.id }}" aria-pressed="false">{{ cat.name }} <span class="tools-count">({{ cat_skills | size }})</span></button>
+        {% endif %}
+      {% endfor %}
+    </div>
+    <p class="tools-filter-status" data-skill-filter-status aria-live="polite">显示全部 {{ skill_count }} 个精选 Skill</p>
+  </section>
+
+  {% for cat in site.data.skill_categories %}
+    {% assign cat_skills = site.data.skills | where: "category", cat.id %}
+    {% if cat_skills.size > 0 %}
+      <section class="tool-category skill-category" data-skill-section="{{ cat.id }}">
+        <div class="tool-category__heading">
+          <span>0{{ forloop.index }}</span>
+          <div>
+            <h2>{{ cat.name }} <small class="tools-count" data-skill-cat-count>{{ cat_skills | size }} 个</small></h2>
+            <p>{{ cat.description }}</p>
+          </div>
+        </div>
+        <div class="tool-card-grid">
+          {% for skill in cat_skills %}
+            <a
+              id="{{ skill.id }}"
+              class="skill-repo-card"
+              href="{{ skill.github_url }}"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-skill-card
+              data-skill-category="{{ skill.category }}"
+              data-skill-search="{{ skill.title }} {{ skill.repo }} {{ skill.summary }} {{ skill.tags | join: ' ' }} {{ skill.category_name }}"
+            >
+              <div class="skill-repo-card__top">
+                <h3>{{ skill.title }}</h3>
+                <span class="material-symbols-rounded" aria-hidden="true">arrow_outward</span>
+              </div>
+              <p class="skill-repo-card__summary">{{ skill.summary }}</p>
+              <div class="skill-repo-card__foot">
+                <span class="skill-repo-card__repo">
+                  <span class="material-symbols-rounded" aria-hidden="true">code</span>
+                  {{ skill.repo }}
+                </span>
+                <div class="skill-repo-card__tags">
+                  {% for tag in skill.tags limit: 3 %}<span>{{ tag }}</span>{% endfor %}
+                </div>
+              </div>
+            </a>
+          {% endfor %}
+        </div>
+      </section>
+    {% endif %}
+  {% endfor %}
+
+  <div class="tools-empty" data-skills-empty hidden>
+    <span class="material-symbols-rounded">search_off</span>
+    <h2>没有找到匹配的 Skill</h2>
+    <p>试试更换关键词，或者重置领域筛选。</p>
+    <button type="button" data-skills-clear>清除筛选</button>
+  </div>
+</section>
+
+<script src="{{ site.baseurl }}/assets/js/skills-hub.js"></script>

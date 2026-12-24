@@ -1,0 +1,97 @@
+- title: "系统架构与 AI 工程实践"
+  items:
+    - title: "模块化设计、深模块接口与依赖方向治理"
+      url: "/library/engineering/architecture/modular-boundary-and-dependency-governance/"
+      minutes: 4
+    - title: "API 契约设计、版本演进与向前兼容防线"
+      url: "/library/engineering/architecture/api-contract-and-backward-compatibility/"
+      minutes: 4
+    - title: "高可用容错模式：限流、熔断、降级与幂等设计"
+      url: "/library/engineering/architecture/resilience-rate-limit-circuit-breaker-idempotency/"
+      minutes: 4
+    - title: "Context Engineering：上下文预算、结构化指令与确定性输出"
+      url: "/library/engineering/ai-engineering/context-engineering-and-prompt-architecture/"
+      minutes: 4
+    - title: "Agent 工程架构：规划循环、工具调用边界与状态记忆"
+      url: "/library/engineering/ai-engineering/agent-tool-calling-and-memory-architecture/"
+      minutes: 4
+    - title: "RAG 检索增强与评测体系：切分、混合检索、重排与防幻觉"
+      url: "/library/engineering/ai-engineering/rag-retrieval-and-evaluation-system/"
+      minutes: 4
+    - title: "AI 辅助研发工作流：Skill 复用、人机协同与工程质量门禁"
+      url: "/library/engineering/ai-engineering/ai-assisted-engineering-workflow-and-gates/"
+      minutes: 4
+- title: "性能与稳定性"
+  items:
+    - title: "大前端性能与稳定性总览"
+      url: "/library/engineering/performance/20260615-frontend-performance-stability-playbook/"
+      minutes: 5
+    - title: "内存与资源治理"
+      url: "/library/engineering/performance/20260525-memory-resource-governance/"
+      minutes: 5
+    - title: "崩溃与异常的可观测性"
+      url: "/library/engineering/stability/20260518-observability-crash-exception/"
+      minutes: 5
+    - title: "质量门禁、测试与发布"
+      url: "/library/engineering/stability/20260608-quality-gates-testing-rollout/"
+      minutes: 5
+- title: "iOS 运行机制"
+  items:
+    - title: "Objective-C 的类和对象"
+      url: "/library/development/ios/notes/OC的类和对象/"
+      minutes: 9
+    - title: "消息机制"
+      url: "/library/development/ios/notes/OC消息机制/"
+      minutes: 4
+    - title: "Objective-C 内存管理"
+      url: "/library/development/ios/notes/OC内存管理/"
+      minutes: 4
+    - title: "RunLoop 与线程"
+      url: "/library/development/ios/notes/Runloop与线程/"
+      minutes: 8
+- title: "财务分析与资产配置"
+  items:
+    - title: "财报入门"
+      url: "/library/investing/accounting/财报入门/"
+      minutes: 5
+    - title: "三张财务报表联动速读"
+      url: "/library/investing/accounting/财报三表联动速读/"
+      minutes: 2
+    - title: "自由现金流真实质量核查：经营现金流、维护性 CapEx 与所有者盈余"
+      url: "/library/investing/accounting/fcf-quality-and-maintenance-capex/"
+      minutes: 4
+    - title: "港股/美股财报口径与 SBC 还原"
+      url: "/library/investing/accounting/hk-us-gaap-sbc-and-adjusted-earnings/"
+      minutes: 4
+    - title: "DCF 现金流折现与多维估值实战"
+      url: "/library/investing/accounting/dcf-and-multi-valuation-practice/"
+      minutes: 5
+    - title: "低估值陷阱与价值毁灭识别"
+      url: "/library/investing/risk/value-traps-and-capital-destruction/"
+      minutes: 4
+    - title: "价值投资的卖出纪律、能力圈边界与决策复盘体系"
+      url: "/library/investing/risk/sell-discipline-and-investment-postmortem/"
+      minutes: 4
+    - title: "风险预算与资产配置"
+      url: "/library/investing/allocation/20260406-risk-budget-allocation/"
+      minutes: 5
+    - title: "组合回撤控制与仓位管理"
+      url: "/library/investing/risk/20260504-portfolio-drawdown-control/"
+      minutes: 5
+- title: "商业模式与护城河分析"
+  items:
+    - title: "商业模式画布与典型模式"
+      url: "/library/investing/business/business-model-canvas-and-archetypes/"
+      minutes: 5
+    - title: "护城河与竞争优势"
+      url: "/library/investing/business/economic-moat-and-competitive-advantage/"
+      minutes: 5
+    - title: "单位经济模型与定价权"
+      url: "/library/investing/business/unit-economics-and-pricing-power/"
+      minutes: 4
+    - title: "资本配置与公司治理"
+      url: "/library/investing/business/capital-allocation-and-governance/"
+      minutes: 5
+    - title: "大消费研究：品牌力、渠道库存与终端动销"
+      url: "/library/investing/industry/consumer-research-framework/"
+      minutes: 5

@@ -97,27 +97,58 @@ test('site head declares the responsive mobile viewport', () => {
   assert.match(readProjectFile('_includes/head.html'), /<meta name="viewport" content="width=device-width, initial-scale=1">/);
 });
 
-test('desktop navigation exposes article destinations without a drawer', () => {
+test('desktop navigation exposes unified 5-item destinations without a drawer', () => {
   const header = readProjectFile('_includes/site-header.html');
   [
-    ['/#latest', '最新文章'],
-    ['/archive/', '时间归档'],
-    ['/tags/', '全部标签'],
+    ['/archive/', '文章'],
+    ['/topics/', '体系'],
     ['/tools/', '工具'],
-    ['/lab/', '实验室'],
-    ['/book/', '知识库'],
+    ['/skills/', 'Skills'],
     ['/about/', '关于']
   ].forEach(([href, label]) => {
     assert.match(header, new RegExp('href="\\{\\{ site\\.baseurl \\}\\}' + href.replace('/', '\\/') + '">' + label + '<'));
   });
   assert.doesNotMatch(header, /data-nav-trigger|data-nav-popover|article-popover/);
   assert.match(header, /active_section == 'tools'/);
-  assert.match(header, /active_section == 'lab'/);
-  assert.match(header, /elsif page.url contains '\/lab\/'/);
-  assert.equal((header.match(/href="\{\{ site.baseurl \}\}\/lab\/"/g) || []).length, 2);
+  assert.match(header, /active_section == 'topics'/);
+  assert.match(header, /active_section == 'skills'/);
+  assert.match(header, /page\.url contains '\/lab\/'/);
   assert.match(readProjectFile('_includes/footer.html'), /\/lab\/">实验室/);
+  assert.match(readProjectFile('_includes/footer.html'), /\/topics\/">体系/);
+  assert.match(readProjectFile('_includes/footer.html'), /\/skills\/">Skills/);
   assert.doesNotMatch(header, /nav-link--library/);
   assert.doesNotMatch(readProjectFile('assets/js/site.js'), /setArticleMenu|data-nav-trigger|data-nav-popover/);
+});
+
+test('unified library collection, topics hub, skills plaza, and reading tokens are wired cleanly', () => {
+  const config = readProjectFile('_config.yml');
+  assert.match(config, /collections:\s*\n\s+library:\s*\n\s+output:\s*true/);
+
+  const libraryFiles = [];
+  (function walk(dir) {
+    fs.readdirSync(dir, { withFileTypes: true }).forEach((entry) => {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) walk(full);
+      else if (entry.name.endsWith('.md')) libraryFiles.push(full);
+    });
+  })(path.join(projectRoot, '_library'));
+  assert.ok(libraryFiles.length >= 150, `expected migrated library articles, got ${libraryFiles.length}`);
+
+  const searchJson = readProjectFile('search.json');
+  assert.match(searchJson, /for doc in site\.library/);
+  assert.match(searchJson, /for skill in site\.data\.skills/);
+
+  const skills = flatYamlRecords('_data/skills.yml', 'id');
+  assert.ok(skills.length >= 6);
+  skills.forEach((skill) => {
+    assert.match(skill.github_url, /^https:\/\/github\.com\/[^/]+\/[^/]+/, `${skill.id} must link to GitHub`);
+    assert.ok(skill.repo && skill.title && skill.summary && skill.category, `${skill.id} missing required field`);
+  });
+
+  const styles = readProjectFile('style.scss');
+  assert.match(styles, /--reading-bg:\s*#FFFFFF/i);
+  assert.match(styles, /--reading-body:\s*#334155/i);
+  assert.match(styles, /body:has\(\.article-page--reading\)/);
 });
 
 test('timestamp current-time action bypasses empty required input validation', () => {

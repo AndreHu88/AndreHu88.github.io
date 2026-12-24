@@ -1,0 +1,65 @@
+---
+layout: default
+---
+
+<div class="reading-progress" data-reading-progress aria-hidden="true"><span></span></div>
+
+<article class="article-page article-page--reading">
+  <header class="article-hero">
+    <nav class="article-crumb" aria-label="所属体系">
+      <a href="{{ site.baseurl }}/topics/#{{ page.domain }}"><span class="material-symbols-rounded">arrow_back</span>返回 {{ page.domain_title }}</a>
+      {% if page.section_title %}
+        <span class="article-crumb__sep" aria-hidden="true">/</span>
+        <span>{{ page.section_title }}</span>
+      {% endif %}
+    </nav>
+    <h1>{{ page.title }}</h1>
+    {% assign article_word_count = content | strip_html | strip_newlines | size %}
+    {% assign read_mins = page.reading_minutes %}
+    {% unless read_mins %}{% assign read_mins = article_word_count | divided_by: 350 | plus: 1 %}{% endunless %}
+    <div class="article-byline">
+      <span>{{ page.domain_title }}</span>
+      {% if page.section_title %}<span>{{ page.section_title }}</span>{% endif %}
+      <span>{{ read_mins }} 分钟阅读</span>
+      <span>约 {{ article_word_count }} 字</span>
+    </div>
+  </header>
+
+  <div class="article-layout">
+    <details class="article-toc-mobile" data-article-toc-mobile hidden>
+      <summary>文章目录</summary>
+      <nav data-toc-mobile-list aria-label="文章目录"></nav>
+    </details>
+    <div class="article-content entry">{{ content }}</div>
+    <aside class="article-toc" data-article-toc aria-label="文章目录" hidden>
+      <h2>目录</h2>
+      <nav data-toc-list></nav>
+    </aside>
+  </div>
+
+  <div class="article-end"><span class="material-symbols-rounded">flare</span><p>保持好奇，持续沉淀。</p></div>
+</article>
+
+{% assign same_domain = site.library | where: "domain", page.domain | sort: "order" %}
+{% assign prev_doc = nil %}
+{% assign next_doc = nil %}
+{% assign found_current = false %}
+{% for doc in same_domain %}
+  {% if doc.section == page.section %}
+    {% if found_current %}
+      {% assign next_doc = doc %}
+      {% break %}
+    {% elsif doc.url == page.url %}
+      {% assign found_current = true %}
+    {% else %}
+      {% assign prev_doc = doc %}
+    {% endif %}
+  {% endif %}
+{% endfor %}
+
+{% if prev_doc or next_doc %}
+<nav class="post-navigation" aria-label="同板块相邻文章">
+  {% if prev_doc %}<a href="{{ site.baseurl }}{{ prev_doc.url }}"><small>上一篇 · {{ page.section_title }}</small><strong>{{ prev_doc.title }}</strong></a>{% else %}<span></span>{% endif %}
+  {% if next_doc %}<a href="{{ site.baseurl }}{{ next_doc.url }}"><small>下一篇 · {{ page.section_title }}</small><strong>{{ next_doc.title }}</strong></a>{% endif %}
+</nav>
+{% endif %}

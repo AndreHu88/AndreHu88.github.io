@@ -33,5 +33,16 @@ permalink: /tools/
     </section>
   {% endfor %}
   <div class="tools-empty" data-tools-empty hidden><span class="material-symbols-rounded">search_off</span><h2>没有找到匹配的工具</h2><p>试试更短的关键词，或者清除分类筛选。</p><button type="button" data-tools-clear>清除筛选</button></div>
+
+  {% if site.data.labs.size > 0 %}
+  <aside class="tools-lab-banner" aria-label="实验室入口">
+    <div>
+      <span class="eyebrow">INTERACTIVE LAB</span>
+      <h2>互动实验室</h2>
+      <p>一些脱离纯工具箱、偏趣味与思维实验的小作品。</p>
+    </div>
+    <a class="button button--ghost" href="{{ site.baseurl }}/lab/">进入实验室<span class="material-symbols-rounded">arrow_forward</span></a>
+  </aside>
+  {% endif %}
 </section>
 <script src="{{ site.baseurl }}/assets/js/tools-hub.js"></script>

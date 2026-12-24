@@ -1,9 +1,15 @@
 ---
 layout: page
-title: 标签
+title: 全部标签
 permalink: /tags/
 page_class: tags-page
 ---
+
+<nav class="subview-switch" aria-label="文章浏览方式">
+  <a href="{{ site.baseurl }}/archive/">时间归档</a>
+  <a class="is-active" aria-current="page" href="{{ site.baseurl }}/tags/">全部标签</a>
+  <a href="{{ site.baseurl }}/topics/">主题体系</a>
+</nav>
 
 {% if site.posts.size == 0 %}
   <h2>No post found</h2>

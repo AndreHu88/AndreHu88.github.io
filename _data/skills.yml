@@ -1,0 +1,95 @@
+- id: anthropic-skills
+  title: Anthropic 官方 Skills 合集
+  category: official
+  category_name: 官方生态合集
+  repo: anthropics/skills
+  github_url: https://github.com/anthropics/skills
+  summary: Anthropic 官方开源的 Agent Skills 参考库，涵盖文档处理（PDF/DOCX/PPTX/XLSX）、前端设计与技能编写规范，适合作为标准 SKILL.md 模板来源。
+  tags:
+    - 官方参考
+    - 文档处理
+    - 前端设计
+
+- id: vercel-agent-skills
+  title: Vercel Agent Skills
+  category: frontend
+  category_name: 前端与界面
+  repo: vercel-labs/agent-skills
+  github_url: https://github.com/vercel-labs/agent-skills
+  summary: Vercel 团队维护的 React / Next.js 性能最佳实践、Web 界面规范与部署工作流技能，适合现代前端项目的日常代码审查与优化。
+  tags:
+    - React
+    - Next.js
+    - Web 规范
+
+- id: openai-skills
+  title: OpenAI Codex Skills 目录
+  category: official
+  category_name: 官方生态合集
+  repo: openai/skills
+  github_url: https://github.com/openai/skills
+  summary: OpenAI 官方整理的开源技能目录，覆盖代码审查、测试自动化、CLI 集成与多场景任务模版，开箱即用。
+  tags:
+    - Codex
+    - 官方目录
+    - 工程协作
+
+- id: obra-superpowers
+  title: Superpowers 工程技能集
+  category: engineering
+  category_name: 工程与架构
+  repo: obra/superpowers
+  github_url: https://github.com/obra/superpowers
+  summary: 广受好评的软件工程核心工作流集合，包含系统化排障、TDD 红绿重构、分阶段规划与代码审查，显著减少 AI 盲改代码。
+  tags:
+    - TDD
+    - 根因排障
+    - 计划驱动
+
+- id: chrome-devtools-mcp
+  title: Chrome DevTools 性能与调试技能
+  category: frontend
+  category_name: 前端与界面
+  repo: ChromeDevTools/chrome-devtools-mcp
+  github_url: https://github.com/ChromeDevTools/chrome-devtools-mcp
+  summary: Chrome DevTools 团队官方 MCP 与配套调试技能，支持 LCP 性能优化、堆内存泄漏排查、Cookie 诊断与无障碍审计。
+  tags:
+    - DevTools
+    - 性能调优
+    - 内存排查
+
+- id: playwright-cli
+  title: Playwright 浏览器自动化
+  category: automation
+  category_name: 自动化与文档检索
+  repo: microsoft/playwright-cli
+  github_url: https://github.com/microsoft/playwright-cli
+  summary: 微软官方推出的终端浏览器自动化工具与技能，轻量驱动真实浏览器完成页面交互、截图验收与端到端流程验证。
+  tags:
+    - Playwright
+    - UI 验收
+    - 浏览器自动化
+
+- id: context7-mcp
+  title: Context7 最新文档检索
+  category: automation
+  category_name: 自动化与文档检索
+  repo: upstash/context7
+  github_url: https://github.com/upstash/context7
+  summary: 在写代码前实时拉取主流开源库与框架的最新版官方文档和 API 示例，避免模型因训练数据过时产生幻觉写法。
+  tags:
+    - API 文档
+    - 防幻觉
+    - MCP
+
+- id: obsidian-skills
+  title: Obsidian 知识库整理技能
+  category: knowledge
+  category_name: 知识库与写作
+  repo: kepano/obsidian-skills
+  github_url: https://github.com/kepano/obsidian-skills
+  summary: Obsidian CEO 开源的个人知识库技能，涵盖 Obsidian Flavored Markdown、Bases、JSON Canvas 与双链笔记维护规范。
+  tags:
+    - Obsidian
+    - 知识管理
+    - Markdown

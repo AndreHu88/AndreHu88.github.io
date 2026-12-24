@@ -1,6 +1,7 @@
 ---
 layout: default
 ---
+{% assign total_writing = site.posts.size | plus: site.library.size %}
 
 {% if paginator.page == 1 %}
 <section class="hero" aria-labelledby="hero-title">
@@ -10,13 +11,13 @@ layout: default
         <span class="eyebrow">长期写作 · 持续思考</span>
         <h1 id="hero-title">Jack Hu</h1>
         <p class="hero__statement">在技术与生活之间，让思考留下<span>长期的价值。</span></p>
-        <p class="hero__description">记录软件工程、投资与阅读中的实践，把零散经验整理成可复用的知识。</p>
+        <p class="hero__description">记录软件工程、投资研究与阅读中的长期实践，把零散经验沉淀为可检索、可复用的系统认知。</p>
         <div class="hero__actions">
-          <a class="button button--primary" href="#latest">探索最新文章<span class="material-symbols-rounded">arrow_downward</span></a>
-          <a class="button button--ghost" href="{{ site.baseurl }}/tools/">实用工具箱<span class="material-symbols-rounded">arrow_forward</span></a>
-          <a class="button button--ghost" href="https://www.sohod.cn/book/">知识库<span class="material-symbols-rounded">arrow_forward</span></a>
+          <a class="button button--primary" href="#latest">最新文章<span class="material-symbols-rounded">arrow_downward</span></a>
+          <a class="button button--ghost" href="{{ site.baseurl }}/topics/">主题体系<span class="material-symbols-rounded">arrow_forward</span></a>
+          <a class="button button--ghost" href="{{ site.baseurl }}/skills/">Skill 广场<span class="material-symbols-rounded">arrow_forward</span></a>
         </div>
-        <p class="hero__stats">{{ site.posts | size }} 篇文章 · {{ site.data.tools | size }} 个本地工具 · 长期知识库</p>
+        <p class="hero__stats">{{ total_writing }} 篇写作沉淀 · {{ site.data.tools | size }} 个本地工具 · {{ site.data.skills | size }} 个精选 Skills</p>
       </div>
       <div class="hero__panel">
         <div class="hero__panel-head">
@@ -111,6 +112,29 @@ layout: default
 </section>
 
 {% if paginator.page == 1 %}
+<section class="home-topics section-shell" aria-labelledby="home-topics-title">
+  <div class="section-heading">
+    <div>
+      <span class="eyebrow">Knowledge system</span>
+      <h2 id="home-topics-title">主题体系</h2>
+    </div>
+    <a href="{{ site.baseurl }}/topics/">浏览完整体系与路线<span class="material-symbols-rounded">arrow_forward</span></a>
+  </div>
+  <div class="home-topics__grid">
+    {% for domain in site.data.library_domains %}
+      {% assign domain_docs = site.library | where: "domain", domain.key %}
+      <a class="home-topic-card" href="{{ site.baseurl }}/topics/#{{ domain.key }}">
+        <div class="home-topic-card__head">
+          <span class="tool-icon material-symbols-rounded">{{ domain.icon }}</span>
+          <h3>{{ domain.title }}</h3>
+          <small>{{ domain_docs | size }} 篇</small>
+        </div>
+        <p>{{ domain.description }}</p>
+      </a>
+    {% endfor %}
+  </div>
+</section>
+
 <section class="home-tools section-shell" aria-labelledby="home-tools-title">
   <div class="section-heading">
     <div><span class="eyebrow">Useful utilities</span><h2 id="home-tools-title">实用工具</h2></div>
@@ -128,12 +152,20 @@ layout: default
 <section class="discovery-section section-shell">
   <div class="knowledge-strip">
     <div class="knowledge-strip__intro">
-      <span class="material-symbols-rounded">auto_stories</span>
-      <div><span class="eyebrow">Knowledge base</span><h2>知识库 · 精选</h2></div>
+      <span class="material-symbols-rounded">extension</span>
+      <div>
+        <span class="eyebrow">Curated Agent Skills</span>
+        <h2>Skill 广场 · 开源精选</h2>
+      </div>
+      <a class="knowledge-strip__all" href="{{ site.baseurl }}/skills/">浏览全部<span class="material-symbols-rounded">arrow_forward</span></a>
     </div>
-    <a href="https://www.sohod.cn/book/">个人知识库<small>长期写作与知识体系</small><span class="material-symbols-rounded">arrow_forward</span></a>
-    <a href="https://www.sohod.cn/book/series/frontend-playbook.html">大前端专题路线图<small>性能、稳定性与工程化</small><span class="material-symbols-rounded">arrow_forward</span></a>
-    <a href="https://www.sohod.cn/book/series/macro-allocation-playbook.html">宏观配置专题路线图<small>宏观、风险与资产配置</small><span class="material-symbols-rounded">arrow_forward</span></a>
+    {% for skill in site.data.skills limit: 3 %}
+      <a href="{{ skill.github_url }}" target="_blank" rel="noopener noreferrer">
+        {{ skill.title }}
+        <small>{{ skill.repo }}</small>
+        <span class="material-symbols-rounded">arrow_outward</span>
+      </a>
+    {% endfor %}
   </div>
 
   <div class="tag-cloud-card">

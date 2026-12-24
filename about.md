@@ -15,10 +15,10 @@ page_class: about-page
 </section>
 
 <section class="about-stats" aria-label="站点数据">
-  <div><strong>{{ site.posts | size }}</strong><span>篇博客文章</span></div>
-  <div><strong>{{ site.tags | size }}</strong><span>个内容标签</span></div>
-  <div><strong>2</strong><span>条知识库主线</span></div>
+  <div><strong>{{ site.posts.size | plus: site.library.size }}</strong><span>篇写作与体系文章</span></div>
+  <div><strong>{{ site.data.library_domains | size }}</strong><span>大主题领域</span></div>
   <div><strong>{{ site.data.tools | size }}</strong><span>个本地工具</span></div>
+  <div><strong>{{ site.data.skills | size }}</strong><span>个精选 Skills</span></div>
 </section>
 
 <section class="about-focus">
@@ -38,18 +38,18 @@ page_class: about-page
 </section>
 
 <section class="about-guide">
-  <div><span class="eyebrow">Explore the site</span><h2>如何使用这个网站</h2><p>从最近文章获得灵感，沿标签和归档回看主题；需要系统学习时进入知识库，需要快速处理问题时打开工具箱。</p></div>
-  <nav aria-label="网站主要入口"><a href="/"><span class="material-symbols-rounded">article</span><strong>最新文章</strong><small>最近的实践与思考</small></a><a href="/archive/"><span class="material-symbols-rounded">calendar_month</span><strong>时间归档</strong><small>按年份回看记录</small></a><a href="https://www.sohod.cn/book/"><span class="material-symbols-rounded">auto_stories</span><strong>知识库</strong><small>沿专题系统探索</small></a><a href="/tools/"><span class="material-symbols-rounded">construction</span><strong>工具箱</strong><small>本地运行的实用工具</small></a></nav>
+  <div><span class="eyebrow">Explore the site</span><h2>如何使用这个网站</h2><p>从最新文章获得灵感，沿归档与标签回看思考轨迹；需要系统学习时进入主题体系，日常开发与效率协作可直达工具箱与 Skill 广场。</p></div>
+  <nav aria-label="网站主要入口"><a href="/archive/"><span class="material-symbols-rounded">article</span><strong>文章归档</strong><small>按时间与标签回看写作</small></a><a href="/topics/"><span class="material-symbols-rounded">auto_stories</span><strong>主题体系</strong><small>六大领域与专题路线</small></a><a href="/tools/"><span class="material-symbols-rounded">construction</span><strong>实用工具箱</strong><small>本地运行的实用工具</small></a><a href="/skills/"><span class="material-symbols-rounded">extension</span><strong>Skill 广场</strong><small>精选开源 Agent Skills</small></a></nav>
 </section>
 
 <section class="about-site-note">
   <div><span class="eyebrow">About this site</span><h2>关于这个网站</h2></div>
-  <p>博客使用 Jekyll，知识库使用 GitBook，静态页面托管在 GitHub Pages。工具全部在浏览器本地运行，不上传输入内容，也不保存计算数据。</p>
+  <p>全站基于 Jekyll 单仓构建，静态页面托管在 GitHub Pages，统一承载文章、主题体系、本地工具与 Skill 广场。本地工具全部在浏览器端运行，不上传输入内容，也不保存计算数据。</p>
   <div class="about-contact"><a href="https://github.com/AndreHu88"><span class="material-symbols-rounded">code</span>GitHub</a><a href="mailto:huyong229@163.com"><span class="material-symbols-rounded">mail</span>Email</a></div>
 </section>
 
 <section class="about-cta">
   <h2>从最近的思考开始</h2>
-  <p>阅读最新文章，进入知识库系统探索，或打开工具箱解决一个具体问题。</p>
-  <div><a class="button button--primary" href="/">最新文章</a><a class="button button--ghost" href="/tools/">打开工具箱</a></div>
+  <p>阅读最新文章，进入主题体系系统探索，或打开工具箱解决一个具体问题。</p>
+  <div><a class="button button--primary" href="/">最新文章</a><a class="button button--ghost" href="/topics/">浏览主题体系</a></div>
 </section>

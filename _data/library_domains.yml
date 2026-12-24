@@ -1,0 +1,105 @@
+- key: foundations
+  title: "计算机基础"
+  icon: memory
+  description: "回归协议栈、内核并发、索引与复杂度底层不变量，建立跨语言排障根基。"
+  sections:
+    - key: network
+      title: "网络协议"
+      lead: "从网络分层、传输机制到应用层协议，理解数据如何在系统之间可靠流动。"
+    - key: os
+      title: "操作系统与并发"
+      lead: "操作系统向上屏蔽硬件差异，为应用程序提供进程隔离、线程调度、虚拟内存与高性能 IO 抽象。理解这些底层机制，才能看清多线程竞态、内存飙升、CPU 上下文切换抖动与高并发网络模型的真实根因。"
+    - key: data-structures
+      title: "数据结构"
+      lead: "理解数据的组织方式，以及不同结构在访问、修改和遍历上的取舍。"
+    - key: algorithms
+      title: "算法"
+      lead: "记录常见问题的建模方式、求解思路与复杂度判断。"
+    - key: databases
+      title: "数据库"
+      lead: "从数据模型、索引机制、InnoDB 事务锁内核到 Redis 缓存持久化，理解数据持久层与高性能缓存的核心边界。"
+- key: engineering
+  title: "软件工程"
+  icon: layers
+  description: "围绕架构边界、AI 工程化门禁、性能治理与质量防线构建可演进系统。"
+  sections:
+    - key: architecture
+      title: "架构设计"
+      lead: "架构设计用于划分职责、管理依赖、守护 API 契约并控制高可用容错边界。这里汇集模块治理、接口兼容、容错模式与跨端边界的核心实践。"
+    - key: ai-engineering
+      title: "AI 工程化"
+      lead: "AI 工程化关注如何将大语言模型与 Agent 的概率性能力，封装为可预测、可评测、可控成本且符合安全边界的软件系统。本板块按“上下文工程—Agent 编排—检索与评测—研发工作流门禁”四个层次组织实践方法。"
+    - key: performance
+      title: "性能优化"
+      lead: "围绕性能目标、资源预算、可观测指标和验证方法建立系统化治理能力。"
+    - key: stability
+      title: "稳定性"
+      lead: "关注异常发现、故障定位、降级恢复和变更控制，让系统在不确定环境中保持可用。"
+    - key: web-engineering
+      title: "前端工程"
+      lead: ""
+- key: development
+  title: "应用开发"
+  icon: devices
+  description: "聚焦 iOS、Web 与跨端容器的渲染链路、状态架构及多端工程实践。"
+  sections:
+    - key: ios
+      title: "iOS"
+      lead: "从 Objective-C 运行机制、系统交互到性能诊断，整理 iOS 应用开发中的基础知识与实践经验。"
+    - key: web
+      title: "Web"
+      lead: "记录 Web 应用的框架使用、工程搭建与平台实践。"
+    - key: cross-platform
+      title: "跨端"
+      lead: "关注多端能力复用、原生边界、通信可靠性以及不同技术方案之间的长期取舍。"
+- key: tools
+  title: "工具与效率"
+  icon: build
+  description: "打磨版本控制、终端流水线、IDE 协作与自动化构建发布的研发杠杆。"
+  sections:
+    - key: git
+      title: "Git"
+      lead: "整理版本控制中的常用命令、网络配置和问题处理方法。"
+    - key: command-line
+      title: "命令行"
+      lead: "汇总系统诊断、服务配置和日常开发中可以直接查用的命令行经验。"
+    - key: xcode
+      title: "Xcode 与抓包"
+      lead: ""
+- key: investing
+  title: "投资与商业"
+  icon: trending_up
+  description: "以商业模式护城河、自由现金流排雷、估值安全边际与仓位纪律锚定决策。"
+  sections:
+    - key: business
+      title: "商业模式与竞争"
+      lead: "商业分析连接产品、竞争、财务与估值，目标是解释企业如何持续创造现金，以及现金最终由谁获得。收入增长只是起点：客户可能由补贴吸引，利润可能依赖暂时涨价，扩张也可能需要不断融资。研究应沿着“客户价值—交易结构—竞争优势—资本回报—治理分配”逐步求证。"
+    - key: accounting
+      title: "财务分析"
+      lead: "从三张报表识别经营结果，再用资本回报、现金流和估值假设判断股东价值。建议按“理解口径—核对质量—评价回报—估算价值”的顺序阅读。"
+    - key: industry
+      title: "行业研究"
+      lead: "行业研究把商业逻辑转化为可跟踪的经营证据：先找需求与供给的决定因素，再核查利润归属、现金回收和市场预期。不同板块使用不同指标，不能用同一套增长率与估值倍数横向套用。"
+    - key: macro
+      title: "宏观经济"
+      lead: "宏观研究的用途是识别企业与组合共同面对的增长、通胀、融资和货币风险，建立条件清晰的情景。它无法替代企业分析，也无法凭一个指标预测市场涨跌。相同的降息，可能对应温和减速，也可能对应金融危机；相同的增长改善，在不同估值起点下也可能带来不同回报。"
+    - key: allocation
+      title: "资产配置"
+      lead: "资产配置从资金用途与风险承受能力出发，把股票、债券、黄金和现金组织成可长期执行的组合。学习重点是识别风险来源、理解宏观传导，并用明确规则维护仓位。"
+    - key: risk
+      title: "风险管理"
+      lead: "风险管理把“能承受多少损失”转化为仓位、流动性和行动规则，同时检查市场提供的风险补偿是否足够。先约束生存风险，再评估赔率，避免用便宜估值为过量仓位辩护。"
+- key: reading
+  title: "读书与思考"
+  icon: menu_book
+  description: "提炼投资经典、经济学周期与跨学科心智模型，对抗短期噪音与认知偏误。"
+  sections:
+    - key: investors
+      title: "人物与著作"
+      lead: "通过投资者的实践与著作，理解不同方法背后的判断原则、能力边界和风险意识。"
+    - key: economics
+      title: "经济学阅读"
+      lead: "从经济运行的基础概念出发，把货币信用、部门资产负债表与实际决策联系起来。阅读时区分会计恒等关系、因果机制和情景假设；同一个指标在不同制度与周期阶段，可能对应不同解释。"
+    - key: notes
+      title: "随笔与思考"
+      lead: "保存阅读与研究过程中形成的观点、方法和问题线索，并通过持续复盘校正认识。"
