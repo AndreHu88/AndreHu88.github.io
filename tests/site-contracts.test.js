@@ -650,3 +650,174 @@ test('skills-hub script filters cards and handles copy feedback with timer reset
   assert.equal(copyBtn.classList.contains('is-copied'), false);
   assert.equal(copyLabel.textContent, '失败');
 });
+
+test('skills-hub script supports global leaderboard sorting, archived sinking/hiding, and release toggle', () => {
+  const skillsPage = readProjectFile('skills/index.html');
+  assert.match(skillsPage, /data-skills-barometer/);
+  assert.match(skillsPage, /data-skill-leaderboard/);
+  assert.doesNotMatch(skillsPage, /data-skills-spotlight/);
+
+  function makeClassList(initial) {
+    const set = new Set(initial || []);
+    return {
+      add() { for (const n of arguments) set.add(n); },
+      remove() { for (const n of arguments) set.delete(n); },
+      contains(name) { return set.has(name); },
+      toggle(name, force) {
+        if (force === undefined) {
+          if (set.has(name)) { set.delete(name); return false; }
+          set.add(name); return true;
+        }
+        if (force) set.add(name);
+        else set.delete(name);
+        return Boolean(force);
+      }
+    };
+  }
+
+  function makeNode(attrs, extra) {
+    const listeners = {};
+    const node = Object.assign({
+      attributes: Object.assign({}, attrs),
+      hidden: false,
+      value: '',
+      textContent: '',
+      classList: makeClassList(),
+      children: [],
+      appendChild(child) {
+        this.children = this.children.filter((c) => c !== child);
+        this.children.push(child);
+        return child;
+      },
+      setAttribute(k, v) { this.attributes[k] = String(v); },
+      getAttribute(k) { return Object.prototype.hasOwnProperty.call(this.attributes, k) ? this.attributes[k] : null; },
+      addEventListener(type, fn) { (listeners[type] = listeners[type] || []).push(fn); },
+      dispatch(type, event) {
+        (listeners[type] || []).forEach((fn) => fn(Object.assign({ target: this, currentTarget: this }, event)));
+      },
+      querySelector(sel) {
+        if (sel === '[data-skill-rank]') return this._rankEl || null;
+        if (sel === '[data-skill-cat-chip]') return this._catChipEl || null;
+        if (sel === '[data-skill-cat-count]') return this._catCountEl || null;
+        if (sel === '[data-skill-section-grid]') return this._gridEl || null;
+        return null;
+      },
+      querySelectorAll(sel) {
+        if (sel === '[data-skill-card]') return this._gridEl ? this._gridEl.children : [];
+        return [];
+      }
+    }, extra);
+    return node;
+  }
+
+  const cardA = makeNode({
+    'data-skill-id': 'a',
+    'data-skill-index': '1',
+    'data-skill-category': 'official',
+    'data-skill-stars': '500',
+    'data-skill-delta': '20',
+    'data-skill-updated': '2026-12-20T00:00:00Z',
+    'data-skill-archived': 'false',
+    'data-skill-status': 'new_release',
+    'data-skill-search': 'alpha official'
+  }, { _rankEl: makeNode({}, { hidden: true }), _catChipEl: makeNode({}, { hidden: true }) });
+
+  const cardB = makeNode({
+    'data-skill-id': 'b',
+    'data-skill-index': '2',
+    'data-skill-category': 'design',
+    'data-skill-stars': '9000',
+    'data-skill-delta': '10',
+    'data-skill-updated': '2026-12-10T00:00:00Z',
+    'data-skill-archived': 'true',
+    'data-skill-status': 'archived',
+    'data-skill-search': 'beta design archived'
+  }, { _rankEl: makeNode({}, { hidden: true }), _catChipEl: makeNode({}, { hidden: true }) });
+
+  const cardC = makeNode({
+    'data-skill-id': 'c',
+    'data-skill-index': '3',
+    'data-skill-category': 'design',
+    'data-skill-stars': '3000',
+    'data-skill-delta': '180',
+    'data-skill-updated': '2026-12-24T00:00:00Z',
+    'data-skill-archived': 'false',
+    'data-skill-status': 'active',
+    'data-skill-search': 'gamma design rising'
+  }, { _rankEl: makeNode({}, { hidden: true }), _catChipEl: makeNode({}, { hidden: true }) });
+
+  const gridOfficial = makeNode({ 'data-skill-section-grid': 'official' }, { children: [cardA] });
+  const gridDesign = makeNode({ 'data-skill-section-grid': 'design' }, { children: [cardB, cardC] });
+  const secOfficial = makeNode({ 'data-skill-section': 'official' }, { _gridEl: gridOfficial, _catCountEl: makeNode({}) });
+  const secDesign = makeNode({ 'data-skill-section': 'design' }, { _gridEl: gridDesign, _catCountEl: makeNode({}) });
+
+  const leaderboardGrid = makeNode({ 'data-skill-leaderboard-grid': '' });
+  const leaderboardEl = makeNode({ 'data-skill-leaderboard': '' }, { hidden: true });
+  const leaderboardTitle = makeNode({});
+  const leaderboardCount = makeNode({});
+
+  const sortCat = makeNode({ 'data-skill-sort': 'category', 'aria-pressed': 'true' });
+  const sortStars = makeNode({ 'data-skill-sort': 'stars', 'aria-pressed': 'false' });
+  const sortRising = makeNode({ 'data-skill-sort': 'rising', 'aria-pressed': 'false' });
+  const toggleRelease = makeNode({ 'data-skill-toggle-release': '', 'aria-pressed': 'false' });
+  const toggleArchived = makeNode({ 'data-skill-toggle-archived': '', 'aria-pressed': 'false' });
+  const statusEl = makeNode({});
+  const emptyEl = makeNode({}, { hidden: true });
+
+  const hub = makeNode({});
+  hub.querySelector = (sel) => ({
+    '[data-skill-leaderboard]': leaderboardEl,
+    '[data-skill-leaderboard-grid]': leaderboardGrid,
+    '[data-leaderboard-title]': leaderboardTitle,
+    '[data-leaderboard-count]': leaderboardCount,
+    '[data-skill-toggle-release]': toggleRelease,
+    '[data-skill-toggle-archived]': toggleArchived,
+    '[data-skill-filter-status]': statusEl,
+    '[data-skills-empty]': emptyEl
+  }[sel] || null);
+  hub.querySelectorAll = (sel) => ({
+    '[data-skill-sort]': [sortCat, sortStars, sortRising],
+    '[data-skill-section]': [secOfficial, secDesign],
+    '[data-skill-card]': [cardA, cardB, cardC]
+  }[sel] || []);
+
+  vm.runInNewContext(readProjectFile('assets/js/skills-hub.js'), {
+    document: { querySelector(sel) { return sel === '[data-skills-hub]' ? hub : null; } },
+    Date,
+    WeakMap
+  });
+
+  // On initial category load, archived cardB (index 2) must already sink below active cardC (index 3)
+  assert.deepEqual(gridDesign.children.map((c) => c.getAttribute('data-skill-id')), ['c', 'b']);
+
+  // Sort by stars: archived cardB (9000★) must sink below active cardC (3000★) and cardA (500★)
+  sortStars.dispatch('click');
+  assert.equal(leaderboardEl.hidden, false);
+  assert.equal(secOfficial.hidden, true);
+  assert.deepEqual(leaderboardGrid.children.map((c) => c.getAttribute('data-skill-id')), ['c', 'a', 'b']);
+  assert.equal(cardC._rankEl.textContent, '#01');
+  assert.equal(cardC._rankEl.classList.contains('is-top-1'), true);
+  assert.equal(cardC._catChipEl.hidden, false);
+
+  // Hide archived toggle removes cardB
+  toggleArchived.dispatch('click');
+  assert.equal(cardB.hidden, true);
+  assert.equal(leaderboardCount.textContent, '2 个');
+
+  // Toggle new release only leaves cardA
+  toggleRelease.dispatch('click');
+  assert.equal(cardA.hidden, false);
+  assert.equal(cardC.hidden, true);
+  assert.equal(leaderboardCount.textContent, '1 个');
+
+  // Switch back to category restores cards to original sections with archived still sunk
+  toggleRelease.dispatch('click');
+  toggleArchived.dispatch('click');
+  sortCat.dispatch('click');
+  assert.equal(leaderboardEl.hidden, true);
+  assert.equal(secOfficial.hidden, false);
+  assert.equal(secDesign.hidden, false);
+  assert.deepEqual(gridDesign.children.map((c) => c.getAttribute('data-skill-id')), ['c', 'b']);
+  assert.equal(cardC._rankEl.hidden, true);
+  assert.equal(cardC._catChipEl.hidden, true);
+});

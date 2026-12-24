@@ -5,79 +5,184 @@ permalink: /skills/
 ---
 {% assign skill_count = site.data.skills | size %}
 {% assign category_count = site.data.skill_categories | size %}
-{% assign featured_skills = site.data.skills | where: "featured", true | slice: 0, 3 %}
+{% assign meta_root = site.data.skills_meta %}
+{% assign meta_repos = meta_root.repos %}
+{% assign meta_summary = meta_root.summary %}
+{% assign total_stars = meta_summary.total_stars | default: 0 %}
+{% assign new_release_count = meta_summary.new_release_count | default: 0 %}
+{% assign active_7d_count = meta_summary.active_7d_count | default: 0 %}
+{% assign archived_count = meta_summary.archived_count | default: 0 %}
+{% assign tracked_repos = meta_summary.tracked_repos | default: skill_count %}
+{% if tracked_repos > 0 %}
+  {% assign active_pct = active_7d_count | times: 100 | divided_by: tracked_repos %}
+{% else %}
+  {% assign active_pct = 0 %}
+{% endif %}
+{% assign top_release_skill = site.data.skills | where: "id", meta_summary.top_release_id | first %}
+{% assign top_release_meta = meta_repos[meta_summary.top_release_id] %}
+{% assign top_rising_skill = site.data.skills | where: "id", meta_summary.top_rising_id | first %}
+{% assign top_rising_meta = meta_repos[meta_summary.top_rising_id] %}
+{% assign top_starred_skill = site.data.skills | where: "id", meta_summary.top_starred_id | first %}
+{% assign top_starred_meta = meta_repos[meta_summary.top_starred_id] %}
 
-<section class="skills-hub" data-skills-hub>
+<section class="skills-hub skills-radar" data-skills-hub>
   <header class="skills-hero">
     <div class="skills-hero__text">
+      <div class="skills-radar-eyebrow">
+        <span class="skills-radar-pill">
+          <span class="radar-pulse-dot" aria-hidden="true"></span>
+          <span>AGENT ECOSYSTEM RADAR</span>
+        </span>
+        {% if meta_root.snapshot_date %}
+          <span class="skills-radar-sync" title="GitHub Actions 每日自动同步">
+            <span class="material-symbols-rounded" aria-hidden="true">sync</span>
+            <span>同步于 {{ meta_root.snapshot_date }}</span>
+          </span>
+        {% endif %}
+      </div>
       <h1>Skill 广场</h1>
-      <p>精选 {{ skill_count }} 个开源 Agent Skills，涵盖 {{ category_count }} 个研发与设计领域，支持一键复制安装命令。</p>
+      <p>实时追踪 {{ skill_count }} 个开源 Agent Skills 的版本演进、Star 热度与仓库活性，覆盖 {{ category_count }} 个核心领域，一键复制安装命令。</p>
     </div>
     <label class="skills-search">
       <span class="material-symbols-rounded" aria-hidden="true">search</span>
-      <input type="search" placeholder="搜索名称、仓库或命令" autocomplete="off" data-skill-search-input>
+      <input type="search" placeholder="搜索名称、仓库、版本或安装命令" autocomplete="off" data-skill-search-input>
       <span class="skills-search__count">{{ skill_count }}</span>
     </label>
   </header>
 
-  <section class="skills-toolbar" aria-label="按领域筛选">
-    <div class="skills-filters" role="group" aria-label="领域分类">
-      <button class="is-active" type="button" data-skill-filter="all" aria-pressed="true">全部 <span>{{ skill_count }}</span></button>
-      {% for cat in site.data.skill_categories %}
-        {% assign cat_skills = site.data.skills | where: "category", cat.id %}
-        {% if cat_skills.size > 0 %}
-          <button type="button" data-skill-filter="{{ cat.id }}" data-tone="{{ cat.id }}" aria-pressed="false"><span class="skills-filter-dot" aria-hidden="true"></span>{{ cat.name }} <span>{{ cat_skills | size }}</span></button>
-        {% endif %}
-      {% endfor %}
+  <section class="skills-barometer" aria-label="Agent 生态晴雨表" data-skills-barometer>
+    <div class="barometer-card barometer-card--static">
+      <div class="barometer-card__label">
+        <span class="material-symbols-rounded" aria-hidden="true">star</span>
+        <span>生态总星标</span>
+      </div>
+      <div class="barometer-card__value" data-format-stars="{{ total_stars }}">{{ total_stars }}</div>
+      <div class="barometer-card__sub">持续追踪 {{ tracked_repos }} 个开源仓库</div>
     </div>
-    <p class="skills-filter-status" data-skill-filter-status aria-live="polite">显示全部 {{ skill_count }} 个精选 Skill</p>
+
+    <button type="button" class="barometer-card barometer-card--release" data-radar-action="new_release">
+      <div class="barometer-card__label">
+        <span class="radar-pulse-dot" aria-hidden="true"></span>
+        <span>近 14 天新发版</span>
+      </div>
+      <div class="barometer-card__value">
+        <span>{{ new_release_count }}</span>
+        <span class="barometer-card__unit">个版本</span>
+      </div>
+      <div class="barometer-card__sub">
+        {% if top_release_skill and top_release_meta %}
+          最新：{{ top_release_skill.title }} {{ top_release_meta.latest_release | escape }}
+        {% else %}
+          点击筛选近期发版仓库
+        {% endif %}
+      </div>
+    </button>
+
+    <button type="button" class="barometer-card barometer-card--pulse" data-radar-action="recent">
+      <div class="barometer-card__label">
+        <span class="material-symbols-rounded" aria-hidden="true">bolt</span>
+        <span>7 天活跃脉搏</span>
+      </div>
+      <div class="barometer-card__value">
+        <span>{{ active_7d_count }}</span>
+        <span class="barometer-card__unit">/ {{ tracked_repos }}</span>
+      </div>
+      <div class="barometer-card__meter" aria-hidden="true">
+        <span class="barometer-card__meter-fill" style="width: {{ active_pct }}%"></span>
+      </div>
+      <div class="barometer-card__sub">活跃率 {{ active_pct }}% · 按最近更新排序</div>
+    </button>
+
+    {% if top_rising_skill and top_rising_meta and top_rising_meta.stars_7d_delta != nil and top_rising_meta.stars_7d_delta > 0 %}
+      {% assign top_rising_days = top_rising_meta.delta_days | default: 0 %}
+      <button type="button" class="barometer-card barometer-card--rising" data-radar-action="rising">
+        <div class="barometer-card__label">
+          <span class="material-symbols-rounded" aria-hidden="true">trending_up</span>
+          <span>本周飙升榜首</span>
+        </div>
+        <div class="barometer-card__value barometer-card__value--accent">
+          +{{ top_rising_meta.stars_7d_delta }}
+          <span class="barometer-card__unit">{% if top_rising_days >= 7 %}7d{% else %}{{ top_rising_days }}d{% endif %}</span>
+        </div>
+        <div class="barometer-card__sub">{{ top_rising_skill.title }} · 查看飙升榜</div>
+      </button>
+    {% else %}
+      <button type="button" class="barometer-card barometer-card--rising" data-radar-action="stars">
+        <div class="barometer-card__label">
+          <span class="material-symbols-rounded" aria-hidden="true">workspace_premium</span>
+          <span>最热星标领跑</span>
+        </div>
+        <div class="barometer-card__value barometer-card__value--accent" data-format-stars="{{ top_starred_meta.stars | default: 0 }}">
+          {{ top_starred_meta.stars | default: 0 }}
+        </div>
+        <div class="barometer-card__sub">
+          {% if top_starred_skill %}{{ top_starred_skill.title }} · 查看星标榜{% else %}点击按热门 Star 排序{% endif %}
+        </div>
+      </button>
+    {% endif %}
   </section>
 
-  {% if featured_skills.size > 0 %}
-    <section class="skills-spotlight" data-skills-spotlight aria-label="编辑精选">
-      <header class="skills-spotlight__head">
-        <h2>编辑精选</h2>
-        <span>三个核心方向的标杆仓库</span>
-      </header>
-      <div class="skills-spotlight-grid">
-        {% for skill in featured_skills %}
-          {% case skill.id %}
-            {% when 'google-skills' %}{% assign feat_icon = 'cloud' %}
-            {% when 'impeccable-design' %}{% assign feat_icon = 'diamond' %}
-            {% when 'cursor-pstack' %}{% assign feat_icon = 'construction' %}
-            {% else %}{% assign feat_icon = 'star' %}
-          {% endcase %}
-          <article class="skills-spotlight-card" data-tone="{{ skill.category }}">
-            <div class="skills-spotlight-card__top">
-              <span class="skills-spotlight-card__icon material-symbols-rounded" aria-hidden="true">{{ feat_icon }}</span>
-              <span class="skills-spotlight-card__cat">{{ skill.category_name }}</span>
-            </div>
-            <a class="skills-spotlight-card__title" href="{{ skill.github_url }}" target="_blank" rel="noopener noreferrer">
-              <h3>{{ skill.title }}</h3>
-            </a>
-            <span class="skills-spotlight-card__repo">{{ skill.repo }}</span>
-            <p class="skills-spotlight-card__summary">{{ skill.summary }}</p>
-            <div class="skills-spotlight-card__foot">
-              <a class="skills-spotlight-card__repo-link" href="{{ skill.github_url }}" target="_blank" rel="noopener noreferrer">查看仓库</a>
-              {% if skill.install_cmd and skill.install_cmd != "" %}
-                <button
-                  type="button"
-                  class="skill-copy-btn skill-copy-btn--primary"
-                  data-skill-copy="{{ skill.install_cmd | escape }}"
-                  title="点击复制：{{ skill.install_cmd | escape }}"
-                  aria-label="复制 {{ skill.title }} 安装命令"
-                >
-                  <span class="material-symbols-rounded" aria-hidden="true">content_copy</span>
-                  <span data-skill-copy-label>复制命令</span>
-                </button>
-              {% endif %}
-            </div>
-          </article>
+  <section class="skills-toolbar" aria-label="领域筛选与排序控制">
+    <div class="skills-toolbar__row">
+      <div class="skills-filters" role="group" aria-label="领域分类">
+        <button class="is-active" type="button" data-skill-filter="all" aria-pressed="true">全部 <span>{{ skill_count }}</span></button>
+        {% for cat in site.data.skill_categories %}
+          {% assign cat_skills = site.data.skills | where: "category", cat.id %}
+          {% if cat_skills.size > 0 %}
+            <button type="button" data-skill-filter="{{ cat.id }}" data-tone="{{ cat.id }}" aria-pressed="false"><span class="skills-filter-dot" aria-hidden="true"></span>{{ cat.name }} <span>{{ cat_skills | size }}</span></button>
+          {% endif %}
         {% endfor %}
       </div>
-    </section>
-  {% endif %}
+    </div>
 
+    <div class="skills-toolbar__row skills-toolbar__row--controls">
+      <div class="skills-sort-group" role="group" aria-label="排序方式">
+        <button class="is-active" type="button" data-skill-sort="category" aria-pressed="true">
+          <span class="material-symbols-rounded" aria-hidden="true">grid_view</span>
+          <span>分类浏览</span>
+        </button>
+        <button type="button" data-skill-sort="recent" aria-pressed="false">
+          <span class="material-symbols-rounded" aria-hidden="true">schedule</span>
+          <span>最近更新</span>
+        </button>
+        <button type="button" data-skill-sort="stars" aria-pressed="false">
+          <span class="material-symbols-rounded" aria-hidden="true">star</span>
+          <span>热门 Star</span>
+        </button>
+        <button type="button" data-skill-sort="rising" aria-pressed="false">
+          <span class="material-symbols-rounded" aria-hidden="true">trending_up</span>
+          <span>本周飙升</span>
+        </button>
+      </div>
+
+      <div class="skills-quick-toggles" role="group" aria-label="快捷状态过滤">
+        <button type="button" class="skills-toggle-chip" data-skill-toggle-release aria-pressed="false">
+          <span class="radar-pulse-dot radar-pulse-dot--sm" aria-hidden="true"></span>
+          <span>仅看新发版</span>
+          <span class="skills-toggle-chip__num">{{ new_release_count }}</span>
+        </button>
+        <button type="button" class="skills-toggle-chip" data-skill-toggle-archived aria-pressed="false">
+          <span class="material-symbols-rounded" aria-hidden="true">inventory_2</span>
+          <span>隐藏已归档{% if archived_count > 0 %} ({{ archived_count }}){% endif %}</span>
+        </button>
+      </div>
+
+      <p class="skills-filter-status" data-skill-filter-status aria-live="polite">显示全部 {{ skill_count }} 个精选 Skill</p>
+    </div>
+  </section>
+
+  <section class="skills-leaderboard" data-skill-leaderboard hidden aria-label="全局排序榜单">
+    <header class="skill-section__head">
+      <div class="skill-section__title">
+        <span class="skill-section__badge material-symbols-rounded" aria-hidden="true" data-leaderboard-icon>leaderboard</span>
+        <h2 data-leaderboard-title>全局榜单</h2>
+      </div>
+      <span class="skill-section__count" data-leaderboard-count>{{ skill_count }} 个</span>
+    </header>
+    <div class="skill-grid skill-grid--leaderboard" data-skill-leaderboard-grid></div>
+  </section>
+
+  {% assign global_idx = 0 %}
   {% for cat in site.data.skill_categories %}
     {% assign cat_skills = site.data.skills | where: "category", cat.id %}
     {% if cat_skills.size > 0 %}
@@ -98,8 +203,19 @@ permalink: /skills/
           </div>
           <span class="skill-section__count" data-skill-cat-count>{{ cat_skills | size }} 个</span>
         </header>
-        <div class="skill-grid">
+        <div class="skill-grid" data-skill-section-grid="{{ cat.id }}">
           {% for skill in cat_skills %}
+            {% assign global_idx = global_idx | plus: 1 %}
+            {% assign meta = meta_repos[skill.id] %}
+            {% assign stars = meta.stars | default: 0 %}
+            {% assign delta = meta.stars_7d_delta %}
+            {% assign delta_days = meta.delta_days | default: 0 %}
+            {% assign updated_iso = meta.last_commit_at | default: "" %}
+            {% assign latest_release = meta.latest_release | default: "" %}
+            {% assign release_date = meta.release_published_at | default: "" %}
+            {% assign release_url = meta.release_url | default: "" %}
+            {% assign is_archived = meta.archived | default: false %}
+            {% assign status = meta.status | default: "steady" %}
             {% case skill.id %}
               {% when 'anthropic-skills' %}{% assign card_icon = 'auto_stories' %}
               {% when 'google-skills' %}{% assign card_icon = 'cloud' %}
@@ -133,24 +249,40 @@ permalink: /skills/
               {% when 'obsidian-skills' %}{% assign card_icon = 'note_stack' %}
               {% else %}{% assign card_icon = cat_icon %}
             {% endcase %}
+            {% capture skill_search_blob %}{{ skill.title }} {{ skill.repo }} {{ skill.summary }} {{ skill.tags | join: ' ' }} {{ skill.category_name }} {{ skill.install_cmd }} {{ latest_release }}{% endcapture %}
             <article
               id="{{ skill.id }}"
               class="skill-repo-card"
               data-skill-card
+              data-skill-id="{{ skill.id }}"
+              data-skill-index="{{ global_idx }}"
               data-skill-category="{{ skill.category }}"
-              data-skill-search="{{ skill.title }} {{ skill.repo }} {{ skill.summary }} {{ skill.tags | join: ' ' }} {{ skill.category_name }} {{ skill.install_cmd }}"
+              data-skill-category-name="{{ skill.category_name | escape }}"
+              data-tone="{{ skill.category }}"
+              data-skill-stars="{{ stars }}"
+              data-skill-delta="{% if delta != nil %}{{ delta }}{% endif %}"
+              data-skill-delta-days="{{ delta_days }}"
+              data-skill-updated="{{ updated_iso | escape }}"
+              data-skill-release="{{ latest_release | escape }}"
+              data-skill-release-date="{{ release_date | escape }}"
+              data-skill-archived="{{ is_archived }}"
+              data-skill-status="{{ status | escape }}"
+              data-skill-search="{{ skill_search_blob | strip | escape }}"
             >
               <div class="skill-repo-card__top">
                 <span class="skill-card__icon material-symbols-rounded" aria-hidden="true">{{ card_icon }}</span>
                 <div class="skill-repo-card__heading">
-                  <a
-                    class="skill-repo-card__title"
-                    href="{{ skill.github_url }}"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <h3>{{ skill.title }}</h3>
-                  </a>
+                  <div class="skill-repo-card__title-row">
+                    <span class="skill-rank-badge" data-skill-rank hidden></span>
+                    <a
+                      class="skill-repo-card__title"
+                      href="{{ skill.github_url }}"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <h3>{{ skill.title }}</h3>
+                    </a>
+                  </div>
                   <a
                     class="skill-repo-card__repo"
                     href="{{ skill.github_url }}"
@@ -158,12 +290,76 @@ permalink: /skills/
                     rel="noopener noreferrer"
                   >{{ skill.repo }}</a>
                 </div>
+
+                {% if is_archived %}
+                  <span class="skill-status-badge skill-status-badge--archived" data-skill-status-badge>
+                    <span class="material-symbols-rounded" aria-hidden="true">inventory_2</span>
+                    <span>已归档</span>
+                  </span>
+                {% elsif status == 'new_release' and latest_release != "" %}
+                  <a
+                    class="skill-status-badge skill-status-badge--release"
+                    href="{{ release_url | default: skill.github_url | escape }}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="近 14 天发布新版本 {{ latest_release | escape }}"
+                    data-skill-status-badge
+                  >
+                    <span class="radar-pulse-dot radar-pulse-dot--sm" aria-hidden="true"></span>
+                    <span data-short-release="{{ latest_release | escape }}" data-short-release-prefix="新发版 ">新发版 {{ latest_release | escape }}</span>
+                  </a>
+                {% elsif status == 'active' %}
+                  <span class="skill-status-badge skill-status-badge--active" title="近 7 天有代码提交" data-skill-status-badge>
+                    <span class="radar-dot-static" aria-hidden="true"></span>
+                    <span>活跃</span>
+                  </span>
+                {% elsif status == 'stale' %}
+                  <span class="skill-status-badge skill-status-badge--stale" title="超过 180 天无更新" data-skill-status-badge>
+                    <span>维护放缓</span>
+                  </span>
+                {% endif %}
               </div>
 
               <p class="skill-repo-card__summary">{{ skill.summary }}</p>
 
+              <div class="skill-repo-card__metrics" aria-label="仓库活性指标">
+                <span class="skill-metric-pill skill-metric-pill--stars" title="GitHub Stars: {{ stars }}">
+                  <span class="material-symbols-rounded" aria-hidden="true">star</span>
+                  <span data-format-stars="{{ stars }}">{{ stars }}</span>
+                </span>
+
+                {% if delta != nil and delta > 0 %}
+                  <span class="skill-metric-pill skill-metric-pill--delta" title="近 {% if delta_days >= 7 %}7{% else %}{{ delta_days }}{% endif %} 天新增 {{ delta }} Stars">
+                    +{{ delta }}<span>/{% if delta_days >= 7 %}7d{% else %}{{ delta_days }}d{% endif %}</span>
+                  </span>
+                {% endif %}
+
+                {% if updated_iso != "" %}
+                  <time
+                    class="skill-metric-pill skill-metric-pill--time"
+                    datetime="{{ updated_iso }}"
+                    title="最近更新：{{ updated_iso }}"
+                    data-skill-relative-time="{{ updated_iso }}"
+                  >{{ updated_iso | slice: 0, 10 }}</time>
+                {% endif %}
+
+                {% if latest_release != "" and status != 'new_release' %}
+                  <a
+                    class="skill-metric-pill skill-metric-pill--release"
+                    href="{{ release_url | default: skill.github_url | escape }}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="最新 Release：{{ latest_release | escape }}"
+                    data-short-release="{{ latest_release | escape }}"
+                  >{{ latest_release | escape }}</a>
+                {% endif %}
+              </div>
+
               <div class="skill-repo-card__foot">
-                <span class="skill-repo-card__tag">{{ skill.tags | first }}</span>
+                <div class="skill-repo-card__tags">
+                  <span class="skill-repo-card__cat-chip" data-skill-cat-chip hidden>{{ skill.category_name }}</span>
+                  <span class="skill-repo-card__tag">{{ skill.tags | first }}</span>
+                </div>
                 {% if skill.install_cmd and skill.install_cmd != "" %}
                   <button
                     type="button"
@@ -194,7 +390,7 @@ permalink: /skills/
   <div class="tools-empty" data-skills-empty hidden>
     <span class="material-symbols-rounded">search_off</span>
     <h2>没有找到匹配的 Skill</h2>
-    <p>试试更换关键词，或者重置领域筛选。</p>
+    <p>试试更换关键词，或者重置领域与状态筛选。</p>
     <button type="button" data-skills-clear>清除筛选</button>
   </div>
 </section>

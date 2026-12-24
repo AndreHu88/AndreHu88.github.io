@@ -1,0 +1,79 @@
+name: Sync skills GitHub radar snapshot
+
+on:
+  schedule:
+    # Daily at 00:30 UTC (08:30 Asia/Shanghai), staggered 30m after sync-ai-models
+    - cron: '30 0 * * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Force refresh snapshot even without material changes'
+        required: false
+        default: 'false'
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: sync-skills-meta
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+
+      - name: Sync GitHub metadata for _data/skills.yml
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          FORCE_SYNC: ${{ inputs.force }}
+        run: |
+          if [ "$FORCE_SYNC" = "true" ]; then
+            node scripts/sync-skills-meta.mjs --force
+          else
+            node scripts/sync-skills-meta.mjs
+          fi
+
+      - name: Run automated site & skills tests
+        run: node --test tests/*.test.js
+
+      - name: Commit updated snapshot if changed
+        id: commit
+        run: |
+          if git diff --quiet -- _data/skills_meta.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No material changes in _data/skills_meta.json"
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add _data/skills_meta.json
+          git commit -m "chore(skills): refresh daily GitHub radar snapshot"
+          git pull --rebase origin master
+          git push origin master
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    needs: sync
+    if: needs.sync.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+    uses: ./.github/workflows/pages.yml
+    with:
+      ref: master
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
