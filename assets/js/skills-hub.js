@@ -11,12 +11,18 @@
   var statusEl = hub.querySelector('[data-skill-filter-status]');
   var emptyEl = hub.querySelector('[data-skills-empty]');
   var clearBtn = hub.querySelector('[data-skills-clear]');
+  var spotlightEl = hub.querySelector('[data-skills-spotlight]');
 
   var activeCategory = 'all';
+  var copyTimers = typeof WeakMap === 'function' ? new WeakMap() : null;
 
   function applyFilter() {
     var query = (searchInput && searchInput.value || '').trim().toLowerCase();
     var visibleCount = 0;
+
+    if (spotlightEl) {
+      spotlightEl.hidden = Boolean(query) || activeCategory !== 'all';
+    }
 
     sections.forEach(function (section) {
       var sectionId = section.getAttribute('data-skill-section');
@@ -48,6 +54,69 @@
     }
   }
 
+  function fallbackCopy(text) {
+    if (!document.body || typeof document.createElement !== 'function' || typeof document.execCommand !== 'function') {
+      return Promise.reject(new Error('Clipboard unavailable'));
+    }
+    var textarea = document.createElement('textarea');
+    textarea.value = text;
+    textarea.setAttribute('readonly', '');
+    textarea.style.position = 'fixed';
+    textarea.style.opacity = '0';
+    textarea.style.pointerEvents = 'none';
+    document.body.appendChild(textarea);
+    textarea.select();
+    var ok = false;
+    try {
+      ok = document.execCommand('copy');
+    } catch (e) {
+      ok = false;
+    }
+    document.body.removeChild(textarea);
+    return ok ? Promise.resolve() : Promise.reject(new Error('Copy failed'));
+  }
+
+  function writeClipboard(text) {
+    if (typeof navigator !== 'undefined' && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      return navigator.clipboard.writeText(text).catch(function () {
+        return fallbackCopy(text);
+      });
+    }
+    return fallbackCopy(text);
+  }
+
+  function setCopyFeedback(btn, copied) {
+    var icon = btn.querySelector('.material-symbols-rounded');
+    var label = btn.querySelector('[data-skill-copy-label]');
+    if (label && !btn.getAttribute('data-skill-copy-default')) {
+      btn.setAttribute('data-skill-copy-default', label.textContent || '复制');
+    }
+    var defaultLabel = btn.getAttribute('data-skill-copy-default') || '复制';
+    if (copyTimers) {
+      var prev = copyTimers.get(btn);
+      if (prev) clearTimeout(prev);
+    }
+
+    if (copied) {
+      btn.classList.add('is-copied');
+      if (icon) icon.textContent = 'check';
+      if (label) label.textContent = '已复制';
+    } else {
+      btn.classList.remove('is-copied');
+      if (icon) icon.textContent = 'error_outline';
+      if (label) label.textContent = '失败';
+    }
+
+    var timer = setTimeout(function () {
+      btn.classList.remove('is-copied');
+      if (icon) icon.textContent = 'content_copy';
+      if (label) label.textContent = defaultLabel;
+      if (copyTimers) copyTimers.delete(btn);
+    }, 1800);
+
+    if (copyTimers) copyTimers.set(btn, timer);
+  }
+
   filterButtons.forEach(function (btn) {
     btn.addEventListener('click', function () {
       activeCategory = btn.getAttribute('data-skill-filter') || 'all';
@@ -76,4 +145,19 @@
       applyFilter();
     });
   }
+
+  hub.addEventListener('click', function (event) {
+    var copyBtn = event.target && typeof event.target.closest === 'function'
+      ? event.target.closest('[data-skill-copy]')
+      : null;
+    if (!copyBtn) return;
+
+    var cmd = copyBtn.getAttribute('data-skill-copy') || '';
+    if (!cmd) return;
+
+    writeClipboard(cmd).then(
+      function () { setCopyFeedback(copyBtn, true); },
+      function () { setCopyFeedback(copyBtn, false); }
+    );
+  });
 })();

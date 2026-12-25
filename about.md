@@ -22,30 +22,30 @@ page_class: about-page
 </section>
 
 <section class="about-focus">
-  <div class="section-heading"><div><span class="eyebrow">What I explore</span><h2>我在持续整理什么</h2></div></div>
+  <div class="section-heading"><h2>我在持续整理什么</h2></div>
   <div class="about-focus__grid">
-    <article><span class="material-symbols-rounded">terminal</span><h3>技术工程</h3><p>客户端、前端、性能、稳定性与工程化实践。</p></article>
-    <article><span class="material-symbols-rounded">query_stats</span><h3>投资方法</h3><p>财报阅读、宏观框架、资产配置与风险管理。</p></article>
-    <article><span class="material-symbols-rounded">menu_book</span><h3>阅读与思考</h3><p>把阅读输入转化为判断模型和长期可用的笔记。</p></article>
-    <article><span class="material-symbols-rounded">construction</span><h3>实用工具</h3><p>把高频的小计算和文本处理做成打开即用的工具。</p></article>
+    <article><span class="tool-icon material-symbols-rounded" aria-hidden="true">terminal</span><h3>技术工程</h3><p>客户端、前端、性能、稳定性与工程化实践。</p></article>
+    <article><span class="tool-icon material-symbols-rounded" aria-hidden="true">query_stats</span><h3>投资方法</h3><p>财报阅读、宏观框架、资产配置与风险管理。</p></article>
+    <article><span class="tool-icon material-symbols-rounded" aria-hidden="true">menu_book</span><h3>阅读与思考</h3><p>把阅读输入转化为判断模型和长期可用的笔记。</p></article>
+    <article><span class="tool-icon material-symbols-rounded" aria-hidden="true">construction</span><h3>实用工具</h3><p>把高频的小计算和文本处理做成打开即用的工具。</p></article>
   </div>
 </section>
 
 <section class="about-principles">
-  <article><span>01</span><h2>把问题讲清楚</h2><p>先定义问题，再讨论方法；把适用边界和失效条件一起写出来。</p></article>
-  <article><span>02</span><h2>让经验可复用</h2><p>不止记录结论，也保留推导、检查清单和验证方式。</p></article>
-  <article><span>03</span><h2>保持跨界好奇</h2><p>技术、投资、阅读与生活并非孤岛，它们共同训练判断与行动。</p></article>
+  <article><span class="tool-icon material-symbols-rounded" aria-hidden="true">adjust</span><h2>把问题讲清楚</h2><p>先定义问题，再讨论方法；把适用边界和失效条件一起写出来。</p></article>
+  <article><span class="tool-icon material-symbols-rounded" aria-hidden="true">repeat</span><h2>让经验可复用</h2><p>不止记录结论，也保留推导、检查清单和验证方式。</p></article>
+  <article><span class="tool-icon material-symbols-rounded" aria-hidden="true">explore</span><h2>保持跨界好奇</h2><p>技术、投资、阅读与生活并非孤岛，它们共同训练判断与行动。</p></article>
 </section>
 
 <section class="about-guide">
-  <div><span class="eyebrow">Explore the site</span><h2>如何使用这个网站</h2><p>从最新文章获得灵感，沿归档与标签回看思考轨迹；需要系统学习时进入主题体系，日常开发与效率协作可直达工具箱与 Skill 广场。</p></div>
-  <nav aria-label="网站主要入口"><a href="/archive/"><span class="material-symbols-rounded">article</span><strong>文章归档</strong><small>按时间与标签回看写作</small></a><a href="/topics/"><span class="material-symbols-rounded">auto_stories</span><strong>主题体系</strong><small>六大领域与专题路线</small></a><a href="/tools/"><span class="material-symbols-rounded">construction</span><strong>实用工具箱</strong><small>本地运行的实用工具</small></a><a href="/skills/"><span class="material-symbols-rounded">extension</span><strong>Skill 广场</strong><small>精选开源 Agent Skills</small></a></nav>
+  <div><h2>如何使用这个网站</h2><p>从最新文章获得灵感，沿归档与标签回看思考轨迹；需要系统学习时进入主题体系，日常开发与效率协作可直达工具箱与 Skill 广场。</p></div>
+  <nav aria-label="网站主要入口"><a href="/archive/"><span class="tool-icon material-symbols-rounded" aria-hidden="true">article</span><strong>文章归档</strong><small>按时间与标签回看写作</small></a><a href="/topics/"><span class="tool-icon material-symbols-rounded" aria-hidden="true">auto_stories</span><strong>主题体系</strong><small>六大领域与专题路线</small></a><a href="/tools/"><span class="tool-icon material-symbols-rounded" aria-hidden="true">construction</span><strong>实用工具箱</strong><small>本地运行的实用工具</small></a><a href="/skills/"><span class="tool-icon material-symbols-rounded" aria-hidden="true">extension</span><strong>Skill 广场</strong><small>精选开源 Agent Skills</small></a></nav>
 </section>
 
 <section class="about-site-note">
-  <div><span class="eyebrow">About this site</span><h2>关于这个网站</h2></div>
+  <div><h2>关于这个网站</h2></div>
   <p>全站基于 Jekyll 单仓构建，静态页面托管在 GitHub Pages，统一承载文章、主题体系、本地工具与 Skill 广场。本地工具全部在浏览器端运行，不上传输入内容，也不保存计算数据。</p>
-  <div class="about-contact"><a href="https://github.com/AndreHu88"><span class="material-symbols-rounded">code</span>GitHub</a><a href="mailto:huyong229@163.com"><span class="material-symbols-rounded">mail</span>Email</a></div>
+  <div class="about-contact"><a href="https://github.com/AndreHu88"><span class="material-symbols-rounded" aria-hidden="true">code</span>GitHub</a><a href="mailto:huyong229@163.com"><span class="material-symbols-rounded" aria-hidden="true">mail</span>Email</a></div>
 </section>
 
 <section class="about-cta">

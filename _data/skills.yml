@@ -1,94 +1,385 @@
 - id: anthropic-skills
-  title: Anthropic 官方 Skills 合集
+  title: Anthropic 官方 Skills
   category: official
   category_name: 官方生态合集
   repo: anthropics/skills
   github_url: https://github.com/anthropics/skills
-  summary: Anthropic 官方开源的 Agent Skills 参考库，涵盖文档处理（PDF/DOCX/PPTX/XLSX）、前端设计与技能编写规范，适合作为标准 SKILL.md 模板来源。
+  install_cmd: "/plugin marketplace add anthropics/skills"
+  summary: 官方参考库，涵盖文档处理、前端设计与标准 SKILL.md 范例。
   tags:
     - 官方参考
     - 文档处理
     - 前端设计
 
-- id: vercel-agent-skills
-  title: Vercel Agent Skills
-  category: frontend
-  category_name: 前端与界面
-  repo: vercel-labs/agent-skills
-  github_url: https://github.com/vercel-labs/agent-skills
-  summary: Vercel 团队维护的 React / Next.js 性能最佳实践、Web 界面规范与部署工作流技能，适合现代前端项目的日常代码审查与优化。
+- id: google-skills
+  title: Google Agent Skills 总库
+  category: official
+  category_name: 官方生态合集
+  repo: google/skills
+  github_url: https://github.com/google/skills
+  install_cmd: "npx skills add google/skills"
+  featured: true
+  summary: 覆盖 Gemini、Cloud Run、BigQuery 与 GKE 的官方技能合集。
   tags:
-    - React
-    - Next.js
-    - Web 规范
+    - Google 官方
+    - Cloud
+    - 架构规范
+
+- id: google-gemini-skills
+  title: Gemini API & SDK 技能
+  category: official
+  category_name: 官方生态合集
+  repo: google-gemini/gemini-skills
+  github_url: https://github.com/google-gemini/gemini-skills
+  install_cmd: "npx skills add google-gemini/gemini-skills --list"
+  summary: 规范 google-genai、多模态、RAG 与实时流式代码写法。
+  tags:
+    - Gemini API
+    - google-genai
+    - 官方技能
+
+- id: firebase-agent-skills
+  title: Firebase Agent Skills
+  category: official
+  category_name: 官方生态合集
+  repo: firebase/agent-skills
+  github_url: https://github.com/firebase/agent-skills
+  install_cmd: "npx skills add firebase/skills"
+  summary: 覆盖 Auth、Firestore、App Hosting 与 Crashlytics 排障。
+  tags:
+    - Firebase
+    - 后端服务
+    - MCP
 
 - id: openai-skills
-  title: OpenAI Codex Skills 目录
+  title: OpenAI Codex Skills
   category: official
   category_name: 官方生态合集
   repo: openai/skills
   github_url: https://github.com/openai/skills
-  summary: OpenAI 官方整理的开源技能目录，覆盖代码审查、测试自动化、CLI 集成与多场景任务模版，开箱即用。
+  summary: Codex 技能目录参考，官方正逐步演进至 openai/plugins。
   tags:
     - Codex
     - 官方目录
     - 工程协作
 
+- id: impeccable-design
+  title: Impeccable 设计词典
+  category: design
+  category_name: UI 与设计工程
+  repo: pbakaus/impeccable
+  github_url: https://github.com/pbakaus/impeccable
+  install_cmd: "npx impeccable install"
+  featured: true
+  summary: 抗 AI 模板味，内置 63 条规则与 /critique、/polish 指令。
+  tags:
+    - 反模板味
+    - UI 审查
+    - 设计词典
+
+- id: ui-ux-pro-max
+  title: UI/UX Pro Max
+  category: design
+  category_name: UI 与设计工程
+  repo: nextlevelbuilder/ui-ux-pro-max-skill
+  github_url: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
+  install_cmd: "npm install -g ui-ux-pro-max-cli"
+  summary: 可检索的配色、字体配对与跨端设计系统知识库。
+  tags:
+    - 设计系统
+    - 配色字体
+    - 跨端规范
+
+- id: taste-skill
+  title: Taste Skill
+  category: design
+  category_name: UI 与设计工程
+  repo: Leonxlnx/taste-skill
+  github_url: https://github.com/Leonxlnx/taste-skill
+  install_cmd: "npx skills add Leonxlnx/taste-skill --skill design-taste-frontend"
+  summary: 前端美术指导与参考图对齐，摆脱平庸默认审美。
+  tags:
+    - 美术指导
+    - 审美约束
+    - 视觉校验
+
+- id: emilkowalski-skills
+  title: Emil Kowalski 动效技能
+  category: design
+  category_name: UI 与设计工程
+  repo: emilkowalski/skills
+  github_url: https://github.com/emilkowalski/skills
+  install_cmd: "npx skills@latest add emilkowalski/skills"
+  summary: 专治生硬动效，纠正缓动曲线、时长与微交互细节。
+  tags:
+    - 动效曲线
+    - 微交互
+    - 设计工程
+
+- id: google-stitch-skills
+  title: Google Stitch MCP 技能
+  category: design
+  category_name: UI 与设计工程
+  repo: google-labs-code/stitch-skills
+  github_url: https://github.com/google-labs-code/stitch-skills
+  install_cmd: "npx skills add google-labs-code/stitch-skills --skill '*'"
+  summary: 提炼 DESIGN.md 令牌，并将设计稿直接转为 React 组件。
+  tags:
+    - Google Labs
+    - Stitch MCP
+    - 设计转代码
+
+- id: jakubkrehel-skills
+  title: Jakub Krehel 界面工艺
+  category: design
+  category_name: UI 与设计工程
+  repo: jakubkrehel/skills
+  github_url: https://github.com/jakubkrehel/skills
+  install_cmd: "npx skills add jakubkrehel/skills"
+  summary: 聚焦排版比例、对比度、无障碍语义与交互完成度。
+  tags:
+    - 界面工艺
+    - 无障碍
+    - 排版细节
+
+- id: interface-design
+  title: Interface Design
+  category: design
+  category_name: UI 与设计工程
+  repo: Dammyjay93/interface-design
+  github_url: https://github.com/Dammyjay93/interface-design
+  install_cmd: "npx skills add https://github.com/dammyjay93/interface-design --skill interface-design"
+  summary: 为后台与 SaaS 持久化设计记忆，防止跨会话风格漂移。
+  tags:
+    - 后台面板
+    - 设计记忆
+    - 一致性
+
+- id: ibelick-skills
+  title: ibelick UI 润色技能
+  category: design
+  category_name: UI 与设计工程
+  repo: ibelick/skills
+  github_url: https://github.com/ibelick/skills
+  install_cmd: "npx skills add ibelick/skills"
+  summary: 轻量模块化润色，清理视觉层级并快速提取设计令牌。
+  tags:
+    - UI 润色
+    - 组件规范
+    - 模块化
+
+- id: shadcn-ui-skills
+  title: shadcn/ui 官方技能
+  category: design
+  category_name: UI 与设计工程
+  repo: shadcn-ui/ui
+  github_url: https://github.com/shadcn-ui/ui/tree/main/skills
+  summary: 规范组件检索、preset 切换及 Radix 向 Base UI 迁移。
+  tags:
+    - shadcn/ui
+    - 组件组合
+    - 官方技能
+
+- id: figma-mcp-guide
+  title: Figma MCP 指南
+  category: design
+  category_name: UI 与设计工程
+  repo: figma/mcp-server-guide
+  github_url: https://github.com/figma/mcp-server-guide
+  install_cmd: "claude plugin install figma@claude-plugins-official"
+  summary: 官方 MCP 配置指南，精准读取设计稿变量与组件映射。
+  tags:
+    - Figma
+    - MCP
+    - 设计令牌
+
 - id: obra-superpowers
-  title: Superpowers 工程技能集
+  title: Superpowers 工程集
   category: engineering
   category_name: 工程与架构
   repo: obra/superpowers
   github_url: https://github.com/obra/superpowers
-  summary: 广受好评的软件工程核心工作流集合，包含系统化排障、TDD 红绿重构、分阶段规划与代码审查，显著减少 AI 盲改代码。
+  install_cmd: "/plugin install superpowers@claude-plugins-official"
+  summary: TDD 红绿重构、系统化排障与分阶段审查核心工作流。
   tags:
     - TDD
     - 根因排障
     - 计划驱动
 
-- id: chrome-devtools-mcp
-  title: Chrome DevTools 性能与调试技能
+- id: cursor-pstack
+  title: 土豆姐 pstack（官方版）
+  category: engineering
+  category_name: 工程与架构
+  repo: cursor/plugins/pstack
+  github_url: https://github.com/cursor/plugins/tree/main/pstack
+  install_cmd: "/plugin marketplace add cursor/plugins"
+  featured: true
+  summary: Cursor 官方插件栈，以剧本分工与实证验收固化工程纪律。
+  tags:
+    - 土豆姐
+    - pstack
+    - 实证交付
+
+- id: backnotprop-pstack
+  title: pstack 跨端通用版
+  category: engineering
+  category_name: 工程与架构
+  repo: backnotprop/pstack
+  github_url: https://github.com/backnotprop/pstack
+  install_cmd: "npx skills add backnotprop/pstack"
+  summary: 一键将土豆姐工作流装入 Claude、Codex 与 Antigravity。
+  tags:
+    - 土豆姐
+    - 跨端移植
+    - 工程纪律
+
+- id: poteto-how
+  title: poteto/how 架构拆解
+  category: engineering
+  category_name: 工程与架构
+  repo: poteto/how
+  github_url: https://github.com/poteto/how
+  summary: 自动切换解释与批判模式，并发多路拆解复杂代码库。
+  tags:
+    - 土豆姐
+    - 架构解析
+    - 并发探索
+
+- id: poteto-noodle
+  title: Noodle 多 Agent 编排
+  category: engineering
+  category_name: 工程与架构
+  repo: poteto/noodle
+  github_url: https://github.com/poteto/noodle
+  summary: 基于 Go 的技能驱动编排器，隔离管理多 Worktree 任务。
+  tags:
+    - 土豆姐
+    - 多 Agent 编排
+    - Worktree
+
+- id: poteto-brainmaxxing
+  title: Brainmaxxing 持久记忆
+  category: engineering
+  category_name: 工程与架构
+  repo: poteto/brainmaxxing
+  github_url: https://github.com/poteto/brainmaxxing
+  summary: 通过反思与复盘循环，把踩坑教训沉淀为更好的 Skill。
+  tags:
+    - 土豆姐
+    - 持久记忆
+    - 自我进化
+
+- id: vercel-agent-skills
+  title: Vercel Agent Skills
   category: frontend
-  category_name: 前端与界面
+  category_name: 前端与移动端
+  repo: vercel-labs/agent-skills
+  github_url: https://github.com/vercel-labs/agent-skills
+  install_cmd: "npx skills add vercel-labs/agent-skills"
+  summary: React 与 Next.js 性能最佳实践、审查规范与部署流程。
+  tags:
+    - React
+    - Next.js
+    - Web 规范
+
+- id: chrome-devtools-mcp
+  title: Chrome DevTools MCP
+  category: frontend
+  category_name: 前端与移动端
   repo: ChromeDevTools/chrome-devtools-mcp
   github_url: https://github.com/ChromeDevTools/chrome-devtools-mcp
-  summary: Chrome DevTools 团队官方 MCP 与配套调试技能，支持 LCP 性能优化、堆内存泄漏排查、Cookie 诊断与无障碍审计。
+  install_cmd: "npm i -g chrome-devtools-mcp@latest"
+  summary: 官方性能调试套件，支持 LCP 优化、内存排查与无障碍审计。
   tags:
     - DevTools
     - 性能调优
     - 内存排查
 
+- id: android-skills
+  title: Android 官方技能
+  category: frontend
+  category_name: 前端与移动端
+  repo: android/skills
+  github_url: https://github.com/android/skills
+  install_cmd: "android skills add --all"
+  summary: 覆盖 R8 审计、AGP 升级与 Edge-to-Edge 现代适配。
+  tags:
+    - Android
+    - Jetpack
+    - 官方技能
+
+- id: flutter-agent-plugins
+  title: Flutter Agent 插件
+  category: frontend
+  category_name: 前端与移动端
+  repo: flutter/agent-plugins
+  github_url: https://github.com/flutter/agent-plugins
+  summary: 官方响应式布局、溢出排障、路由与 Widget 测试规范。
+  tags:
+    - Flutter
+    - 响应式布局
+    - 测试规范
+
+- id: dart-agent-skills
+  title: Dart 官方技能
+  category: frontend
+  category_name: 前端与移动端
+  repo: dart-lang/skills
+  github_url: https://github.com/dart-lang/skills
+  install_cmd: "npx skills add dart-lang/skills --skill '*' --agent universal --yes"
+  summary: 规范 Dart 单元测试、CLI 架构与 LCOV 覆盖率采集。
+  tags:
+    - Dart
+    - 单元测试
+    - CLI 架构
+
 - id: playwright-cli
-  title: Playwright 浏览器自动化
+  title: Playwright CLI
   category: automation
   category_name: 自动化与文档检索
   repo: microsoft/playwright-cli
   github_url: https://github.com/microsoft/playwright-cli
-  summary: 微软官方推出的终端浏览器自动化工具与技能，轻量驱动真实浏览器完成页面交互、截图验收与端到端流程验证。
+  install_cmd: "npm install -g @playwright/cli@latest"
+  summary: 轻量驱动真实浏览器完成交互、截图与端到端验收。
   tags:
     - Playwright
     - UI 验收
     - 浏览器自动化
 
 - id: context7-mcp
-  title: Context7 最新文档检索
+  title: Context7 最新文档
   category: automation
   category_name: 自动化与文档检索
   repo: upstash/context7
   github_url: https://github.com/upstash/context7
-  summary: 在写代码前实时拉取主流开源库与框架的最新版官方文档和 API 示例，避免模型因训练数据过时产生幻觉写法。
+  install_cmd: "npm install -g ctx7"
+  summary: 实时拉取最新版框架官方文档与示例，减少 API 幻觉。
   tags:
     - API 文档
     - 防幻觉
     - MCP
 
+- id: googleworkspace-cli
+  title: Google Workspace CLI
+  category: automation
+  category_name: 自动化与文档检索
+  repo: googleworkspace/cli
+  github_url: https://github.com/googleworkspace/cli
+  install_cmd: "npm install -g @googleworkspace/cli"
+  summary: 封装 Drive、Gmail、Sheets API，内置 40+ 办公技能。
+  tags:
+    - Google Workspace
+    - 办公自动化
+    - CLI
+
 - id: obsidian-skills
-  title: Obsidian 知识库整理技能
+  title: Obsidian 官方技能
   category: knowledge
   category_name: 知识库与写作
-  repo: kepano/obsidian-skills
-  github_url: https://github.com/kepano/obsidian-skills
-  summary: Obsidian CEO 开源的个人知识库技能，涵盖 Obsidian Flavored Markdown、Bases、JSON Canvas 与双链笔记维护规范。
+  repo: obsidianmd/obsidian-skills
+  github_url: https://github.com/obsidianmd/obsidian-skills
+  install_cmd: "/plugin marketplace add obsidianmd/obsidian-skills"
+  summary: 维护 Obsidian Markdown、Bases、Canvas 与双链笔记。
   tags:
     - Obsidian
     - 知识管理

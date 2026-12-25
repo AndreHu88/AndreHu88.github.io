@@ -447,3 +447,197 @@ test('lab experience loads four local modules and suppresses inherited online as
   assert.match(readProjectFile('_layouts/default.html'), /unless page\.local_only.*include analytics/);
   assert.match(readProjectFile('style.scss'), /@use "reset";\s*@use "lab";/);
 });
+
+test('expanded skills plaza covers 6 categories, featured picks, and non-nested copy controls', () => {
+  const categories = flatYamlRecords('_data/skill_categories.yml', 'id');
+  const categoryIds = new Set(categories.map((cat) => cat.id));
+  assert.equal(categories.length, 6);
+
+  const skills = flatYamlRecords('_data/skills.yml', 'id');
+  assert.ok(skills.length >= 26, `expected >= 26 skills, got ${skills.length}`);
+  assert.equal(new Set(skills.map((skill) => skill.id)).size, skills.length, 'skill ids must be unique');
+
+  const counts = Object.fromEntries(categories.map((cat) => [cat.id, 0]));
+  skills.forEach((skill) => {
+    assert.ok(categoryIds.has(skill.category), `${skill.id} has unknown category ${skill.category}`);
+    counts[skill.category] += 1;
+  });
+  categories.forEach((cat) => {
+    assert.ok(counts[cat.id] > 0, `category ${cat.id} must have at least 1 skill`);
+  });
+
+  const featured = skills.filter((skill) => skill.featured === 'true');
+  assert.ok(featured.length >= 3, `expected at least 3 featured skills, got ${featured.length}`);
+
+  const skillsPage = readProjectFile('skills/index.html');
+  assert.match(skillsPage, /<article[\s\S]*class="skill-repo-card"/);
+  assert.match(skillsPage, /data-skill-copy=/);
+  assert.doesNotMatch(skillsPage, /<a\b[^>]*\bclass="skill-repo-card"/);
+
+  const homePage = readProjectFile('index.html');
+  assert.match(homePage, /where:\s*"featured",\s*true/);
+});
+
+test('skills-hub script filters cards and handles copy feedback with timer reset and fallback', async () => {
+  function makeClassList(initial) {
+    const set = new Set(initial || []);
+    return {
+      add(name) { set.add(name); },
+      remove(name) { set.delete(name); },
+      contains(name) { return set.has(name); },
+      toggle(name, force) {
+        if (force === undefined) {
+          if (set.has(name)) { set.delete(name); return false; }
+          set.add(name); return true;
+        }
+        if (force) set.add(name);
+        else set.delete(name);
+        return Boolean(force);
+      }
+    };
+  }
+
+  function makeNode(attrs, extra) {
+    const listeners = {};
+    const node = Object.assign({
+      attributes: Object.assign({}, attrs),
+      hidden: false,
+      value: '',
+      textContent: '',
+      classList: makeClassList(),
+      children: [],
+      setAttribute(k, v) { this.attributes[k] = String(v); },
+      getAttribute(k) { return Object.prototype.hasOwnProperty.call(this.attributes, k) ? this.attributes[k] : null; },
+      addEventListener(type, fn) { (listeners[type] = listeners[type] || []).push(fn); },
+      dispatch(type, event) {
+        (listeners[type] || []).forEach((fn) => fn(Object.assign({ target: this, currentTarget: this }, event)));
+      },
+      querySelector(sel) {
+        if (sel === '[data-skill-cat-count]') return this._catCountEl || null;
+        if (sel === '.material-symbols-rounded') return this._iconEl || null;
+        if (sel === '[data-skill-copy-label]') return this._labelEl || null;
+        return null;
+      },
+      querySelectorAll(sel) {
+        if (sel === '[data-skill-card]') return this._cards || [];
+        return [];
+      },
+      closest(sel) {
+        return sel === '[data-skill-copy]' && this.attributes['data-skill-copy'] !== undefined ? this : null;
+      }
+    }, extra);
+    return node;
+  }
+
+  const card1 = makeNode({ 'data-skill-search': 'google skills cloud npx skills add google/skills' });
+  const card2 = makeNode({ 'data-skill-search': 'impeccable design ui npx impeccable install' });
+  const secOfficial = makeNode({ 'data-skill-section': 'official' }, { _cards: [card1], _catCountEl: makeNode({}) });
+  const secDesign = makeNode({ 'data-skill-section': 'design' }, { _cards: [card2], _catCountEl: makeNode({}) });
+
+  const btnAll = makeNode({ 'data-skill-filter': 'all', 'aria-pressed': 'true' });
+  btnAll.classList.add('is-active');
+  const btnDesign = makeNode({ 'data-skill-filter': 'design', 'aria-pressed': 'false' });
+  const searchInput = makeNode({});
+  const statusEl = makeNode({});
+  const emptyEl = makeNode({}, { hidden: true });
+  const clearBtn = makeNode({});
+
+  const copyIcon = makeNode({}, { textContent: 'content_copy' });
+  const copyLabel = makeNode({}, { textContent: '复制' });
+  const copyBtn = makeNode(
+    { 'data-skill-copy': 'npx skills add google/skills' },
+    { _iconEl: copyIcon, _labelEl: copyLabel }
+  );
+
+  const hub = makeNode({}, {});
+  hub.querySelector = (sel) => ({
+    '[data-skill-search-input]': searchInput,
+    '[data-skill-filter-status]': statusEl,
+    '[data-skills-empty]': emptyEl,
+    '[data-skills-clear]': clearBtn
+  }[sel] || null);
+  hub.querySelectorAll = (sel) => ({
+    '[data-skill-filter]': [btnAll, btnDesign],
+    '[data-skill-section]': [secOfficial, secDesign],
+    '[data-skill-card]': [card1, card2]
+  }[sel] || []);
+
+  let clipboardShouldFail = false;
+  const copiedValues = [];
+  let nextTimerId = 1;
+  const activeTimers = new Map();
+  const clearedTimers = [];
+
+  vm.runInNewContext(readProjectFile('assets/js/skills-hub.js'), {
+    document: {
+      querySelector(sel) { return sel === '[data-skills-hub]' ? hub : null; },
+      body: null
+    },
+    navigator: {
+      clipboard: {
+        writeText(text) {
+          if (clipboardShouldFail) return Promise.reject(new Error('denied'));
+          copiedValues.push(text);
+          return Promise.resolve();
+        }
+      }
+    },
+    WeakMap,
+    setTimeout(fn) {
+      const id = nextTimerId++;
+      activeTimers.set(id, fn);
+      return id;
+    },
+    clearTimeout(id) {
+      clearedTimers.push(id);
+      activeTimers.delete(id);
+    }
+  });
+
+  btnDesign.dispatch('click');
+  assert.equal(card1.hidden, true);
+  assert.equal(card2.hidden, false);
+  assert.equal(secOfficial.hidden, true);
+  assert.equal(secDesign.hidden, false);
+  assert.equal(statusEl.textContent, '匹配 1 / 2 个精选 Skill');
+
+  searchInput.value = 'impeccable';
+  searchInput.dispatch('input');
+  assert.equal(card2.hidden, false);
+
+  searchInput.value = 'nonexistent';
+  searchInput.dispatch('input');
+  assert.equal(emptyEl.hidden, false);
+
+  clearBtn.dispatch('click');
+  assert.equal(card1.hidden, false);
+  assert.equal(card2.hidden, false);
+  assert.equal(emptyEl.hidden, true);
+  assert.equal(statusEl.textContent, '显示全部 2 个精选 Skill');
+
+  hub.dispatch('click', { target: copyBtn });
+  await Promise.resolve();
+  await Promise.resolve();
+  assert.deepEqual(copiedValues, ['npx skills add google/skills']);
+  assert.equal(copyBtn.classList.contains('is-copied'), true);
+  assert.equal(copyIcon.textContent, 'check');
+  assert.equal(copyLabel.textContent, '已复制');
+
+  hub.dispatch('click', { target: copyBtn });
+  await Promise.resolve();
+  await Promise.resolve();
+  assert.equal(clearedTimers.length, 1);
+
+  const remainingCallbacks = Array.from(activeTimers.values());
+  assert.equal(remainingCallbacks.length, 1);
+  remainingCallbacks[0]();
+  assert.equal(copyBtn.classList.contains('is-copied'), false);
+  assert.equal(copyIcon.textContent, 'content_copy');
+  assert.equal(copyLabel.textContent, '复制');
+
+  clipboardShouldFail = true;
+  hub.dispatch('click', { target: copyBtn });
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  assert.equal(copyBtn.classList.contains('is-copied'), false);
+  assert.equal(copyLabel.textContent, '失败');
+});

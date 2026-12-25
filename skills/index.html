@@ -4,69 +4,187 @@ title: Skill 广场
 permalink: /skills/
 ---
 {% assign skill_count = site.data.skills | size %}
+{% assign category_count = site.data.skill_categories | size %}
+{% assign featured_skills = site.data.skills | where: "featured", true | slice: 0, 3 %}
+
 <section class="skills-hub" data-skills-hub>
-  <header class="tools-hub__hero">
-    <span class="eyebrow">CURATED AGENT SKILLS · {{ skill_count }} REPOS</span>
-    <h1>Skill 广场</h1>
-    <p>按领域整理我日常使用并认可的开源 Agent Skills 与协作规范，方便快速检索并直达 GitHub 源仓库查看文档或安装。</p>
+  <header class="skills-hero">
+    <div class="skills-hero__text">
+      <h1>Skill 广场</h1>
+      <p>精选 {{ skill_count }} 个开源 Agent Skills，涵盖 {{ category_count }} 个研发与设计领域，支持一键复制安装命令。</p>
+    </div>
+    <label class="skills-search">
+      <span class="material-symbols-rounded" aria-hidden="true">search</span>
+      <input type="search" placeholder="搜索名称、仓库或命令" autocomplete="off" data-skill-search-input>
+      <span class="skills-search__count">{{ skill_count }}</span>
+    </label>
   </header>
 
-  <section class="tools-discovery" aria-label="查找 Skill">
-    <label class="tools-search">
-      <span class="material-symbols-rounded">search</span>
-      <input type="search" placeholder="搜索 Skill 名称、领域、仓库或关键词，例如：React、排障、Playwright" autocomplete="off" data-skill-search-input>
-      <kbd>{{ skill_count }} 个精选</kbd>
-    </label>
-    <div class="tools-filters" role="group" aria-label="按领域筛选">
-      <button class="is-active" type="button" data-skill-filter="all" aria-pressed="true">全部 ({{ skill_count }})</button>
+  <section class="skills-toolbar" aria-label="按领域筛选">
+    <div class="skills-filters" role="group" aria-label="领域分类">
+      <button class="is-active" type="button" data-skill-filter="all" aria-pressed="true">全部 <span>{{ skill_count }}</span></button>
       {% for cat in site.data.skill_categories %}
         {% assign cat_skills = site.data.skills | where: "category", cat.id %}
         {% if cat_skills.size > 0 %}
-          <button type="button" data-skill-filter="{{ cat.id }}" aria-pressed="false">{{ cat.name }} <span class="tools-count">({{ cat_skills | size }})</span></button>
+          <button type="button" data-skill-filter="{{ cat.id }}" data-tone="{{ cat.id }}" aria-pressed="false"><span class="skills-filter-dot" aria-hidden="true"></span>{{ cat.name }} <span>{{ cat_skills | size }}</span></button>
         {% endif %}
       {% endfor %}
     </div>
-    <p class="tools-filter-status" data-skill-filter-status aria-live="polite">显示全部 {{ skill_count }} 个精选 Skill</p>
+    <p class="skills-filter-status" data-skill-filter-status aria-live="polite">显示全部 {{ skill_count }} 个精选 Skill</p>
   </section>
+
+  {% if featured_skills.size > 0 %}
+    <section class="skills-spotlight" data-skills-spotlight aria-label="编辑精选">
+      <header class="skills-spotlight__head">
+        <h2>编辑精选</h2>
+        <span>三个核心方向的标杆仓库</span>
+      </header>
+      <div class="skills-spotlight-grid">
+        {% for skill in featured_skills %}
+          {% case skill.id %}
+            {% when 'google-skills' %}{% assign feat_icon = 'cloud' %}
+            {% when 'impeccable-design' %}{% assign feat_icon = 'diamond' %}
+            {% when 'cursor-pstack' %}{% assign feat_icon = 'construction' %}
+            {% else %}{% assign feat_icon = 'star' %}
+          {% endcase %}
+          <article class="skills-spotlight-card" data-tone="{{ skill.category }}">
+            <div class="skills-spotlight-card__top">
+              <span class="skills-spotlight-card__icon material-symbols-rounded" aria-hidden="true">{{ feat_icon }}</span>
+              <span class="skills-spotlight-card__cat">{{ skill.category_name }}</span>
+            </div>
+            <a class="skills-spotlight-card__title" href="{{ skill.github_url }}" target="_blank" rel="noopener noreferrer">
+              <h3>{{ skill.title }}</h3>
+            </a>
+            <span class="skills-spotlight-card__repo">{{ skill.repo }}</span>
+            <p class="skills-spotlight-card__summary">{{ skill.summary }}</p>
+            <div class="skills-spotlight-card__foot">
+              <a class="skills-spotlight-card__repo-link" href="{{ skill.github_url }}" target="_blank" rel="noopener noreferrer">查看仓库</a>
+              {% if skill.install_cmd and skill.install_cmd != "" %}
+                <button
+                  type="button"
+                  class="skill-copy-btn skill-copy-btn--primary"
+                  data-skill-copy="{{ skill.install_cmd | escape }}"
+                  title="点击复制：{{ skill.install_cmd | escape }}"
+                  aria-label="复制 {{ skill.title }} 安装命令"
+                >
+                  <span class="material-symbols-rounded" aria-hidden="true">content_copy</span>
+                  <span data-skill-copy-label>复制命令</span>
+                </button>
+              {% endif %}
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
 
   {% for cat in site.data.skill_categories %}
     {% assign cat_skills = site.data.skills | where: "category", cat.id %}
     {% if cat_skills.size > 0 %}
-      <section class="tool-category skill-category" data-skill-section="{{ cat.id }}">
-        <div class="tool-category__heading">
-          <span>0{{ forloop.index }}</span>
-          <div>
-            <h2>{{ cat.name }} <small class="tools-count" data-skill-cat-count>{{ cat_skills | size }} 个</small></h2>
-            <p>{{ cat.description }}</p>
+      {% case cat.id %}
+        {% when 'official' %}{% assign cat_icon = 'verified' %}
+        {% when 'design' %}{% assign cat_icon = 'palette' %}
+        {% when 'engineering' %}{% assign cat_icon = 'architecture' %}
+        {% when 'frontend' %}{% assign cat_icon = 'devices' %}
+        {% when 'automation' %}{% assign cat_icon = 'terminal' %}
+        {% when 'knowledge' %}{% assign cat_icon = 'menu_book' %}
+        {% else %}{% assign cat_icon = 'extension' %}
+      {% endcase %}
+      <section class="skill-section" data-skill-section="{{ cat.id }}" data-tone="{{ cat.id }}">
+        <header class="skill-section__head">
+          <div class="skill-section__title">
+            <span class="skill-section__badge material-symbols-rounded" aria-hidden="true">{{ cat_icon }}</span>
+            <h2>{{ cat.name }}</h2>
           </div>
-        </div>
-        <div class="tool-card-grid">
+          <span class="skill-section__count" data-skill-cat-count>{{ cat_skills | size }} 个</span>
+        </header>
+        <div class="skill-grid">
           {% for skill in cat_skills %}
-            <a
+            {% case skill.id %}
+              {% when 'anthropic-skills' %}{% assign card_icon = 'auto_stories' %}
+              {% when 'google-skills' %}{% assign card_icon = 'cloud' %}
+              {% when 'google-gemini-skills' %}{% assign card_icon = 'auto_awesome' %}
+              {% when 'firebase-agent-skills' %}{% assign card_icon = 'local_fire_department' %}
+              {% when 'openai-skills' %}{% assign card_icon = 'deployed_code' %}
+              {% when 'impeccable-design' %}{% assign card_icon = 'diamond' %}
+              {% when 'ui-ux-pro-max' %}{% assign card_icon = 'palette' %}
+              {% when 'taste-skill' %}{% assign card_icon = 'draw' %}
+              {% when 'emilkowalski-skills' %}{% assign card_icon = 'animation' %}
+              {% when 'google-stitch-skills' %}{% assign card_icon = 'layers' %}
+              {% when 'jakubkrehel-skills' %}{% assign card_icon = 'tune' %}
+              {% when 'interface-design' %}{% assign card_icon = 'dashboard' %}
+              {% when 'ibelick-skills' %}{% assign card_icon = 'widgets' %}
+              {% when 'shadcn-ui-skills' %}{% assign card_icon = 'view_quilt' %}
+              {% when 'figma-mcp-guide' %}{% assign card_icon = 'design_services' %}
+              {% when 'obra-superpowers' %}{% assign card_icon = 'bolt' %}
+              {% when 'cursor-pstack' %}{% assign card_icon = 'construction' %}
+              {% when 'backnotprop-pstack' %}{% assign card_icon = 'hub' %}
+              {% when 'poteto-how' %}{% assign card_icon = 'account_tree' %}
+              {% when 'poteto-noodle' %}{% assign card_icon = 'alt_route' %}
+              {% when 'poteto-brainmaxxing' %}{% assign card_icon = 'psychology' %}
+              {% when 'vercel-agent-skills' %}{% assign card_icon = 'change_history' %}
+              {% when 'chrome-devtools-mcp' %}{% assign card_icon = 'speed' %}
+              {% when 'android-skills' %}{% assign card_icon = 'android' %}
+              {% when 'flutter-agent-plugins' %}{% assign card_icon = 'flutter_dash' %}
+              {% when 'dart-agent-skills' %}{% assign card_icon = 'code' %}
+              {% when 'playwright-cli' %}{% assign card_icon = 'web' %}
+              {% when 'context7-mcp' %}{% assign card_icon = 'menu_book' %}
+              {% when 'googleworkspace-cli' %}{% assign card_icon = 'workspaces' %}
+              {% when 'obsidian-skills' %}{% assign card_icon = 'note_stack' %}
+              {% else %}{% assign card_icon = cat_icon %}
+            {% endcase %}
+            <article
               id="{{ skill.id }}"
               class="skill-repo-card"
-              href="{{ skill.github_url }}"
-              target="_blank"
-              rel="noopener noreferrer"
               data-skill-card
               data-skill-category="{{ skill.category }}"
-              data-skill-search="{{ skill.title }} {{ skill.repo }} {{ skill.summary }} {{ skill.tags | join: ' ' }} {{ skill.category_name }}"
+              data-skill-search="{{ skill.title }} {{ skill.repo }} {{ skill.summary }} {{ skill.tags | join: ' ' }} {{ skill.category_name }} {{ skill.install_cmd }}"
             >
               <div class="skill-repo-card__top">
-                <h3>{{ skill.title }}</h3>
-                <span class="material-symbols-rounded" aria-hidden="true">arrow_outward</span>
-              </div>
-              <p class="skill-repo-card__summary">{{ skill.summary }}</p>
-              <div class="skill-repo-card__foot">
-                <span class="skill-repo-card__repo">
-                  <span class="material-symbols-rounded" aria-hidden="true">code</span>
-                  {{ skill.repo }}
-                </span>
-                <div class="skill-repo-card__tags">
-                  {% for tag in skill.tags limit: 3 %}<span>{{ tag }}</span>{% endfor %}
+                <span class="skill-card__icon material-symbols-rounded" aria-hidden="true">{{ card_icon }}</span>
+                <div class="skill-repo-card__heading">
+                  <a
+                    class="skill-repo-card__title"
+                    href="{{ skill.github_url }}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <h3>{{ skill.title }}</h3>
+                  </a>
+                  <a
+                    class="skill-repo-card__repo"
+                    href="{{ skill.github_url }}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >{{ skill.repo }}</a>
                 </div>
               </div>
-            </a>
+
+              <p class="skill-repo-card__summary">{{ skill.summary }}</p>
+
+              <div class="skill-repo-card__foot">
+                <span class="skill-repo-card__tag">{{ skill.tags | first }}</span>
+                {% if skill.install_cmd and skill.install_cmd != "" %}
+                  <button
+                    type="button"
+                    class="skill-copy-btn"
+                    data-skill-copy="{{ skill.install_cmd | escape }}"
+                    title="点击复制：{{ skill.install_cmd | escape }}"
+                    aria-label="复制 {{ skill.title }} 安装命令"
+                  >
+                    <span class="material-symbols-rounded" aria-hidden="true">content_copy</span>
+                    <span data-skill-copy-label>复制命令</span>
+                  </button>
+                {% else %}
+                  <a
+                    class="skill-guide-link"
+                    href="{{ skill.github_url }}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >查看指南</a>
+                {% endif %}
+              </div>
+            </article>
           {% endfor %}
         </div>
       </section>

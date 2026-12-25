@@ -9,17 +9,16 @@ permalink: /topics/
 {% for grp in site.data.library_checklists %}{% assign checklist_total = checklist_total | plus: grp.items.size %}{% endfor %}
 
 <section class="topics-hub" data-topics-hub>
-  <header class="tools-hub__hero topics-hub__hero">
-    <span class="eyebrow">KNOWLEDGE SYSTEM</span>
+  <header class="topics-hub__hero">
     <div class="topics-hub__hero-row">
       <div>
         <h1>主题体系</h1>
         <p>把长期积累的技术原理、软件工程实践、投资研究与读书思考整理为可系统翻阅的专题结构。</p>
       </div>
       <div class="topics-hub__stats">
-        <span>{{ site.data.library_domains | size }} 大领域</span>
-        <span>{{ library_count }} 篇体系文章</span>
-        <span>{{ pathway_count }} 条路线</span>
+        <span><strong>{{ site.data.library_domains | size }}</strong><small>大领域</small></span>
+        <span><strong>{{ library_count }}</strong><small>篇体系文章</small></span>
+        <span><strong>{{ pathway_count }}</strong><small>条路线</small></span>
       </div>
     </div>
   </header>
@@ -36,7 +35,7 @@ permalink: /topics/
     </button>
   </div>
 
-  <!-- 视图 1：六大领域（顶部领域切换 + 左静右动 2 列纯白卡片） -->
+  <!-- 视图 1：六大领域 -->
   <div class="topics-panel" data-topics-panel="domains" role="tabpanel">
     <div class="topics-domain-bar" role="tablist" aria-label="切换知识领域">
       {% for domain in site.data.library_domains %}
@@ -47,6 +46,7 @@ permalink: /topics/
           class="topics-domain-pill{% if forloop.first %} is-active{% endif %}"
           aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
           data-domain-tab="{{ domain.key }}"
+          data-tone="{{ domain.key }}"
         >
           <span class="material-symbols-rounded" aria-hidden="true">{{ domain.icon }}</span>
           <span>{{ domain.title }}</span>
@@ -61,6 +61,7 @@ permalink: /topics/
       <div
         class="topics-domain-pane"
         data-domain-pane="{{ domain.key }}"
+        data-tone="{{ domain.key }}"
         {% unless forloop.first %}hidden{% endunless %}
       >
         <p class="topics-domain-lead">{{ domain.description }}</p>
@@ -70,20 +71,17 @@ permalink: /topics/
           {% if sec_docs.size > 0 %}
             <section class="tool-category topics-section" id="{{ domain.key }}-{{ sec.key }}">
               <div class="tool-category__heading">
-                <span>{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
-                <div>
-                  <h2>{{ sec.title }} <small class="tools-count">{{ sec_docs | size }} 篇</small></h2>
-                  {% if sec.lead and sec.lead != "" %}<p>{{ sec.lead }}</p>{% endif %}
-                </div>
+                <h2>{{ sec.title }} <small class="tools-count">{{ sec_docs | size }} 篇</small></h2>
+                {% if sec.lead and sec.lead != "" %}<p>{{ sec.lead }}</p>{% endif %}
               </div>
               <div class="tool-card-grid">
                 {% for doc in sec_docs %}
                   <a class="tool-card topics-article-card" href="{{ site.baseurl }}{{ doc.url }}">
+                    <span class="topics-article-card__index material-symbols-rounded" aria-hidden="true">{{ domain.icon }}</span>
                     <div>
                       <h3>{{ doc.title }}</h3>
                       <p>{{ doc.reading_minutes | default: 3 }} 分钟阅读</p>
                     </div>
-                    <span class="material-symbols-rounded">arrow_forward</span>
                   </a>
                 {% endfor %}
               </div>
@@ -94,20 +92,17 @@ permalink: /topics/
         {% if domain_posts.size > 0 %}
           <section class="tool-category topics-section">
             <div class="tool-category__heading">
-              <span>+</span>
-              <div>
-                <h2>专栏延伸 <small class="tools-count">{{ domain_posts | size }} 篇</small></h2>
-                <p>归属于本领域的近期博客深度文章。</p>
-              </div>
+              <h2>专栏延伸 <small class="tools-count">{{ domain_posts | size }} 篇</small></h2>
+              <p>归属于本领域的近期博客深度文章。</p>
             </div>
             <div class="tool-card-grid">
               {% for post in domain_posts %}
                 <a class="tool-card topics-article-card" href="{{ site.baseurl }}{{ post.url }}">
+                  <span class="topics-article-card__index material-symbols-rounded" aria-hidden="true">article</span>
                   <div>
                     <h3>{{ post.title }}</h3>
                     <p>{{ post.date | date: "%Y-%m-%d" }}</p>
                   </div>
-                  <span class="material-symbols-rounded">arrow_forward</span>
                 </a>
               {% endfor %}
             </div>
@@ -117,13 +112,12 @@ permalink: /topics/
     {% endfor %}
   </div>
 
-  <!-- 视图 2：专题路线（5 条完整展开） -->
+  <!-- 视图 2：专题路线 -->
   <div class="topics-panel" data-topics-panel="pathways" role="tabpanel" hidden>
     <div class="topics-duo-grid">
       {% for pathway in site.data.library_pathways %}
         <article class="topics-list-card">
           <div class="topics-list-card__head">
-            <span class="topics-list-badge">0{{ forloop.index }}</span>
             <h2>{{ pathway.title }}</h2>
             <small>{{ pathway.items | size }} 篇</small>
           </div>
@@ -143,13 +137,12 @@ permalink: /topics/
     </div>
   </div>
 
-  <!-- 视图 3：排查清单（5 组 28 项） -->
+  <!-- 视图 3：排查清单 -->
   <div class="topics-panel" data-topics-panel="checklists" role="tabpanel" hidden>
     <div class="topics-duo-grid">
       {% for group in site.data.library_checklists %}
         <article class="topics-list-card">
           <div class="topics-list-card__head">
-            <span class="topics-list-badge">0{{ forloop.index }}</span>
             <h2>{{ group.title }}</h2>
             <small>{{ group.items | size }} 项</small>
           </div>
@@ -161,7 +154,6 @@ permalink: /topics/
                     <strong>{{ item.title }}</strong>
                     {% if item.note %}<p>{{ item.note }}</p>{% endif %}
                   </div>
-                  <span class="material-symbols-rounded">arrow_outward</span>
                 </a>
               </li>
             {% endfor %}

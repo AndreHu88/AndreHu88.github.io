@@ -1,18 +1,22 @@
 - id: official
   name: 官方生态合集
-  description: Anthropic、Vercel、OpenAI 等一线团队维护的标准 Agent Skills 官方仓库
+  description: Anthropic、Google、Firebase、OpenAI 等一线团队维护的标准 Agent Skills 官方仓库
+
+- id: design
+  name: UI 与设计工程
+  description: 反 AI 模板味设计词典、视觉系统记忆、动效曲线与 Figma/Stitch 设计到代码工作流
 
 - id: engineering
   name: 工程与架构
-  description: 测试驱动、根因排障、代码审查与模块化架构工作流
+  description: 测试驱动、根因排障、土豆姐（@poteto）严谨工程流与多 Agent 架构拆解
 
 - id: frontend
-  name: 前端与界面
-  description: UI 视觉打磨、现代 Web 性能调试、LCP 优化与无障碍审计
+  name: 前端与移动端
+  description: 现代 Web 性能调试、LCP 优化、Android/Flutter/Dart 跨端工程与升级迁移
 
 - id: automation
   name: 自动化与文档检索
-  description: 浏览器自动化测试、最新框架文档检索与终端协作
+  description: 浏览器自动化验收、最新框架文档检索与 Google Workspace 终端协作
 
 - id: knowledge
   name: 知识库与写作
