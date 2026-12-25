@@ -108,6 +108,46 @@ h1, h2, h3, h4, h5, h6 { font-weight: 600; letter-spacing: -.03em; }
 .nav-link:hover { color: var(--accent); }
 .nav-link.is-active { color: var(--accent); font-weight: 600; }
 .nav-link.is-active::after { content: ""; position: absolute; inset: auto 12px 4px; height: 2px; background: var(--accent); border-radius: 2px; }
+.nav-dropdown { position: relative; display: inline-flex; align-items: center; }
+.nav-dropdown__trigger { gap: 2px; border: 0; background: transparent; padding-right: 8px; }
+.nav-dropdown__caret { font-size: 18px; transition: transform .18s ease; }
+.nav-dropdown:hover .nav-dropdown__caret,
+.nav-dropdown:focus-within .nav-dropdown__caret,
+.nav-dropdown.is-open .nav-dropdown__caret { transform: rotate(180deg); }
+.nav-dropdown__menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  width: 296px;
+  padding: 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 14px 36px -14px rgba(15, 23, 42, 0.22), 0 2px 6px rgba(15, 23, 42, 0.05);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(-50%, -6px);
+  transition: opacity .16s ease, transform .16s ease, visibility .16s ease;
+}
+.nav-dropdown__menu::before { content: ""; position: absolute; left: 0; right: 0; top: -12px; height: 12px; }
+.nav-dropdown:hover .nav-dropdown__menu,
+.nav-dropdown:focus-within .nav-dropdown__menu,
+.nav-dropdown.is-open .nav-dropdown__menu { opacity: 1; visibility: visible; pointer-events: auto; transform: translate(-50%, 0); }
+[data-theme="dark"] .nav-dropdown__menu { box-shadow: 0 18px 42px -12px rgba(0, 0, 0, 0.72); }
+.nav-dropdown__item { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 12px; padding: 10px 12px; border-radius: 8px; transition: background .16s ease; }
+.nav-dropdown__item:hover,
+.nav-dropdown__item:focus-visible { background: var(--surface-subtle); outline: none; }
+.nav-dropdown__item.is-active { background: var(--accent-soft); }
+.nav-dropdown__item .tool-icon { width: 32px; height: 32px; border-radius: 7px; font-size: 17px; }
+.nav-dropdown__body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.nav-dropdown__title { display: flex; align-items: center; gap: 6px; }
+.nav-dropdown__title strong { color: var(--ink); font-size: 14px; font-weight: 600; line-height: 1.35; }
+.nav-dropdown__item.is-active .nav-dropdown__title strong,
+.nav-dropdown__item:hover .nav-dropdown__title strong { color: var(--accent); }
+.nav-dropdown__title small { padding: 1px 6px; border-radius: 999px; background: var(--surface-subtle); color: var(--muted); font-family: var(--mono); font-size: 11px; font-weight: 500; line-height: 1.4; }
+.nav-dropdown__item.is-active .nav-dropdown__title small { background: var(--surface); color: var(--accent); }
+.nav-dropdown__desc { color: var(--ink-soft); font-size: 12px; line-height: 1.45; }
 .header-actions { display: flex; justify-content: flex-end; align-items: center; gap: 10px; }
 .theme-toggle, .mobile-menu-trigger { display: inline-grid; place-items: center; flex-shrink: 0; width: 40px; height: 40px; padding: 0; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); color: var(--ink-soft); }
 .theme-toggle:hover { color: var(--accent); border-color: var(--border-strong); }
@@ -526,7 +566,7 @@ h1, h2, h3, h4, h5, h6 { font-weight: 600; letter-spacing: -.03em; }
   .desktop-nav { display: none; }
   .mobile-menu-trigger { display: grid; width: 42px; height: 42px; padding: 0; border: 1px solid var(--border); border-radius: 50%; background: var(--surface); place-items: center; }
   .mobile-nav { display: grid; visibility: hidden; grid-template-columns: repeat(3, 1fr); max-height: 0; padding: 0 20px; overflow: hidden; border-top: 1px solid transparent; opacity: 0; transition: max-height .25s, opacity .2s, padding .25s; }
-  .mobile-menu-open .mobile-nav { visibility: visible; max-height: 420px; padding: 16px 20px 22px; border-color: var(--border); opacity: 1; }
+  .mobile-menu-open .mobile-nav { visibility: visible; max-height: 520px; padding: 16px 20px 22px; border-color: var(--border); opacity: 1; }
   .mobile-nav a, .mobile-nav button { width: auto; height: auto; padding: 12px; border: 0; border-radius: 10px; background: transparent; font-size: 14px; font-weight: 600; text-align: center; }
   .mobile-nav a.is-active { color: var(--accent); background: var(--surface-subtle); }
   .mobile-nav button { display: flex; align-items: center; justify-content: center; gap: 4px; color: var(--accent); }
@@ -1009,6 +1049,105 @@ body:has(.article-page--reading) .site-header {
   overflow-x: auto;
   overflow-y: hidden;
   padding: 6px 0;
+}
+
+/* 首页：AI 专区三卡片直达 */
+.home-ai {
+  padding: 16px 0 44px;
+  scroll-margin-top: 96px;
+}
+
+.home-ai__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.home-ai-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding: 22px 24px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+  transition: border-color 0.18s, box-shadow 0.18s, transform 0.18s;
+}
+
+.home-ai-card:hover,
+.home-ai-card:focus-visible {
+  border-color: var(--border-strong);
+  box-shadow: 0 10px 24px -16px rgba(15, 23, 42, 0.24);
+  transform: translateY(-2px);
+}
+
+.home-ai-card__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.home-ai-card__head .tool-icon {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  font-size: 19px;
+}
+
+.home-ai-card__head h3 {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 17px;
+  transition: color 0.18s;
+}
+
+.home-ai-card:hover .home-ai-card__head h3 {
+  color: var(--accent);
+}
+
+.home-ai-card__head small {
+  margin-left: auto;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-subtle);
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.home-ai-card p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 13px;
+  line-height: 1.65;
+  flex: 1;
+}
+
+.home-ai-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--accent);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.home-ai-card__cta .material-symbols-rounded {
+  font-size: 16px;
+  transition: transform 0.18s ease;
+}
+
+.home-ai-card:hover .home-ai-card__cta .material-symbols-rounded {
+  transform: translateX(3px);
+}
+
+[data-theme="dark"] .home-ai-card {
+  box-shadow: 0 4px 14px -10px rgba(0, 0, 0, 0.65);
 }
 
 /* 首页：主题体系 6 大领域建筑感网格 */
@@ -1526,6 +1665,10 @@ body:has(.article-page--reading) .site-header {
 }
 
 @media (max-width: 960px) {
+  .home-ai__grid {
+    grid-template-columns: 1fr;
+  }
+
   .home-topics__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

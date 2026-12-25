@@ -25,8 +25,12 @@ navigation:
     url: /topics/
   - name: 工具
     url: /tools/
-  - name: AI 模型
+  - name: 模型图谱
     url: /models/
+  - name: 成本罗盘
+    url: /models/cost/
+  - name: 黑话辞典
+    url: /models/jargon/
   - name: Skills
     url: /skills/
   - name: 关于

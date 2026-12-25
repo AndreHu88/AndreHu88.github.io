@@ -4,11 +4,47 @@
   var header = document.querySelector('[data-site-header]');
   var mobileTrigger = document.querySelector('[data-mobile-menu-trigger]');
   var mobileMenu = document.querySelector('[data-mobile-menu]');
+  var navDropdowns = Array.from(document.querySelectorAll('[data-nav-dropdown]'));
   var searchDialog = document.getElementById('site-search');
   var searchInput = document.querySelector('[data-search-input]');
   var searchResults = document.querySelector('[data-search-results]');
   var searchStatus = document.querySelector('[data-search-status]');
   var searchIndexPromise;
+
+  function closeNavDropdowns(except) {
+    navDropdowns.forEach(function (dropdown) {
+      if (dropdown === except) return;
+      dropdown.classList.remove('is-open');
+      var trigger = dropdown.querySelector('[data-nav-dropdown-trigger]');
+      if (trigger) trigger.setAttribute('aria-expanded', 'false');
+      if (document.activeElement && dropdown.contains(document.activeElement) && typeof document.activeElement.blur === 'function') {
+        document.activeElement.blur();
+      }
+    });
+  }
+
+  navDropdowns.forEach(function (dropdown) {
+    var trigger = dropdown.querySelector('[data-nav-dropdown-trigger]');
+    if (!trigger) return;
+    trigger.addEventListener('click', function (event) {
+      event.stopPropagation();
+      var open = !dropdown.classList.contains('is-open');
+      closeNavDropdowns(open ? dropdown : null);
+      dropdown.classList.toggle('is-open', open);
+      trigger.setAttribute('aria-expanded', String(open));
+      if (!open && typeof trigger.blur === 'function') {
+        trigger.blur();
+      }
+    });
+  });
+
+  if (navDropdowns.length) {
+    document.addEventListener('click', function (event) {
+      if (!navDropdowns.some(function (dropdown) { return dropdown.contains(event.target); })) {
+        closeNavDropdowns(null);
+      }
+    });
+  }
 
   if (mobileTrigger && mobileMenu) {
     mobileTrigger.addEventListener('click', function () {
@@ -225,10 +261,13 @@
       event.preventDefault();
       openSearch();
     }
-    if (event.key === 'Escape' && header && mobileTrigger) {
-      header.classList.remove('mobile-menu-open');
-      mobileTrigger.setAttribute('aria-expanded', 'false');
-      mobileTrigger.querySelector('.material-symbols-rounded').textContent = 'menu';
+    if (event.key === 'Escape') {
+      closeNavDropdowns(null);
+      if (header && mobileTrigger) {
+        header.classList.remove('mobile-menu-open');
+        mobileTrigger.setAttribute('aria-expanded', 'false');
+        mobileTrigger.querySelector('.material-symbols-rounded').textContent = 'menu';
+      }
     }
   });
 

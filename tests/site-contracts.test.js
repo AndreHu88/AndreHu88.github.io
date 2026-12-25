@@ -97,31 +97,51 @@ test('site head declares the responsive mobile viewport', () => {
   assert.match(readProjectFile('_includes/head.html'), /<meta name="viewport" content="width=device-width, initial-scale=1">/);
 });
 
-test('desktop navigation exposes unified 6-item destinations without a drawer', () => {
+test('desktop navigation exposes AI dropdown with 3 split destinations and flat mobile links', () => {
   const header = readProjectFile('_includes/site-header.html');
   [
     ['/archive/', '文章'],
     ['/topics/', '体系'],
     ['/tools/', '工具'],
-    ['/models/', 'AI 模型'],
     ['/skills/', 'Skills'],
     ['/about/', '关于']
   ].forEach(([href, label]) => {
     assert.match(header, new RegExp('href="\\{\\{ site\\.baseurl \\}\\}' + href.replace('/', '\\/') + '">' + label + '<'));
   });
-  assert.doesNotMatch(header, /data-nav-trigger|data-nav-popover|article-popover/);
+  assert.match(header, /data-nav-dropdown/);
+  assert.match(header, /data-nav-dropdown-trigger/);
+  assert.match(header, /data-nav-dropdown-menu/);
+  assert.match(header, /href="\{\{ site\.baseurl \}\}\/models\/"[\s\S]*?模型图谱/);
+  assert.match(header, /href="\{\{ site\.baseurl \}\}\/models\/cost\/"[\s\S]*?成本罗盘/);
+  assert.match(header, /href="\{\{ site\.baseurl \}\}\/models\/jargon\/"[\s\S]*?黑话辞典/);
+  assert.match(header, /data-mobile-menu[\s\S]*?\/models\/">模型图谱<[\s\S]*?\/models\/cost\/">成本罗盘<[\s\S]*?\/models\/jargon\/">黑话辞典</);
+  assert.doesNotMatch(header, /article-popover/);
   assert.match(header, /active_section == 'tools'/);
   assert.match(header, /active_section == 'topics'/);
   assert.match(header, /active_section == 'models'/);
+  assert.match(header, /active_ai_item == 'cost'/);
+  assert.match(header, /active_ai_item == 'jargon'/);
   assert.match(header, /active_section == 'skills'/);
   assert.doesNotMatch(header, /\/lab\/|\/ai\//);
   assert.doesNotMatch(readProjectFile('_includes/footer.html'), /\/lab\/|\/ai\//);
   assert.match(readProjectFile('_includes/footer.html'), /\/topics\/">体系/);
-  assert.match(readProjectFile('_includes/footer.html'), /\/models\/">AI 模型/);
+  assert.match(readProjectFile('_includes/footer.html'), /\/models\/">模型图谱/);
   assert.match(readProjectFile('_includes/footer.html'), /\/models\/cost\/">成本罗盘/);
+  assert.match(readProjectFile('_includes/footer.html'), /\/models\/jargon\/">黑话辞典/);
   assert.match(readProjectFile('_includes/footer.html'), /\/skills\/">Skills/);
   assert.doesNotMatch(header, /nav-link--library/);
-  assert.doesNotMatch(readProjectFile('assets/js/site.js'), /setArticleMenu|data-nav-trigger|data-nav-popover/);
+
+  const home = readProjectFile('index.html');
+  assert.match(home, /class="home-ai section-shell"/);
+  assert.match(home, /class="home-ai-card" href="\{\{ site\.baseurl \}\}\/models\/"/);
+  assert.match(home, /class="home-ai-card" href="\{\{ site\.baseurl \}\}\/models\/cost\/"/);
+  assert.match(home, /class="home-ai-card" href="\{\{ site\.baseurl \}\}\/models\/jargon\/"/);
+
+  const siteJs = readProjectFile('assets/js/site.js');
+  assert.match(siteJs, /data-nav-dropdown/);
+  assert.match(siteJs, /closeNavDropdowns/);
+  assert.match(siteJs, /activeElement\.blur/);
+  assert.doesNotMatch(siteJs, /setArticleMenu|data-nav-popover/);
 });
 
 test('unified library collection, topics hub, skills plaza, and reading tokens are wired cleanly', () => {

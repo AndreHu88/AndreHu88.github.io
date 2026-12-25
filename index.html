@@ -41,13 +41,13 @@ layout: default
           <h2>本地工具</h2>
           <p>纯浏览器效率工具箱</p>
         </a>
-        <a class="hero__tile" href="{{ site.baseurl }}/models/">
+        <a class="hero__tile" href="{{ site.baseurl }}/#home-ai">
           <div class="hero__tile-top">
             <span class="tool-icon material-symbols-rounded" aria-hidden="true">deployed_code</span>
             <strong>{{ site.data.ai_models.models | size }}</strong>
           </div>
-          <h2>AI 模型</h2>
-          <p>一线原厂图谱与成本罗盘</p>
+          <h2>AI 专区</h2>
+          <p>模型图谱 · 成本罗盘 · 黑话辞典</p>
         </a>
       </nav>
     </div>
@@ -116,6 +116,42 @@ layout: default
 </section>
 
 {% if paginator.page == 1 %}
+<section class="home-ai section-shell" id="home-ai" aria-labelledby="home-ai-title">
+  <div class="section-heading">
+    <h2 id="home-ai-title">AI 专区</h2>
+    <a href="{{ site.baseurl }}/models/">进入模型图谱</a>
+  </div>
+  <div class="home-ai__grid">
+    <a class="home-ai-card" href="{{ site.baseurl }}/models/">
+      <div class="home-ai-card__head">
+        <span class="tool-icon material-symbols-rounded" aria-hidden="true">deployed_code</span>
+        <h3>AI 模型图谱</h3>
+        <small>{{ site.data.ai_models.models | size }} 款模型</small>
+      </div>
+      <p>覆盖 {{ site.data.ai_models.providers | size }} 大一线原厂在役主力模型，每日自动同步官方定价、上下文窗口与多模态能力。</p>
+      <span class="home-ai-card__cta">查看模型图谱 <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span></span>
+    </a>
+    <a class="home-ai-card" href="{{ site.baseurl }}/models/cost/">
+      <div class="home-ai-card__head">
+        <span class="tool-icon material-symbols-rounded" aria-hidden="true">calculate</span>
+        <h3>AI 成本罗盘</h3>
+        <small>实时精算</small>
+      </div>
+      <p>输入真实调用频次与 Prompt Cache 命中率，横向测算各模型人民币/美元月账单，支持多模型 PK 与预算导出。</p>
+      <span class="home-ai-card__cta">打开成本罗盘 <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span></span>
+    </a>
+    <a class="home-ai-card" href="{{ site.baseurl }}/models/jargon/">
+      <div class="home-ai-card__head">
+        <span class="tool-icon material-symbols-rounded" aria-hidden="true">translate</span>
+        <h3>AI 黑话辞典</h3>
+        <small>{{ site.data.ai_jargon | size }} 个词条</small>
+      </div>
+      <p>每周自动扫描 GitHub、HN 与 Hugging Face 热词，用「正经定义 vs 说人话翻译」双栏辞典看穿 AI 圈新黑话。</p>
+      <span class="home-ai-card__cta">翻看黑话辞典 <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span></span>
+    </a>
+  </div>
+</section>
+
 <section class="home-topics section-shell" aria-labelledby="home-topics-title">
   <div class="section-heading">
     <h2 id="home-topics-title">主题体系</h2>
@@ -155,8 +191,6 @@ layout: default
     <div class="knowledge-strip__intro">
       <h2>Skill 广场</h2>
       <a class="knowledge-strip__all" href="{{ site.baseurl }}/skills/">全部 Skills ({{ site.data.skills | size }})</a>
-      <a class="knowledge-strip__all" href="{{ site.baseurl }}/models/cost/">AI 成本罗盘</a>
-      <a class="knowledge-strip__all" href="{{ site.baseurl }}/models/jargon/">AI 黑话辞典 ({{ site.data.ai_jargon | size }})</a>
     </div>
     {% assign featured_skills = site.data.skills | where: "featured", true | slice: 0, 3 %}
     {% if featured_skills.size == 0 %}
