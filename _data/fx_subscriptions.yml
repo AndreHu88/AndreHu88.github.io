@@ -1,0 +1,784 @@
+# ==================== ChatGPT (OpenAI) ====================
+- id: chatgpt-t20-us
+  name: ChatGPT Plus (美区)
+  region: US
+  region_label: 美区
+  currency: USD
+  amount: 20
+  cycle: monthly
+  category: gpt
+  category_label: ChatGPT
+  tier: t20
+  tier_label: $20 档
+  note: OpenAI 美区官网标准月费
+
+- id: chatgpt-t20-tr
+  name: ChatGPT Plus (土区)
+  region: TR
+  region_label: 土区
+  currency: TRY
+  amount: 999.99
+  cycle: monthly
+  category: gpt
+  category_label: ChatGPT
+  tier: t20
+  tier_label: $20 档
+  note: 土区 App Store 调价后月费（含本地税）
+
+- id: chatgpt-t20-jp
+  name: ChatGPT Plus (日区)
+  region: JP
+  region_label: 日区
+  currency: JPY
+  amount: 3000
+  cycle: monthly
+  category: gpt
+  category_label: ChatGPT
+  tier: t20
+  tier_label: $20 档
+  note: 日区 App Store 内购月费（含消费税）
+
+- id: chatgpt-t20-id
+  name: ChatGPT Plus (印尼区)
+  region: ID
+  region_label: 印尼区
+  currency: IDR
+  amount: 329000
+  cycle: monthly
+  category: gpt
+  category_label: ChatGPT
+  tier: t20
+  tier_label: $20 档
+  note: 印尼区 App Store / Play 参考月费
+
+- id: chatgpt-t100-us
+  name: ChatGPT Pro 5x (美区)
+  region: US
+  region_label: 美区
+  currency: USD
+  amount: 100
+  cycle: monthly
+  category: gpt
+  category_label: ChatGPT
+  tier: t100
+  tier_label: $100 档
+  note: OpenAI $100 高配档月费
+
+- id: chatgpt-t100-tr
+  name: ChatGPT Pro 5x (土区)
+  region: TR
+  region_label: 土区
+  currency: TRY
+  amount: 4999.99
+  cycle: monthly
+  category: gpt
+  category_label: ChatGPT
+  tier: t100
+  tier_label: $100 档
+  note: 土区 App Store $100 档参考月费
+
+- id: chatgpt-t100-jp
+  name: ChatGPT Pro 5x (日区)
+  region: JP
+  region_label: 日区
+  currency: JPY
+  amount: 15000
+  cycle: monthly
+  category: gpt
+  category_label: ChatGPT
+  tier: t100
+  tier_label: $100 档
+  note: 日区 App Store $100 档参考月费
+
+- id: chatgpt-t100-id
+  name: ChatGPT Pro 5x (印尼区)
+  region: ID
+  region_label: 印尼区
+  currency: IDR
+  amount: 1649000
+  cycle: monthly
+  category: gpt
+  category_label: ChatGPT
+  tier: t100
+  tier_label: $100 档
+  note: 印尼区 App Store $100 档参考月费
+
+- id: chatgpt-t200-us
+  name: ChatGPT Pro (美区)
+  region: US
+  region_label: 美区
+  currency: USD
+  amount: 200
+  cycle: monthly
+  category: gpt
+  category_label: ChatGPT
+  tier: t200
+  tier_label: $200 档
+  note: OpenAI 旗舰 Pro 20x 官网月费
+
+- id: chatgpt-t200-tr
+  name: ChatGPT Pro (土区)
+  region: TR
+  region_label: 土区
+  currency: TRY
+  amount: 9999.99
+  cycle: monthly
+  category: gpt
+  category_label: ChatGPT
+  tier: t200
+  tier_label: $200 档
+  note: 土区 App Store 旗舰 Pro 月费
+
+- id: chatgpt-t200-jp
+  name: ChatGPT Pro (日区)
+  region: JP
+  region_label: 日区
+  currency: JPY
+  amount: 30000
+  cycle: monthly
+  category: gpt
+  category_label: ChatGPT
+  tier: t200
+  tier_label: $200 档
+  note: 日区 App Store 旗舰 Pro 月费
+
+- id: chatgpt-t200-id
+  name: ChatGPT Pro (印尼区)
+  region: ID
+  region_label: 印尼区
+  currency: IDR
+  amount: 3299000
+  cycle: monthly
+  category: gpt
+  category_label: ChatGPT
+  tier: t200
+  tier_label: $200 档
+  note: 印尼区 App Store 旗舰 Pro 参考月费
+
+# ==================== Claude (Anthropic) ====================
+- id: claude-t20-us
+  name: Claude Pro (美区)
+  region: US
+  region_label: 美区
+  currency: USD
+  amount: 20
+  cycle: monthly
+  category: claude
+  category_label: Claude
+  tier: t20
+  tier_label: $20 档
+  note: Anthropic 美区官网标准月费
+
+- id: claude-t20-tr
+  name: Claude Pro (土区)
+  region: TR
+  region_label: 土区
+  currency: TRY
+  amount: 999.99
+  cycle: monthly
+  category: claude
+  category_label: Claude
+  tier: t20
+  tier_label: $20 档
+  note: 土区 App Store 调价后月费
+
+- id: claude-t20-jp
+  name: Claude Pro (日区)
+  region: JP
+  region_label: 日区
+  currency: JPY
+  amount: 3000
+  cycle: monthly
+  category: claude
+  category_label: Claude
+  tier: t20
+  tier_label: $20 档
+  note: 日区 App Store 月费（含税）
+
+- id: claude-t20-id
+  name: Claude Pro (印尼区)
+  region: ID
+  region_label: 印尼区
+  currency: IDR
+  amount: 349000
+  cycle: monthly
+  category: claude
+  category_label: Claude
+  tier: t20
+  tier_label: $20 档
+  note: 印尼区 App Store / Play 月费
+
+- id: claude-t100-us
+  name: Claude Max 5x (美区)
+  region: US
+  region_label: 美区
+  currency: USD
+  amount: 100
+  cycle: monthly
+  category: claude
+  category_label: Claude
+  tier: t100
+  tier_label: $100 档
+  note: Anthropic Max 5x 官网月费（含 Claude Code）
+
+- id: claude-t100-tr
+  name: Claude Max 5x (土区)
+  region: TR
+  region_label: 土区
+  currency: TRY
+  amount: 4999.99
+  cycle: monthly
+  category: claude
+  category_label: Claude
+  tier: t100
+  tier_label: $100 档
+  note: 土区 App Store Max 5x 参考月费
+
+- id: claude-t100-jp
+  name: Claude Max 5x (日区)
+  region: JP
+  region_label: 日区
+  currency: JPY
+  amount: 20000
+  cycle: monthly
+  category: claude
+  category_label: Claude
+  tier: t100
+  tier_label: $100 档
+  note: 日区 App Store Max 含税月费
+
+- id: claude-t100-id
+  name: Claude Max 5x (印尼区)
+  region: ID
+  region_label: 印尼区
+  currency: IDR
+  amount: 1999000
+  cycle: monthly
+  category: claude
+  category_label: Claude
+  tier: t100
+  tier_label: $100 档
+  note: 印尼区 App Store Max 月费
+
+- id: claude-t200-us
+  name: Claude Max 20x (美区)
+  region: US
+  region_label: 美区
+  currency: USD
+  amount: 200
+  cycle: monthly
+  category: claude
+  category_label: Claude
+  tier: t200
+  tier_label: $200 档
+  note: Anthropic Max 20x 官网满血月费
+
+- id: claude-t200-tr
+  name: Claude Max 20x (土区)
+  region: TR
+  region_label: 土区
+  currency: TRY
+  amount: 9999.99
+  cycle: monthly
+  category: claude
+  category_label: Claude
+  tier: t200
+  tier_label: $200 档
+  note: 土区 App Store Max 20x 参考月费
+
+- id: claude-t200-jp
+  name: Claude Max 20x (日区)
+  region: JP
+  region_label: 日区
+  currency: JPY
+  amount: 36000
+  cycle: monthly
+  category: claude
+  category_label: Claude
+  tier: t200
+  tier_label: $200 档
+  note: 日区 App Store Max 20x 参考月费
+
+- id: claude-t200-id
+  name: Claude Max 20x (印尼区)
+  region: ID
+  region_label: 印尼区
+  currency: IDR
+  amount: 3999000
+  cycle: monthly
+  category: claude
+  category_label: Claude
+  tier: t200
+  tier_label: $200 档
+  note: 印尼区 App Store Max 20x 参考月费
+
+# ==================== Gemini (Google AI) ====================
+- id: gemini-t20-us
+  name: Google AI Pro (美区)
+  region: US
+  region_label: 美区
+  currency: USD
+  amount: 19.99
+  cycle: monthly
+  category: gemini
+  category_label: Gemini
+  tier: t20
+  tier_label: $20 档
+  note: Google One AI Pro 美区月费（含 2TB）
+
+- id: gemini-t20-tr
+  name: Google AI Pro (土区)
+  region: TR
+  region_label: 土区
+  currency: TRY
+  amount: 869.99
+  cycle: monthly
+  category: gemini
+  category_label: Gemini
+  tier: t20
+  tier_label: $20 档
+  note: 土区 Google One AI Pro 月费
+
+- id: gemini-t20-jp
+  name: Google AI Pro (日区)
+  region: JP
+  region_label: 日区
+  currency: JPY
+  amount: 2900
+  cycle: monthly
+  category: gemini
+  category_label: Gemini
+  tier: t20
+  tier_label: $20 档
+  note: 日区 Google One AI Pro 官方月费
+
+- id: gemini-t20-id
+  name: Google AI Pro (印尼区)
+  region: ID
+  region_label: 印尼区
+  currency: IDR
+  amount: 309000
+  cycle: monthly
+  category: gemini
+  category_label: Gemini
+  tier: t20
+  tier_label: $20 档
+  note: 印尼区 Google One AI Pro 官网月费
+
+- id: gemini-t100-us
+  name: Google AI $100 进阶档 (美区)
+  region: US
+  region_label: 美区
+  currency: USD
+  amount: 99.99
+  cycle: monthly
+  category: gemini
+  category_label: Gemini
+  tier: t100
+  tier_label: $100 档
+  note: Google AI 高阶 / Ultra 优惠期参考档
+
+- id: gemini-t100-tr
+  name: Google AI $100 进阶档 (土区)
+  region: TR
+  region_label: 土区
+  currency: TRY
+  amount: 4499.99
+  cycle: monthly
+  category: gemini
+  category_label: Gemini
+  tier: t100
+  tier_label: $100 档
+  note: 土区高阶档参考月费
+
+- id: gemini-t100-jp
+  name: Google AI $100 进阶档 (日区)
+  region: JP
+  region_label: 日区
+  currency: JPY
+  amount: 14500
+  cycle: monthly
+  category: gemini
+  category_label: Gemini
+  tier: t100
+  tier_label: $100 档
+  note: 日区高阶档参考月费
+
+- id: gemini-t100-id
+  name: Google AI Ultra 优惠档 (印尼区)
+  region: ID
+  region_label: 印尼区
+  currency: IDR
+  amount: 1579000
+  cycle: monthly
+  category: gemini
+  category_label: Gemini
+  tier: t100
+  tier_label: $100 档
+  note: 印尼区 Google AI Ultra 官网入门月费
+
+- id: gemini-t200-us
+  name: Google AI Ultra (美区)
+  region: US
+  region_label: 美区
+  currency: USD
+  amount: 249.99
+  cycle: monthly
+  category: gemini
+  category_label: Gemini
+  tier: t200
+  tier_label: $200 档
+  note: Google AI Ultra 旗舰原价（$249.99 含 30TB）
+
+- id: gemini-t200-tr
+  name: Google AI Ultra (土区)
+  region: TR
+  region_label: 土区
+  currency: TRY
+  amount: 8999.99
+  cycle: monthly
+  category: gemini
+  category_label: Gemini
+  tier: t200
+  tier_label: $200 档
+  note: 土区 Google AI Ultra 旗舰月费
+
+- id: gemini-t200-jp
+  name: Google AI Ultra (日区)
+  region: JP
+  region_label: 日区
+  currency: JPY
+  amount: 36400
+  cycle: monthly
+  category: gemini
+  category_label: Gemini
+  tier: t200
+  tier_label: $200 档
+  note: 日区 Google AI Ultra 旗舰官方月费
+
+- id: gemini-t200-id
+  name: Google AI Ultra (印尼区)
+  region: ID
+  region_label: 印尼区
+  currency: IDR
+  amount: 3899000
+  cycle: monthly
+  category: gemini
+  category_label: Gemini
+  tier: t200
+  tier_label: $200 档
+  note: 印尼区 Google AI Ultra 旗舰参考月费
+
+# ==================== Muse (Meta Muse AI) ====================
+- id: muse-t20-us
+  name: Muse Power (美区)
+  region: US
+  region_label: 美区
+  currency: USD
+  amount: 20
+  cycle: monthly
+  category: muse
+  category_label: Muse
+  tier: t20
+  tier_label: $20 档
+  note: Meta Muse Power 官网标准月费
+
+- id: muse-t20-tr
+  name: Muse Power (土区)
+  region: TR
+  region_label: 土区
+  currency: TRY
+  amount: 999.99
+  cycle: monthly
+  category: muse
+  category_label: Muse
+  tier: t20
+  tier_label: $20 档
+  note: 土区 App Store $20 档参考月费
+
+- id: muse-t20-jp
+  name: Muse Power (日区)
+  region: JP
+  region_label: 日区
+  currency: JPY
+  amount: 3000
+  cycle: monthly
+  category: muse
+  category_label: Muse
+  tier: t20
+  tier_label: $20 档
+  note: 日区 App Store $20 档参考月费
+
+- id: muse-t20-id
+  name: Muse Power (印尼区)
+  region: ID
+  region_label: 印尼区
+  currency: IDR
+  amount: 329000
+  cycle: monthly
+  category: muse
+  category_label: Muse
+  tier: t20
+  tier_label: $20 档
+  note: 印尼区 App Store $20 档参考月费
+
+- id: muse-t100-us
+  name: Muse Maximum (美区)
+  region: US
+  region_label: 美区
+  currency: USD
+  amount: 100
+  cycle: monthly
+  category: muse
+  category_label: Muse
+  tier: t100
+  tier_label: $100 档
+  note: Meta Muse Maximum 官网月费
+
+- id: muse-t100-tr
+  name: Muse Maximum (土区)
+  region: TR
+  region_label: 土区
+  currency: TRY
+  amount: 4999.99
+  cycle: monthly
+  category: muse
+  category_label: Muse
+  tier: t100
+  tier_label: $100 档
+  note: 土区 App Store $100 档参考月费
+
+- id: muse-t100-jp
+  name: Muse Maximum (日区)
+  region: JP
+  region_label: 日区
+  currency: JPY
+  amount: 15000
+  cycle: monthly
+  category: muse
+  category_label: Muse
+  tier: t100
+  tier_label: $100 档
+  note: 日区 App Store $100 档参考月费
+
+- id: muse-t100-id
+  name: Muse Maximum (印尼区)
+  region: ID
+  region_label: 印尼区
+  currency: IDR
+  amount: 1649000
+  cycle: monthly
+  category: muse
+  category_label: Muse
+  tier: t100
+  tier_label: $100 档
+  note: 印尼区 App Store $100 档参考月费
+
+- id: muse-t200-us
+  name: Muse Ultra 参考档 (美区)
+  region: US
+  region_label: 美区
+  currency: USD
+  amount: 200
+  cycle: monthly
+  category: muse
+  category_label: Muse
+  tier: t200
+  tier_label: $200 档
+  note: $200 旗舰参考档（支持上方自定义精确价）
+
+- id: muse-t200-tr
+  name: Muse Ultra 参考档 (土区)
+  region: TR
+  region_label: 土区
+  currency: TRY
+  amount: 9999.99
+  cycle: monthly
+  category: muse
+  category_label: Muse
+  tier: t200
+  tier_label: $200 档
+  note: 土区 $200 档参考月费
+
+- id: muse-t200-jp
+  name: Muse Ultra 参考档 (日区)
+  region: JP
+  region_label: 日区
+  currency: JPY
+  amount: 30000
+  cycle: monthly
+  category: muse
+  category_label: Muse
+  tier: t200
+  tier_label: $200 档
+  note: 日区 $200 档参考月费
+
+- id: muse-t200-id
+  name: Muse Ultra 参考档 (印尼区)
+  region: ID
+  region_label: 印尼区
+  currency: IDR
+  amount: 3299000
+  cycle: monthly
+  category: muse
+  category_label: Muse
+  tier: t200
+  tier_label: $200 档
+  note: 印尼区 $200 档参考月费
+
+# ==================== Grok (xAI / X Subscription) ====================
+- id: grok-t20-us
+  name: Grok Premium (美区)
+  region: US
+  region_label: 美区
+  currency: USD
+  amount: 30
+  cycle: monthly
+  category: grok
+  category_label: Grok
+  tier: t20
+  tier_label: $20 档
+  note: xAI Grok Premium 官网标准月费（$30）
+
+- id: grok-t20-tr
+  name: Grok Premium (土区)
+  region: TR
+  region_label: 土区
+  currency: TRY
+  amount: 1499.99
+  cycle: monthly
+  category: grok
+  category_label: Grok
+  tier: t20
+  tier_label: $20 档
+  note: 土区 App Store $30 档参考月费
+
+- id: grok-t20-jp
+  name: Grok Premium (日区)
+  region: JP
+  region_label: 日区
+  currency: JPY
+  amount: 4800
+  cycle: monthly
+  category: grok
+  category_label: Grok
+  tier: t20
+  tier_label: $20 档
+  note: 日区 App Store $30 档参考月费
+
+- id: grok-t20-id
+  name: Grok Premium (印尼区)
+  region: ID
+  region_label: 印尼区
+  currency: IDR
+  amount: 499000
+  cycle: monthly
+  category: grok
+  category_label: Grok
+  tier: t20
+  tier_label: $20 档
+  note: 印尼区 App Store $30 档参考月费
+
+- id: grok-t100-us
+  name: Grok Super (美区)
+  region: US
+  region_label: 美区
+  currency: USD
+  amount: 100
+  cycle: monthly
+  category: grok
+  category_label: Grok
+  tier: t100
+  tier_label: $100 档
+  note: xAI Grok Super 官网月费（$100）
+
+- id: grok-t100-tr
+  name: Grok Super (土区)
+  region: TR
+  region_label: 土区
+  currency: TRY
+  amount: 4999.99
+  cycle: monthly
+  category: grok
+  category_label: Grok
+  tier: t100
+  tier_label: $100 档
+  note: 土区 App Store $100 档参考月费
+
+- id: grok-t100-jp
+  name: Grok Super (日区)
+  region: JP
+  region_label: 日区
+  currency: JPY
+  amount: 16000
+  cycle: monthly
+  category: grok
+  category_label: Grok
+  tier: t100
+  tier_label: $100 档
+  note: 日区 App Store $100 档参考月费
+
+- id: grok-t100-id
+  name: Grok Super (印尼区)
+  region: ID
+  region_label: 印尼区
+  currency: IDR
+  amount: 1699000
+  cycle: monthly
+  category: grok
+  category_label: Grok
+  tier: t100
+  tier_label: $100 档
+  note: 印尼区 App Store $100 档参考月费
+
+- id: grok-t200-us
+  name: Grok Ultra (美区)
+  region: US
+  region_label: 美区
+  currency: USD
+  amount: 200
+  cycle: monthly
+  category: grok
+  category_label: Grok
+  tier: t200
+  tier_label: $200 档
+  note: xAI Grok Ultra 旗舰官网月费（$200）
+
+- id: grok-t200-tr
+  name: Grok Ultra (土区)
+  region: TR
+  region_label: 土区
+  currency: TRY
+  amount: 9999.99
+  cycle: monthly
+  category: grok
+  category_label: Grok
+  tier: t200
+  tier_label: $200 档
+  note: 土区 App Store $200 档参考月费
+
+- id: grok-t200-jp
+  name: Grok Ultra (日区)
+  region: JP
+  region_label: 日区
+  currency: JPY
+  amount: 32000
+  cycle: monthly
+  category: grok
+  category_label: Grok
+  tier: t200
+  tier_label: $200 档
+  note: 日区 App Store $200 档参考月费
+
+- id: grok-t200-id
+  name: Grok Ultra (印尼区)
+  region: ID
+  region_label: 印尼区
+  currency: IDR
+  amount: 3399000
+  cycle: monthly
+  category: grok
+  category_label: Grok
+  tier: t200
+  tier_label: $200 档
+  note: 印尼区 App Store $200 档参考月费

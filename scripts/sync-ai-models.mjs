@@ -494,7 +494,31 @@ async function fetchJsonWithFallback(url, retries = 2) {
   }
 }
 
+function readFreshFxRadarRate(now = new Date()) {
+  const fxPath = path.resolve(path.dirname(DEFAULT_OUTPUT_PATH), 'fx_radar.json');
+  if (!fs.existsSync(fxPath)) return null;
+  try {
+    const radar = JSON.parse(fs.readFileSync(fxPath, 'utf8'));
+    const usd = radar && radar.currencies && radar.currencies.USD;
+    const rate = Number(usd && usd.rate_cny);
+    const asOf = radar && radar.as_of;
+    if (!Number.isFinite(rate) || rate <= 4 || rate >= 12 || !asOf) return null;
+    const ageDays = (now.getTime() - Date.parse(asOf + 'T00:00:00Z')) / 86400000;
+    if (Number.isFinite(ageDays) && ageDays >= -1 && ageDays <= 4) {
+      return { usd_cny: Math.round(rate * 10000) / 10000, updated_at: asOf, source: 'ECB via Frankfurter (fx_radar)' };
+    }
+  } catch {
+    return null;
+  }
+  return null;
+}
+
 async function fetchFxInfo(prevSnapshot) {
+  const localRadarFx = readFreshFxRadarRate();
+  if (localRadarFx) {
+    return localRadarFx;
+  }
+
   try {
     const payload = await fetchJsonWithFallback(FX_API_URL, 1);
     const rate = Number(payload && payload.rates && payload.rates.CNY);

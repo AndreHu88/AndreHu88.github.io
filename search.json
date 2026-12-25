@@ -69,4 +69,25 @@ layout: null
     "source": "AI 黑话"
   }
 {% endfor %}
+{% if has_search_entry %},{% endif %}{% assign has_search_entry = true %}
+  {
+    "title": "AI 订阅与外区汇率雷达（美区 / 土区 / 日区 / 印尼区）",
+    "url": {{ "/models/subscriptions/" | prepend: site.baseurl | jsonify }},
+    "date": {{ site.data.fx_radar.as_of | jsonify }},
+    "tags": "AI 订阅 汇率 USD TRY JPY IDR ChatGPT Claude Gemini Muse Grok",
+    "body": "每日自动同步美元、土耳其里拉、日元、印尼盾 180 天汇率，实时对比 ChatGPT、Claude、Gemini、Muse、Grok $20/$100/$200 各档位跨区人民币月账单。",
+    "source": "AI 订阅"
+  }
+{% assign featured_fx_subs = site.data.fx_subscriptions | where: "tier", "t20" | where: "region", "US" %}
+{% for sub in featured_fx_subs %}
+  ,
+  {
+    "title": {{ sub.category_label | append: " 跨区订阅比价 ($20/$100/$200)" | jsonify }},
+    "url": {{ "/models/subscriptions/" | prepend: site.baseurl | jsonify }},
+    "date": "",
+    "tags": {{ sub.category_label | append: " 美区 土区 日区 印尼区 USD TRY JPY IDR 订阅 汇率" | jsonify }},
+    "body": {{ sub.category_label | append: " 美/土/日/印尼区实时汇率折算与月账单计算 · " | append: sub.note | jsonify }},
+    "source": "AI 订阅"
+  }
+{% endfor %}
 ]

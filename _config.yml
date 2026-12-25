@@ -29,6 +29,8 @@ navigation:
     url: /models/
   - name: 成本罗盘
     url: /models/cost/
+  - name: AI 订阅
+    url: /models/subscriptions/
   - name: 黑话辞典
     url: /models/jargon/
   - name: Skills

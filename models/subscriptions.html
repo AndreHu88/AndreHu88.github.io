@@ -1,0 +1,246 @@
+---
+layout: default
+title: AI 订阅与外区汇率雷达
+description: 每日自动同步美元（USD）、土耳其里拉（TRY）、日元（JPY）、印尼盾（IDR）180 天官方汇率走势与半年分位，实时折算 ChatGPT、Claude、Gemini、Muse、Grok 在美/土/日/印尼区的人民币月账单。
+permalink: /models/subscriptions/
+---
+{% assign fx = site.data.fx_radar %}
+{% assign subs = site.data.fx_subscriptions %}
+{% assign usd = fx.currencies.USD %}
+
+<section class="ai-hub fx-radar" data-fx-radar-app data-baseurl="{{ site.baseurl }}">
+  {% include ai-subnav.html active="subscriptions" %}
+
+  <header class="ai-hero fx-hero">
+    <div class="fx-hero__grid">
+      <div class="ai-hero__main">
+        <div class="ai-hero__kicker">
+          <span class="ai-live-dot" aria-hidden="true"></span>
+          <span>SUBSCRIPTION FX RADAR · ECB 每日同步 · {{ fx.as_of }}</span>
+        </div>
+        <h1>AI 订阅与外区汇率雷达</h1>
+        <p>实时追踪美区（USD）、土区（TRY）、日区（JPY）、印尼区（IDR）近 180 天官方汇率高低位，一眼看清 ChatGPT、Claude、Gemini、Muse、Grok 各外区今天折合多少人民币，勾选即得你的个人 AI 月账单。</p>
+        <div class="ai-hero__toolbar">
+          <a class="button button--primary" href="#fx-subscriptions">
+            <span class="material-symbols-rounded" aria-hidden="true">receipt_long</span>
+            <span>计算我的订阅账单</span>
+          </a>
+          <a class="button button--ghost" href="{{ site.baseurl }}/tools/exchange-rate/">
+            <span class="material-symbols-rounded" aria-hidden="true">currency_exchange</span>
+            <span>更多币种实时换算</span>
+          </a>
+        </div>
+      </div>
+
+      <aside class="fx-wallet" aria-label="我的跨境订阅月账单汇总">
+        <div class="fx-wallet__head">
+          <span>我的跨境月账单</span>
+          <small data-wallet-count>已选 0 项</small>
+        </div>
+        <div class="fx-wallet__amount">
+          <strong data-wallet-monthly>¥0.00</strong>
+          <span>/ 月</span>
+        </div>
+        <div class="fx-wallet__meta">
+          <div>
+            <span>折合年度总计</span>
+            <strong data-wallet-yearly>¥0.00</strong>
+          </div>
+          <div>
+            <span>对比半年高位</span>
+            <strong data-wallet-vs-high>—</strong>
+          </div>
+        </div>
+        <div class="fx-wallet__footer">
+          <span data-wallet-tip>点击下方订阅项勾选「我在付」，自动保存在本地浏览器</span>
+          <button type="button" class="fx-link-btn" data-wallet-reset hidden>清空已选</button>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <section class="fx-cards" aria-label="四大主流外区币种行情与半年分位">
+    {% assign codes = "USD,TRY,JPY,IDR" | split: "," %}
+    {% for code in codes %}
+      {% assign item = fx.currencies[code] %}
+      <button type="button" class="fx-card{% if code == 'USD' %} is-active{% endif %}" data-fx-card="{{ code }}" aria-pressed="{% if code == 'USD' %}true{% else %}false{% endif %}" title="{{ item.signal_label }}">
+        <div class="fx-card__top">
+          <div class="fx-card__title">
+            <span class="fx-card__code">{{ item.code }}</span>
+            <div>
+              <strong>{{ item.region }}</strong>
+              <small>{{ item.unit_label }}</small>
+            </div>
+          </div>
+          <span class="fx-signal fx-signal--{{ item.signal_level }}">
+            {% if item.signal_level == 'low' %}低位{% elsif item.signal_level == 'high' %}偏高{% else %}中性{% endif %} {{ item.percentile }}%
+          </span>
+        </div>
+
+        <div class="fx-card__price-row">
+          <strong class="fx-card__price">¥{{ item.display_rate }}</strong>
+          <span class="fx-delta{% if item.change_30d_pct > 0 %} is-up{% elsif item.change_30d_pct < 0 %} is-down{% endif %}">
+            {% if item.change_30d_pct > 0 %}+{% endif %}{{ item.change_30d_pct }}% <small>30天</small>
+          </span>
+        </div>
+
+        <div class="fx-range" aria-label="180天区间分位 {{ item.percentile }}%">
+          <div class="fx-range__track">
+            <span class="fx-range__fill" style="width: {{ item.percentile }}%;"></span>
+            <span class="fx-range__thumb" style="left: {{ item.percentile }}%;"></span>
+          </div>
+          <div class="fx-range__labels">
+            <span>低 ¥{{ item.min_180d }}</span>
+            <span>高 ¥{{ item.max_180d }}</span>
+          </div>
+        </div>
+
+        <div class="fx-card__spark" data-fx-spark="{{ code }}" aria-hidden="true"></div>
+      </button>
+    {% endfor %}
+  </section>
+
+  <section class="fx-subs" id="fx-subscriptions" aria-labelledby="fx-subs-title">
+    <div class="fx-subs__head">
+      <div>
+        <h2 id="fx-subs-title">主流 AI 订阅跨区比价</h2>
+        <p>点选产品、档位与地区一键筛选，默认按今日人民币从低到高排序，点击卡片即可加入月账单。</p>
+      </div>
+      <div class="fx-subs__head-actions">
+        <div class="ai-segmented" role="group" aria-label="排序方式" data-sort-group>
+          <button type="button" class="is-active" data-sort-by="price_asc" aria-pressed="true">从低到高</button>
+          <button type="button" data-sort-by="default" aria-pressed="false">按产品</button>
+        </div>
+        <button type="button" class="fx-custom-toggle" data-custom-toggle aria-expanded="false">
+          <span class="material-symbols-rounded" aria-hidden="true">add</span>
+          <span>自定义订阅</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="fx-filter-bar" aria-label="订阅多维筛选">
+      <div class="fx-filter-row">
+        <span class="fx-filter-label">产品</span>
+        <div class="fx-subs__filters" role="group" aria-label="按产品筛选" data-product-filter-group>
+          <button type="button" class="is-active" data-product-filter="ALL" aria-pressed="true">全部产品</button>
+          <button type="button" data-product-filter="gpt" aria-pressed="false">ChatGPT</button>
+          <button type="button" data-product-filter="claude" aria-pressed="false">Claude</button>
+          <button type="button" data-product-filter="gemini" aria-pressed="false">Gemini</button>
+          <button type="button" data-product-filter="muse" aria-pressed="false">Muse</button>
+          <button type="button" data-product-filter="grok" aria-pressed="false">Grok</button>
+        </div>
+      </div>
+
+      <div class="fx-filter-row">
+        <span class="fx-filter-label">档位</span>
+        <div class="fx-subs__filters" role="group" aria-label="按价格档位筛选" data-tier-filter-group>
+          <button type="button" class="is-active" data-tier-filter="t20" aria-pressed="true">$20 基础档</button>
+          <button type="button" data-tier-filter="t100" aria-pressed="false">$100 进阶档</button>
+          <button type="button" data-tier-filter="t200" aria-pressed="false">$200 旗舰档</button>
+          <button type="button" data-tier-filter="ALL" aria-pressed="false">全部档位</button>
+        </div>
+      </div>
+
+      <div class="fx-filter-row">
+        <span class="fx-filter-label">地区</span>
+        <div class="fx-subs__filters" role="group" aria-label="按地区筛选" data-region-filter-group>
+          <button type="button" class="is-active" data-region-filter="ALL" aria-pressed="true">全部外区</button>
+          <button type="button" data-region-filter="USD" aria-pressed="false">美区 USD</button>
+          <button type="button" data-region-filter="TRY" aria-pressed="false">土区 TRY</button>
+          <button type="button" data-region-filter="JPY" aria-pressed="false">日区 JPY</button>
+          <button type="button" data-region-filter="IDR" aria-pressed="false">印尼区 IDR</button>
+          <button type="button" data-region-filter="SELECTED" aria-pressed="false">仅看已选</button>
+        </div>
+      </div>
+    </div>
+
+    <form class="fx-custom-form" data-custom-sub-form novalidate hidden>
+      <input type="text" name="name" placeholder="订阅名称，如 ChatGPT Pro / Claude Max" maxlength="40" required aria-label="自定义订阅名称">
+      <select name="currency" aria-label="币种">
+        <option value="USD">美区 USD ($)</option>
+        <option value="TRY">土区 TRY (₺)</option>
+        <option value="JPY">日区 JPY (¥)</option>
+        <option value="IDR">印尼区 IDR (Rp)</option>
+      </select>
+      <input type="number" name="amount" min="0.01" step="any" placeholder="金额" inputmode="decimal" required aria-label="金额">
+      <select name="cycle" aria-label="扣费周期">
+        <option value="monthly">按月</option>
+        <option value="yearly">按年</option>
+      </select>
+      <button type="submit" class="button button--primary">添加</button>
+    </form>
+    <p class="fx-custom-error" data-custom-sub-error role="alert" hidden></p>
+
+    <div class="fx-subs__grid" data-subs-grid></div>
+  </section>
+
+  <section class="fx-chart-panel" aria-labelledby="fx-chart-title">
+    <div class="fx-chart-layout">
+      <div class="fx-chart-main">
+        <div class="fx-chart-panel__head">
+          <div class="fx-chart-title-wrap">
+            <h2 id="fx-chart-title" data-chart-heading>美元（USD）180 天走势</h2>
+            <div class="fx-chart-readout" data-chart-readout>
+              <strong data-readout-value>¥{{ usd.display_rate }}</strong>
+              <span data-readout-date>{{ fx.as_of }}</span>
+              <small data-readout-note>悬停曲线查历史价</small>
+            </div>
+          </div>
+          <div class="fx-chart-panel__controls">
+            <div class="ai-segmented" role="group" aria-label="切换走势币种" data-chart-currency-group>
+              <button type="button" class="is-active" data-chart-currency="USD" aria-pressed="true">USD</button>
+              <button type="button" data-chart-currency="TRY" aria-pressed="false">TRY</button>
+              <button type="button" data-chart-currency="JPY" aria-pressed="false">JPY</button>
+              <button type="button" data-chart-currency="IDR" aria-pressed="false">IDR</button>
+            </div>
+            <div class="ai-segmented" role="group" aria-label="切换时间窗口" data-chart-window-group>
+              <button type="button" data-chart-window="30" aria-pressed="false">30天</button>
+              <button type="button" data-chart-window="90" aria-pressed="false">90天</button>
+              <button type="button" class="is-active" data-chart-window="180" aria-pressed="true">180天</button>
+            </div>
+          </div>
+        </div>
+        <div class="fx-chart-stage" data-chart-stage></div>
+      </div>
+
+      <aside class="fx-quick-calc" aria-label="快速外币折算">
+        <div class="fx-quick-calc__title">
+          <strong>快速外币折算</strong>
+          <small>ECB · {{ fx.as_of }}</small>
+        </div>
+        <div class="fx-quick-calc__box">
+          <select data-calc-currency aria-label="选择币种">
+            <option value="USD">USD ($)</option>
+            <option value="TRY">TRY (₺)</option>
+            <option value="JPY">JPY (¥)</option>
+            <option value="IDR">IDR (Rp)</option>
+          </select>
+          <input type="number" min="0" step="any" value="20" inputmode="decimal" data-calc-amount aria-label="外币金额">
+        </div>
+        <div class="fx-quick-calc__result">
+          <div>
+            <span>今日折合</span>
+            <strong data-calc-today>—</strong>
+          </div>
+          <div>
+            <span>半年区间</span>
+            <strong data-calc-band>—</strong>
+          </div>
+          <div>
+            <span>对比半年高位</span>
+            <strong data-calc-diff>—</strong>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <p class="fx-footnote">
+    注：汇率基于欧洲央行（ECB）每日官方参考中间价（{{ fx.window_start }} 至 {{ fx.as_of }} 共 {{ fx.trading_days }} 个交易日），实际信用卡/礼品卡扣款可能存在 1%–3% 汇兑点差或地区税费；订阅标价为公开官网/商店参考价，实际以各平台实时标价为准。
+  </p>
+
+  <script type="application/json" id="fx-radar-data">{{ fx | jsonify }}</script>
+  <script type="application/json" id="fx-subscriptions-data">{{ subs | jsonify }}</script>
+</section>
+
+<script src="{{ site.baseurl }}/assets/js/fx-radar.js?v={{ site.time | date: '%s' }}" defer></script>

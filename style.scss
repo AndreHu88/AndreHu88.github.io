@@ -4,6 +4,7 @@
 @use "reset";
 @use "ai-models";
 @use "ai-jargon";
+@use "fx-radar";
 @use "skills-radar";
 @use "tools-matrix";
 
@@ -566,7 +567,7 @@ h1, h2, h3, h4, h5, h6 { font-weight: 600; letter-spacing: -.03em; }
   .desktop-nav { display: none; }
   .mobile-menu-trigger { display: grid; width: 42px; height: 42px; padding: 0; border: 1px solid var(--border); border-radius: 50%; background: var(--surface); place-items: center; }
   .mobile-nav { display: grid; visibility: hidden; grid-template-columns: repeat(3, 1fr); max-height: 0; padding: 0 20px; overflow: hidden; border-top: 1px solid transparent; opacity: 0; transition: max-height .25s, opacity .2s, padding .25s; }
-  .mobile-menu-open .mobile-nav { visibility: visible; max-height: 520px; padding: 16px 20px 22px; border-color: var(--border); opacity: 1; }
+  .mobile-menu-open .mobile-nav { visibility: visible; max-height: 580px; padding: 16px 20px 22px; border-color: var(--border); opacity: 1; }
   .mobile-nav a, .mobile-nav button { width: auto; height: auto; padding: 12px; border: 0; border-radius: 10px; background: transparent; font-size: 14px; font-weight: 600; text-align: center; }
   .mobile-nav a.is-active { color: var(--accent); background: var(--surface-subtle); }
   .mobile-nav button { display: flex; align-items: center; justify-content: center; gap: 4px; color: var(--accent); }
@@ -1059,7 +1060,7 @@ body:has(.article-page--reading) .site-header {
 
 .home-ai__grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 16px;
 }
 
@@ -1664,11 +1665,13 @@ body:has(.article-page--reading) .site-header {
   font-size: 13.5px;
 }
 
-@media (max-width: 960px) {
+@media (max-width: 1120px) {
   .home-ai__grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
 
+@media (max-width: 960px) {
   .home-topics__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1679,6 +1682,7 @@ body:has(.article-page--reading) .site-header {
 }
 
 @media (max-width: 720px) {
+  .home-ai__grid,
   .home-topics__grid {
     grid-template-columns: 1fr;
   }

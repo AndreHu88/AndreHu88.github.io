@@ -113,8 +113,9 @@ test('desktop navigation exposes AI dropdown with 3 split destinations and flat 
   assert.match(header, /data-nav-dropdown-menu/);
   assert.match(header, /href="\{\{ site\.baseurl \}\}\/models\/"[\s\S]*?模型图谱/);
   assert.match(header, /href="\{\{ site\.baseurl \}\}\/models\/cost\/"[\s\S]*?成本罗盘/);
+  assert.match(header, /href="\{\{ site\.baseurl \}\}\/models\/subscriptions\/"[\s\S]*?AI 订阅/);
   assert.match(header, /href="\{\{ site\.baseurl \}\}\/models\/jargon\/"[\s\S]*?黑话辞典/);
-  assert.match(header, /data-mobile-menu[\s\S]*?\/models\/">模型图谱<[\s\S]*?\/models\/cost\/">成本罗盘<[\s\S]*?\/models\/jargon\/">黑话辞典</);
+  assert.match(header, /data-mobile-menu[\s\S]*?\/models\/">模型图谱<[\s\S]*?\/models\/cost\/">成本罗盘<[\s\S]*?\/models\/subscriptions\/">AI 订阅<[\s\S]*?\/models\/jargon\/">黑话辞典</);
   assert.doesNotMatch(header, /article-popover/);
   assert.match(header, /active_section == 'tools'/);
   assert.match(header, /active_section == 'topics'/);
