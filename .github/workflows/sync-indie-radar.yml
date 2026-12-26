@@ -1,0 +1,83 @@
+name: Sync indie maker radar (Show HN, GitHub & Product Hunt)
+
+on:
+  schedule:
+    # Daily at 23:30 UTC (07:30 Asia/Shanghai)
+    - cron: '30 23 * * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Force refresh indie radar snapshot'
+        required: false
+        default: 'false'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync-indie-radar
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+
+      - name: Sync Show HN, GitHub emerging & Product Hunt snapshot
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          FORCE_SYNC: ${{ inputs.force }}
+        run: |
+          if [ "$FORCE_SYNC" = "true" ]; then
+            node scripts/sync-indie-radar.mjs --force
+          else
+            node scripts/sync-indie-radar.mjs
+          fi
+
+      - name: Run automated tests
+        run: node --test tests/*.test.js
+
+      - name: Commit updated indie radar snapshot if changed
+        id: commit
+        run: |
+          if [ -z "$(git status --porcelain -- _data/indie_radar.json)" ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No material changes in _data/indie_radar.json"
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add _data/indie_radar.json
+          git commit -m "chore(indie-radar): refresh daily indie maker radar snapshot"
+          for attempt in 1 2 3; do
+            git pull --rebase origin master && git push origin master && break
+            if [ "$attempt" -eq 3 ]; then exit 1; fi
+            sleep 3
+          done
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    needs: sync
+    if: needs.sync.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+    uses: ./.github/workflows/pages.yml
+    with:
+      ref: master
+    permissions:
+      contents: read
+      pages: write
+      id-token: write

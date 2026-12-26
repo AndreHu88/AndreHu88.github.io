@@ -98,5 +98,27 @@ layout: null
     "tags": "市场 温度计 宏观 美债 VIX 信用利差 标普500 纳斯达克 沪深300 恒生 黄金 资产配置 定投",
     "body": "每日自动同步全球宏观水位与 5 大核心资产冷暖，内置 0-100° 市场温度计、压力测试沙盒与定投纪律参考。",
     "source": "市场"
+  },
+  {
+    "title": "掘金（Show HN & 全球独立开发新作）",
+    "url": {{ "/indie/" | prepend: site.baseurl | jsonify }},
+    "date": {{ site.data.indie_radar.as_of | jsonify }},
+    "tags": "掘金 独立开发者 Show HN GitHub Product Hunt 开源平替 一人公司 非AI",
+    "body": "每日自动扫描 Show HN、GitHub 个人新项目与 Product Hunt，自动过滤大厂发布，支持只看非 AI、随机逛逛与本地收藏。",
+    "source": "掘金"
   }
+{% assign featured_indie = site.data.indie_radar.items | where: "is_bigtech", false | slice: 0, 15 %}
+{% for indie in featured_indie %}
+  {% assign indie_desc = indie.tagline_zh | default: indie.tagline %}
+  {% assign indie_cat_obj = site.data.indie_radar.categories | where: "id", indie.category | first %}
+  ,
+  {
+    "title": {{ indie.name_zh | default: indie.name | jsonify }},
+    "url": {{ "/indie/#" | append: indie.id | prepend: site.baseurl | jsonify }},
+    "date": {{ indie.created_at | slice: 0, 10 | jsonify }},
+    "tags": {{ indie.name | append: " " | append: indie.category | append: " " | append: indie_cat_obj.name | append: " " | append: indie.language | append: " " | append: indie.alternative_to | jsonify }},
+    "body": {% if indie_desc and indie_desc != "" %}{{ indie_desc | append: " · " | append: indie.zh_digest | truncate: 220 | jsonify }}{% else %}{{ indie.zh_digest | truncate: 220 | jsonify }}{% endif %},
+    "source": "掘金"
+  }
+{% endfor %}
 ]

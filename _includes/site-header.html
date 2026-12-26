@@ -22,6 +22,8 @@
     {% assign active_section = 'skills' %}
   {% elsif page.url contains '/market/' %}
     {% assign active_section = 'market' %}
+  {% elsif page.url contains '/indie/' %}
+    {% assign active_section = 'indie' %}
   {% elsif page.url contains '/about/' %}
     {% assign active_section = 'about' %}
   {% endif %}
@@ -72,6 +74,7 @@
         </div>
       </div>
       <a class="nav-link{% if active_section == 'market' %} is-active{% endif %}"{% if active_section == 'market' %} aria-current="page"{% endif %} href="{{ site.baseurl }}/market/">市场</a>
+      <a class="nav-link{% if active_section == 'indie' %} is-active{% endif %}"{% if active_section == 'indie' %} aria-current="page"{% endif %} href="{{ site.baseurl }}/indie/">掘金</a>
       <a class="nav-link{% if active_section == 'skills' %} is-active{% endif %}"{% if active_section == 'skills' %} aria-current="page"{% endif %} href="{{ site.baseurl }}/skills/">Skills</a>
       <a class="nav-link{% if active_section == 'about' %} is-active{% endif %}"{% if active_section == 'about' %} aria-current="page"{% endif %} href="{{ site.baseurl }}/about/">关于</a>
     </nav>
@@ -100,6 +103,7 @@
     <a{% if active_ai_item == 'subscriptions' %} class="is-active" aria-current="page"{% endif %} href="{{ site.baseurl }}/models/subscriptions/">AI 订阅</a>
     <a{% if active_ai_item == 'jargon' %} class="is-active" aria-current="page"{% endif %} href="{{ site.baseurl }}/models/jargon/">黑话辞典</a>
     <a{% if active_section == 'market' %} class="is-active" aria-current="page"{% endif %} href="{{ site.baseurl }}/market/">市场</a>
+    <a{% if active_section == 'indie' %} class="is-active" aria-current="page"{% endif %} href="{{ site.baseurl }}/indie/">掘金</a>
     <a{% if active_section == 'skills' %} class="is-active" aria-current="page"{% endif %} href="{{ site.baseurl }}/skills/">Skills</a>
     <a{% if active_section == 'about' %} class="is-active" aria-current="page"{% endif %} href="{{ site.baseurl }}/about/">关于</a>
     <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换深浅色模式" aria-pressed="false">

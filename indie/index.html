@@ -1,0 +1,204 @@
+---
+layout: default
+title: 掘金
+description: 每日自动扫描 Show HN、GitHub 个人新项目与 Product Hunt，自动过滤大厂发布与资料合集，支持只看非 AI、随机逛逛与本地收藏。
+permalink: /indie/
+---
+{% assign ir = site.data.indie_radar %}
+
+<section class="ir-terminal" data-indie-hub>
+  <!-- 1. 极简顶栏 + 核心操作与时间窗 -->
+  <header class="ir-topbar">
+    <div class="ir-topbar__left">
+      <div class="ir-topbar__title-row">
+        <h1>掘金</h1>
+        <span class="ir-topbar__pill">独立产品雷达</span>
+      </div>
+      <span class="ir-topbar__meta">
+        <i class="ir-live-dot" aria-hidden="true"></i>
+        截至 {{ ir.as_of }} · Show HN / GitHub 新项目 / Product Hunt 每日自动同步
+      </span>
+    </div>
+
+    <div class="ir-topbar__right">
+      <button class="ir-action-btn ir-action-btn--gold" type="button" data-ir-random>
+        <span class="material-symbols-rounded" aria-hidden="true">casino</span>
+        <span>随机淘一个</span>
+      </button>
+      <button class="ir-action-btn" type="button" data-ir-vault-toggle aria-pressed="false">
+        <span class="material-symbols-rounded" aria-hidden="true">bookmark</span>
+        <span>我的收藏</span>
+        <em class="ir-count-dot" data-ir-vault-count>0</em>
+      </button>
+      <button class="ir-action-btn" type="button" data-ir-copy-brief>
+        <span class="material-symbols-rounded" aria-hidden="true">content_copy</span>
+        <span>复制速报</span>
+      </button>
+      <div class="ir-seg" role="group" aria-label="语言显示模式">
+        <button class="ir-seg__btn is-active" type="button" data-ir-lang="bilingual" aria-pressed="true">中英</button>
+        <button class="ir-seg__btn" type="button" data-ir-lang="zh" aria-pressed="false">中文</button>
+        <button class="ir-seg__btn" type="button" data-ir-lang="en" aria-pressed="false">原文</button>
+      </div>
+      <div class="ir-seg" role="group" aria-label="时间窗口">
+        <button class="ir-seg__btn" type="button" data-ir-window="7" aria-pressed="false">7D</button>
+        <button class="ir-seg__btn is-active" type="button" data-ir-window="30" aria-pressed="true">30D</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. 首屏 4 格：今日概览 -->
+  <section class="ir-block ir-block--first" aria-labelledby="ir-pulse-title">
+    <div class="ir-block__head">
+      <div>
+        <h2 id="ir-pulse-title">今日概览</h2>
+        <p>一览近期个人开发者新作数量、AI 项目占比、讨论热度与各领域分布，点击卡片可直接筛选。</p>
+      </div>
+    </div>
+    <div class="ir-pulse-grid" data-ir-pulse></div>
+  </section>
+
+  <!-- 3. 今日精选：3 格头版橱窗 -->
+  <section class="ir-block" aria-labelledby="ir-spotlight-title">
+    <div class="ir-block__head">
+      <div>
+        <h2 id="ir-spotlight-title">今日精选</h2>
+        <p>从今日数据里挑出的 3 个代表项目：热度最高、讨论最激烈，以及最好玩的非 AI 创意。</p>
+      </div>
+    </div>
+    <div class="ir-spotlight-grid" data-ir-spotlights></div>
+  </section>
+
+  <!-- 4. 主控台 + 全部项目列表 -->
+  <section class="ir-block" aria-labelledby="ir-feed-title">
+    <div class="ir-block__head ir-block__head--row">
+      <div>
+        <h2 id="ir-feed-title">全部项目</h2>
+        <p data-ir-status>正在加载独立开发项目…</p>
+      </div>
+      <div class="ir-view-controls">
+        <div class="ir-seg" role="group" aria-label="排序方式">
+          <button class="ir-seg__btn is-active" type="button" data-ir-sort="score" aria-pressed="true">综合推荐</button>
+          <button class="ir-seg__btn" type="button" data-ir-sort="debate" aria-pressed="false">讨论最多</button>
+          <button class="ir-seg__btn" type="button" data-ir-sort="stars" aria-pressed="false">GitHub 星标</button>
+          <button class="ir-seg__btn" type="button" data-ir-sort="recent" aria-pressed="false">最新</button>
+        </div>
+        <div class="ir-seg" role="group" aria-label="视图切换">
+          <button class="ir-seg__btn is-active" type="button" data-ir-view="cards" aria-pressed="true" aria-label="卡片视图" title="卡片视图">
+            <span class="material-symbols-rounded" aria-hidden="true">grid_view</span>
+          </button>
+          <button class="ir-seg__btn" type="button" data-ir-view="table" aria-pressed="false" aria-label="列表视图" title="列表视图">
+            <span class="material-symbols-rounded" aria-hidden="true">table_rows</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="ir-controls">
+      <div class="ir-controls__top">
+        <div class="ir-search">
+          <span class="material-symbols-rounded" aria-hidden="true">search</span>
+          <input type="search" aria-label="搜索项目名、简介、技术栈或平替" placeholder="支持中英文搜索项目名、简介、技术栈或平替（如 柏林墙、游戏机、Rust、SVG）" autocomplete="off" data-ir-search>
+          <button type="button" class="ir-search__clear" data-ir-search-clear hidden aria-label="清空搜索">
+            <span class="material-symbols-rounded" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <div class="ir-toggles" role="group" aria-label="快捷筛选">
+          <button type="button" class="ir-toggle is-active" data-ir-wild-only aria-pressed="true" title="自动隐藏 Google、OpenAI、Figma 等大厂发布">
+            <span class="material-symbols-rounded" aria-hidden="true">shield</span>
+            <span>隐藏大厂</span>
+          </button>
+          <button type="button" class="ir-toggle ir-toggle--craft" data-ir-no-ai aria-pressed="false" title="隐藏 AI 与大模型相关项目，只看传统软件、硬件与创意作品">
+            <span class="material-symbols-rounded" aria-hidden="true">cleaning_services</span>
+            <span>只看非 AI</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="ir-cats" role="group" aria-label="按领域筛选" data-ir-cats></div>
+
+      <div class="ir-mode-banner" data-ir-mode-banner hidden></div>
+    </div>
+
+    <div class="ir-vault-bar" data-ir-vault-bar hidden>
+      <div class="ir-vault-bar__info">
+        <span class="material-symbols-rounded" aria-hidden="true">bookmarks</span>
+        <span data-ir-vault-summary>已收藏 0 个项目（保存在当前浏览器本地）</span>
+      </div>
+      <div class="ir-vault-bar__actions">
+        <button type="button" class="ir-action-btn" data-ir-export-md>
+          <span class="material-symbols-rounded" aria-hidden="true">download</span>
+          <span>复制 Markdown 清单</span>
+        </button>
+        <button type="button" class="ir-action-btn" data-ir-vault-exit>
+          <span>返回全部项目</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="ir-feed" data-ir-feed></div>
+
+    <div class="ir-empty" data-ir-empty hidden>
+      <span class="material-symbols-rounded" aria-hidden="true">travel_explore</span>
+      <p data-ir-empty-text>当前筛选条件下没有找到匹配项目。</p>
+      <button type="button" class="ir-action-btn" data-ir-reset>重置全部筛选</button>
+    </div>
+  </section>
+
+  <footer class="ir-footnote">
+    数据由 GitHub Actions 每日自动同步自 Hacker News（Show HN）、GitHub 新建仓库与 Product Hunt 公开流，自动过滤常见大厂发布与资料合集；所有收藏与备注仅保存在你的本地浏览器，不上传服务器。
+  </footer>
+
+  <!-- 项目详情与随机推荐弹窗 -->
+  <dialog class="ir-modal" data-ir-modal aria-labelledby="ir-modal-title">
+    <div class="ir-modal__panel">
+      <div class="ir-modal__head">
+        <div class="ir-modal__head-meta" data-modal-meta></div>
+        <div class="ir-modal__head-actions">
+          <button type="button" class="ir-icon-btn" data-modal-save aria-label="加入我的收藏" aria-pressed="false">
+            <span class="material-symbols-rounded" aria-hidden="true">bookmark_border</span>
+          </button>
+          <button type="button" class="ir-icon-btn" data-modal-close aria-label="关闭弹窗">
+            <span class="material-symbols-rounded" aria-hidden="true">close</span>
+          </button>
+        </div>
+      </div>
+
+      <h2 id="ir-modal-title" class="ir-modal__title" data-modal-title>—</h2>
+      <p class="ir-modal__title-en" data-modal-title-en hidden></p>
+      <div class="ir-modal__tagline" data-modal-tagline></div>
+      <p class="ir-modal__digest" data-modal-digest></p>
+      <div class="ir-modal__badges" data-modal-badges></div>
+
+      <blockquote class="ir-modal__story" data-modal-story hidden>
+        <div class="ir-modal__story-label">作者 Show HN 自述</div>
+        <div data-modal-story-body></div>
+      </blockquote>
+
+      <div class="ir-modal__metrics" data-modal-metrics></div>
+
+      <div class="ir-modal__note-box">
+        <div class="ir-modal__note-head">
+          <label for="ir-modal-note-input">我的收藏备注</label>
+          <div class="ir-note-tags" role="group" aria-label="快捷标签" data-modal-note-tags>
+            <button type="button" data-note-tag="想试用" aria-pressed="false">想试用</button>
+            <button type="button" data-note-tag="好点子" aria-pressed="false">好点子</button>
+            <button type="button" data-note-tag="可借鉴" aria-pressed="false">可借鉴</button>
+          </div>
+        </div>
+        <input id="ir-modal-note-input" type="text" class="ir-modal__note-input" placeholder="记一句想法或备注（自动保存到本地浏览器）" maxlength="160" data-modal-note-input>
+      </div>
+
+      <div class="ir-modal__footer">
+        <div class="ir-modal__links" data-modal-links></div>
+        <button type="button" class="ir-action-btn ir-action-btn--gold" data-modal-next-random>
+          <span class="material-symbols-rounded" aria-hidden="true">casino</span>
+          <span>换一个看看</span>
+        </button>
+      </div>
+    </div>
+  </dialog>
+</section>
+
+<script id="indie-radar-data" type="application/json">{{ site.data.indie_radar | jsonify | replace: '</', '<\/' | replace: '<!--', '\u003c!--' }}</script>
+<script src="{{ site.baseurl }}/assets/js/indie-radar.js?v={{ site.time | date: '%s' }}"></script>

@@ -9,6 +9,7 @@
 @use "tools-matrix";
 @use "topics-kb";
 @use "market-radar";
+@use "indie-radar";
 @use "studio-surface" as studio;
 
 @include studio.studio-tokens;
