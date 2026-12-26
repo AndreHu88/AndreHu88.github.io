@@ -90,4 +90,13 @@ layout: null
     "source": "AI 订阅"
   }
 {% endfor %}
+  ,
+  {
+    "title": "市场温度计与宏观仪表盘（美债 / VIX / 标普 / 沪深300 / 恒生 / 黄金）",
+    "url": {{ "/market/" | prepend: site.baseurl | jsonify }},
+    "date": {{ site.data.market_radar.as_of | jsonify }},
+    "tags": "市场 温度计 宏观 美债 VIX 信用利差 标普500 纳斯达克 沪深300 恒生 黄金 资产配置 定投",
+    "body": "每日自动同步全球宏观水位与 5 大核心资产冷暖，内置 0-100° 市场温度计、压力测试沙盒与定投纪律参考。",
+    "source": "市场"
+  }
 ]

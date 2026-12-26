@@ -1,0 +1,94 @@
+---
+layout: default
+title: 市场
+permalink: /market/
+---
+{% assign mr = site.data.market_radar %}
+
+<section class="mk-terminal" data-market-hub>
+  <!-- 1. 极简页头 + 周期控制 + 一键复制速报 -->
+  <header class="mk-topbar">
+    <div class="mk-topbar__left">
+      <h1>市场</h1>
+      <span class="mk-topbar__meta">
+        <i class="mk-live-dot" aria-hidden="true"></i>
+        截至 {{ mr.as_of }} · 红涨绿跌 · 工作日自动同步
+      </span>
+    </div>
+    <div class="mk-topbar__right">
+      <button class="mk-copy-btn" type="button" data-mk-copy-brief>
+        <span class="material-symbols-rounded" aria-hidden="true">content_copy</span>
+        <span>复制速报</span>
+      </button>
+      <div class="mk-seg" role="group" aria-label="走势周期">
+        <button class="mk-seg__btn" type="button" data-mk-window="90">90D</button>
+        <button class="mk-seg__btn is-active" type="button" data-mk-window="365">1Y</button>
+        <button class="mk-seg__btn" type="button" data-mk-window="1095">3Y</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. 首屏顶部：4 格中美宏观晴雨表（先看资金与情绪水位） -->
+  <section class="mk-block mk-block--first" aria-labelledby="mk-macro-title">
+    <div class="mk-block__head">
+      <div>
+        <h2 id="mk-macro-title">宏观晴雨表</h2>
+        <p>中国 10Y 国债、美国 10Y 国债、中美利差、美元/人民币汇率与金油比，先看清全球资金与汇率水位。</p>
+      </div>
+    </div>
+    <div class="mk-anchor-grid" data-mk-macro></div>
+  </section>
+
+  <!-- 3. 中段主角：6 大全球代表资产 3×2 大看板 -->
+  <section class="mk-block" aria-labelledby="mk-core-title">
+    <div class="mk-block__head">
+      <div>
+        <h2 id="mk-core-title">核心市场资产</h2>
+        <p>上证指数、恒生指数、标普 500、纳斯达克、现货黄金与 WTI 原油，悬停走势图实时查价，点击标题展开高清大图。</p>
+      </div>
+    </div>
+    <div class="mk-core-grid" data-mk-core-grid aria-label="6 大核心市场指标"></div>
+  </section>
+
+  <!-- 4. 下段：核心宽基 ETF 估值与分红财务表 -->
+  <section class="mk-block" aria-labelledby="mk-val-title">
+    <div class="mk-block__head mk-block__head--row">
+      <div>
+        <h2 id="mk-val-title">核心宽基 ETF 估值与分红</h2>
+        <p>每日同步 PE-TTM、历史估值分位、PB、股息率（分红率）与 ROE；股息率高于当前 10Y 中债（{{ mr.series.CN10Y.latest }}%）自动标注。</p>
+      </div>
+      <div class="mk-seg" role="group" aria-label="估值排序方式">
+        <button class="mk-seg__btn is-active" type="button" data-val-sort="default">默认</button>
+        <button class="mk-seg__btn" type="button" data-val-sort="dividend">股息率 ↓</button>
+        <button class="mk-seg__btn" type="button" data-val-sort="pe_pct">PE 分位 ↑</button>
+      </div>
+    </div>
+    <div class="mk-val-table" data-mk-valuations></div>
+  </section>
+
+  <footer class="mk-footnote">
+    数据由 GitHub Actions 工作日自动同步自美联储 FRED、中债收益率曲线、Yahoo Finance 与公开指数估值接口，仅供个人观察与研究，不构成任何投资建议。
+  </footer>
+
+  <!-- 按需高清详情浮层 -->
+  <dialog class="mk-modal" data-mk-modal aria-labelledby="mk-modal-title">
+    <div class="mk-modal__panel">
+      <div class="mk-modal__head">
+        <div>
+          <h2 id="mk-modal-title" data-modal-title>—</h2>
+          <p data-modal-sub>—</p>
+        </div>
+        <button class="mk-modal__close" type="button" data-modal-close aria-label="关闭详情">
+          <span class="material-symbols-rounded" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="mk-modal__price-row" data-modal-price-row></div>
+      <div class="mk-modal__readout" data-modal-readout>滑动鼠标查看任意交易日精确数值</div>
+      <div class="mk-modal__chart" data-modal-chart></div>
+      <div class="mk-modal__stats" data-modal-stats></div>
+    </div>
+  </dialog>
+</section>
+
+<script id="market-radar-data" type="application/json">{{ site.data.market_radar | jsonify }}</script>
+<script src="{{ site.baseurl }}/assets/js/market-radar.js?v={{ site.time | date: '%s' }}"></script>

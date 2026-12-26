@@ -33,6 +33,8 @@ navigation:
     url: /models/subscriptions/
   - name: 黑话辞典
     url: /models/jargon/
+  - name: 市场
+    url: /market/
   - name: Skills
     url: /skills/
   - name: 关于

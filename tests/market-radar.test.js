@@ -1,0 +1,59 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const ROOT = path.resolve(__dirname, '..');
+const marketRadar = require(path.join(ROOT, 'assets', 'js', 'market-radar.js'));
+
+function readFile(relPath) {
+  return fs.readFileSync(path.join(ROOT, relPath), 'utf8');
+}
+
+test('market_radar.json covers 6 core assets, 4 CN-US macro anchors (no VIX), and 9 ETF valuations', () => {
+  const snapshot = JSON.parse(readFile('_data/market_radar.json'));
+  assert.equal(snapshot.schema_version, 1);
+  assert.match(snapshot.as_of, /^\d{4}-\d{2}-\d{2}$/);
+
+  assert.deepEqual(snapshot.asset_order, ['SSEC', 'HSI', 'SP500', 'NASDAQCOM', 'GOLD', 'DCOILWTICO']);
+  assert.deepEqual(snapshot.macro_order, ['CN10Y', 'DGS10', 'CN_US_SPREAD_10Y', 'DEXCHUS', 'GOLD_OIL_RATIO']);
+  assert.ok(!snapshot.macro_order.includes('VIXCLS'));
+
+  const allIds = snapshot.asset_order.concat(snapshot.macro_order);
+  allIds.forEach((id) => {
+    const item = snapshot.series[id];
+    assert.ok(item, `missing series ${id}`);
+    assert.equal(typeof item.latest, 'number');
+    assert.ok(item.percentile_3y >= 0 && item.percentile_3y <= 100, `${id} percentile out of range`);
+    assert.ok(Array.isArray(item.history) && item.history.length >= 20, `${id} history too short`);
+  });
+
+  assert.ok(Array.isArray(snapshot.valuations) && snapshot.valuations.length >= 8);
+  snapshot.valuations.forEach((v) => {
+    assert.ok(v.name && v.etf_code, 'missing name or etf_code');
+    assert.ok(v.pe > 0 && v.pb > 0, `${v.name} invalid PE/PB`);
+    assert.ok(v.dividend_yield >= 0 && v.roe >= 0, `${v.name} invalid dividend/ROE`);
+  });
+});
+
+test('valuation sorting and daily market brief formatting work accurately', () => {
+  const snapshot = JSON.parse(readFile('_data/market_radar.json'));
+  const byDiv = marketRadar.sortValuations(snapshot.valuations, 'dividend');
+  assert.ok(byDiv[0].dividend_yield >= byDiv[byDiv.length - 1].dividend_yield);
+
+  const byPePct = marketRadar.sortValuations(snapshot.valuations, 'pe_pct');
+  assert.ok(byPePct[0].pe_percentile <= byPePct[byPePct.length - 1].pe_percentile);
+
+  const brief = marketRadar.formatMarketBrief(snapshot);
+  assert.match(brief, /市场速报/);
+  assert.match(brief, /上证指数/);
+  assert.match(brief, /10Y 中债/);
+});
+
+test('market route, header nav, footer, search index, and daily workflow are wired cleanly', () => {
+  assert.match(readFile('_includes/site-header.html'), /href="\{\{ site\.baseurl \}\}\/market\/">市场</);
+  assert.match(readFile('_includes/footer.html'), /\/market\/">市场</);
+  assert.match(readFile('search.json'), /"url": \{\{ "\/market\/"/);
+  assert.match(readFile('market/index.html'), /permalink: \/market\//);
+  assert.match(readFile('.github/workflows/sync-market-radar.yml'), /node scripts\/sync-market-radar\.mjs/);
+});

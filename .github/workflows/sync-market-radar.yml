@@ -1,0 +1,78 @@
+name: Sync market thermometer & macro radar
+
+on:
+  schedule:
+    # Weekdays at 22:15 UTC (06:15 Asia/Shanghai), after US close and daily FRED updates
+    - cron: '15 22 * * 1-5'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Force refresh market snapshot'
+        required: false
+        default: 'false'
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: sync-market-radar
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+
+      - name: Sync 3-year global macro & cross-asset snapshot
+        env:
+          FORCE_SYNC: ${{ inputs.force }}
+        run: |
+          if [ "$FORCE_SYNC" = "true" ]; then
+            node scripts/sync-market-radar.mjs --force
+          else
+            node scripts/sync-market-radar.mjs
+          fi
+
+      - name: Run automated tests
+        run: node --test tests/*.test.js
+
+      - name: Commit updated market snapshot if changed
+        id: commit
+        run: |
+          if git diff --quiet -- _data/market_radar.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No material changes in _data/market_radar.json"
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add _data/market_radar.json
+          git commit -m "chore(market-radar): refresh daily market & macro snapshot"
+          git pull --rebase origin master
+          git push origin master
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    needs: sync
+    if: needs.sync.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+    uses: ./.github/workflows/pages.yml
+    with:
+      ref: master
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
