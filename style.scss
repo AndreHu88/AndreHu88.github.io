@@ -7,6 +7,10 @@
 @use "fx-radar";
 @use "skills-radar";
 @use "tools-matrix";
+@use "topics-kb";
+@use "studio-surface" as studio;
+
+@include studio.studio-tokens;
 
 :root {
   color-scheme: light;
@@ -2033,3 +2037,5 @@ button[aria-pressed="true"] .skills-filter-dot {
     min-width: 0;
   }
 }
+
+@include studio.studio-overrides;

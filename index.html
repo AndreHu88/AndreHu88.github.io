@@ -8,16 +8,20 @@ layout: default
   <div class="hero__content">
     <div class="hero__grid">
       <div class="hero__main">
+        <div class="hero__badge">
+          <span class="hero__badge-dot" aria-hidden="true"></span>
+          <span>写作 · 知识库 · {{ site.data.tools | size }} 款本地工具 · AI 专栏</span>
+        </div>
         <h1 id="hero-title">在技术与生活之间，让思考留下长期的价值。</h1>
         <p class="hero__description">记录软件工程、投资研究与阅读中的长期实践，把零散经验沉淀为可检索、可复用的系统认知。</p>
         <div class="hero__actions">
           <a class="button button--primary" href="#latest">阅读最新文章</a>
-          <a class="button button--ghost" href="{{ site.baseurl }}/topics/">浏览主题体系</a>
+          <a class="button button--ghost" href="{{ site.baseurl }}/topics/">浏览知识库</a>
         </div>
       </div>
 
       <nav class="hero__matrix" aria-label="站点内容总览">
-        <a class="hero__tile" href="{{ site.baseurl }}/archive/">
+        <a class="hero__tile" data-spotlight href="{{ site.baseurl }}/archive/">
           <div class="hero__tile-top">
             <span class="tool-icon material-symbols-rounded" aria-hidden="true">article</span>
             <strong>{{ site.posts.size }}</strong>
@@ -25,15 +29,15 @@ layout: default
           <h2>写作归档</h2>
           <p>深度长文与年度复盘</p>
         </a>
-        <a class="hero__tile" href="{{ site.baseurl }}/topics/">
+        <a class="hero__tile" data-spotlight href="{{ site.baseurl }}/topics/">
           <div class="hero__tile-top">
             <span class="tool-icon material-symbols-rounded" aria-hidden="true">account_tree</span>
             <strong>{{ site.library.size }}</strong>
           </div>
-          <h2>主题体系</h2>
+          <h2>知识库</h2>
           <p>{{ site.data.library_domains | size }} 大领域系统知识树</p>
         </a>
-        <a class="hero__tile" href="{{ site.baseurl }}/tools/">
+        <a class="hero__tile" data-spotlight href="{{ site.baseurl }}/tools/">
           <div class="hero__tile-top">
             <span class="tool-icon material-symbols-rounded" aria-hidden="true">handyman</span>
             <strong>{{ site.data.tools | size }}</strong>
@@ -41,7 +45,7 @@ layout: default
           <h2>本地工具</h2>
           <p>纯浏览器效率工具箱</p>
         </a>
-        <a class="hero__tile" href="{{ site.baseurl }}/#home-ai">
+        <a class="hero__tile" data-spotlight href="{{ site.baseurl }}/#home-ai">
           <div class="hero__tile-top">
             <span class="tool-icon material-symbols-rounded" aria-hidden="true">deployed_code</span>
             <strong>{{ site.data.ai_models.models | size }}</strong>
@@ -122,7 +126,7 @@ layout: default
     <a href="{{ site.baseurl }}/models/">进入模型图谱</a>
   </div>
   <div class="home-ai__grid">
-    <a class="home-ai-card" href="{{ site.baseurl }}/models/">
+    <a class="home-ai-card" href="{{ site.baseurl }}/models/" data-spotlight>
       <div class="home-ai-card__head">
         <span class="tool-icon material-symbols-rounded" aria-hidden="true">deployed_code</span>
         <h3>AI 模型图谱</h3>
@@ -131,7 +135,7 @@ layout: default
       <p>覆盖 {{ site.data.ai_models.providers | size }} 大一线原厂在役主力模型，每日自动同步官方定价、上下文窗口与多模态能力。</p>
       <span class="home-ai-card__cta">查看模型图谱 <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span></span>
     </a>
-    <a class="home-ai-card" href="{{ site.baseurl }}/models/cost/">
+    <a class="home-ai-card" href="{{ site.baseurl }}/models/cost/" data-spotlight>
       <div class="home-ai-card__head">
         <span class="tool-icon material-symbols-rounded" aria-hidden="true">calculate</span>
         <h3>AI 成本罗盘</h3>
@@ -140,7 +144,7 @@ layout: default
       <p>输入真实调用频次与 Prompt Cache 命中率，横向测算各模型人民币/美元月账单，支持多模型 PK 与预算导出。</p>
       <span class="home-ai-card__cta">打开成本罗盘 <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span></span>
     </a>
-    <a class="home-ai-card" href="{{ site.baseurl }}/models/subscriptions/">
+    <a class="home-ai-card" href="{{ site.baseurl }}/models/subscriptions/" data-spotlight>
       <div class="home-ai-card__head">
         <span class="tool-icon material-symbols-rounded" aria-hidden="true">currency_exchange</span>
         <h3>AI 订阅</h3>
@@ -149,7 +153,7 @@ layout: default
       <p>每日追踪美/土/日/印尼区 180 天汇率高低位，实时换算 ChatGPT、Claude、Gemini、Muse、Grok 月账单。</p>
       <span class="home-ai-card__cta">算算订阅账单 <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span></span>
     </a>
-    <a class="home-ai-card" href="{{ site.baseurl }}/models/jargon/">
+    <a class="home-ai-card" href="{{ site.baseurl }}/models/jargon/" data-spotlight>
       <div class="home-ai-card__head">
         <span class="tool-icon material-symbols-rounded" aria-hidden="true">translate</span>
         <h3>AI 黑话辞典</h3>
@@ -161,15 +165,15 @@ layout: default
   </div>
 </section>
 
-<section class="home-topics section-shell" aria-labelledby="home-topics-title">
+<section class="home-topics section-shell" aria-labelledby="home-topics-title" data-reveal>
   <div class="section-heading">
-    <h2 id="home-topics-title">主题体系</h2>
-    <a href="{{ site.baseurl }}/topics/">完整体系</a>
+    <h2 id="home-topics-title">知识库</h2>
+    <a href="{{ site.baseurl }}/topics/">全部知识库</a>
   </div>
   <div class="home-topics__grid">
     {% for domain in site.data.library_domains %}
       {% assign domain_docs = site.library | where: "domain", domain.key %}
-      <a class="home-topic-card" href="{{ site.baseurl }}/topics/#{{ domain.key }}">
+      <a class="home-topic-card" data-spotlight href="{{ site.baseurl }}/topics/#{{ domain.key }}">
         <div class="home-topic-card__head">
           <span class="tool-icon material-symbols-rounded" aria-hidden="true">{{ domain.icon }}</span>
           <h3>{{ domain.title }}</h3>
@@ -181,7 +185,7 @@ layout: default
   </div>
 </section>
 
-<section class="home-tools section-shell" aria-labelledby="home-tools-title">
+<section class="home-tools section-shell" aria-labelledby="home-tools-title" data-reveal>
   <div class="section-heading">
     <h2 id="home-tools-title">实用工具</h2>
     <a href="{{ site.baseurl }}/tools/">全部 {{ site.data.tools | size }} 个</a>
@@ -191,11 +195,11 @@ layout: default
     {% if featured_tools.size == 0 %}
       {% assign featured_tools = site.data.tools | slice: 0, 8 %}
     {% endif %}
-    {% for tool in featured_tools %}<a href="{{ site.baseurl }}/tools/{{ tool.slug }}/"><span class="tool-icon material-symbols-rounded" aria-hidden="true">{{ tool.icon }}</span><div><h3>{{ tool.title }}</h3><p>{{ tool.summary }}</p></div></a>{% endfor %}
+    {% for tool in featured_tools %}<a data-spotlight href="{{ site.baseurl }}/tools/{{ tool.slug }}/"><span class="tool-icon material-symbols-rounded" aria-hidden="true">{{ tool.icon }}</span><div><h3>{{ tool.title }}</h3><p>{{ tool.summary }}</p></div></a>{% endfor %}
   </div>
 </section>
 
-<section class="discovery-section section-shell">
+<section class="discovery-section section-shell" data-reveal>
   <div class="knowledge-strip">
     <div class="knowledge-strip__intro">
       <h2>Skill 广场</h2>

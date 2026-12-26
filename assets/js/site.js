@@ -230,14 +230,26 @@
       return keywords.every(function (keyword) { return haystack.indexOf(keyword) !== -1; });
     }).slice(0, 12);
 
-    searchStatus.textContent = matches.length ? '找到 ' + matches.length + ' 条相关内容' : '没有找到相关内容，试试更短的关键词。';
-    searchResults.innerHTML = matches.map(function (item) {
-      return '<a class="search-result" href="' + encodeURI(item.url) + '">' +
+    searchStatus.textContent = matches.length ? '找到 ' + matches.length + ' 条相关内容（↑↓ 选择，Enter 打开）' : '没有找到相关内容，试试更短的关键词。';
+    searchResults.innerHTML = matches.map(function (item, idx) {
+      return '<a class="search-result' + (idx === 0 ? ' is-selected' : '') + '" href="' + encodeURI(item.url) + '">' +
         '<span class="search-result__source">' + escapeHtml(item.source) + '</span>' +
         '<strong>' + escapeHtml(item.title) + '</strong>' +
         '<span>' + escapeHtml((item.body || '').slice(0, 105)) + '</span>' +
         '<i class="material-symbols-rounded">arrow_forward</i></a>';
     }).join('');
+  }
+
+  function moveSearchSelection(delta) {
+    if (!searchResults) return;
+    var items = Array.from(searchResults.querySelectorAll('.search-result'));
+    if (!items.length) return;
+    var currentIndex = items.findIndex(function (el) { return el.classList.contains('is-selected'); });
+    var nextIndex = currentIndex === -1 ? 0 : (currentIndex + delta + items.length) % items.length;
+    items.forEach(function (el, idx) { el.classList.toggle('is-selected', idx === nextIndex); });
+    if (typeof items[nextIndex].scrollIntoView === 'function') {
+      items[nextIndex].scrollIntoView({ block: 'nearest' });
+    }
   }
 
   function openSearch() {
@@ -254,6 +266,21 @@
     searchDialog.querySelector('[data-search-close]').addEventListener('click', function () { searchDialog.close(); });
     searchDialog.addEventListener('click', function (event) { if (event.target === searchDialog) searchDialog.close(); });
     searchInput.addEventListener('input', function () { renderSearchResults(searchInput.value, searchDialog._entries || []); });
+    searchInput.addEventListener('keydown', function (event) {
+      if (event.key === 'ArrowDown') {
+        event.preventDefault();
+        moveSearchSelection(1);
+      } else if (event.key === 'ArrowUp') {
+        event.preventDefault();
+        moveSearchSelection(-1);
+      } else if (event.key === 'Enter' && searchResults) {
+        var selected = searchResults.querySelector('.search-result.is-selected') || searchResults.querySelector('.search-result');
+        if (selected && selected.href) {
+          event.preventDefault();
+          window.location.href = selected.href;
+        }
+      }
+    });
   }
 
   document.addEventListener('keydown', function (event) {
@@ -270,6 +297,131 @@
       }
     }
   });
+
+  function setupSpotlightCards() {
+    if (!window.matchMedia || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var activeCard = null;
+    var pending = false;
+    var lastX = 0;
+    var lastY = 0;
+
+    function applySpotlight() {
+      pending = false;
+      if (!activeCard) return;
+      var rect = activeCard.getBoundingClientRect();
+      activeCard.style.setProperty('--mx', (lastX - rect.left) + 'px');
+      activeCard.style.setProperty('--my', (lastY - rect.top) + 'px');
+    }
+
+    document.addEventListener('pointermove', function (event) {
+      var card = event.target && event.target.closest ? event.target.closest('[data-spotlight]') : null;
+      if (!card) {
+        activeCard = null;
+        return;
+      }
+      activeCard = card;
+      lastX = event.clientX;
+      lastY = event.clientY;
+      if (!pending) {
+        pending = true;
+        window.requestAnimationFrame(applySpotlight);
+      }
+    }, { passive: true });
+  }
+
+  function setupRevealAnimations() {
+    var nodes = Array.from(document.querySelectorAll('[data-reveal]'));
+    if (!nodes.length) return;
+    if (!('IntersectionObserver' in window) || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+      nodes.forEach(function (node) { node.classList.add('is-revealed'); });
+      return;
+    }
+    document.documentElement.classList.add('js-reveal-ready');
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-revealed');
+        observer.unobserve(entry.target);
+      });
+    }, { rootMargin: '0px 0px -40px 0px', threshold: 0.04 });
+    nodes.forEach(function (node) { observer.observe(node); });
+  }
+
+  function detectCodeLanguage(pre) {
+    var container = pre.closest('[class*="language-"]') || pre.querySelector('code[class*="language-"]');
+    if (!container || !container.className) return 'code';
+    var match = String(container.className).match(/language-([a-z0-9_+-]+)/i);
+    return match ? match[1].toLowerCase() : 'code';
+  }
+
+  function setupCodeCopy() {
+    var content = document.querySelector('.article-content');
+    if (!content || typeof content.querySelectorAll !== 'function') return;
+    var blocks = Array.from(content.querySelectorAll('pre'));
+    blocks.forEach(function (pre) {
+      if (!pre || typeof pre.closest !== 'function' || pre.closest('.code-block-shell')) return;
+      var codeEl = pre.querySelector('code') || pre;
+      var shell = document.createElement('div');
+      shell.className = 'code-block-shell';
+
+      var bar = document.createElement('div');
+      bar.className = 'code-block-shell__bar';
+
+      var lang = document.createElement('span');
+      lang.className = 'code-block-shell__lang';
+      lang.innerHTML = '<span class="code-block-shell__dots" aria-hidden="true"><i></i><i></i><i></i></span>' + escapeHtml(detectCodeLanguage(pre));
+
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'code-block-shell__copy';
+      btn.setAttribute('aria-label', '复制代码');
+      btn.innerHTML = '<span class="material-symbols-rounded" aria-hidden="true">content_copy</span><span>复制</span>';
+
+      var resetTimer = null;
+      btn.addEventListener('click', function () {
+        var text = codeEl.textContent || '';
+        function markCopied() {
+          btn.classList.add('is-copied');
+          btn.innerHTML = '<span class="material-symbols-rounded" aria-hidden="true">check</span><span>已复制</span>';
+          if (resetTimer) window.clearTimeout(resetTimer);
+          resetTimer = window.setTimeout(function () {
+            btn.classList.remove('is-copied');
+            btn.innerHTML = '<span class="material-symbols-rounded" aria-hidden="true">content_copy</span><span>复制</span>';
+          }, 1800);
+        }
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText(text).then(markCopied).catch(function () { /* noop */ });
+        } else {
+          try {
+            var area = document.createElement('textarea');
+            area.value = text;
+            area.style.position = 'fixed';
+            area.style.opacity = '0';
+            document.body.appendChild(area);
+            area.select();
+            document.execCommand('copy');
+            document.body.removeChild(area);
+            markCopied();
+          } catch (error) { /* noop */ }
+        }
+      });
+
+      bar.appendChild(lang);
+      bar.appendChild(btn);
+
+      var target = pre.closest('.highlighter-rouge') || pre.parentElement && pre.parentElement.classList.contains('highlight') ? pre.closest('.highlighter-rouge') || pre.parentElement : pre;
+      if (target && target.parentNode) {
+        target.parentNode.insertBefore(shell, target);
+        shell.appendChild(bar);
+        shell.appendChild(target);
+      }
+    });
+  }
+
+  setupSpotlightCards();
+  setupRevealAnimations();
+  setupCodeCopy();
 
   window.addEventListener('scroll', function () {
     if (header) header.classList.toggle('is-scrolled', window.scrollY > 24);

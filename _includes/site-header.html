@@ -27,11 +27,11 @@
   {% assign nav_ai_sub_count = site.data.fx_subscriptions | size %}
   {% assign nav_ai_jargon_count = site.data.ai_jargon | size %}
   <div class="site-header__inner">
-    <a class="brand" href="{{ site.baseurl }}/" aria-label="返回首页">Jack Hu</a>
+    <a class="brand" href="{{ site.baseurl }}/" aria-label="返回首页"><span class="brand__mark" aria-hidden="true">JH</span><span>Jack Hu</span></a>
 
     <nav class="desktop-nav" aria-label="主导航">
       <a class="nav-link{% if active_section == 'articles' %} is-active{% endif %}"{% if active_section == 'articles' %} aria-current="page"{% endif %} href="{{ site.baseurl }}/archive/">文章</a>
-      <a class="nav-link{% if active_section == 'topics' %} is-active{% endif %}"{% if active_section == 'topics' %} aria-current="page"{% endif %} href="{{ site.baseurl }}/topics/">体系</a>
+      <a class="nav-link{% if active_section == 'topics' %} is-active{% endif %}"{% if active_section == 'topics' %} aria-current="page"{% endif %} href="{{ site.baseurl }}/topics/">知识库</a>
       <a class="nav-link{% if active_section == 'tools' %} is-active{% endif %}"{% if active_section == 'tools' %} aria-current="page"{% endif %} href="{{ site.baseurl }}/tools/">工具</a>
       <div class="nav-dropdown" data-nav-dropdown>
         <button class="nav-link nav-dropdown__trigger{% if active_section == 'models' %} is-active{% endif %}" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="nav-ai-menu" data-nav-dropdown-trigger>
@@ -90,7 +90,7 @@
 
   <nav class="mobile-nav" aria-label="移动端导航" data-mobile-menu>
     <a{% if active_section == 'articles' %} class="is-active" aria-current="page"{% endif %} href="{{ site.baseurl }}/archive/">文章</a>
-    <a{% if active_section == 'topics' %} class="is-active" aria-current="page"{% endif %} href="{{ site.baseurl }}/topics/">体系</a>
+    <a{% if active_section == 'topics' %} class="is-active" aria-current="page"{% endif %} href="{{ site.baseurl }}/topics/">知识库</a>
     <a{% if active_section == 'tools' %} class="is-active" aria-current="page"{% endif %} href="{{ site.baseurl }}/tools/">工具</a>
     <a{% if active_ai_item == 'models' %} class="is-active" aria-current="page"{% endif %} href="{{ site.baseurl }}/models/">模型图谱</a>
     <a{% if active_ai_item == 'cost' %} class="is-active" aria-current="page"{% endif %} href="{{ site.baseurl }}/models/cost/">成本罗盘</a>

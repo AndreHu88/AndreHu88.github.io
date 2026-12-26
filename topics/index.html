@@ -1,6 +1,6 @@
 ---
 layout: default
-title: 主题体系
+title: 知识库
 permalink: /topics/
 ---
 {% assign library_count = site.library | size %}
@@ -8,116 +8,197 @@ permalink: /topics/
 {% assign checklist_total = 0 %}
 {% for grp in site.data.library_checklists %}{% assign checklist_total = checklist_total | plus: grp.items.size %}{% endfor %}
 
-<section class="topics-hub" data-topics-hub>
-  <header class="topics-hub__hero">
-    <div class="topics-hub__hero-row">
+<section class="kb-hub" data-topics-hub>
+  <header class="kb-hero">
+    <div class="kb-hero__row">
       <div>
-        <h1>主题体系</h1>
-        <p>把长期积累的技术原理、软件工程实践、投资研究与读书思考整理为可系统翻阅的专题结构。</p>
+        <h1>知识库</h1>
+        <p>系统沉淀技术原理、软件工程、投资研究与跨领域思考，像翻阅一本持续生长的书。</p>
       </div>
-      <div class="topics-hub__stats">
-        <span><strong>{{ site.data.library_domains | size }}</strong><small>大领域</small></span>
-        <span><strong>{{ library_count }}</strong><small>篇体系文章</small></span>
-        <span><strong>{{ pathway_count }}</strong><small>条路线</small></span>
+      <div class="kb-hero__stats" aria-label="知识库统计">
+        <span class="kb-hero__stat"><strong>{{ site.data.library_domains | size }}</strong><small>大领域</small></span>
+        <span class="kb-hero__stat"><strong>{{ library_count }}</strong><small>篇文档</small></span>
+        <span class="kb-hero__stat"><strong>{{ pathway_count }}</strong><small>条路线</small></span>
       </div>
     </div>
   </header>
 
-  <div class="topics-tabs" role="tablist" aria-label="体系浏览视图">
-    <button class="topics-tab is-active" type="button" role="tab" aria-selected="true" data-topics-view="domains">
-      六大领域 <small>{{ library_count }}</small>
-    </button>
-    <button class="topics-tab" type="button" role="tab" aria-selected="false" data-topics-view="pathways">
-      专题路线 <small>{{ pathway_count }}</small>
-    </button>
-    <button class="topics-tab" type="button" role="tab" aria-selected="false" data-topics-view="checklists">
-      排查清单 <small>{{ checklist_total }}</small>
-    </button>
-  </div>
-
-  <!-- 视图 1：六大领域 -->
-  <div class="topics-panel" data-topics-panel="domains" role="tabpanel">
-    <div class="topics-domain-bar" role="tablist" aria-label="切换知识领域">
-      {% for domain in site.data.library_domains %}
-        {% assign domain_docs = site.library | where: "domain", domain.key %}
-        <button
-          type="button"
-          role="tab"
-          class="topics-domain-pill{% if forloop.first %} is-active{% endif %}"
-          aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
-          data-domain-tab="{{ domain.key }}"
-          data-tone="{{ domain.key }}"
-        >
-          <span class="material-symbols-rounded" aria-hidden="true">{{ domain.icon }}</span>
-          <span>{{ domain.title }}</span>
-          <small>{{ domain_docs | size }}</small>
-        </button>
-      {% endfor %}
+  <div class="kb-toolbar">
+    <div class="kb-segmented" role="tablist" aria-label="知识库浏览视图">
+      <button class="kb-seg-btn is-active" type="button" role="tab" aria-selected="true" data-topics-view="domains">
+        领域目录 <small>{{ library_count }}</small>
+      </button>
+      <button class="kb-seg-btn" type="button" role="tab" aria-selected="false" data-topics-view="pathways">
+        专题路线 <small>{{ pathway_count }}</small>
+      </button>
+      <button class="kb-seg-btn" type="button" role="tab" aria-selected="false" data-topics-view="checklists">
+        排查清单 <small>{{ checklist_total }}</small>
+      </button>
     </div>
 
-    {% for domain in site.data.library_domains %}
-      {% assign domain_docs = site.library | where: "domain", domain.key %}
-      {% assign domain_posts = site.posts | where: "domain", domain.key %}
-      <div
-        class="topics-domain-pane"
-        data-domain-pane="{{ domain.key }}"
-        data-tone="{{ domain.key }}"
-        {% unless forloop.first %}hidden{% endunless %}
-      >
-        <p class="topics-domain-lead">{{ domain.description }}</p>
+    <label class="kb-search" aria-label="搜索知识库">
+      <span class="material-symbols-rounded" aria-hidden="true">search</span>
+      <input type="search" placeholder="快速检索 {{ library_count }} 篇文档或板块…" autocomplete="off" data-kb-search>
+      <button class="kb-search__clear" type="button" aria-label="清空检索" data-kb-search-clear hidden>
+        <span class="material-symbols-rounded" aria-hidden="true">close</span>
+      </button>
+    </label>
+  </div>
 
-        {% for sec in domain.sections %}
-          {% assign sec_docs = domain_docs | where: "section", sec.key | sort: "order" %}
-          {% if sec_docs.size > 0 %}
-            <section class="tool-category topics-section" id="{{ domain.key }}-{{ sec.key }}">
-              <div class="tool-category__heading">
-                <h2>{{ sec.title }} <small class="tools-count">{{ sec_docs | size }} 篇</small></h2>
-                {% if sec.lead and sec.lead != "" %}<p>{{ sec.lead }}</p>{% endif %}
-              </div>
-              <div class="tool-card-grid">
-                {% for doc in sec_docs %}
-                  <a class="tool-card topics-article-card" href="{{ site.baseurl }}{{ doc.url }}">
-                    <span class="topics-article-card__index material-symbols-rounded" aria-hidden="true">{{ domain.icon }}</span>
-                    <div>
-                      <h3>{{ doc.title }}</h3>
-                      <p>{{ doc.reading_minutes | default: 3 }} 分钟阅读</p>
-                    </div>
-                  </a>
+  <!-- 即时检索结果面板 -->
+  <div class="kb-search-panel" data-kb-search-panel hidden>
+    <div class="kb-search-panel__head">
+      <span data-kb-search-status>匹配结果</span>
+      <button class="kb-search__clear" type="button" aria-label="退出检索" data-kb-search-reset>
+        <span class="material-symbols-rounded" aria-hidden="true">close</span>
+      </button>
+    </div>
+    <div class="kb-index-list kb-index-list--single" data-kb-search-results></div>
+  </div>
+
+  <!-- 视图 1：双栏知识工作台（左侧黏性大纲树 + 右侧精装目录） -->
+  <div class="kb-panel" data-topics-panel="domains" role="tabpanel">
+    <div class="kb-workspace">
+      <aside class="kb-sidebar" aria-label="知识库大纲目录">
+        <div class="kb-sidebar__title">目录大纲</div>
+        <div class="kb-tree">
+          {% for domain in site.data.library_domains %}
+            {% assign domain_docs = site.library | where: "domain", domain.key %}
+            <div class="kb-tree__group" data-tone="{{ domain.key }}">
+              <button
+                type="button"
+                class="kb-domain-btn{% if forloop.first %} is-active{% endif %}"
+                aria-expanded="{% if forloop.first %}true{% else %}false{% endif %}"
+                data-domain-tab="{{ domain.key }}"
+                data-tone="{{ domain.key }}"
+              >
+                <span class="kb-domain-btn__icon material-symbols-rounded" aria-hidden="true">{{ domain.icon }}</span>
+                <span>{{ domain.title }}</span>
+                <small class="kb-domain-btn__count">{{ domain_docs | size }}</small>
+              </button>
+              <nav class="kb-sublist" data-domain-outline="{{ domain.key }}" aria-label="{{ domain.title }}子板块"{% unless forloop.first %} hidden{% endunless %}>
+                {% for sec in domain.sections %}
+                  {% assign sec_docs = domain_docs | where: "section", sec.key %}
+                  {% if sec_docs.size > 0 %}
+                    <a href="#{{ domain.key }}-{{ sec.key }}" data-section-link="{{ domain.key }}-{{ sec.key }}">
+                      <span>{{ sec.title }}</span>
+                      <small>{{ sec_docs | size }}</small>
+                    </a>
+                  {% endif %}
                 {% endfor %}
-              </div>
-            </section>
-          {% endif %}
-        {% endfor %}
+              </nav>
+            </div>
+          {% endfor %}
+        </div>
+      </aside>
 
-        {% if domain_posts.size > 0 %}
-          <section class="tool-category topics-section">
-            <div class="tool-category__heading">
-              <h2>专栏延伸 <small class="tools-count">{{ domain_posts | size }} 篇</small></h2>
-              <p>归属于本领域的近期博客深度文章。</p>
+      <div class="kb-main">
+        {% for domain in site.data.library_domains %}
+          {% assign domain_docs = site.library | where: "domain", domain.key %}
+          {% assign domain_posts = site.posts | where: "domain", domain.key %}
+          <div
+            class="kb-domain-pane"
+            data-domain-pane="{{ domain.key }}"
+            data-tone="{{ domain.key }}"
+            {% unless forloop.first %}hidden{% endunless %}
+          >
+            <div class="kb-domain-banner">
+              <span class="kb-domain-banner__icon material-symbols-rounded" aria-hidden="true">{{ domain.icon }}</span>
+              <div class="kb-domain-banner__body">
+                <div class="kb-domain-banner__top">
+                  <h2>{{ domain.title }}</h2>
+                  <span class="kb-domain-banner__meta">{{ domain.sections | size }} 个板块 · {{ domain_docs | size }} 篇文档</span>
+                </div>
+                <p>{{ domain.description }}</p>
+              </div>
             </div>
-            <div class="tool-card-grid">
-              {% for post in domain_posts %}
-                <a class="tool-card topics-article-card" href="{{ site.baseurl }}{{ post.url }}">
-                  <span class="topics-article-card__index material-symbols-rounded" aria-hidden="true">article</span>
-                  <div>
-                    <h3>{{ post.title }}</h3>
-                    <p>{{ post.date | date: "%Y-%m-%d" }}</p>
-                  </div>
-                </a>
+
+            <!-- 移动端快捷子板块跳转条 -->
+            <nav class="kb-mobile-sections" aria-label="{{ domain.title }}快捷跳转">
+              {% for sec in domain.sections %}
+                {% assign sec_docs = domain_docs | where: "section", sec.key %}
+                {% if sec_docs.size > 0 %}
+                  <a href="#{{ domain.key }}-{{ sec.key }}">{{ sec.title }} ({{ sec_docs | size }})</a>
+                {% endif %}
               {% endfor %}
-            </div>
-          </section>
-        {% endif %}
+            </nav>
+
+            {% for sec in domain.sections %}
+              {% assign sec_docs = domain_docs | where: "section", sec.key | sort: "order" %}
+              {% if sec_docs.size > 0 %}
+                <section class="kb-section" id="{{ domain.key }}-{{ sec.key }}">
+                  <div class="kb-section__head">
+                    <div class="kb-section__title-row">
+                      <h3>{{ sec.title }}</h3>
+                      <span class="kb-section__count">{{ sec_docs | size }} 篇</span>
+                    </div>
+                    {% if sec.lead and sec.lead != "" %}<p class="kb-section__lead">{{ sec.lead }}</p>{% endif %}
+                  </div>
+                  <div class="kb-index-list{% if sec_docs.size <= 3 %} kb-index-list--single{% endif %}">
+                    {% for doc in sec_docs %}
+                      <a
+                        class="kb-index-row"
+                        href="{{ site.baseurl }}{{ doc.url }}"
+                        data-kb-item
+                        data-title="{{ doc.title | escape }}"
+                        data-domain="{{ domain.title | escape }}"
+                        data-tone="{{ domain.key }}"
+                        data-section="{{ sec.title | escape }}"
+                        data-meta="{{ doc.reading_minutes | default: 3 }} min"
+                      >
+                        <span class="kb-index-row__num">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
+                        <span class="kb-index-row__title">{{ doc.title }}</span>
+                        <span class="kb-index-row__meta">{{ doc.reading_minutes | default: 3 }} min</span>
+                        <span class="kb-index-row__arrow material-symbols-rounded" aria-hidden="true">arrow_forward</span>
+                      </a>
+                    {% endfor %}
+                  </div>
+                </section>
+              {% endif %}
+            {% endfor %}
+
+            {% if domain_posts.size > 0 %}
+              <section class="kb-section" id="{{ domain.key }}-posts">
+                <div class="kb-section__head">
+                  <div class="kb-section__title-row">
+                    <h3>专栏延伸</h3>
+                    <span class="kb-section__count">{{ domain_posts | size }} 篇</span>
+                  </div>
+                  <p class="kb-section__lead">归属于本领域的近期博客深度文章。</p>
+                </div>
+                <div class="kb-index-list kb-index-list--single">
+                  {% for post in domain_posts %}
+                    <a
+                      class="kb-index-row"
+                      href="{{ site.baseurl }}{{ post.url }}"
+                      data-kb-item
+                      data-title="{{ post.title | escape }}"
+                      data-domain="{{ domain.title | escape }}"
+                      data-tone="{{ domain.key }}"
+                      data-section="专栏延伸"
+                      data-meta="{{ post.date | date: '%Y-%m-%d' }}"
+                    >
+                      <span class="kb-index-row__num">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
+                      <span class="kb-index-row__title">{{ post.title }}</span>
+                      <span class="kb-index-row__meta">{{ post.date | date: "%Y-%m-%d" }}</span>
+                      <span class="kb-index-row__arrow material-symbols-rounded" aria-hidden="true">arrow_forward</span>
+                    </a>
+                  {% endfor %}
+                </div>
+              </section>
+            {% endif %}
+          </div>
+        {% endfor %}
       </div>
-    {% endfor %}
+    </div>
   </div>
 
   <!-- 视图 2：专题路线 -->
-  <div class="topics-panel" data-topics-panel="pathways" role="tabpanel" hidden>
-    <div class="topics-duo-grid">
+  <div class="kb-panel" data-topics-panel="pathways" role="tabpanel" hidden>
+    <div class="kb-duo-grid">
       {% for pathway in site.data.library_pathways %}
-        <article class="topics-list-card">
-          <div class="topics-list-card__head">
+        <article class="kb-list-card">
+          <div class="kb-list-card__head">
             <h2>{{ pathway.title }}</h2>
             <small>{{ pathway.items | size }} 篇</small>
           </div>
@@ -138,11 +219,11 @@ permalink: /topics/
   </div>
 
   <!-- 视图 3：排查清单 -->
-  <div class="topics-panel" data-topics-panel="checklists" role="tabpanel" hidden>
-    <div class="topics-duo-grid">
+  <div class="kb-panel" data-topics-panel="checklists" role="tabpanel" hidden>
+    <div class="kb-duo-grid">
       {% for group in site.data.library_checklists %}
-        <article class="topics-list-card">
-          <div class="topics-list-card__head">
+        <article class="kb-list-card">
+          <div class="kb-list-card__head">
             <h2>{{ group.title }}</h2>
             <small>{{ group.items | size }} 项</small>
           </div>
@@ -164,4 +245,4 @@ permalink: /topics/
   </div>
 </section>
 
-<script src="{{ site.baseurl }}/assets/js/topics-hub.js"></script>
+<script src="{{ site.baseurl }}/assets/js/topics-hub.js?v={{ site.time | date: '%s' }}"></script>

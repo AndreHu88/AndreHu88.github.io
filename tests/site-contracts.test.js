@@ -101,7 +101,7 @@ test('desktop navigation exposes AI dropdown with 3 split destinations and flat 
   const header = readProjectFile('_includes/site-header.html');
   [
     ['/archive/', '文章'],
-    ['/topics/', '体系'],
+    ['/topics/', '知识库'],
     ['/tools/', '工具'],
     ['/skills/', 'Skills'],
     ['/about/', '关于']
@@ -125,7 +125,7 @@ test('desktop navigation exposes AI dropdown with 3 split destinations and flat 
   assert.match(header, /active_section == 'skills'/);
   assert.doesNotMatch(header, /\/lab\/|\/ai\//);
   assert.doesNotMatch(readProjectFile('_includes/footer.html'), /\/lab\/|\/ai\//);
-  assert.match(readProjectFile('_includes/footer.html'), /\/topics\/">体系/);
+  assert.match(readProjectFile('_includes/footer.html'), /\/topics\/">知识库/);
   assert.match(readProjectFile('_includes/footer.html'), /\/models\/">模型图谱/);
   assert.match(readProjectFile('_includes/footer.html'), /\/models\/cost\/">成本罗盘/);
   assert.match(readProjectFile('_includes/footer.html'), /\/models\/jargon\/">黑话辞典/);

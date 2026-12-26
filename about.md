@@ -39,18 +39,18 @@ page_class: about-page
 </section>
 
 <section class="about-guide">
-  <div><h2>如何使用这个网站</h2><p>从最新文章获得灵感，沿归档与标签回看思考轨迹；需要系统学习时进入主题体系，日常开发与 AI 选型可直达工具箱、模型图谱、成本罗盘、黑话辞典与 Skill 广场。</p></div>
-  <nav aria-label="网站主要入口"><a href="/archive/"><span class="tool-icon material-symbols-rounded" aria-hidden="true">article</span><strong>文章归档</strong><small>按时间与标签回看写作</small></a><a href="/topics/"><span class="tool-icon material-symbols-rounded" aria-hidden="true">auto_stories</span><strong>主题体系</strong><small>六大领域与专题路线</small></a><a href="/tools/"><span class="tool-icon material-symbols-rounded" aria-hidden="true">construction</span><strong>实用工具箱</strong><small>本地运行的实用工具</small></a><a href="/models/"><span class="tool-icon material-symbols-rounded" aria-hidden="true">deployed_code</span><strong>AI 模型图谱</strong><small>一线原厂定价与能力速查</small></a><a href="/models/cost/"><span class="tool-icon material-symbols-rounded" aria-hidden="true">calculate</span><strong>AI 成本罗盘</strong><small>真实调用量月账单精算</small></a><a href="/models/subscriptions/"><span class="tool-icon material-symbols-rounded" aria-hidden="true">currency_exchange</span><strong>AI 订阅汇率</strong><small>美/土/日/印尼区汇率与月账单</small></a><a href="/models/jargon/"><span class="tool-icon material-symbols-rounded" aria-hidden="true">translate</span><strong>AI 黑话辞典</strong><small>每周热词雷达与大白话翻译</small></a><a href="/skills/"><span class="tool-icon material-symbols-rounded" aria-hidden="true">extension</span><strong>Skill 广场</strong><small>精选开源 Agent Skills</small></a></nav>
+  <div><h2>如何使用这个网站</h2><p>从最新文章获得灵感，沿归档与标签回看思考轨迹；需要系统学习时进入知识库，日常开发与 AI 选型可直达工具箱、模型图谱、成本罗盘、黑话辞典与 Skill 广场。</p></div>
+  <nav aria-label="网站主要入口"><a href="/archive/"><span class="tool-icon material-symbols-rounded" aria-hidden="true">article</span><strong>文章归档</strong><small>按时间与标签回看写作</small></a><a href="/topics/"><span class="tool-icon material-symbols-rounded" aria-hidden="true">auto_stories</span><strong>知识库</strong><small>六大领域与专题路线</small></a><a href="/tools/"><span class="tool-icon material-symbols-rounded" aria-hidden="true">construction</span><strong>实用工具箱</strong><small>本地运行的实用工具</small></a><a href="/models/"><span class="tool-icon material-symbols-rounded" aria-hidden="true">deployed_code</span><strong>AI 模型图谱</strong><small>一线原厂定价与能力速查</small></a><a href="/models/cost/"><span class="tool-icon material-symbols-rounded" aria-hidden="true">calculate</span><strong>AI 成本罗盘</strong><small>真实调用量月账单精算</small></a><a href="/models/subscriptions/"><span class="tool-icon material-symbols-rounded" aria-hidden="true">currency_exchange</span><strong>AI 订阅汇率</strong><small>美/土/日/印尼区汇率与月账单</small></a><a href="/models/jargon/"><span class="tool-icon material-symbols-rounded" aria-hidden="true">translate</span><strong>AI 黑话辞典</strong><small>每周热词雷达与大白话翻译</small></a><a href="/skills/"><span class="tool-icon material-symbols-rounded" aria-hidden="true">extension</span><strong>Skill 广场</strong><small>精选开源 Agent Skills</small></a></nav>
 </section>
 
 <section class="about-site-note">
   <div><h2>关于这个网站</h2></div>
-  <p>全站基于 Jekyll 单仓构建，静态页面托管在 GitHub Pages，统一承载文章、主题体系、本地工具与 Skill 广场。本地工具全部在浏览器端运行，不上传输入内容，也不保存计算数据。</p>
+  <p>全站基于 Jekyll 单仓构建，静态页面托管在 GitHub Pages，统一承载文章、知识库、本地工具与 Skill 广场。本地工具全部在浏览器端运行，不上传输入内容，也不保存计算数据。</p>
   <div class="about-contact"><a href="https://github.com/AndreHu88"><span class="material-symbols-rounded" aria-hidden="true">code</span>GitHub</a><a href="mailto:huyong229@163.com"><span class="material-symbols-rounded" aria-hidden="true">mail</span>Email</a></div>
 </section>
 
 <section class="about-cta">
   <h2>从最近的思考开始</h2>
-  <p>阅读最新文章，进入主题体系系统探索，或打开工具箱解决一个具体问题。</p>
-  <div><a class="button button--primary" href="/">最新文章</a><a class="button button--ghost" href="/topics/">浏览主题体系</a></div>
+  <p>阅读最新文章，进入知识库系统探索，或打开工具箱解决一个具体问题。</p>
+  <div><a class="button button--primary" href="/">最新文章</a><a class="button button--ghost" href="/topics/">浏览知识库</a></div>
 </section>

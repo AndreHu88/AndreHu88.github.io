@@ -21,7 +21,7 @@ favicon: https://avatars.githubusercontent.com/u/18731383?v=4
 navigation:
   - name: 文章
     url: /archive/
-  - name: 体系
+  - name: 知识库
     url: /topics/
   - name: 工具
     url: /tools/
