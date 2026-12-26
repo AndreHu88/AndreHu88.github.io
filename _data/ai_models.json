@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-25T06:50:17.723Z",
+  "updated_at": "2026-12-26T04:47:23.389Z",
   "source": "models.dev",
   "fx": {
-    "usd_cny": 6.6887,
-    "updated_at": "2026-12-25",
-    "source": "open.er-api.com"
+    "usd_cny": 6.6791,
+    "updated_at": "2026-12-24",
+    "source": "ECB via Frankfurter (fx_radar)"
   },
   "providers": [
     {
@@ -2033,21 +2033,21 @@
       ]
     },
     {
-      "key": "volcengine/doubao-seed-2-1-pro-260628",
-      "anchor": "volcengine-doubao-seed-2-1-pro-260628",
-      "id": "doubao-seed-2-1-pro-260628",
+      "key": "volcengine/doubao-seed-2-1-pro-260915",
+      "anchor": "volcengine-doubao-seed-2-1-pro-260915",
+      "id": "doubao-seed-2-1-pro-260915",
       "provider": "volcengine",
       "provider_name": "字节豆包",
       "region": "cn",
       "name": "Seed 2.1 Pro",
       "release_date": "2026-06-23",
       "knowledge": "",
-      "context": 262144,
+      "context": 1048576,
       "max_output": 262144,
       "cost": {
-        "input": 0.8906,
-        "output": 4.453,
-        "cache_read": 0.1781,
+        "input": 0.8983,
+        "output": 4.4915,
+        "cache_read": 0.1797,
         "cache_write": null,
         "tier_threshold": null,
         "tier_input": null,
@@ -2064,6 +2064,7 @@
       "recommended_for": [
         "coding",
         "agent",
+        "long-context",
         "multimodal"
       ]
     },
