@@ -805,7 +805,7 @@ export async function syncMarketRadar({ force = false } = {}) {
     as_of: latestAsOf,
     window_years: WINDOW_YEARS,
     asset_order: ['SSEC', 'HSI', 'SP500', 'NASDAQCOM', 'GOLD', 'DCOILWTICO'].filter((id) => Boolean(seriesMap[id])),
-    macro_order: ['CN10Y', 'DGS10', 'CN_US_SPREAD_10Y', 'DEXCHUS', 'GOLD_OIL_RATIO'].filter((id) => Boolean(seriesMap[id])),
+    macro_order: ['CN10Y', 'DGS10', 'CN_US_SPREAD_10Y', 'DEXCHUS', 'GOLD', 'DCOILWTICO'].filter((id) => Boolean(seriesMap[id])),
     valuations,
     temperature,
     digest,
