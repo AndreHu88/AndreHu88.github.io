@@ -1,0 +1,345 @@
+---
+layout: default
+title: 今日晨报
+description: 一屏聚合市场温度计、外区汇率与 AI 订阅、一线大模型上新与调价、AI 热词雷达、掘金独立产品与 Skills 活跃榜，支持一键复制 Markdown 晨报与每日晨读打卡。
+permalink: /brief/
+---
+{% assign mr = site.data.market_radar %}
+{% assign fx = site.data.fx_radar %}
+{% assign am = site.data.ai_models %}
+{% assign jr = site.data.ai_jargon_radar %}
+{% assign ir = site.data.indie_radar %}
+{% assign sm = site.data.skills_meta %}
+
+<section class="bf-terminal" data-brief-hub>
+  <!-- 1. 顶栏：标题、日期新鲜度状态、操作按钮 -->
+  <header class="bf-topbar">
+    <div class="bf-topbar__left">
+      <div class="bf-topbar__title-row">
+        <h1>今日晨报</h1>
+        <span class="bf-topbar__pill">6 源聚合</span>
+        <span class="bf-read-badge" data-bf-progress aria-live="polite">0 / 6 已阅</span>
+      </div>
+      <div class="bf-topbar__meta-row">
+        <span class="bf-topbar__meta" data-bf-date-meta>
+          <i class="bf-live-dot" aria-hidden="true"></i>
+          <span>正在汇总今日 6 路雷达快照…</span>
+        </span>
+        <button class="bf-freshness-toggle" type="button" data-bf-freshness-toggle aria-expanded="false" aria-controls="bf-freshness-drawer">
+          <span>数据源状态</span>
+          <span class="material-symbols-rounded" aria-hidden="true">expand_more</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="bf-topbar__right">
+      <div class="bf-seg" role="group" aria-label="板块聚焦筛选">
+        <button class="bf-seg__btn is-active" type="button" data-bf-filter="all" aria-pressed="true">全部</button>
+        <button class="bf-seg__btn" type="button" data-bf-filter="markets" aria-pressed="false">市场汇率</button>
+        <button class="bf-seg__btn" type="button" data-bf-filter="ai" aria-pressed="false">AI 生态</button>
+        <button class="bf-seg__btn" type="button" data-bf-filter="builders" aria-pressed="false">独立开发</button>
+      </div>
+
+      <div class="bf-copy-group">
+        <button class="bf-action-btn bf-action-btn--primary" type="button" data-bf-copy="markdown">
+          <span class="material-symbols-rounded" aria-hidden="true">content_copy</span>
+          <span data-bf-copy-label>复制 Markdown</span>
+        </button>
+        <button class="bf-action-btn" type="button" data-bf-copy="plain" title="复制适合粘贴微信或飞书的纯文本晨报">
+          <span class="material-symbols-rounded" aria-hidden="true">notes</span>
+          <span>纯文本</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 折叠面板：6 路数据源同步新鲜度 -->
+  <section class="bf-freshness-drawer" id="bf-freshness-drawer" data-bf-freshness-drawer hidden aria-label="6 路数据源同步状态">
+    <div class="bf-freshness-grid" data-bf-freshness-grid></div>
+  </section>
+
+  <!-- 2. 首屏焦点：今日行动信号条 -->
+  <section class="bf-block bf-block--first" aria-labelledby="bf-signals-title">
+    <div class="bf-block__head bf-block__head--row">
+      <div>
+        <h2 id="bf-signals-title">今日关键信号</h2>
+        <p>自动扫描市场温度、低估宽基、外区汇率低位、AI 动态与社区热点，先看今天最值得留意的 4 条结论。</p>
+      </div>
+      <button class="bf-text-btn" type="button" data-bf-reset-read hidden>重置今日已阅</button>
+    </div>
+    <div class="bf-signals-grid" data-bf-signals></div>
+  </section>
+
+  <!-- 3. 主控制台：6 源 Bento 卡片 -->
+  <section class="bf-block" aria-labelledby="bf-bento-title">
+    <div class="bf-block__head">
+      <div>
+        <h2 id="bf-bento-title">全站雷达总览</h2>
+        <p>每张卡片聚焦核心增量信息，读完可点击右上角「已阅」打卡，或直达对应专题页深度查看。</p>
+      </div>
+    </div>
+
+    <div class="bf-bento" data-bf-bento>
+      <article class="bf-card bf-card--market" data-bf-card="market" data-bf-group="markets" data-spotlight></article>
+      <article class="bf-card bf-card--fx" data-bf-card="fx" data-bf-group="markets" data-spotlight></article>
+      <article class="bf-card bf-card--indie" data-bf-card="indie" data-bf-group="builders" data-spotlight></article>
+      <article class="bf-card bf-card--models" data-bf-card="models" data-bf-group="ai" data-spotlight></article>
+      <article class="bf-card bf-card--jargon" data-bf-card="jargon" data-bf-group="ai" data-spotlight></article>
+      <article class="bf-card bf-card--skills" data-bf-card="skills" data-bf-group="builders" data-spotlight></article>
+    </div>
+  </section>
+
+  <!-- 4. 底部快捷条：最新写作 + 高频工具 -->
+  <section class="bf-block" aria-labelledby="bf-quick-title">
+    <div class="bf-quickbar" data-bf-quickbar>
+      <div class="bf-quickbar__post">
+        <span class="bf-quickbar__eyebrow" id="bf-quick-title">最近更新的文章</span>
+        {% assign latest_post = site.posts | first %}
+        {% if latest_post %}
+        <a class="bf-quickbar__post-link" href="{{ site.baseurl }}{{ latest_post.url }}">
+          <strong>{{ latest_post.title }}</strong>
+          <small>{{ latest_post.date | date: "%Y-%m-%d" }}{% if latest_post.tags.size > 0 %} · {{ latest_post.tags | first }}{% endif %}</small>
+        </a>
+        {% endif %}
+      </div>
+      <div class="bf-quickbar__tools" aria-label="晨间常用工具">
+        <span class="bf-quickbar__eyebrow">常用工作台</span>
+        <div class="bf-quickbar__links">
+          <a href="{{ site.baseurl }}/tools/exchange-rate/"><span class="material-symbols-rounded" aria-hidden="true">currency_exchange</span>汇率换算</a>
+          <a href="{{ site.baseurl }}/tools/portfolio-rebalance/"><span class="material-symbols-rounded" aria-hidden="true">balance</span>组合再平衡</a>
+          <a href="{{ site.baseurl }}/tools/pomodoro-timer/"><span class="material-symbols-rounded" aria-hidden="true">timer</span>番茄时钟</a>
+          <a href="{{ site.baseurl }}/models/cost/"><span class="material-symbols-rounded" aria-hidden="true">calculate</span>AI 成本罗盘</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="bf-footnote">
+    本页纯静态聚合站点已有的 6 条 GitHub Actions 定时同步快照，零额外接口请求；「已阅」进度仅保存在当前浏览器本地，按日自动重置。
+  </footer>
+</section>
+
+{% comment %}构建期按需裁剪紧凑 JSON（约 20KB），避免内联 500KB+ 原始快照{% endcomment %}
+{% assign market_keys = "SSEC,HSI,SP500,NASDAQCOM,GOLD,DCOILWTICO,CN10Y,DGS10,CN_US_SPREAD_10Y,DEXCHUS" | split: "," %}
+{% assign fx_keys = "USD,TRY,JPY,IDR" | split: "," %}
+{% assign fx_t20 = site.data.fx_subscriptions | where: "tier", "t20" %}
+{% assign dated_models = am.models | where_exp: "m", "m.release_date != nil" %}
+{% assign sorted_models = dated_models | sort: "release_date" | reverse %}
+{% assign recent_models = sorted_models | slice: 0, 6 %}
+{% assign indie_wild = ir.items | where: "is_bigtech", false | slice: 0, 6 %}
+{% assign brief_indie_ids = "" | split: "" %}
+{% if ir.spotlights.top_rocket %}{% assign brief_indie_ids = brief_indie_ids | push: ir.spotlights.top_rocket %}{% endif %}
+{% if ir.spotlights.top_debate %}{% assign brief_indie_ids = brief_indie_ids | push: ir.spotlights.top_debate %}{% endif %}
+{% if ir.spotlights.top_weird %}{% assign brief_indie_ids = brief_indie_ids | push: ir.spotlights.top_weird %}{% endif %}
+{% for item in indie_wild %}
+  {% unless brief_indie_ids contains item.id %}
+    {% assign brief_indie_ids = brief_indie_ids | push: item.id %}
+  {% endunless %}
+{% endfor %}
+
+<script id="daily-brief-data" type="application/json">
+{
+  "generated_at": {{ site.time | date_to_xmlschema | jsonify }},
+  "baseurl": {{ site.baseurl | default: "" | jsonify }},
+  "market": {
+    "as_of": {{ mr.as_of | jsonify }},
+    "updated_at": {{ mr.updated_at | jsonify }},
+    "asset_order": {{ mr.asset_order | jsonify }},
+    "macro_order": {{ mr.macro_order | jsonify }},
+    "temperature": {{ mr.temperature | jsonify }},
+    "digest": {{ mr.digest | jsonify }},
+    "valuations": {{ mr.valuations | jsonify }},
+    "series": {
+      {% assign has_mk = false %}
+      {% for key in market_keys %}
+        {% assign s = mr.series[key] %}
+        {% if s %}
+          {% if has_mk %},{% endif %}{% assign has_mk = true %}
+          {% assign h_len = s.history | size %}
+          {% assign h_start = h_len | minus: 14 %}
+          {% if h_start < 0 %}{% assign h_start = 0 %}{% endif %}
+          {% assign h_recent = s.history | slice: h_start, 14 %}
+          {{ key | jsonify }}: {
+            "id": {{ s.id | jsonify }},
+            "name": {{ s.name | jsonify }},
+            "short_name": {{ s.short_name | jsonify }},
+            "market": {{ s.market | jsonify }},
+            "unit": {{ s.unit | jsonify }},
+            "decimals": {{ s.decimals | default: 2 | jsonify }},
+            "change_mode": {{ s.change_mode | jsonify }},
+            "as_of": {{ s.as_of | jsonify }},
+            "latest": {{ s.latest | jsonify }},
+            "change_1d": {{ s.change_1d | jsonify }},
+            "change_1d_pct": {{ s.change_1d_pct | jsonify }},
+            "change_30d_pct": {{ s.change_30d_pct | jsonify }},
+            "percentile_3y": {{ s.percentile_3y | jsonify }},
+            "recent": {{ h_recent | jsonify }}
+          }
+        {% endif %}
+      {% endfor %}
+    }
+  },
+  "fx": {
+    "as_of": {{ fx.as_of | jsonify }},
+    "updated_at": {{ fx.updated_at | jsonify }},
+    "window_days": {{ fx.window_days | default: 180 | jsonify }},
+    "currencies": {
+      {% assign has_fx = false %}
+      {% for code in fx_keys %}
+        {% assign c = fx.currencies[code] %}
+        {% if c %}
+          {% if has_fx %},{% endif %}{% assign has_fx = true %}
+          {{ code | jsonify }}: {
+            "code": {{ c.code | jsonify }},
+            "name": {{ c.name | jsonify }},
+            "region": {{ c.region | jsonify }},
+            "symbol": {{ c.symbol | jsonify }},
+            "unit": {{ c.unit | jsonify }},
+            "unit_label": {{ c.unit_label | jsonify }},
+            "rate_cny": {{ c.rate_cny | jsonify }},
+            "display_rate": {{ c.display_rate | jsonify }},
+            "change_1d_pct": {{ c.change_1d_pct | jsonify }},
+            "change_30d_pct": {{ c.change_30d_pct | jsonify }},
+            "min_180d": {{ c.min_180d | jsonify }},
+            "max_180d": {{ c.max_180d | jsonify }},
+            "percentile": {{ c.percentile | jsonify }},
+            "signal_level": {{ c.signal_level | jsonify }},
+            "signal_label": {{ c.signal_label | jsonify }}
+          }
+        {% endif %}
+      {% endfor %}
+    },
+    "t20_subs": [
+      {% for sub in fx_t20 %}
+      {
+        "id": {{ sub.id | jsonify }},
+        "name": {{ sub.name | jsonify }},
+        "category": {{ sub.category | jsonify }},
+        "category_label": {{ sub.category_label | jsonify }},
+        "region": {{ sub.region | jsonify }},
+        "region_label": {{ sub.region_label | jsonify }},
+        "currency": {{ sub.currency | jsonify }},
+        "amount": {{ sub.amount | jsonify }},
+        "cycle": {{ sub.cycle | jsonify }}
+      }{% unless forloop.last %},{% endunless %}
+      {% endfor %}
+    ]
+  },
+  "models": {
+    "updated_at": {{ am.updated_at | jsonify }},
+    "total_models": {{ am.models | size | jsonify }},
+    "total_providers": {{ am.providers | size | jsonify }},
+    "price_changes": {% if am.price_changes %}{{ am.price_changes | jsonify }}{% else %}[]{% endif %},
+    "recent": [
+      {% for m in recent_models %}
+      {
+        "id": {{ m.id | jsonify }},
+        "anchor": {{ m.anchor | jsonify }},
+        "name": {{ m.name | jsonify }},
+        "provider_name": {{ m.provider_name | jsonify }},
+        "release_date": {{ m.release_date | jsonify }},
+        "context": {{ m.context | jsonify }},
+        "cost": {
+          "input": {{ m.cost.input | jsonify }},
+          "output": {{ m.cost.output | jsonify }}
+        },
+        "recommended_for": {{ m.recommended_for | jsonify }}
+      }{% unless forloop.last %},{% endunless %}
+      {% endfor %}
+    ]
+  },
+  "jargon": {
+    "snapshot_date": {{ jr.snapshot_date | jsonify }},
+    "updated_at": {{ jr.updated_at | jsonify }},
+    "week_id": {{ jr.week_id | jsonify }},
+    "summary": {{ jr.summary | jsonify }},
+    "emerging": [
+      {% for em in jr.emerging limit: 5 %}
+      {
+        "phrase": {{ em.phrase | jsonify }},
+        "count": {{ em.count | jsonify }},
+        "score": {{ em.score | jsonify }},
+        "sources": {{ em.sources | jsonify }}
+      }{% unless forloop.last %},{% endunless %}
+      {% endfor %}
+    ],
+    "terms": [
+      {% assign has_term = false %}
+      {% for item in site.data.ai_jargon %}
+        {% assign sig = jr.terms[item.id] %}
+        {% assign term_mentions = 0 %}
+        {% if sig and sig.mentions_7d %}{% assign term_mentions = sig.mentions_7d %}{% endif %}
+        {% if term_mentions > 0 or item.id == jr.summary.top_hot_id or item.id == jr.summary.top_rising_id %}
+          {% if has_term %},{% endif %}{% assign has_term = true %}
+          {
+            "id": {{ item.id | jsonify }},
+            "term": {{ item.term | jsonify }},
+            "zh": {{ item.zh | jsonify }},
+            "category_name": {{ item.category_name | jsonify }},
+            "human": {{ item.human | jsonify }},
+            "mentions_7d": {{ term_mentions | jsonify }},
+            "delta_wow": {{ sig.delta_wow | jsonify }},
+            "trend_status": {{ sig.trend_status | default: "steady" | jsonify }}
+          }
+        {% endif %}
+      {% endfor %}
+    ]
+  },
+  "indie": {
+    "as_of": {{ ir.as_of | jsonify }},
+    "updated_at": {{ ir.updated_at | jsonify }},
+    "summary": {{ ir.summary | jsonify }},
+    "spotlights": {{ ir.spotlights | jsonify }},
+    "items": [
+      {% assign has_indie = false %}
+      {% for target_id in brief_indie_ids %}
+        {% assign it = ir.items | where: "id", target_id | first %}
+        {% if it %}
+          {% if has_indie %},{% endif %}{% assign has_indie = true %}
+          {
+            "id": {{ it.id | jsonify }},
+            "name": {{ it.name | jsonify }},
+            "name_zh": {{ it.name_zh | jsonify }},
+            "tagline": {{ it.tagline | jsonify }},
+            "tagline_zh": {{ it.tagline_zh | jsonify }},
+            "zh_digest": {{ it.zh_digest | jsonify }},
+            "url": {{ it.url | jsonify }},
+            "hn_points": {{ it.hn_points | default: 0 | jsonify }},
+            "hn_comments": {{ it.hn_comments | default: 0 | jsonify }},
+            "github_stars": {{ it.github_stars | default: 0 | jsonify }},
+            "indie_score": {{ it.indie_score | default: 0 | jsonify }},
+            "category": {{ it.category | jsonify }},
+            "is_ai": {{ it.is_ai | jsonify }},
+            "age_days": {{ it.age_days | default: 1 | jsonify }},
+            "alternative_to": {{ it.alternative_to | jsonify }}
+          }
+        {% endif %}
+      {% endfor %}
+    ]
+  },
+  "skills": {
+    "snapshot_date": {{ sm.snapshot_date | jsonify }},
+    "updated_at": {{ sm.updated_at | jsonify }},
+    "summary": {{ sm.summary | jsonify }},
+    "items": [
+      {% for sk in site.data.skills %}
+        {% assign meta = sm.repos[sk.id] %}
+        {
+          "id": {{ sk.id | jsonify }},
+          "title": {{ sk.title | jsonify }},
+          "repo": {{ sk.repo | jsonify }},
+          "github_url": {{ sk.github_url | jsonify }},
+          "category_name": {{ sk.category_name | jsonify }},
+          "stars": {{ meta.stars | default: 0 | jsonify }},
+          "stars_7d_delta": {{ meta.stars_7d_delta | default: 0 | jsonify }},
+          "latest_release": {{ meta.latest_release | jsonify }},
+          "release_published_at": {{ meta.release_published_at | jsonify }},
+          "release_url": {{ meta.release_url | jsonify }},
+          "status": {{ meta.status | default: "steady" | jsonify }}
+        }{% unless forloop.last %},{% endunless %}
+      {% endfor %}
+    ]
+  }
+}
+</script>
+<script src="{{ site.baseurl }}/assets/js/daily-brief.js?v={{ site.time | date: '%s' }}"></script>

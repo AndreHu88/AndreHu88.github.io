@@ -120,6 +120,48 @@ layout: default
 </section>
 
 {% if paginator.page == 1 %}
+{% assign home_mr = site.data.market_radar %}
+{% assign home_ir = site.data.indie_radar %}
+{% assign home_top_indie = home_ir.items | where: "id", home_ir.spotlights.top_rocket | first %}
+<section class="home-pulse section-shell" id="home-pulse" aria-labelledby="home-pulse-title" data-reveal>
+  <div class="section-heading">
+    <h2 id="home-pulse-title">今日雷达速览</h2>
+    <a href="{{ site.baseurl }}/brief/">打开今日晨报</a>
+  </div>
+  <div class="home-pulse__grid">
+    <a class="home-pulse-card" href="{{ site.baseurl }}/brief/" data-spotlight>
+      <div class="home-pulse-card__head">
+        <span class="tool-icon material-symbols-rounded" aria-hidden="true">wb_sunny</span>
+        <h3>今日晨报</h3>
+        <small>6 源聚合</small>
+      </div>
+      <div class="home-pulse-card__metric">截至 {{ home_ir.as_of | default: home_mr.as_of }} · 一屏速览</div>
+      <p>聚合市场、汇率、AI 模型、热词、掘金与 Skills 关键信号，支持晨读打卡与一键复制 Markdown。</p>
+      <span class="home-pulse-card__cta">进入今日控制台 <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span></span>
+    </a>
+    <a class="home-pulse-card" href="{{ site.baseurl }}/market/" data-spotlight>
+      <div class="home-pulse-card__head">
+        <span class="tool-icon material-symbols-rounded" aria-hidden="true">thermostat</span>
+        <h3>市场看板</h3>
+        <small>{{ home_mr.temperature.score | round: 1 }}°</small>
+      </div>
+      <div class="home-pulse-card__metric">{{ home_mr.temperature.weather }} · {{ home_mr.valuations | size }} 只宽基估值</div>
+      <p>中美 10Y 国债、6 大核心资产 3 年走势与宽基 ETF PE 分位及股息率对比，工作日自动同步。</p>
+      <span class="home-pulse-card__cta">查看市场走势 <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span></span>
+    </a>
+    <a class="home-pulse-card" href="{{ site.baseurl }}/indie/" data-spotlight>
+      <div class="home-pulse-card__head">
+        <span class="tool-icon material-symbols-rounded" aria-hidden="true">radar</span>
+        <h3>掘金雷达</h3>
+        <small>{{ home_ir.summary.wild_count }} 款新作</small>
+      </div>
+      <div class="home-pulse-card__metric">{% if home_top_indie %}榜首：{{ home_top_indie.name_zh | default: home_top_indie.name }}{% else %}每日独立开发精选{% endif %}</div>
+      <p>每日扫描 Show HN、GitHub 与 Product Hunt，自动过滤大厂发布，支持中英切换、只看非 AI 与本地收藏。</p>
+      <span class="home-pulse-card__cta">去淘独立新作 <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span></span>
+    </a>
+  </div>
+</section>
+
 <section class="home-ai section-shell" id="home-ai" aria-labelledby="home-ai-title">
   <div class="section-heading">
     <h2 id="home-ai-title">AI 专区</h2>

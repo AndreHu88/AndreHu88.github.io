@@ -92,11 +92,19 @@ layout: null
 {% endfor %}
   ,
   {
-    "title": "市场温度计与宏观仪表盘（美债 / VIX / 标普 / 沪深300 / 恒生 / 黄金）",
+    "title": "今日晨报 / Today 控制台（6 源雷达聚合）",
+    "url": {{ "/brief/" | prepend: site.baseurl | jsonify }},
+    "date": {{ site.data.indie_radar.as_of | default: site.data.market_radar.as_of | jsonify }},
+    "tags": "晨报 今日 日报 仪表盘 控制台 市场 汇率 AI 模型 黑话 掘金 Skills",
+    "body": "一屏聚合市场看板、外区汇率、AI 模型动态、每周黑话、掘金独立新作与 Skills 活跃榜，支持关键信号提炼、每日已阅打卡与一键复制 Markdown 晨报。",
+    "source": "晨报"
+  },
+  {
+    "title": "市场温度计与宏观仪表盘（美债 / 中债 / 标普 / 沪深300 / 恒生 / 黄金 / 宽基估值）",
     "url": {{ "/market/" | prepend: site.baseurl | jsonify }},
     "date": {{ site.data.market_radar.as_of | jsonify }},
-    "tags": "市场 温度计 宏观 美债 VIX 信用利差 标普500 纳斯达克 沪深300 恒生 黄金 资产配置 定投",
-    "body": "每日自动同步全球宏观水位与 5 大核心资产冷暖，内置 0-100° 市场温度计、压力测试沙盒与定投纪律参考。",
+    "tags": "市场 温度计 宏观 中债 美债 标普500 纳斯达克 上证 恒生 黄金 原油 宽基 ETF 估值 股息率",
+    "body": "工作日自动同步中美宏观晴雨表、6 大全球核心资产 3 年走势与核心宽基 ETF 估值分红表。",
     "source": "市场"
   },
   {

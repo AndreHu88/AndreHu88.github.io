@@ -10,6 +10,7 @@
 @use "topics-kb";
 @use "market-radar";
 @use "indie-radar";
+@use "daily-brief";
 @use "studio-surface" as studio;
 
 @include studio.studio-tokens;
@@ -564,7 +565,7 @@ h1, h2, h3, h4, h5, h6 { font-weight: 600; letter-spacing: -.03em; }
 /* Footer */
 .site-footer { border-top: 1px solid var(--border); background: var(--surface); }
 .site-footer__inner { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 32px; width: min(1360px, calc(100% - 96px)); min-height: 150px; margin: 0 auto; }
-.brand--footer { font-size: 22px; }.site-footer p { margin: 4px 0 0; color: var(--ink-soft); font-size: 12px; }.site-footer nav { display: flex; gap: 24px; color: var(--ink-soft); font-size: 12px; }.site-footer nav a:hover { color: var(--accent); }
+.brand--footer { font-size: 22px; }.site-footer p { margin: 4px 0 0; color: var(--ink-soft); font-size: 12px; }.site-footer nav { display: flex; flex-wrap: wrap; gap: 10px 20px; color: var(--ink-soft); font-size: 12px; }.site-footer nav a:hover { color: var(--accent); }
 .footer-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; color: var(--ink-soft); font-size: 11px; }
 .footer-meta .svg-icon { display: flex; gap: 12px; margin: 0; padding: 0; list-style: none; }.footer-meta .svg-icon li { margin: 0; }.footer-meta .svg-icon li::before { display: none; }.footer-meta svg { width: 18px; height: 18px; fill: var(--ink-soft); }
 

@@ -18,6 +18,8 @@
     {% else %}
       {% assign active_ai_item = 'models' %}
     {% endif %}
+  {% elsif page.url contains '/brief/' %}
+    {% assign active_section = 'brief' %}
   {% elsif page.url contains '/skills/' %}
     {% assign active_section = 'skills' %}
   {% elsif page.url contains '/market/' %}
@@ -34,6 +36,7 @@
     <a class="brand" href="{{ site.baseurl }}/" aria-label="返回首页"><span class="brand__mark" aria-hidden="true">JH</span><span>Jack Hu</span></a>
 
     <nav class="desktop-nav" aria-label="主导航">
+      <a class="nav-link{% if active_section == 'brief' %} is-active{% endif %}"{% if active_section == 'brief' %} aria-current="page"{% endif %} href="{{ site.baseurl }}/brief/">晨报</a>
       <a class="nav-link{% if active_section == 'articles' %} is-active{% endif %}"{% if active_section == 'articles' %} aria-current="page"{% endif %} href="{{ site.baseurl }}/archive/">文章</a>
       <a class="nav-link{% if active_section == 'topics' %} is-active{% endif %}"{% if active_section == 'topics' %} aria-current="page"{% endif %} href="{{ site.baseurl }}/topics/">知识库</a>
       <a class="nav-link{% if active_section == 'tools' %} is-active{% endif %}"{% if active_section == 'tools' %} aria-current="page"{% endif %} href="{{ site.baseurl }}/tools/">工具</a>
@@ -95,6 +98,7 @@
   </div>
 
   <nav class="mobile-nav" aria-label="移动端导航" data-mobile-menu>
+    <a{% if active_section == 'brief' %} class="is-active" aria-current="page"{% endif %} href="{{ site.baseurl }}/brief/">晨报</a>
     <a{% if active_section == 'articles' %} class="is-active" aria-current="page"{% endif %} href="{{ site.baseurl }}/archive/">文章</a>
     <a{% if active_section == 'topics' %} class="is-active" aria-current="page"{% endif %} href="{{ site.baseurl }}/topics/">知识库</a>
     <a{% if active_section == 'tools' %} class="is-active" aria-current="page"{% endif %} href="{{ site.baseurl }}/tools/">工具</a>
