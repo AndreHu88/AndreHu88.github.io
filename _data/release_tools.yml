@@ -1,0 +1,364 @@
+# ==============================================================================
+# 核心工具链 Release Radar 监控清单
+# 新增或调整仓库只需编辑本文件，运行 `node scripts/sync-release-radar.mjs` 即可同步。
+# 支持的 source_type：
+#   - github_release (默认)：读取 GitHub Releases（自动过滤 prerelease/draft 与隐藏 alpha/canary 标签）
+#   - xcode_releases：读取 xcodereleases.com 官方版本流（含 Build/SDK/Beta 信息）
+#   - flutter_releases：读取 Google Flutter 官方 releases_macos.json（附带 GitHub Star）
+#   - go_dl：读取 go.dev/dl/?mode=json 官方发布流（附带 GitHub Star）
+# ==============================================================================
+
+# --- AI 编码与 Agent ---
+- id: claude-code
+  name: Claude Code
+  category: ai
+  source_type: github_release
+  repo: anthropics/claude-code
+  tag_pattern: "^v\\d+\\.\\d+\\.\\d+$"
+  upgrade_cmd: "npm i -g @anthropic-ai/claude-code"
+  summary: Anthropic 官方终端编码 Agent，支持多文件编辑、Hooks、MCP 与插件生态。
+  featured: true
+  tags:
+    - Agent
+    - CLI
+    - Anthropic
+
+- id: codex-cli
+  name: Codex CLI
+  category: ai
+  source_type: github_release
+  repo: openai/codex
+  tag_pattern: "^rust-v\\d+\\.\\d+\\.\\d+$"
+  upgrade_cmd: "npm i -g @openai/codex"
+  summary: OpenAI 官方开源终端编码 Agent，基于 Rust 构建，支持本地沙箱执行与非交互模式。
+  featured: true
+  tags:
+    - Agent
+    - CLI
+    - OpenAI
+    - Rust
+
+- id: gemini-cli
+  name: Gemini CLI
+  category: ai
+  source_type: github_release
+  repo: google-gemini/gemini-cli
+  tag_pattern: "^v\\d+\\.\\d+\\.\\d+$"
+  upgrade_cmd: "npm i -g @google/gemini-cli"
+  summary: Google 官方开源终端 Agent，内置百万上下文、搜索工具链与 MCP 扩展能力。
+  featured: true
+  tags:
+    - Agent
+    - CLI
+    - Google
+
+- id: mcp-typescript-sdk
+  name: MCP TypeScript SDK
+  category: ai
+  source_type: github_release
+  repo: modelcontextprotocol/typescript-sdk
+  tag_pattern: "^v?\\d+\\.\\d+\\.\\d+$"
+  upgrade_cmd: "npm i @modelcontextprotocol/sdk@latest"
+  summary: Model Context Protocol 官方 TypeScript/Node.js SDK，用于构建 MCP Server 与 Client。
+  featured: true
+  tags:
+    - MCP
+    - SDK
+    - TypeScript
+
+- id: mcp-python-sdk
+  name: MCP Python SDK
+  category: ai
+  source_type: github_release
+  repo: modelcontextprotocol/python-sdk
+  tag_pattern: "^v?\\d+\\.\\d+\\.\\d+$"
+  upgrade_cmd: "uv pip install -U mcp"
+  summary: Model Context Protocol 官方 Python SDK，覆盖 FastMCP、工具声明与传输协议。
+  tags:
+    - MCP
+    - SDK
+    - Python
+
+- id: ollama
+  name: Ollama
+  category: ai
+  source_type: github_release
+  repo: ollama/ollama
+  tag_pattern: "^v\\d+\\.\\d+\\.\\d+$"
+  upgrade_cmd: "brew upgrade ollama"
+  summary: 本地大语言模型与多模态模型运行时，开箱即用拉取并托管开源权重。
+  featured: true
+  tags:
+    - Local LLM
+    - Inference
+    - Runtime
+
+- id: vllm
+  name: vLLM
+  category: ai
+  source_type: github_release
+  repo: vllm-project/vllm
+  tag_pattern: "^v\\d+\\.\\d+\\.\\d+$"
+  upgrade_cmd: "uv pip install -U vllm"
+  summary: 高吞吐生产级大模型推理与服务引擎，基于 PagedAttention 持续适配前沿架构。
+  tags:
+    - Inference
+    - Serving
+    - GPU
+
+- id: vercel-ai-sdk
+  name: Vercel AI SDK
+  category: ai
+  source_type: github_release
+  repo: vercel/ai
+  tag_pattern: "^ai@\\d+\\.\\d+\\.\\d+$"
+  upgrade_cmd: "npm i ai@latest"
+  summary: TypeScript AI 应用开发标准套件，统一多模型流式输出、工具调用与结构化生成。
+  tags:
+    - AI SDK
+    - TypeScript
+    - Streaming
+
+# --- 前端与全栈 ---
+- id: nextjs
+  name: Next.js
+  category: web
+  source_type: github_release
+  repo: vercel/next.js
+  tag_pattern: "^v\\d+\\.\\d+\\.\\d+$"
+  upgrade_cmd: "npm i next@latest react@latest react-dom@latest"
+  summary: React 全栈应用框架，持续演进 App Router、Turbopack 与服务端渲染能力。
+  featured: true
+  tags:
+    - React
+    - Fullstack
+    - Turbopack
+
+- id: react
+  name: React
+  category: web
+  source_type: github_release
+  repo: facebook/react
+  tag_pattern: "^v\\d+\\.\\d+\\.\\d+$"
+  upgrade_cmd: "npm i react@latest react-dom@latest"
+  summary: 主流声明式 UI 库，覆盖并发渲染、Server Components、Actions 与编译器演进。
+  tags:
+    - UI
+    - Frontend
+    - JavaScript
+
+- id: vite
+  name: Vite
+  category: web
+  source_type: github_release
+  repo: vitejs/vite
+  tag_pattern: "^v\\d+\\.\\d+\\.\\d+$"
+  upgrade_cmd: "npm i -D vite@latest"
+  summary: 下一代前端构建与开发服务器，围绕原生 ESM、Rolldown 与 Environment API 加速研发。
+  featured: true
+  tags:
+    - Bundler
+    - ESM
+    - DX
+
+- id: typescript
+  name: TypeScript
+  category: web
+  source_type: github_release
+  repo: microsoft/TypeScript
+  tag_pattern: "^v\\d+\\.\\d+\\.\\d+$"
+  upgrade_cmd: "npm i -D typescript@latest"
+  summary: JavaScript 静态类型超集与编译器，关注类型推断增强与原生编译提速。
+  tags:
+    - Language
+    - Compiler
+    - Types
+
+- id: tailwindcss
+  name: Tailwind CSS
+  category: web
+  source_type: github_release
+  repo: tailwindlabs/tailwindcss
+  tag_pattern: "^v\\d+\\.\\d+\\.\\d+$"
+  upgrade_cmd: "npm i -D tailwindcss@latest"
+  summary: 高性能原子化 CSS 引擎，基于 Oxide 引擎与 CSS-first 配置体系构建现代界面。
+  tags:
+    - CSS
+    - Design System
+    - UI
+
+- id: playwright
+  name: Playwright
+  category: web
+  source_type: github_release
+  repo: microsoft/playwright
+  tag_pattern: "^v\\d+\\.\\d+\\.\\d+$"
+  upgrade_cmd: "npm i -D @playwright/test@latest"
+  summary: 跨浏览器端到端自动化与测试框架，支持 Chromium/WebKit/Firefox 与 Trace 调试。
+  tags:
+    - Testing
+    - E2E
+    - Browser
+
+# --- 移动端与客户端 ---
+- id: xcode
+  name: Xcode
+  category: mobile
+  source_type: xcode_releases
+  docs_url: "https://developer.apple.com/documentation/xcode-release-notes"
+  upgrade_cmd: "mas upgrade 497799835"
+  summary: Apple 官方 iOS / macOS / visionOS 集成开发环境，同步追踪正式版、SDK 与最新 Beta。
+  featured: true
+  tags:
+    - Apple
+    - iOS
+    - macOS
+    - IDE
+
+- id: swift
+  name: Swift
+  category: mobile
+  source_type: github_release
+  repo: swiftlang/swift
+  tag_pattern: "^swift-\\d+\\.\\d+(?:\\.\\d+)?-RELEASE$"
+  upgrade_cmd: "swiftly update"
+  summary: Apple 与开源社区维护的系统级现代编程语言，聚焦并发安全、泛型与跨平台能力。
+  featured: true
+  tags:
+    - Apple
+    - iOS
+    - Language
+
+- id: flutter
+  name: Flutter
+  category: mobile
+  source_type: flutter_releases
+  repo: flutter/flutter
+  docs_url: "https://docs.flutter.dev/release/release-notes"
+  upgrade_cmd: "flutter upgrade"
+  summary: Google 跨端 UI 工具包，基于 Impeller 渲染引擎覆盖 iOS、Android、Web 与桌面端。
+  tags:
+    - Cross-Platform
+    - Dart
+    - Mobile
+
+- id: react-native
+  name: React Native
+  category: mobile
+  source_type: github_release
+  repo: facebook/react-native
+  tag_pattern: "^v\\d+\\.\\d+\\.\\d+$"
+  upgrade_cmd: "npx @react-native-community/cli upgrade"
+  summary: 基于 React 的原生跨端移动框架，持续推进 New Architecture 与 Hermes 引擎优化。
+  tags:
+    - Cross-Platform
+    - Mobile
+    - React
+
+- id: kotlin
+  name: Kotlin
+  category: mobile
+  source_type: github_release
+  repo: JetBrains/kotlin
+  tag_pattern: "^v\\d+\\.\\d+\\.\\d+$"
+  upgrade_cmd: "brew upgrade kotlin"
+  summary: JetBrains 现代多平台语言，支撑 Android 首选开发体验与 Kotlin Multiplatform。
+  tags:
+    - Android
+    - KMP
+    - JVM
+
+# --- 系统与基建 ---
+- id: nodejs
+  name: Node.js
+  category: infra
+  source_type: github_release
+  repo: nodejs/node
+  tag_pattern: "^v\\d+\\.\\d+\\.\\d+$"
+  upgrade_cmd: "nvm install --lts"
+  summary: 服务端与工具链核心 JavaScript 运行时，追踪 LTS 与 Current 线特性演进。
+  featured: true
+  tags:
+    - Runtime
+    - JavaScript
+    - LTS
+
+- id: bun
+  name: Bun
+  category: infra
+  source_type: github_release
+  repo: oven-sh/bun
+  tag_pattern: "^bun-v\\d+\\.\\d+\\.\\d+$"
+  upgrade_cmd: "bun upgrade"
+  summary: 一体化高速 JavaScript/TypeScript 运行时、打包器、测试运行器与包管理器。
+  tags:
+    - Runtime
+    - Bundler
+    - Zig
+
+- id: rust
+  name: Rust
+  category: infra
+  source_type: github_release
+  repo: rust-lang/rust
+  tag_pattern: "^\\d+\\.\\d+\\.\\d+$"
+  upgrade_cmd: "rustup update"
+  summary: 内存安全与零成本抽象的系统级编程语言，每 6 周稳定发布一次版本列车。
+  featured: true
+  tags:
+    - Systems
+    - Compiler
+    - Cargo
+
+- id: go
+  name: Go
+  category: infra
+  source_type: go_dl
+  repo: golang/go
+  docs_url: "https://go.dev/doc/devel/release"
+  upgrade_cmd: "brew upgrade go"
+  summary: 简洁高效的云原生与后端系统编程语言，聚焦并发运行时、标准库与工具链稳定性。
+  tags:
+    - Backend
+    - Cloud
+    - Systems
+
+- id: uv
+  name: uv
+  category: infra
+  source_type: github_release
+  repo: astral-sh/uv
+  tag_pattern: "^\\d+\\.\\d+\\.\\d+$"
+  upgrade_cmd: "uv self update"
+  summary: Astral 出品的 Rust 极速 Python 包管理与虚拟环境工具，一站替代 pip/venv/poetry。
+  featured: true
+  tags:
+    - Python
+    - Package Manager
+    - Rust
+
+- id: homebrew
+  name: Homebrew
+  category: infra
+  source_type: github_release
+  repo: Homebrew/brew
+  tag_pattern: "^\\d+\\.\\d+\\.\\d+$"
+  upgrade_cmd: "brew update"
+  summary: macOS 与 Linux 开发者主力包管理器，管理本地 CLI 工具与开发环境依赖。
+  tags:
+    - macOS
+    - CLI
+    - Package Manager
+
+- id: docker-compose
+  name: Docker Compose
+  category: infra
+  source_type: github_release
+  repo: docker/compose
+  tag_pattern: "^v\\d+\\.\\d+\\.\\d+$"
+  upgrade_cmd: "brew upgrade docker-compose"
+  summary: 多容器本地编排与研发环境管理工具，支持 Watch 热重载、OCI 工件与模型运行集成。
+  tags:
+    - Container
+    - DevOps
+    - Docker

@@ -129,4 +129,27 @@ layout: null
     "source": "掘金"
   }
 {% endfor %}
+  ,
+  {
+    "title": "核心工具链版本雷达（Claude Code / Codex / MCP / Next.js / Xcode / Swift / Rust）",
+    "url": {{ "/releases/" | prepend: site.baseurl | jsonify }},
+    "date": {{ site.data.release_radar.as_of | jsonify }},
+    "tags": "版本雷达 Release Radar Claude Code Codex CLI Gemini CLI MCP SDK Ollama Next.js Vite Xcode Swift Flutter Rust Go uv",
+    "body": "每日自动监控高频开源工具链与 SDK 的最新稳定版本、发布时间、Breaking 提示与中英双语更新亮点。",
+    "source": "版本雷达"
+  }
+{% for rr_tool in site.data.release_radar.tools %}
+  {% assign rr_top = rr_tool.highlights | first %}
+  {% assign rr_hl_text = rr_top.text_zh | default: rr_top.text | default: "" %}
+  {% assign rr_tags = rr_tool.tags | join: " " %}
+  ,
+  {
+    "title": {{ rr_tool.name | append: " " | append: rr_tool.display_version | jsonify }},
+    "url": {{ "/releases/#" | append: rr_tool.id | prepend: site.baseurl | jsonify }},
+    "date": {{ rr_tool.published_at | default: "" | slice: 0, 10 | jsonify }},
+    "tags": {{ rr_tool.name | append: " " | append: rr_tool.repo | append: " " | append: rr_tool.category_name | append: " " | append: rr_tool.display_version | append: " " | append: rr_tags | jsonify }},
+    "body": {% if rr_hl_text != "" %}{{ rr_tool.summary | append: " · 最新亮点：" | append: rr_hl_text | truncate: 220 | jsonify }}{% else %}{{ rr_tool.summary | truncate: 220 | jsonify }}{% endif %},
+    "source": "版本雷达"
+  }
+{% endfor %}
 ]

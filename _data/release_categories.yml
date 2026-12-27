@@ -1,0 +1,23 @@
+- id: ai
+  name: AI 编码与 Agent
+  icon: smart_toy
+  tone: ai
+  description: 终端编码 Agent、MCP 协议 SDK、本地模型推理引擎与 AI 应用开发框架
+
+- id: web
+  name: 前端与全栈
+  icon: web
+  tone: web
+  description: 现代 React/Next.js 全栈生态、构建工具、类型系统、样式引擎与端到端测试
+
+- id: mobile
+  name: 移动端与客户端
+  icon: smartphone
+  tone: mobile
+  description: Apple 平台工具链（Xcode / Swift）、跨端框架与原生语言演进
+
+- id: infra
+  name: 系统与基建
+  icon: terminal
+  tone: infra
+  description: 高频运行时、系统编程语言、包管理器与容器编排核心工具

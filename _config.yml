@@ -37,6 +37,8 @@ navigation:
     url: /market/
   - name: Skills
     url: /skills/
+  - name: 版本雷达
+    url: /releases/
   - name: 关于
     url: /about/
 

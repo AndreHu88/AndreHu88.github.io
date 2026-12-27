@@ -1,0 +1,86 @@
+name: Sync core toolchain release radar snapshot
+
+on:
+  schedule:
+    # Daily at 01:15 UTC (09:15 Asia/Shanghai), staggered away from other sync workflows
+    - cron: '15 1 * * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Force refresh snapshot even without material changes'
+        required: false
+        default: 'false'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync-release-radar
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+
+      - name: Sync toolchain release radar snapshot
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          FORCE_SYNC: ${{ inputs.force }}
+        run: |
+          if [ "$FORCE_SYNC" = "true" ]; then
+            node scripts/sync-release-radar.mjs --force
+          else
+            node scripts/sync-release-radar.mjs
+          fi
+
+      - name: Run automated site & release radar tests
+        run: node --test tests/*.test.js
+
+      - name: Commit updated snapshot if changed
+        id: commit
+        run: |
+          if [ -z "$(git status --porcelain -- _data/release_radar.json)" ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No material changes in _data/release_radar.json"
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add _data/release_radar.json
+          git commit -m "chore(releases): refresh daily toolchain release radar"
+          for attempt in 1 2 3; do
+            git pull --rebase origin master && git push origin master && break
+            if [ "$attempt" -eq 3 ]; then
+              echo "Failed to push after 3 attempts"
+              exit 1
+            fi
+            sleep 3
+          done
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    needs: sync
+    if: needs.sync.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+    uses: ./.github/workflows/pages.yml
+    with:
+      ref: master
+    permissions:
+      contents: read
+      pages: write
+      id-token: write

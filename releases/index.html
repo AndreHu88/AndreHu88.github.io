@@ -1,0 +1,193 @@
+---
+layout: default
+title: 版本雷达
+description: 每日自动监控 Claude Code、Codex CLI、MCP SDK、Next.js、Xcode、Swift、Rust、Ollama 等高频工具链与 SDK 的最新稳定版本、发布时间与中英双语更新亮点。
+permalink: /releases/
+---
+{% assign rr = site.data.release_radar %}
+
+<section class="rr-terminal" data-release-radar>
+  <!-- 1. 极简顶栏 + 核心操作与时间窗 -->
+  <header class="rr-topbar">
+    <div class="rr-topbar__left">
+      <div class="rr-topbar__title-row">
+        <h1>版本雷达</h1>
+        <span class="rr-topbar__pill">RELEASE RADAR</span>
+      </div>
+      <span class="rr-topbar__meta">
+        <i class="rr-live-dot" aria-hidden="true"></i>
+        截至 {{ rr.as_of }} · 监控 {{ rr.summary.total_tools }} 个核心工具链与 SDK · 每日自动同步
+      </span>
+    </div>
+
+    <div class="rr-topbar__right">
+      <button class="rr-action-btn" type="button" data-rr-watch-toggle aria-pressed="false">
+        <span class="material-symbols-rounded" aria-hidden="true">push_pin</span>
+        <span>我的关注</span>
+        <em class="rr-count-dot" data-rr-watch-count>0</em>
+      </button>
+      <button class="rr-action-btn" type="button" data-rr-mark-all-read>
+        <span class="material-symbols-rounded" aria-hidden="true">done_all</span>
+        <span>全部已读</span>
+        <em class="rr-count-dot rr-count-dot--unread" data-rr-unread-count>0</em>
+      </button>
+      <button class="rr-action-btn rr-action-btn--accent" type="button" data-rr-copy-brief>
+        <span class="material-symbols-rounded" aria-hidden="true">content_copy</span>
+        <span>复制速报</span>
+      </button>
+      <div class="rr-seg" role="group" aria-label="语言显示模式">
+        <button class="rr-seg__btn is-active" type="button" data-rr-lang="bilingual" aria-pressed="true">中英</button>
+        <button class="rr-seg__btn" type="button" data-rr-lang="zh" aria-pressed="false">中文</button>
+        <button class="rr-seg__btn" type="button" data-rr-lang="en" aria-pressed="false">原文</button>
+      </div>
+      <div class="rr-seg" role="group" aria-label="时间窗口">
+        <button class="rr-seg__btn" type="button" data-rr-window="7" aria-pressed="false">7D</button>
+        <button class="rr-seg__btn" type="button" data-rr-window="30" aria-pressed="false">30D</button>
+        <button class="rr-seg__btn is-active" type="button" data-rr-window="all" aria-pressed="true">全部</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. 首屏 4 格：版本脉搏晴雨表 -->
+  <section class="rr-block rr-block--first" aria-labelledby="rr-pulse-title">
+    <div class="rr-block__head">
+      <div>
+        <h2 id="rr-pulse-title">版本脉搏</h2>
+        <p>一屏掌握日常主力工具链的发版节奏、破坏性变更与最新版本动态，点击指标卡可直接联动筛选。</p>
+      </div>
+    </div>
+    <div class="rr-pulse-grid" data-rr-pulse></div>
+  </section>
+
+  <!-- 3. 主控台 + 时间线/矩阵视图 -->
+  <section class="rr-block" aria-labelledby="rr-feed-title">
+    <div class="rr-block__head rr-block__head--row">
+      <div>
+        <h2 id="rr-feed-title">工具链版本动态</h2>
+        <p data-rr-status>正在加载版本雷达快照…</p>
+      </div>
+      <div class="rr-view-controls">
+        <div class="rr-seg" role="group" aria-label="排序方式">
+          <button class="rr-seg__btn is-active" type="button" data-rr-sort="recent" aria-pressed="true">最新发布</button>
+          <button class="rr-seg__btn" type="button" data-rr-sort="bump" aria-pressed="false">大版本优先</button>
+          <button class="rr-seg__btn" type="button" data-rr-sort="stars" aria-pressed="false">星标热度</button>
+        </div>
+        <div class="rr-seg" role="group" aria-label="视图切换">
+          <button class="rr-seg__btn is-active" type="button" data-rr-view="cards" aria-pressed="true" aria-label="时间线卡片视图" title="时间线卡片视图">
+            <span class="material-symbols-rounded" aria-hidden="true">grid_view</span>
+          </button>
+          <button class="rr-seg__btn" type="button" data-rr-view="table" aria-pressed="false" aria-label="紧凑矩阵视图" title="紧凑矩阵视图">
+            <span class="material-symbols-rounded" aria-hidden="true">table_rows</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="rr-controls">
+      <div class="rr-controls__top">
+        <div class="rr-search">
+          <span class="material-symbols-rounded" aria-hidden="true">search</span>
+          <input type="search" aria-label="搜索工具名、仓库、版本号或更新亮点" placeholder="支持中英文搜索工具名、仓库、版本号或更新亮点（如 Claude、MCP、Xcode、v16、breaking）" autocomplete="off" data-rr-search>
+          <button type="button" class="rr-search__clear" data-rr-search-clear hidden aria-label="清空搜索">
+            <span class="material-symbols-rounded" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <div class="rr-toggles" role="group" aria-label="快捷过滤">
+          <button type="button" class="rr-toggle" data-rr-only-unread aria-pressed="false" title="仅显示你尚未查看过的新版本">
+            <span class="material-symbols-rounded" aria-hidden="true">mark_email_unread</span>
+            <span>仅看未读</span>
+          </button>
+          <button type="button" class="rr-toggle rr-toggle--danger" data-rr-only-breaking aria-pressed="false" title="仅显示包含破坏性变更或弃用提醒的版本">
+            <span class="material-symbols-rounded" aria-hidden="true">warning</span>
+            <span>含 Breaking</span>
+          </button>
+          <button type="button" class="rr-toggle rr-toggle--major" data-rr-only-major-minor aria-pressed="false" title="隐藏常规 Patch 补丁，保留 Major / Minor 特性版本与含 Breaking 的版本">
+            <span class="material-symbols-rounded" aria-hidden="true">upgrade</span>
+            <span>仅大/中版本</span>
+          </button>
+          <button type="button" class="rr-toggle" data-rr-only-prerelease aria-pressed="false" title="仅显示有更新中 Beta / Alpha / Canary 预发布版本的工具">
+            <span class="material-symbols-rounded" aria-hidden="true">science</span>
+            <span>有预发布</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="rr-cats" role="group" aria-label="按工具链领域筛选" data-rr-cats></div>
+
+      <div class="rr-mode-banner" data-rr-mode-banner hidden></div>
+    </div>
+
+    <div class="rr-feed" data-rr-feed></div>
+
+    <div class="rr-empty" data-rr-empty hidden>
+      <span class="material-symbols-rounded" aria-hidden="true">radar</span>
+      <p data-rr-empty-text>当前筛选条件下没有匹配的工具链版本。</p>
+      <button type="button" class="rr-action-btn" data-rr-reset>重置全部筛选</button>
+    </div>
+  </section>
+
+  <footer class="rr-footnote">
+    数据由 GitHub Actions 每日自动同步自 GitHub Releases、xcodereleases.com、go.dev 与 Flutter 官方发布通道，自动过滤 Canary / Alpha 噪声并结构化提炼更新亮点；关注钉选与版本已读状态仅保存在当前浏览器本地。
+  </footer>
+
+  <!-- 版本详情弹窗 -->
+  <dialog class="rr-modal" data-rr-modal aria-labelledby="rr-modal-title">
+    <div class="rr-modal__panel">
+      <div class="rr-modal__head">
+        <div class="rr-modal__head-meta" data-modal-meta></div>
+        <div class="rr-modal__head-actions">
+          <button type="button" class="rr-icon-btn" data-modal-watch aria-label="钉选到我的关注" aria-pressed="false">
+            <span class="material-symbols-rounded" aria-hidden="true">push_pin</span>
+          </button>
+          <button type="button" class="rr-icon-btn" data-modal-close aria-label="关闭弹窗">
+            <span class="material-symbols-rounded" aria-hidden="true">close</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="rr-modal__body">
+        <div class="rr-modal__title-row">
+          <h2 id="rr-modal-title" data-modal-title></h2>
+          <span class="rr-modal__version-pill" data-modal-version></span>
+        </div>
+        <p class="rr-modal__summary" data-modal-summary></p>
+        <div class="rr-modal__stats" data-modal-stats></div>
+
+        <div class="rr-modal__prerelease" data-modal-prerelease hidden></div>
+
+        <div class="rr-modal__upgrade" data-modal-upgrade hidden>
+          <span class="rr-modal__upgrade-label">升级命令</span>
+          <code data-modal-upgrade-cmd></code>
+          <button type="button" class="rr-copy-chip" data-modal-copy-cmd>
+            <span class="material-symbols-rounded" aria-hidden="true">content_copy</span>
+            <span data-modal-copy-label>复制</span>
+          </button>
+        </div>
+
+        <div class="rr-modal__section">
+          <h3>更新亮点</h3>
+          <div class="rr-modal__highlights" data-modal-highlights></div>
+        </div>
+
+        <div class="rr-modal__section" data-modal-history-wrap hidden>
+          <h3>近期版本轨迹</h3>
+          <ol class="rr-modal__history" data-modal-history></ol>
+        </div>
+
+        <details class="rr-modal__raw" data-modal-raw-wrap hidden>
+          <summary>查看原始 Release Notes 摘录</summary>
+          <pre data-modal-raw></pre>
+        </details>
+      </div>
+
+      <div class="rr-modal__foot" data-modal-links></div>
+      <div class="rr-modal__toast" data-rr-modal-toast role="status" aria-live="polite" hidden></div>
+    </div>
+  </dialog>
+
+  <div class="rr-toast" data-rr-toast role="status" aria-live="polite" hidden></div>
+</section>
+
+<script id="rr-data" type="application/json">{{ site.data.release_radar | jsonify | replace: '</', '<\/' | replace: '<!--', '\u003c!--' }}</script>
+<script src="{{ site.baseurl }}/assets/js/release-radar.js?v={{ site.time | date: '%s' }}" defer></script>

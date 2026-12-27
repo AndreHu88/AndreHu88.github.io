@@ -11,6 +11,7 @@
 @use "market-radar";
 @use "indie-radar";
 @use "daily-brief";
+@use "release-radar";
 @use "studio-surface" as studio;
 
 @include studio.studio-tokens;
