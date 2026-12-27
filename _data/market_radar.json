@@ -16,7 +16,8 @@
     "DGS10",
     "CN_US_SPREAD_10Y",
     "DEXCHUS",
-    "GOLD_OIL_RATIO"
+    "GOLD",
+    "DCOILWTICO"
   ],
   "valuations": [
     {
