@@ -10,13 +10,13 @@ function readFile(relPath) {
   return fs.readFileSync(path.join(ROOT, relPath), 'utf8');
 }
 
-test('market_radar.json covers 6 core assets, 4 CN-US macro anchors (no VIX), and 9 ETF valuations', () => {
+test('market_radar.json covers 6 core assets, 6 macro anchors (with separate gold and oil, no VIX), and 9 ETF valuations', () => {
   const snapshot = JSON.parse(readFile('_data/market_radar.json'));
   assert.equal(snapshot.schema_version, 1);
   assert.match(snapshot.as_of, /^\d{4}-\d{2}-\d{2}$/);
 
   assert.deepEqual(snapshot.asset_order, ['SSEC', 'HSI', 'SP500', 'NASDAQCOM', 'GOLD', 'DCOILWTICO']);
-  assert.deepEqual(snapshot.macro_order, ['CN10Y', 'DGS10', 'CN_US_SPREAD_10Y', 'DEXCHUS', 'GOLD_OIL_RATIO']);
+  assert.deepEqual(snapshot.macro_order, ['CN10Y', 'DGS10', 'CN_US_SPREAD_10Y', 'DEXCHUS', 'GOLD', 'DCOILWTICO']);
   assert.ok(!snapshot.macro_order.includes('VIXCLS'));
 
   const allIds = snapshot.asset_order.concat(snapshot.macro_order);
