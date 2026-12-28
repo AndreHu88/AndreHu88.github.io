@@ -3,9 +3,6 @@
   {% include head.html %}
   <body class="{% if page.url == '/' %}home-page{% else %}inner-page{% endif %}{% if page.local_only %} local-page{% endif %}">
     {% include site-header.html %}
-    {% unless page.collection == 'posts' or page.collection == 'library' %}
-      {% include cockpit-bar.html %}
-    {% endunless %}
 
     <main id="main" class="site-main" role="main">
       {{ content }}
@@ -16,10 +13,12 @@
     </footer>
 
     <button class="back-to-top" type="button" data-back-to-top aria-label="返回顶部" title="返回顶部" hidden>
-      <span class="material-symbols-rounded" aria-hidden="true">arrow_upward</span>
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 20V4m-7 7 7-7 7 7"/>
+      </svg>
     </button>
 
     {% include search-overlay.html %}
-    {% unless page.local_only %}{% include analytics.html %}{% endunless %}
+    {% unless page.local_only or page.url == '/404.html' %}{% include analytics.html %}{% endunless %}
   </body>
 </html>

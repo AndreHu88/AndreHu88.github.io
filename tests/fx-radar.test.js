@@ -2,6 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const { readNavigation } = require('./navigation');
 const { pathToFileURL } = require('node:url');
 
 const projectRoot = path.resolve(__dirname, '..');
@@ -104,8 +105,7 @@ test('fx_subscriptions.yml covers 5 AI products x 3 tiers x 4 regions with uniqu
 
 test('subscriptions route, Cockpit Bar, header, footer, homepage, search index, and workflow are wired', () => {
   const page = fs.readFileSync(path.join(projectRoot, 'models/subscriptions.html'), 'utf8');
-  const cockpit = fs.readFileSync(path.join(projectRoot, '_includes/cockpit-bar.html'), 'utf8');
-  const header = fs.readFileSync(path.join(projectRoot, '_includes/site-header.html'), 'utf8');
+  assert.ok(readNavigation().some(item => item.name === 'AI 订阅' && item.url === '/models/subscriptions/'));
   const footer = fs.readFileSync(path.join(projectRoot, '_includes/footer.html'), 'utf8');
   const home = fs.readFileSync(path.join(projectRoot, 'index.html'), 'utf8');
   const search = fs.readFileSync(path.join(projectRoot, 'search.json'), 'utf8');
@@ -116,9 +116,6 @@ test('subscriptions route, Cockpit Bar, header, footer, homepage, search index, 
   assert.ok(!page.includes('ai-subnav.html'));
   assert.ok(page.includes('assets/js/fx-radar.js'));
 
-  assert.ok(cockpit.includes('/models/subscriptions/'));
-  assert.ok(cockpit.includes('AI 订阅'));
-  assert.ok(header.includes('/models/subscriptions/'));
   assert.ok(footer.includes('/models/subscriptions/'));
   assert.ok(home.includes('/models/subscriptions/'));
   assert.ok(search.includes('/models/subscriptions/'));

@@ -1,0 +1,14 @@
+{%- case include.group -%}
+  {%- when '雷达' -%}
+    <svg class="nav-icon--radar" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.7 10a10 10 0 1 1-7.7-7.8M17.8 11a6 6 0 1 1-5.8-5M12 12l9-9"/><circle cx="12" cy="12" r="1"/></svg>
+  {%- when 'AI 专区' -%}
+    <svg class="nav-icon--ai" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4Q11 12 19 13Q11 14 10 22Q9 14 1 13Q9 12 10 4ZM19 1v7M15.5 4.5h7"/></svg>
+  {%- when '开发资源' -%}
+    {%- unless include.shortcut -%}
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 7 9-5 9 5v10l-9 5-9-5ZM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5"/></svg>
+    {%- endunless -%}
+  {%- else -%}
+    {%- unless include.shortcut -%}
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>
+    {%- endunless -%}
+{%- endcase -%}

@@ -23,7 +23,8 @@ function element(properties = {}) {
       }
     },
     addEventListener(type, listener) { (listeners[type] ||= []).push(listener); },
-    dispatch(type, event = {}) { (listeners[type] || []).forEach((listener) => listener(event)); },
+    dispatch(type, event = {}) { (listeners[type] || []).forEach((listener) => listener({ type, ...event })); },
+    closest() { return null; },
     setAttribute(name, value) { this.attributes[name] = value; },
     removeAttribute(name) { delete this.attributes[name]; },
     appendChild(child) { this.children.push(child); },
@@ -33,13 +34,9 @@ function element(properties = {}) {
 }
 
 function loadPage(options = {}) {
-  const root = element();
+  const root = element({ style: { setProperty(name, value) { this[name] = value; } } });
   const meta = element();
   const buttons = [element(), element()];
-  buttons.forEach((button) => {
-    button.icon = element();
-    button.querySelector = () => button.icon;
-  });
   let preference = options.preference ?? null;
   const storage = {
     getItem() {
@@ -52,10 +49,14 @@ function loadPage(options = {}) {
     }
   };
   const system = element({ matches: options.dark ?? false });
-  const header = element({ getBoundingClientRect: () => ({ height: 74 }) });
-  const menu = element();
-  const menuIcon = element();
-  const menuTrigger = element({ querySelector: () => menuIcon });
+  const header = element({ bottom: 74, getBoundingClientRect() { return { bottom: this.bottom }; } });
+  const shortcuts = element({ offsetHeight: 66 });
+  const summary = element();
+  const directory = element({
+    open: false,
+    contains(target) { return target === summary; },
+    querySelector(selector) { return selector === 'summary' ? summary : null; }
+  });
   const layout = element();
   const containers = [element({ hidden: true }), element({ hidden: true })];
   const lists = [element(), element()];
@@ -77,8 +78,8 @@ function loadPage(options = {}) {
     querySelector(selector) {
       return {
         '[data-site-header]': header,
-        '[data-mobile-menu-trigger]': menuTrigger,
-        '[data-mobile-menu]': menu,
+        '[data-cockpit-bar]': shortcuts,
+        '[data-site-directory]': directory,
         'meta[name="theme-color"]': meta,
         '.article-content': options.article ? content : null,
         '[data-reading-progress] span': progress
@@ -105,7 +106,7 @@ function loadPage(options = {}) {
   const context = { document, window, localStorage: storage, IntersectionObserver };
   vm.runInNewContext(options.bootstrap ? bootstrap : source, context);
   return {
-    root, meta, buttons, storage, system, header, menuTrigger, menuIcon, layout, containers,
+    root, meta, buttons, storage, system, header, shortcuts, directory, summary, layout, containers,
     lists, progress, bounds, headings, window, document, observers, frames,
     flush() { while (frames.length) frames.shift()(); }
   };
@@ -128,14 +129,13 @@ test('bootstrap and deferred theme setup agree when storage is invalid or inacce
   }
 });
 
-test('both theme controls stay synchronized, persist the choice, and override system changes', () => {
+test('theme controls stay synchronized, persist the choice, and override system changes', () => {
   const page = loadPage();
   page.buttons[0].dispatch('click');
   assert.equal(page.storage.getItem('theme'), 'dark');
   assert.equal(page.meta.attributes.content, '#0B0F17');
   page.buttons.forEach((button) => {
     assert.equal(button.attributes['aria-pressed'], 'true');
-    assert.equal(button.icon.textContent, 'light_mode');
   });
   page.system.dispatch('change', { matches: false });
   assert.equal(page.root.dataset.theme, 'dark');
@@ -143,7 +143,6 @@ test('both theme controls stay synchronized, persist the choice, and override sy
   assert.equal(page.storage.getItem('theme'), 'light');
   page.buttons.forEach((button) => {
     assert.equal(button.attributes['aria-pressed'], 'false');
-    assert.equal(button.icon.textContent, 'dark_mode');
   });
 });
 
@@ -251,12 +250,43 @@ test('progress handles articles shorter than the viewport without division by ze
   assert.equal(page.progress.style.width, '100%');
 });
 
-test('mobile menu and Escape still work after initializing reading and theme features', () => {
+test('the directory closes on outside interaction and Escape returns focus to the summary', () => {
+  const { directory, summary, document } = loadPage();
+  directory.open = true;
+  document.dispatch('click', { target: summary });
+  assert.equal(directory.open, true);
+  document.dispatch('keydown', { key: 'Escape' });
+  assert.equal(directory.open, false);
+  assert.equal(summary.focused, true);
+  for (const event of ['click', 'focusin']) {
+    directory.open = true;
+    document.dispatch(event, { target: element({ matches: selector => selector === ':focus-visible' }) });
+    assert.equal(directory.open, false);
+  }
+});
+
+test('pointer focus keeps the shortcut in place until the click is dispatched', () => {
+  const { document, directory } = loadPage();
+  const shortcut = element({ matches: () => false });
+  directory.open = true;
+  document.dispatch('focusin', { target: shortcut });
+  assert.equal(directory.open, true);
+  document.dispatch('click', { target: shortcut });
+  assert.equal(directory.open, false);
+});
+
+test('reading progress uses only the visible portion of the sticky header', () => {
+  const page = loadPage({ article: true });
+  page.header.bottom = 89;
+  page.bounds.top = -555.5;
+  page.flush();
+  assert.equal(page.progress.style.width, '50%');
+});
+
+test('anchor offsets follow the shortcut rows on resize without ResizeObserver', () => {
   const page = loadPage();
-  page.menuTrigger.dispatch('click');
-  assert.equal(page.menuTrigger.attributes['aria-expanded'], 'true');
-  assert.equal(page.menuIcon.textContent, 'close');
-  page.document.dispatch('keydown', { key: 'Escape' });
-  assert.equal(page.menuTrigger.attributes['aria-expanded'], 'false');
-  assert.equal(page.menuIcon.textContent, 'menu');
+  assert.equal(page.root.style['--sticky-height'], '67px');
+  page.shortcuts.offsetHeight = 88;
+  page.window.dispatch('resize');
+  assert.equal(page.root.style['--sticky-height'], '89px');
 });

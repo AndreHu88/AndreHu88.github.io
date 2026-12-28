@@ -1,0 +1,789 @@
+// 70 城房价雷达专题页样式（单城聚焦 + 自定义全周期 + 体感换算 + 红涨绿跌）
+.hs-terminal {
+  --hs-up: #DC2626;
+  --hs-up-soft: rgba(220, 38, 38, .10);
+  --hs-down: #059669;
+  --hs-down-soft: rgba(5, 150, 105, .10);
+  --hs-flat: #64748B;
+  --hs-flat-soft: rgba(100, 116, 139, .14);
+
+  width: min(1240px, calc(100% - 96px));
+  margin: 0 auto;
+  padding: 26px 0 72px;
+}
+
+[data-theme="dark"] .hs-terminal {
+  --hs-up: #F87171;
+  --hs-up-soft: rgba(248, 113, 113, .14);
+  --hs-down: #34D399;
+  --hs-down-soft: rgba(52, 211, 153, .14);
+  --hs-flat: #94A3B8;
+  --hs-flat-soft: rgba(148, 163, 184, .16);
+}
+
+.hs-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 20px;
+  flex-wrap: wrap;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.hs-topbar__left {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+
+  h1 {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: clamp(25px, 2.3vw, 31px);
+    font-weight: 700;
+    line-height: 1.25;
+  }
+}
+
+.hs-topbar__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink-soft);
+  font-size: 13px;
+}
+
+.hs-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--success);
+  box-shadow: 0 0 0 3px var(--success-soft);
+  flex: none;
+}
+
+.hs-topbar__right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.hs-date-range {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface);
+  font-size: 12.5px;
+  color: var(--ink-soft);
+
+  select {
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    font-family: var(--mono);
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 4px 2px;
+    cursor: pointer;
+    outline: none;
+  }
+}
+
+.hs-seg {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-subtle);
+  gap: 2px;
+}
+
+.hs-seg--compact .hs-seg__btn {
+  padding: 4px 10px;
+  font-size: 12px;
+}
+
+.hs-seg__btn {
+  padding: 6px 11px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background .15s ease, color .15s ease;
+
+  &:hover { color: var(--ink); }
+
+  &.is-active {
+    background: var(--surface);
+    color: var(--ink);
+    font-weight: 600;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, .06);
+  }
+}
+
+.hs-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 13px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  transition: border-color .15s ease, color .15s ease, background .15s ease;
+
+  .material-symbols-rounded { font-size: 16px; }
+
+  &:hover {
+    border-color: var(--border-strong);
+    color: var(--accent);
+  }
+
+  &.is-copied {
+    border-color: color-mix(in srgb, var(--success) 40%, transparent);
+    background: var(--success-soft);
+    color: var(--success);
+  }
+}
+
+.hs-block { margin-top: 30px; }
+.hs-block--first { margin-top: 22px; }
+
+.hs-block__head {
+  margin-bottom: 14px;
+
+  h2 {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  p {
+    margin: 4px 0 0;
+    color: var(--ink-soft);
+    font-size: 13.5px;
+    line-height: 1.55;
+  }
+}
+
+.hs-block__head--row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px 20px;
+  flex-wrap: wrap;
+}
+
+.hs-card {
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background: var(--surface);
+}
+
+.is-up { color: var(--hs-up); }
+.is-down { color: var(--hs-down); }
+.is-flat { color: var(--hs-flat); }
+
+// =========================================================
+// 单城全景聚焦卡
+// =========================================================
+.hs-focus-card {
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  scroll-margin-top: calc(var(--sticky-height) + 16px);
+
+  &.is-flash {
+    animation: hs-focus-flash .75s ease;
+  }
+}
+
+@keyframes hs-focus-flash {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 45%, transparent); border-color: var(--accent); }
+  100% { box-shadow: 0 0 0 10px transparent; border-color: var(--border); }
+}
+
+.hs-focus-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 18px;
+  flex-wrap: wrap;
+}
+
+.hs-focus-picker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.hs-city-select-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: var(--surface-subtle);
+  color: var(--accent);
+
+  .material-symbols-rounded { font-size: 19px; }
+
+  select {
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    outline: none;
+    padding-right: 4px;
+  }
+}
+
+.hs-pop-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border: 1px solid color-mix(in srgb, var(--accent) 26%, transparent);
+  border-radius: 9px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 12.5px;
+  font-weight: 600;
+  transition: background .15s ease, color .15s ease;
+
+  .material-symbols-rounded { font-size: 16px; }
+
+  &:hover {
+    background: var(--accent);
+    color: var(--cta-ink);
+  }
+}
+
+.hs-quick-cities {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+
+  button {
+    padding: 5px 11px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--ink-soft);
+    font-size: 12.5px;
+    font-weight: 500;
+    transition: border-color .15s ease, color .15s ease, background .15s ease;
+
+    &:hover {
+      border-color: var(--border-strong);
+      color: var(--ink);
+    }
+
+    &.is-active {
+      border-color: color-mix(in srgb, var(--accent) 36%, transparent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+  }
+}
+
+// 购买力体感换算条
+.hs-feel-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 18px;
+  flex-wrap: wrap;
+  padding: 13px 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--surface) 45%, var(--surface-subtle));
+}
+
+.hs-feel-bar__text {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+
+  strong { color: var(--ink); font-family: var(--mono); font-weight: 700; }
+  b { font-family: var(--mono); font-weight: 700; }
+}
+
+.hs-focus-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.hs-kpi {
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+
+  span {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  strong {
+    display: block;
+    margin-top: 6px;
+    font-family: var(--mono);
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.15;
+  }
+
+  small {
+    display: block;
+    margin-top: 5px;
+    font-size: 12px;
+    color: var(--ink-soft);
+    font-family: var(--mono);
+  }
+}
+
+.hs-focus-chart-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  flex-wrap: wrap;
+}
+
+.hs-focus-legend {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  color: var(--ink-soft);
+
+  span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  i {
+    display: inline-block;
+    width: 14px;
+    height: 3px;
+    border-radius: 2px;
+  }
+}
+
+.hs-yearly-wrap {
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.hs-yearly-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+
+  h3 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 650;
+    color: var(--ink);
+  }
+
+  span {
+    font-size: 12px;
+    color: var(--muted);
+  }
+}
+
+.hs-yearly-grid {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.hs-year-pill {
+  flex: 1 0 74px;
+  padding: 9px 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-subtle);
+  text-align: center;
+
+  span {
+    display: block;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+
+  strong {
+    display: block;
+    margin-top: 4px;
+    font-family: var(--mono);
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+}
+
+// 宏观概览网格
+.hs-overview-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.85fr);
+  gap: 14px;
+  align-items: stretch;
+}
+
+.hs-breadth-card {
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.hs-meter-group { display: flex; flex-direction: column; gap: 6px; }
+.hs-meter-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.5px;
+
+  strong { font-weight: 600; color: var(--ink); }
+}
+
+.hs-meter-counts {
+  display: inline-flex;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+.hs-meter-bar {
+  display: flex;
+  height: 9px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--surface-subtle);
+  gap: 1px;
+
+  span { display: block; height: 100%; }
+  .is-up { background: var(--hs-up); }
+  .is-flat { background: var(--hs-flat); opacity: .55; }
+  .is-down { background: var(--hs-down); }
+}
+
+.hs-extremes {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  font-size: 12.5px;
+  color: var(--ink-soft);
+
+  b { font-family: var(--mono); font-weight: 600; }
+}
+
+.hs-tiers-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.hs-tier-card {
+  padding: 16px 18px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.hs-tier-card__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+
+  strong { font-family: var(--serif); font-size: 16px; font-weight: 700; }
+  span { font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
+}
+
+.hs-tier-card__main {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+
+  b { font-family: var(--mono); font-size: 25px; font-weight: 700; line-height: 1.1; }
+  small { font-size: 12px; color: var(--muted); }
+}
+
+.hs-tier-card__stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+
+  div { display: flex; flex-direction: column; gap: 2px; }
+  span { font-size: 11.5px; color: var(--muted); }
+  strong { font-family: var(--mono); font-size: 13.5px; font-weight: 600; }
+}
+
+// 多城折线图
+.hs-text-clear {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink-soft);
+  padding: 6px 12px;
+  font-size: 12.5px;
+  font-weight: 500;
+
+  &:hover { color: var(--ink); border-color: var(--border-strong); }
+}
+
+.hs-chart-card { padding: 18px 20px 16px; }
+.hs-chart-legend { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+
+.hs-legend-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-subtle);
+  font-size: 12.5px;
+
+  i { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+  strong { font-weight: 600; color: var(--ink); }
+  em { font-style: normal; font-family: var(--mono); font-size: 12px; color: var(--ink-soft); }
+
+  button {
+    border: 0;
+    background: transparent;
+    padding: 0 2px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1;
+    &:hover { color: var(--ink); }
+  }
+}
+
+.hs-chart-readout {
+  min-height: 22px;
+  color: var(--ink-soft);
+  font-family: var(--mono);
+  font-size: 12.5px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+}
+
+.hs-chart-canvas {
+  width: 100%;
+  overflow: hidden;
+
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    user-select: none;
+  }
+}
+
+// 70 城数据表
+.hs-table-tools { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+.hs-search-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 11px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--ink-soft);
+
+  .material-symbols-rounded { font-size: 17px; }
+
+  input {
+    width: 150px;
+    border: 0;
+    background: transparent;
+    outline: none;
+    color: var(--ink);
+    font-size: 13px;
+  }
+}
+
+.hs-table-card { overflow: hidden; }
+.hs-table-wrap { width: 100%; overflow-x: auto; }
+
+.hs-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+
+  th, td {
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+
+  thead th {
+    background: var(--surface-subtle);
+    color: var(--ink-soft);
+    font-size: 12px;
+    font-weight: 600;
+    text-align: left;
+  }
+
+  tbody tr { cursor: pointer; }
+  tbody tr:last-child td { border-bottom: 0; }
+  tbody tr:hover { background: color-mix(in srgb, var(--surface) 55%, var(--surface-subtle)); }
+  tbody tr.is-focused { background: color-mix(in srgb, var(--accent-soft) 70%, var(--surface)); }
+}
+
+.hs-col-act, .hs-col-star { width: 48px; text-align: center !important; }
+.hs-col-num { text-align: right !important; font-family: var(--mono); }
+.hs-col-spark { width: 100px; text-align: right !important; }
+
+.hs-sort-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: var(--ink-soft);
+  font-size: 12px;
+  font-weight: 600;
+
+  &:hover, &.is-active { color: var(--accent); }
+}
+
+.hs-compare-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  background: var(--surface);
+  color: transparent;
+  font-size: 13px;
+  font-weight: 700;
+
+  &.is-active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+}
+
+.hs-star-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 18px;
+
+  &:hover { color: var(--warning); background: var(--surface-subtle); }
+  &.is-starred { color: #F59E0B; }
+}
+
+.hs-city-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: var(--ink);
+  font-weight: 600;
+
+  &:hover strong { color: var(--accent); }
+}
+
+.hs-tier-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--surface-subtle);
+  color: var(--ink-soft);
+
+  &--tier1 { background: var(--accent-soft); color: var(--accent); }
+}
+
+.hs-drawdown-peak { margin-left: 5px; color: var(--muted); font-size: 11px; }
+.hs-spark { display: inline-block; width: 78px; height: 22px; vertical-align: middle; }
+.hs-pop-link--ghost {
+  border-color: var(--border);
+  background: var(--surface);
+  color: var(--ink-soft);
+
+  &:hover {
+    border-color: var(--border-strong);
+    background: var(--surface-subtle);
+    color: var(--ink);
+  }
+}
+
+.hs-table-empty { padding: 36px 20px; text-align: center; color: var(--ink-soft); font-size: 14px; }
+
+@media (max-width: 1024px) {
+  .hs-terminal { width: calc(100% - 40px); }
+  .hs-overview-grid { grid-template-columns: 1fr; }
+  .hs-focus-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 680px) {
+  .hs-terminal { width: calc(100% - 24px); padding: 18px 0 48px; }
+  .hs-focus-card { padding: 16px; }
+  .hs-tiers-grid { grid-template-columns: 1fr; }
+  .hs-search-box { width: 100%; input { width: 100%; } }
+  .hs-table th, .hs-table td { padding: 9px 10px; font-size: 12.5px; }
+  .hs-drawdown-peak { display: none; }
+}

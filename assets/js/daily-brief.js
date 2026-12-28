@@ -9,7 +9,7 @@
 
   var STORAGE_READ_KEY = 'sohod.brief.read.v1';
   var INDIE_VAULT_KEY = 'sohod.indie.vault.v1';
-  var CARD_IDS = ['market', 'fx', 'indie', 'models', 'jargon', 'skills'];
+  var CARD_IDS = ['market', 'fx', 'housing', 'indie', 'models', 'jargon', 'skills'];
 
   function escapeHtml(value) {
     return String(value == null ? '' : value).replace(/[&<>'"]/g, function (ch) {
@@ -43,6 +43,7 @@
   }
 
   function formatPrice(val) {
+    if (val == null || val === '') return '—';
     var n = Number(val);
     if (!Number.isFinite(n)) return '—';
     if (n === 0) return '$0';
@@ -70,7 +71,9 @@
   function extractDateStr(raw) {
     if (!raw) return '';
     var match = String(raw).match(/^(\d{4}-\d{2}-\d{2})/);
-    return match ? match[1] : '';
+    if (!match) return '';
+    var date = new Date(match[1] + 'T00:00:00Z');
+    return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === match[1] ? match[1] : '';
   }
 
   function getLocalDateKey(now) {
@@ -91,7 +94,7 @@
   }
 
   function formatChineseDateLabel(dateStr) {
-    if (!dateStr) return '今日';
+    if (!dateStr) return '暂无更新日期';
     var m = String(dateStr).match(/^(\d{4})-(\d{2})-(\d{2})$/);
     if (!m) return dateStr;
     var dt = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])));
@@ -104,7 +107,8 @@
     var specs = [
       { id: 'market', label: '市场', date: extractDateStr(payload && payload.market && (payload.market.as_of || payload.market.updated_at)), cadence: '工作日', staleAfter: 4, href: '/market/' },
       { id: 'fx', label: '外区汇率', date: extractDateStr(payload && payload.fx && (payload.fx.as_of || payload.fx.updated_at)), cadence: '工作日', staleAfter: 4, href: '/models/subscriptions/' },
-      { id: 'releases', label: '版本雷达', date: extractDateStr(payload && payload.releases && (payload.releases.as_of || payload.releases.updated_at)), cadence: '每日', staleAfter: 3, href: '/releases/' },
+      { id: 'housing', label: '70城房价', date: extractDateStr(payload && payload.housing && (payload.housing.updated_at || (payload.housing.as_of ? payload.housing.as_of + '-15' : ''))), cadence: '月度', staleAfter: 45, href: '/housing/' },
+      { id: 'releases', label: '工具动态', date: extractDateStr(payload && payload.releases && (payload.releases.as_of || payload.releases.updated_at)), cadence: '每日', staleAfter: 3, href: '/releases/' },
       { id: 'models', label: 'AI 模型', date: extractDateStr(payload && payload.models && payload.models.updated_at), cadence: '每日', staleAfter: 3, href: '/models/' },
       { id: 'jargon', label: 'AI 黑话', date: extractDateStr(payload && payload.jargon && (payload.jargon.snapshot_date || payload.jargon.updated_at)), cadence: '每周', staleAfter: 9, href: '/models/jargon/' },
       { id: 'indie', label: '掘金', date: extractDateStr(payload && payload.indie && (payload.indie.as_of || payload.indie.updated_at)), cadence: '每日', staleAfter: 3, href: '/indie/' },
@@ -137,11 +141,22 @@
     });
 
     return {
+      hasDate: Boolean(latestDate),
       latestDate: latestDate || getLocalDateKey(ref),
       staleCount: staleCount,
       freshCount: items.filter(function (x) { return x.status === 'fresh' || x.status === 'ok'; }).length,
       total: items.length,
       items: items
+    };
+  }
+
+  function briefEdition(freshness) {
+    var date = freshness.hasDate ? freshness.latestDate : '';
+    var isToday = date === getLocalDateKey(new Date());
+    return {
+      title: isToday ? '今日早报' : '最新早报',
+      date: date || '暂无更新日期',
+      label: formatChineseDateLabel(date)
     };
   }
 
@@ -153,6 +168,7 @@
     subs.forEach(function (sub) {
       var cur = currencies[sub.currency];
       if (!cur || !Number.isFinite(Number(cur.rate_cny)) || !Number.isFinite(Number(sub.amount))) return;
+      if (cur.rate_cny <= 0 || sub.amount <= 0) return;
       var amount = Number(sub.amount);
       var monthly = sub.cycle === 'yearly' ? amount / 12 : amount;
       var cny = Math.round(monthly * Number(cur.rate_cny) * 100) / 100;
@@ -234,28 +250,26 @@
 
     if (specs.length === 0) {
       return items.slice(0, 3).map(function (it, idx) {
-        return { key: 'item-' + idx, badge: '今日推荐', tone: 'indigo', item: it };
+        return { key: 'item-' + idx, badge: '独立推荐', tone: 'indigo', item: it };
       });
     }
     return specs;
   }
 
-  function deriveSignals(payload) {
-    var signals = [];
+  function marketSignal(payload) {
     var market = (payload && payload.market) || {};
     var temp = market.temperature || {};
     var valuations = Array.isArray(market.valuations) ? market.valuations : [];
     var cn10y = safeNumber(market.series && market.series.CN10Y && market.series.CN10Y.latest, 0);
 
-    // 1. 市场温度 & 估值信号
     var cheapValuations = valuations
-      .filter(function (v) { return Number.isFinite(Number(v.pe_percentile)) && Number(v.pe_percentile) <= 20; })
+      .filter(function (v) { return v.pe_percentile != null && Number.isFinite(Number(v.pe_percentile)) && Number(v.pe_percentile) <= 20; })
       .sort(function (a, b) { return Number(a.pe_percentile) - Number(b.pe_percentile); });
     var highDiv = valuations
       .filter(function (v) { return cn10y > 0 && Number(v.dividend_yield) > cn10y; })
       .sort(function (a, b) { return Number(b.dividend_yield) - Number(a.dividend_yield); });
 
-    var tempScore = Number(temp.score);
+    var tempScore = temp.score == null || temp.score === '' ? NaN : Number(temp.score);
     var marketTone = 'neutral';
     if (Number.isFinite(tempScore)) {
       if (tempScore <= 35) marketTone = 'opportunity';
@@ -270,119 +284,137 @@
     if (highDiv.length > 0) {
       marketFacts.push('高股息：' + highDiv[0].name + ' ' + highDiv[0].dividend_yield + '%');
     }
-    signals.push({
+    return {
       id: 'sig-market',
       group: 'markets',
       kicker: '市场水温',
       icon: 'thermostat',
       tone: marketTone,
       headline: Number.isFinite(tempScore)
-        ? (tempScore.toFixed(1) + '° · ' + (temp.weather || '中性'))
-        : '市场快照就绪',
-      detail: marketFacts.length > 0
-        ? marketFacts.join('；')
-        : (temp.label || '点击查看宏观晴雨表与宽基估值'),
+        ? ('市场温度 ' + tempScore.toFixed(1) + '°' + (temp.weather ? ' · ' + temp.weather : ''))
+        : '暂无数据',
+      detail: Number.isFinite(tempScore) ? (marketFacts.join('；') || temp.label || '') : '',
       href: '/market/',
       cta: '查看市场'
-    });
+    };
+  }
 
-    // 2. 外区汇率续费窗口信号
+  function fxSignal(payload) {
     var fx = (payload && payload.fx) || {};
     var fxMap = fx.currencies || {};
-    var fxList = ['USD', 'TRY', 'JPY', 'IDR'].map(function (c) { return fxMap[c]; }).filter(Boolean);
+    var fxList = ['USD', 'TRY', 'JPY', 'IDR'].map(function (c) { return fxMap[c]; }).filter(function (item) {
+      return item && item.percentile != null && item.percentile !== '' && Number.isFinite(Number(item.percentile));
+    });
     var lowFx = fxList.filter(function (c) { return c.signal_level === 'low' || safeNumber(c.percentile, 50) <= 25; });
     var deals = computeBestT20Deals(fx);
     var topDeal = deals[0];
-    signals.push({
+    var regions = lowFx.map(function (c) { return c.region || c.code; }).join('、');
+    var price = topDeal && topDeal.best ? ' · ' + topDeal.label + ' 最低 ¥' + topDeal.best.cny.toFixed(0) + '/月' : '';
+    return {
       id: 'sig-fx',
       group: 'markets',
       kicker: '外区汇率窗口',
       icon: 'currency_exchange',
       tone: lowFx.length > 0 ? 'opportunity' : 'neutral',
       headline: lowFx.length > 0
-        ? (lowFx.length + ' 大外区处 180D 低位')
-        : '外区汇率处于常态区间',
-      detail: lowFx.length > 0
-        ? (lowFx.map(function (c) { return c.region + '(' + c.percentile + '%)'; }).join(' · ') +
-          (topDeal && topDeal.best ? '；' + topDeal.label + ' 最低 ¥' + topDeal.best.cny.toFixed(0) + '/月' : ''))
-        : '暂无极端低位窗口，可按需对比美/土/日/印尼区订阅月费',
+        ? (lowFx.length + ' 个地区汇率处于近 ' + (fx.window_days || 180) + ' 天低位')
+        : (fxList.length ? '外区汇率处于常态区间' : '暂无数据'),
+      detail: lowFx.length ? regions + price : (fxList.length ? '查看各地区的 AI 订阅月费' + price : ''),
       href: '/models/subscriptions/',
       cta: '订阅比价'
-    });
+    };
+  }
 
-    // 3. AI 模型与热词信号
+  // 同步任务按条数保留历史调价，早报只展示本期快照前七天内的变动。
+  function recentPriceChanges(payload) {
+    var models = payload && payload.models;
+    if (!models || !Array.isArray(models.price_changes)) return [];
+    var edition = computeFreshness(payload);
+    if (!edition.hasDate) return [];
+    var reference = new Date(edition.latestDate);
+    return models.price_changes.filter(function (item) {
+      var date = extractDateStr(item && item.date);
+      return date && date <= edition.latestDate && diffDays(date, reference) < 7 &&
+        item.name && item.change_pct != null && Number.isFinite(Number(item.change_pct));
+    });
+  }
+
+  function modelSignal(payload) {
     var models = (payload && payload.models) || {};
-    var changes = Array.isArray(models.price_changes) ? models.price_changes : [];
+    var changes = recentPriceChanges(payload);
     var recentModels = Array.isArray(models.recent) ? models.recent : [];
     var jargonInfo = pickTopJargon(payload && payload.jargon);
 
     if (changes.length > 0) {
       var firstChange = changes[0];
-      signals.push({
+      return {
         id: 'sig-ai',
         group: 'ai',
         kicker: 'AI 调价提醒',
+        changeDate: extractDateStr(firstChange.date),
         icon: 'bolt',
         tone: firstChange.direction === 'down' ? 'opportunity' : 'caution',
         headline: firstChange.name + ' ' + formatSignedPct(firstChange.change_pct, 1),
-        detail: firstChange.provider_name + ' 近期价格变动（' + changes.length + ' 款受影响），建议复算 API 月账单。',
+        detail: firstChange.date + ' 调价 · ' + (firstChange.provider_name || firstChange.name) + '，可在成本罗盘复算月账单。',
         href: '/models/',
         cta: '看调价详情'
-      });
-    } else if (recentModels.length > 0) {
+      };
+    }
+    if (recentModels.length > 0) {
       var latestM = recentModels[0];
-      signals.push({
+      return {
         id: 'sig-ai',
         group: 'ai',
         kicker: 'AI 模型上新',
         icon: 'deployed_code',
         tone: 'info',
-        headline: latestM.name + '（' + latestM.provider_name + '）',
+        headline: latestM.name + (latestM.context ? ' · ' + formatContextWindow(latestM.context) + ' 上下文' : '（' + latestM.provider_name + '）'),
         detail: (latestM.release_date ? latestM.release_date + ' 发布 · ' : '') +
-          '输入 ' + formatPrice(latestM.cost && latestM.cost.input) + ' / 输出 ' + formatPrice(latestM.cost && latestM.cost.output) +
+          '每百万词元输入 ' + formatPrice(latestM.cost && latestM.cost.input) + ' / 输出 ' + formatPrice(latestM.cost && latestM.cost.output) +
           (jargonInfo.lead ? ' · 本周热词：' + jargonInfo.lead.term : ''),
         href: '/models/',
         cta: '模型图谱'
-      });
-    } else {
-      signals.push({
-        id: 'sig-ai',
-        group: 'ai',
-        kicker: 'AI 生态',
-        icon: 'deployed_code',
-        tone: 'info',
-        headline: '一线模型与热词已同步',
-        detail: jargonInfo.lead ? ('本周最热黑话：' + jargonInfo.lead.term) : '查看原厂定价与每周黑话辞典。',
-        href: '/models/',
-        cta: '进入 AI 专区'
-      });
+      };
     }
+    return {
+      id: 'sig-ai',
+      group: 'ai',
+      kicker: 'AI 动态',
+      icon: 'deployed_code',
+      tone: 'info',
+      headline: '暂无数据',
+      detail: '',
+      href: '/models/',
+      cta: '进入 AI 专区'
+    };
+  }
 
-    // 4. 掘金 & Skills 社区动向
+  function indieSignal(payload) {
     var spotlights = pickIndieSpotlights(payload && payload.indie);
     var skillInfo = pickTopSkills(payload && payload.skills);
     var topIndie = spotlights[0] && spotlights[0].item;
+    var label = topIndie && spotlights[0].key === 'top_rocket' ? '掘金榜首' : (topIndie && spotlights[0].badge);
     var topSkill = skillInfo.rising[0];
-    signals.push({
+    return {
       id: 'sig-builders',
       group: 'builders',
       kicker: '独立与开源热点',
       icon: 'radar',
       tone: 'accent',
-      headline: topIndie
-        ? ('掘金榜首：' + (topIndie.name_zh || topIndie.name))
-        : (topSkill ? ('Skills 飙升：' + topSkill.title) : '社区雷达已更新'),
-      detail: [
-        topIndie ? (topIndie.tagline_zh || topIndie.zh_digest || topIndie.tagline) : '',
+      headline: topIndie ? (label + '：' + (topIndie.name_zh || topIndie.name)) : '暂无数据',
+      detail: topIndie ? [
+        topIndie.tagline_zh || topIndie.zh_digest || topIndie.tagline,
         topSkill && safeNumber(topSkill.stars_7d_delta) > 0
           ? ('Skills 7日+' + formatCompactNumber(topSkill.stars_7d_delta) + '★（' + topSkill.title + '）')
           : ''
-      ].filter(Boolean).join(' ｜ ') || '查看今日 Show HN / GitHub 独立新作与 Skills 活跃榜。',
+      ].filter(Boolean).join(' ｜ ') : '',
       href: '/indie/',
       cta: '去掘金'
-    });
+    };
+  }
 
-    return signals;
+  function deriveSignals(payload) {
+    return [marketSignal(payload), fxSignal(payload), modelSignal(payload), indieSignal(payload)];
   }
 
   function buildSparklineSvg(points, isUp) {
@@ -431,20 +463,22 @@
     var spotlights = pickIndieSpotlights(payload && payload.indie);
     var skillInfo = pickTopSkills(payload && payload.skills);
 
+    var edition = briefEdition(freshness);
+    var heading = edition.title + ' · ' + edition.date;
     var lines = [];
     if (isMd) {
-      lines.push('# 今日晨报 · ' + freshness.latestDate);
+      lines.push('# ' + heading);
       lines.push('');
-      lines.push('> 6 源静态聚合（市场 / 汇率 / AI 模型 / AI 黑话 / 掘金 / Skills） · 来源：sohod.cn/brief/');
+      lines.push('> 8 源静态聚合（市场 / 汇率 / 70城房价 / 工具动态 / AI 模型 / AI 黑话 / 掘金 / Skills） · 来源：sohod.cn/brief/');
       lines.push('');
-      lines.push('## 一、今日关键信号');
+      lines.push('## 一、关键信号');
     } else {
-      lines.push('【今日晨报 · ' + freshness.latestDate + '】');
+      lines.push('【' + heading + '】');
       lines.push('—— 关键信号 ——');
     }
 
     signals.forEach(function (sig) {
-      lines.push((isMd ? '- **' + sig.kicker + '**：' : '• ' + sig.kicker + '：') + sig.headline + ' — ' + sig.detail);
+      lines.push((isMd ? '- **' + sig.kicker + '**：' : '• ' + sig.kicker + '：') + sig.headline + (sig.detail ? ' — ' + sig.detail : ''));
     });
 
     lines.push('');
@@ -466,6 +500,19 @@
       lines.push((isMd ? '- **低估宽基**：' : '• 低估宽基：') + cheapVals.map(function (v) {
         return v.name + '（PE ' + v.pe + ' / ' + v.pe_percentile + '%分位 / 股息 ' + v.dividend_yield + '%）';
       }).join('；'));
+    }
+
+    var housing = payload && payload.housing;
+    if (housing && housing.secondhand) {
+      var hsSec = housing.secondhand;
+      var hsTiers = hsSec.tiers || {};
+      var tierParts = ['tier1', 'tier2', 'tier3'].map(function (k) {
+        var ti = hsTiers[k];
+        return ti ? (ti.label + '环比 ' + formatSignedPct(ti.avg_mom, 2)) : '';
+      }).filter(Boolean).join(' · ');
+      lines.push((isMd ? '- **70城二手房（' + (housing.as_of || '—') + '）**：' : '• 70城二手房（' + (housing.as_of || '—') + '）：') +
+        '环比涨 ' + safeNumber(hsSec.mom_up) + ' 城 / 跌 ' + safeNumber(hsSec.mom_down) + ' 城' +
+        (tierParts ? '（' + tierParts + '）' : ''));
     }
 
     lines.push('');
@@ -497,17 +544,17 @@
         var row = byFam[pair[0]];
         if (!row) return;
         var parts = [];
-        if (row.app) parts.push('App ' + row.app.display_version);
-        if (row.cli) parts.push('CLI ' + row.cli.display_version);
+        if (row.app) parts.push('App ' + (row.app.display_version || '—'));
+        if (row.cli) parts.push('CLI ' + (row.cli.display_version || '—'));
         if (parts.length) {
           lines.push((isMd ? '- **' + pair[1] + '**：' : '• ' + pair[1] + '：') + parts.join(' / '));
         }
       });
     }
-    var changes = Array.isArray(models.price_changes) ? models.price_changes : [];
+    var changes = recentPriceChanges(payload);
     if (changes.length) {
       changes.slice(0, 3).forEach(function (ch) {
-        lines.push((isMd ? '- **调价**：' : '• 调价：') + ch.name + '（' + ch.provider_name + '）' + formatSignedPct(ch.change_pct, 1));
+        lines.push((isMd ? '- **调价**：' : '• 调价：') + ch.date + ' ' + ch.name + '（' + ch.provider_name + '）' + formatSignedPct(ch.change_pct, 1));
       });
     }
     (Array.isArray(models.recent) ? models.recent : []).slice(0, 3).forEach(function (m) {
@@ -705,6 +752,54 @@
     '</div>';
   }
 
+  function renderHousingCard(payload, baseurl, isRead) {
+    var housing = (payload && payload.housing) || {};
+    var sec = housing.secondhand || {};
+    var tiers = sec.tiers || {};
+
+    var tierTiles = ['tier1', 'tier2', 'tier3'].map(function (k) {
+      var ti = tiers[k];
+      if (!ti) return '';
+      var isUp = Number(ti.avg_mom) > 0;
+      var trendCls = Number(ti.avg_mom) === 0 ? '' : (isUp ? 'is-up' : 'is-down');
+      return '<div class="bf-asset-tile">' +
+        '<div class="bf-asset-tile__top">' +
+          '<span class="bf-asset-tile__name">' + escapeHtml(ti.label) + '城市</span>' +
+          '<span class="bf-asset-tile__chg ' + trendCls + '">' + escapeHtml(formatSignedPct(ti.avg_mom, 2)) + '</span>' +
+        '</div>' +
+        '<div class="bf-asset-tile__foot">同比 ' + escapeHtml(formatSignedPct(ti.avg_yoy, 2)) + ' · 5Y回撤 ' + escapeHtml(formatSignedPct(ti.avg_drawdown, 1)) + '</div>' +
+      '</div>';
+    }).join('');
+
+    var breadthLine = '<div class="bf-macro-strip">' +
+      '<span>二手环比涨 <strong>' + safeNumber(sec.mom_up) + ' 城</strong></span>' +
+      '<span>持平 <strong>' + safeNumber(sec.mom_flat) + ' 城</strong></span>' +
+      '<span>下跌 <strong>' + safeNumber(sec.mom_down) + ' 城</strong></span>' +
+    '</div>';
+
+    var extremeChips = [];
+    if (sec.top_mom) {
+      extremeChips.push('<span class="bf-chip bf-chip--amber">环比领涨 · ' + escapeHtml(sec.top_mom.city) + ' ' + escapeHtml(formatSignedPct(sec.top_mom.mom, 1)) + '</span>');
+    }
+    if (sec.bottom_mom) {
+      extremeChips.push('<span class="bf-chip bf-chip--good">环比垫底 · ' + escapeHtml(sec.bottom_mom.city) + ' ' + escapeHtml(formatSignedPct(sec.bottom_mom.mom, 1)) + '</span>');
+    }
+
+    return renderCardHeader({
+      id: 'housing',
+      icon: 'apartment',
+      title: '70城房价月报',
+      meta: '截至 ' + (housing.as_of || '—') + ' · 国家统计局二手住宅口径',
+      href: baseurl + '/housing/',
+      linkLabel: '70城明细'
+    }, isRead) +
+    '<div class="bf-card__body">' +
+      '<div class="bf-asset-grid">' + (tierTiles || '<p class="bf-empty">暂无月度数据。</p>') + '</div>' +
+      breadthLine +
+      (extremeChips.length ? '<div class="bf-chip-row">' + extremeChips.join('') + '</div>' : '') +
+    '</div>';
+  }
+
   function renderIndieCard(payload, baseurl, isRead) {
     var indie = payload.indie || {};
     var summary = indie.summary || {};
@@ -739,20 +834,20 @@
     return renderCardHeader({
       id: 'indie',
       icon: 'radar',
-      title: '掘金今日精选',
+      title: '掘金精选',
       meta: '截至 ' + (indie.as_of || '—') + ' · Show HN / GitHub / PH',
       href: baseurl + '/indie/',
       linkLabel: '全部掘金'
     }, isRead) +
     '<div class="bf-card__body">' +
-      '<div class="bf-list">' + (listHtml || '<p class="bf-empty">今日暂无精选条目。</p>') + '</div>' +
+      '<div class="bf-list">' + (listHtml || '<p class="bf-empty">暂无精选条目。</p>') + '</div>' +
       foot +
     '</div>';
   }
 
   function renderModelsCard(payload, baseurl, isRead) {
     var models = payload.models || {};
-    var changes = Array.isArray(models.price_changes) ? models.price_changes : [];
+    var changes = recentPriceChanges(payload);
     var recent = Array.isArray(models.recent) ? models.recent.slice(0, 4) : [];
 
     var changeHtml = '';
@@ -761,7 +856,7 @@
         '<span class="material-symbols-rounded" aria-hidden="true">bolt</span>' +
         '<div><strong>近期价格变动：</strong>' +
         changes.slice(0, 2).map(function (c) {
-          return escapeHtml(c.name) + ' ' + escapeHtml(formatSignedPct(c.change_pct, 1));
+          return escapeHtml(c.date) + ' ' + escapeHtml(c.name) + ' ' + escapeHtml(formatSignedPct(c.change_pct, 1));
         }).join(' · ') +
         '</div></div>';
     }
@@ -958,18 +1053,45 @@
           '<span>' + escapeHtml(sp.vendor) + '</span>' +
         '</div>' +
         '<div class="bf-app-card__tracks">' +
-          '<div><small>Desktop App</small><b>' + escapeHtml(app ? app.display_version : '—') + '</b><em>' + escapeHtml(extractDateStr(app && app.published_at) || '—') + '</em></div>' +
-          '<div><small>CLI</small><b>' + escapeHtml(cli ? cli.display_version : '—') + '</b><em>' + escapeHtml(extractDateStr(cli && cli.published_at) || '—') + '</em></div>' +
+          '<div><small>Desktop App</small><b>' + escapeHtml(app && app.display_version ? app.display_version : '—') + '</b><em>' + escapeHtml(extractDateStr(app && app.published_at) || '—') + '</em></div>' +
+          '<div><small>CLI</small><b>' + escapeHtml(cli && cli.display_version ? cli.display_version : '—') + '</b><em>' + escapeHtml(extractDateStr(cli && cli.published_at) || '—') + '</em></div>' +
         '</div>' +
         '<p>' + escapeHtml(hl) + '</p>' +
       '</a>';
     }).join('');
   }
 
+  function renderHomeBrief(root, payload) {
+    var freshness = computeFreshness(payload);
+    var sources = {};
+    freshness.items.forEach(function (item) { sources[item.id] = item; });
+    var edition = briefEdition(freshness);
+    root.querySelector('[data-brief-date]').textContent = edition.label;
+    root.querySelector('h1').textContent = edition.title;
+
+    var bySignal = { 'sig-market': sources.market, 'sig-fx': sources.fx, 'sig-ai': sources.models, 'sig-builders': sources.indie };
+    deriveSignals(payload).forEach(function (signal) {
+      var story = root.querySelector('[data-signal="' + signal.id + '"]');
+      var source = bySignal[signal.id];
+      var time = story.querySelector('time');
+      var date = signal.changeDate || extractDateStr(source.date);
+      if (!date) {
+        time.textContent = '日期未知';
+      } else {
+        time.dateTime = date;
+        time.textContent = date.slice(0, 4) === freshness.latestDate.slice(0, 4)
+          ? date.slice(5).replace('-', '.') : date;
+      }
+      story.querySelector('h2').textContent = signal.headline;
+      story.querySelector('p').textContent = signal.detail;
+    });
+  }
+
   function initDailyBrief() {
     var rootEl = document.querySelector('[data-brief-hub]');
     var dataEl = document.getElementById('daily-brief-data');
-    if (!rootEl || !dataEl) return;
+    var home = document.querySelector('[data-home-brief]');
+    if ((!rootEl && !home) || !dataEl) return;
 
     var payload;
     try {
@@ -977,6 +1099,8 @@
     } catch (err) {
       return;
     }
+
+    if (home) return renderHomeBrief(home, payload);
 
     var baseurl = payload.baseurl || '';
     var todayKey = getLocalDateKey(new Date());
@@ -1001,24 +1125,26 @@
     var cardEls = {
       market: rootEl.querySelector('[data-bf-card="market"]'),
       fx: rootEl.querySelector('[data-bf-card="fx"]'),
+      housing: rootEl.querySelector('[data-bf-card="housing"]'),
       indie: rootEl.querySelector('[data-bf-card="indie"]'),
       models: rootEl.querySelector('[data-bf-card="models"]'),
       jargon: rootEl.querySelector('[data-bf-card="jargon"]'),
       skills: rootEl.querySelector('[data-bf-card="skills"]')
     };
 
+    var edition = briefEdition(freshness);
+    rootEl.querySelector('h1').textContent = edition.title;
     if (dateMetaEl) {
       var dotCls = freshness.staleCount > 0 ? 'bf-live-dot bf-live-dot--warn' : 'bf-live-dot';
-      var dateLabel = formatChineseDateLabel(freshness.latestDate);
-      var statusSuffix = freshness.staleCount > 0
+      var statusSuffix = freshness.freshCount < freshness.total
         ? (' · ' + freshness.freshCount + '/' + freshness.total + ' 源就绪')
         : (' · ' + freshness.total + ' 源已同步');
-      dateMetaEl.innerHTML = '<i class="' + dotCls + '" aria-hidden="true"></i><span>' + escapeHtml(dateLabel + statusSuffix) + '</span>';
+      dateMetaEl.innerHTML = '<i class="' + dotCls + '" aria-hidden="true"></i><span>' + escapeHtml(edition.label + statusSuffix) + '</span>';
     }
 
     if (leadEl && signals.length >= 2) {
       var r7 = safeNumber(payload.releases && payload.releases.summary && payload.releases.summary.released_7d_count, 0);
-      leadEl.textContent = '今日概览：市场 ' + signals[0].headline + '，' + signals[1].headline + (r7 > 0 ? '，近 7 日有 ' + r7 + ' 款主力工具链发版更新。' : '。');
+      leadEl.textContent = '本期概览：' + signals[0].headline + '，' + signals[1].headline + (r7 > 0 ? '，近 7 日有 ' + r7 + ' 款主力工具链发版更新。' : '。');
     }
 
     renderFreshness(freshnessGrid, freshness, baseurl);
@@ -1028,6 +1154,7 @@
       var renderers = {
         market: renderMarketCard,
         fx: renderFxCard,
+        housing: renderHousingCard,
         indie: renderIndieCard,
         models: renderModelsCard,
         jargon: renderJargonCard,

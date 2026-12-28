@@ -2,6 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const { readNavigation } = require('./navigation');
 const { pathToFileURL } = require('node:url');
 
 const projectRoot = path.resolve(__dirname, '..');
@@ -156,7 +157,7 @@ test('extractEmergingPhrases filters stop words, excludes curated terms, and ded
 
 test('jargon route, Cockpit Bar, footer, homepage link, search index, and workflow are wired', () => {
   const page = fs.readFileSync(path.join(projectRoot, 'models/jargon.html'), 'utf8');
-  const cockpit = fs.readFileSync(path.join(projectRoot, '_includes/cockpit-bar.html'), 'utf8');
+  assert.ok(readNavigation().some(item => item.name === '黑话辞典' && item.url === '/models/jargon/'));
   const footer = fs.readFileSync(path.join(projectRoot, '_includes/footer.html'), 'utf8');
   const home = fs.readFileSync(path.join(projectRoot, 'index.html'), 'utf8');
   const search = fs.readFileSync(path.join(projectRoot, 'search.json'), 'utf8');
@@ -167,7 +168,6 @@ test('jargon route, Cockpit Bar, footer, homepage link, search index, and workfl
   assert.ok(!page.includes('ai-subnav.html'));
   assert.ok(page.includes('assets/js/ai-jargon.js'));
 
-  assert.ok(cockpit.includes('/models/jargon/'));
   assert.ok(footer.includes('/models/jargon/'));
   assert.ok(home.includes('/models/jargon/'));
   assert.ok(search.includes('for item in site.data.ai_jargon'));

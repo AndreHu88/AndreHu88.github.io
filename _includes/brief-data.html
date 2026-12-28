@@ -1,0 +1,293 @@
+{% assign mr = site.data.market_radar %}
+{% assign fx = site.data.fx_radar %}
+{% assign am = site.data.ai_models %}
+{% assign jr = site.data.ai_jargon_radar %}
+{% assign ir = site.data.indie_radar %}
+{% assign sm = site.data.skills_meta %}
+{% assign rr = site.data.release_radar %}
+{% assign hr = site.data.housing_radar %}
+
+{% comment %}构建期按需裁剪紧凑 JSON（约 35KB 压缩态），避免内联 600KB+ 原始快照{% endcomment %}
+{% assign market_keys = "SSEC,HSI,SP500,NASDAQCOM,GOLD,DCOILWTICO,CN10Y,DGS10,CN_US_SPREAD_10Y,DEXCHUS" | split: "," %}
+{% assign fx_keys = "USD,TRY,JPY,IDR" | split: "," %}
+{% assign fx_t20 = site.data.fx_subscriptions | where: "tier", "t20" %}
+{% assign empty_list = "" | split: "," %}
+{% assign dated_models = am.models | default: empty_list | where_exp: "m", "m.release_date != nil" %}
+{% assign sorted_models = dated_models | sort: "release_date" | reverse %}
+{% assign recent_models = sorted_models | slice: 0, 6 %}
+{% assign indie_wild = ir.items | where: "is_bigtech", false | slice: 0, 6 %}
+{% assign brief_indie_ids = "" | split: "" %}
+{% if ir.spotlights.top_rocket %}{% assign brief_indie_ids = brief_indie_ids | push: ir.spotlights.top_rocket %}{% endif %}
+{% if ir.spotlights.top_debate %}{% assign brief_indie_ids = brief_indie_ids | push: ir.spotlights.top_debate %}{% endif %}
+{% if ir.spotlights.top_weird %}{% assign brief_indie_ids = brief_indie_ids | push: ir.spotlights.top_weird %}{% endif %}
+{% for item in indie_wild %}
+  {% unless brief_indie_ids contains item.id %}
+    {% assign brief_indie_ids = brief_indie_ids | push: item.id %}
+  {% endunless %}
+{% endfor %}
+{% assign flagship_ids = "claude-desktop,claude-code,codex-app,codex-cli,antigravity-app,antigravity-cli" | split: "," %}
+
+{% capture brief_json %}
+{
+  "generated_at": {{ site.time | date_to_xmlschema | jsonify }},
+  "baseurl": {{ site.baseurl | default: "" | jsonify }},
+  "market": {
+    "as_of": {{ mr.as_of | jsonify }},
+    "updated_at": {{ mr.updated_at | jsonify }},
+    "asset_order": {{ mr.asset_order | jsonify }},
+    "macro_order": {{ mr.macro_order | jsonify }},
+    "temperature": {{ mr.temperature | jsonify }},
+    "digest": {{ mr.digest | jsonify }},
+    "valuations": {{ mr.valuations | jsonify }},
+    {% if include.summary %}
+    "series": { "CN10Y": { "latest": {{ mr.series.CN10Y.latest | jsonify }} } }
+    {% else %}
+    "series": {
+      {% assign has_mk = false %}
+      {% for key in market_keys %}
+        {% assign s = mr.series[key] %}
+        {% if s %}
+          {% if has_mk %},{% endif %}{% assign has_mk = true %}
+          {% assign h_len = s.history | size %}
+          {% assign h_start = h_len | minus: 14 %}
+          {% if h_start < 0 %}{% assign h_start = 0 %}{% endif %}
+          {% assign h_recent = s.history | slice: h_start, 14 %}
+          {{ key | jsonify }}: {
+            "id": {{ s.id | jsonify }},
+            "name": {{ s.name | jsonify }},
+            "short_name": {{ s.short_name | jsonify }},
+            "market": {{ s.market | jsonify }},
+            "unit": {{ s.unit | jsonify }},
+            "decimals": {{ s.decimals | default: 2 | jsonify }},
+            "change_mode": {{ s.change_mode | jsonify }},
+            "as_of": {{ s.as_of | jsonify }},
+            "latest": {{ s.latest | jsonify }},
+            "change_1d": {{ s.change_1d | jsonify }},
+            "change_1d_pct": {{ s.change_1d_pct | jsonify }},
+            "change_30d_pct": {{ s.change_30d_pct | jsonify }},
+            "percentile_3y": {{ s.percentile_3y | jsonify }},
+            "recent": {{ h_recent | jsonify }}
+          }
+        {% endif %}
+      {% endfor %}
+    }
+    {% endif %}
+  },
+  "fx": {
+    "as_of": {{ fx.as_of | jsonify }},
+    "updated_at": {{ fx.updated_at | jsonify }},
+    "window_days": {{ fx.window_days | default: 180 | jsonify }},
+    "currencies": {
+      {% assign has_fx = false %}
+      {% for code in fx_keys %}
+        {% assign c = fx.currencies[code] %}
+        {% if c %}
+          {% if has_fx %},{% endif %}{% assign has_fx = true %}
+          {{ code | jsonify }}: {
+            "code": {{ c.code | jsonify }},
+            "name": {{ c.name | jsonify }},
+            "region": {{ c.region | jsonify }},
+            "symbol": {{ c.symbol | jsonify }},
+            "unit": {{ c.unit | jsonify }},
+            "unit_label": {{ c.unit_label | jsonify }},
+            "rate_cny": {{ c.rate_cny | jsonify }},
+            "display_rate": {{ c.display_rate | jsonify }},
+            "change_1d_pct": {{ c.change_1d_pct | jsonify }},
+            "change_30d_pct": {{ c.change_30d_pct | jsonify }},
+            "min_180d": {{ c.min_180d | jsonify }},
+            "max_180d": {{ c.max_180d | jsonify }},
+            "percentile": {{ c.percentile | jsonify }},
+            "signal_level": {{ c.signal_level | jsonify }},
+            "signal_label": {{ c.signal_label | jsonify }}
+          }
+        {% endif %}
+      {% endfor %}
+    },
+    "t20_subs": [
+      {% for sub in fx_t20 %}
+      {
+        "id": {{ sub.id | jsonify }},
+        "name": {{ sub.name | jsonify }},
+        "category": {{ sub.category | jsonify }},
+        "category_label": {{ sub.category_label | jsonify }},
+        "region": {{ sub.region | jsonify }},
+        "region_label": {{ sub.region_label | jsonify }},
+        "currency": {{ sub.currency | jsonify }},
+        "amount": {{ sub.amount | jsonify }},
+        "cycle": {{ sub.cycle | jsonify }}
+      }{% unless forloop.last %},{% endunless %}
+      {% endfor %}
+    ]
+  },
+  "releases": {
+    "as_of": {{ rr.as_of | jsonify }},
+    "updated_at": {{ rr.updated_at | jsonify }},
+    "summary": {{ rr.summary | jsonify }},
+    "flagships": [{% unless include.summary %}
+      {% assign has_fl = false %}
+      {% for fid in flagship_ids %}
+        {% assign ft = rr.tools | where: "id", fid | first %}
+        {% if ft %}
+          {% if has_fl %},{% endif %}{% assign has_fl = true %}
+          {% assign top_hl = ft.highlights | first %}
+          {
+            "id": {{ ft.id | jsonify }},
+            "name": {{ ft.name | jsonify }},
+            "family": {{ ft.family | jsonify }},
+            "track": {{ ft.track | jsonify }},
+            "display_version": {{ ft.display_version | jsonify }},
+            "published_at": {{ ft.published_at | jsonify }},
+            "release_url": {{ ft.release_url | jsonify }},
+            "highlight_zh": {{ top_hl.text_zh | default: top_hl.text | default: "" | jsonify }}
+          }
+        {% endif %}
+      {% endfor %}
+    {% endunless %}]
+  },
+  "models": {
+    "updated_at": {{ am.updated_at | jsonify }},
+    "total_models": {{ am.models | size | jsonify }},
+    "total_providers": {{ am.providers | size | jsonify }},
+    "price_changes": {% if am.price_changes %}{{ am.price_changes | jsonify }}{% else %}[]{% endif %},
+    "recent": [
+      {% for m in recent_models %}
+      {
+        "id": {{ m.id | jsonify }},
+        "anchor": {{ m.anchor | jsonify }},
+        "name": {{ m.name | jsonify }},
+        "provider_name": {{ m.provider_name | jsonify }},
+        "release_date": {{ m.release_date | jsonify }},
+        "context": {{ m.context | jsonify }},
+        "cost": {
+          "input": {{ m.cost.input | jsonify }},
+          "output": {{ m.cost.output | jsonify }}
+        },
+        "recommended_for": {{ m.recommended_for | jsonify }}
+      }{% unless forloop.last %},{% endunless %}
+      {% endfor %}
+    ]
+  },
+  "jargon": {
+    "snapshot_date": {{ jr.snapshot_date | jsonify }},
+    "updated_at": {{ jr.updated_at | jsonify }},
+    "week_id": {{ jr.week_id | jsonify }},
+    "summary": {{ jr.summary | jsonify }},
+    "emerging": [
+      {% for em in jr.emerging limit: 5 %}
+      {
+        "phrase": {{ em.phrase | jsonify }},
+        "count": {{ em.count | jsonify }},
+        "score": {{ em.score | jsonify }},
+        "sources": {{ em.sources | jsonify }}
+      }{% unless forloop.last %},{% endunless %}
+      {% endfor %}
+    ],
+    "terms": [{% unless include.summary %}
+      {% assign has_term = false %}
+      {% for item in site.data.ai_jargon %}
+        {% assign sig = jr.terms[item.id] %}
+        {% assign term_mentions = 0 %}
+        {% if sig and sig.mentions_7d %}{% assign term_mentions = sig.mentions_7d %}{% endif %}
+        {% if term_mentions > 0 or item.id == jr.summary.top_hot_id or item.id == jr.summary.top_rising_id %}
+          {% if has_term %},{% endif %}{% assign has_term = true %}
+          {
+            "id": {{ item.id | jsonify }},
+            "term": {{ item.term | jsonify }},
+            "zh": {{ item.zh | jsonify }},
+            "category_name": {{ item.category_name | jsonify }},
+            "human": {{ item.human | jsonify }},
+            "mentions_7d": {{ term_mentions | jsonify }},
+            "delta_wow": {{ sig.delta_wow | jsonify }},
+            "trend_status": {{ sig.trend_status | default: "steady" | jsonify }}
+          }
+        {% endif %}
+      {% endfor %}
+    {% endunless %}]
+  },
+  "indie": {
+    "as_of": {{ ir.as_of | jsonify }},
+    "updated_at": {{ ir.updated_at | jsonify }},
+    "summary": {{ ir.summary | jsonify }},
+    "spotlights": {{ ir.spotlights | jsonify }},
+    "items": [
+      {% assign has_indie = false %}
+      {% for target_id in brief_indie_ids %}
+        {% assign it = ir.items | where: "id", target_id | first %}
+        {% if it %}
+          {% if has_indie %},{% endif %}{% assign has_indie = true %}
+          {
+            "id": {{ it.id | jsonify }},
+            "name": {{ it.name | jsonify }},
+            "name_zh": {{ it.name_zh | jsonify }},
+            "tagline": {{ it.tagline | jsonify }},
+            "tagline_zh": {{ it.tagline_zh | jsonify }},
+            "zh_digest": {{ it.zh_digest | jsonify }},
+            "url": {{ it.url | jsonify }},
+            "hn_points": {{ it.hn_points | default: 0 | jsonify }},
+            "hn_comments": {{ it.hn_comments | default: 0 | jsonify }},
+            "github_stars": {{ it.github_stars | default: 0 | jsonify }},
+            "indie_score": {{ it.indie_score | default: 0 | jsonify }},
+            "category": {{ it.category | jsonify }},
+            "is_ai": {{ it.is_ai | jsonify }},
+            "age_days": {{ it.age_days | default: 1 | jsonify }},
+            "alternative_to": {{ it.alternative_to | jsonify }}
+          }
+        {% endif %}
+      {% endfor %}
+    ]
+  },
+  "skills": {
+    "snapshot_date": {{ sm.snapshot_date | jsonify }},
+    "updated_at": {{ sm.updated_at | jsonify }},
+    "summary": {{ sm.summary | jsonify }},
+    "items": [{% unless include.summary %}
+      {% for sk in site.data.skills %}
+        {% assign meta = sm.repos[sk.id] %}
+        {
+          "id": {{ sk.id | jsonify }},
+          "title": {{ sk.title | jsonify }},
+          "repo": {{ sk.repo | jsonify }},
+          "github_url": {{ sk.github_url | jsonify }},
+          "category_name": {{ sk.category_name | jsonify }},
+          "stars": {{ meta.stars | default: 0 | jsonify }},
+          "stars_7d_delta": {{ meta.stars_7d_delta | default: 0 | jsonify }},
+          "latest_release": {{ meta.latest_release | jsonify }},
+          "release_published_at": {{ meta.release_published_at | jsonify }},
+          "release_url": {{ meta.release_url | jsonify }},
+          "status": {{ meta.status | default: "steady" | jsonify }}
+        }{% unless forloop.last %},{% endunless %}
+      {% endfor %}
+    {% endunless %}]
+  },
+  "housing": {
+    "as_of": {{ hr.as_of | jsonify }},
+    "updated_at": {{ hr.updated_at | jsonify }},
+    "base_month": {{ hr.base_month | jsonify }},
+    "secondhand": {
+      "mom_up": {{ hr.summary.secondhand.mom_up | jsonify }},
+      "mom_flat": {{ hr.summary.secondhand.mom_flat | jsonify }},
+      "mom_down": {{ hr.summary.secondhand.mom_down | jsonify }},
+      "yoy_up": {{ hr.summary.secondhand.yoy_up | jsonify }},
+      "yoy_down": {{ hr.summary.secondhand.yoy_down | jsonify }},
+      "avg_mom": {{ hr.summary.secondhand.avg_mom | jsonify }},
+      "avg_yoy": {{ hr.summary.secondhand.avg_yoy | jsonify }},
+      "avg_drawdown": {{ hr.summary.secondhand.avg_drawdown | jsonify }},
+      "top_mom": {{ hr.summary.secondhand.top_mom | jsonify }},
+      "bottom_mom": {{ hr.summary.secondhand.bottom_mom | jsonify }},
+      "tiers": {
+        "tier1": { "label": "一线", "avg_mom": {{ hr.summary.secondhand.tiers.tier1.avg_mom | jsonify }}, "avg_yoy": {{ hr.summary.secondhand.tiers.tier1.avg_yoy | jsonify }}, "avg_drawdown": {{ hr.summary.secondhand.tiers.tier1.avg_drawdown | jsonify }} },
+        "tier2": { "label": "二线", "avg_mom": {{ hr.summary.secondhand.tiers.tier2.avg_mom | jsonify }}, "avg_yoy": {{ hr.summary.secondhand.tiers.tier2.avg_yoy | jsonify }}, "avg_drawdown": {{ hr.summary.secondhand.tiers.tier2.avg_drawdown | jsonify }} },
+        "tier3": { "label": "三线", "avg_mom": {{ hr.summary.secondhand.tiers.tier3.avg_mom | jsonify }}, "avg_yoy": {{ hr.summary.secondhand.tiers.tier3.avg_yoy | jsonify }}, "avg_drawdown": {{ hr.summary.secondhand.tiers.tier3.avg_drawdown | jsonify }} }
+      }
+    },
+    "new_home": {
+      "mom_up": {{ hr.summary.new_home.mom_up | jsonify }},
+      "mom_down": {{ hr.summary.new_home.mom_down | jsonify }},
+      "avg_mom": {{ hr.summary.new_home.avg_mom | jsonify }},
+      "avg_yoy": {{ hr.summary.new_home.avg_yoy | jsonify }}
+    }
+  }
+}
+{% endcapture %}
+<script id="daily-brief-data" type="application/json">{{ brief_json | strip_newlines | replace: '<', '\u003c' }}</script>
+<script defer src="{{ site.baseurl }}/assets/js/daily-brief.js?v={{ site.time | date: '%s' }}"></script>

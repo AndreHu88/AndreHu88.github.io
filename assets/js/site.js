@@ -2,65 +2,51 @@
   'use strict';
 
   var header = document.querySelector('[data-site-header]');
-  var mobileTrigger = document.querySelector('[data-mobile-menu-trigger]');
-  var mobileMenu = document.querySelector('[data-mobile-menu]');
-  var navDropdowns = Array.from(document.querySelectorAll('[data-nav-dropdown]'));
+  var directory = document.querySelector('[data-site-directory]');
+  var shortcuts = document.querySelector('[data-cockpit-bar]');
   var searchDialog = document.getElementById('site-search');
   var searchInput = document.querySelector('[data-search-input]');
   var searchResults = document.querySelector('[data-search-results]');
   var searchStatus = document.querySelector('[data-search-status]');
   var searchIndexPromise;
 
-  function closeNavDropdowns(except) {
-    navDropdowns.forEach(function (dropdown) {
-      if (dropdown === except) return;
-      dropdown.classList.remove('is-open');
-      var trigger = dropdown.querySelector('[data-nav-dropdown-trigger]');
-      if (trigger) trigger.setAttribute('aria-expanded', 'false');
-      if (document.activeElement && dropdown.contains(document.activeElement) && typeof document.activeElement.blur === 'function') {
-        document.activeElement.blur();
+  function setupNavigation() {
+    if (shortcuts) {
+      // Only the shortcut row stays on screen once the mobile brand row scrolls away.
+      function measureShortcuts() {
+        document.documentElement.style.setProperty('--sticky-height', (shortcuts.offsetHeight + 1) + 'px');
       }
-    });
-  }
-
-  navDropdowns.forEach(function (dropdown) {
-    var trigger = dropdown.querySelector('[data-nav-dropdown-trigger]');
-    if (!trigger) return;
-    trigger.addEventListener('click', function (event) {
-      event.stopPropagation();
-      var open = !dropdown.classList.contains('is-open');
-      closeNavDropdowns(open ? dropdown : null);
-      dropdown.classList.toggle('is-open', open);
-      trigger.setAttribute('aria-expanded', String(open));
-      if (!open && typeof trigger.blur === 'function') {
-        trigger.blur();
-      }
-    });
-  });
-
-  if (navDropdowns.length) {
-    document.addEventListener('click', function (event) {
-      if (!navDropdowns.some(function (dropdown) { return dropdown.contains(event.target); })) {
-        closeNavDropdowns(null);
-      }
-    });
-  }
-
-  if (mobileTrigger && mobileMenu) {
-    mobileTrigger.addEventListener('click', function () {
-      var open = header.classList.toggle('mobile-menu-open');
-      mobileTrigger.setAttribute('aria-expanded', String(open));
-      mobileTrigger.querySelector('.material-symbols-rounded').textContent = open ? 'close' : 'menu';
-    });
-  }
-
-  var cockpitBar = document.querySelector('[data-cockpit-bar]');
-  if (cockpitBar) {
-    var cockpitTrack = cockpitBar.querySelector('.cockpit-bar__inner');
-    var cockpitActive = cockpitBar.querySelector('.cockpit-bar__item.is-active');
-    if (cockpitTrack && cockpitActive && cockpitTrack.scrollWidth > cockpitTrack.clientWidth + 4 && typeof cockpitActive.scrollIntoView === 'function') {
-      cockpitActive.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'instant' });
+      measureShortcuts();
+      if ('ResizeObserver' in window) new ResizeObserver(measureShortcuts).observe(shortcuts);
+      else window.addEventListener('resize', measureShortcuts);
     }
+
+    if (!directory) return;
+    function updateNavigation(event) {
+      // Pointer focus precedes click. Keep the header in place until the click lands,
+      // including when switching from keyboard navigation to touch.
+      if (event.type === 'focusin' && !event.target.matches(':focus-visible')) return;
+      if (directory.open && (!directory.contains(event.target) || (event.type === 'click' && event.target.closest('a')))) {
+        directory.open = false;
+      }
+      updateHeaderFocus();
+    }
+    function updateHeaderFocus() {
+      var focusedControl = header.querySelector('.brand:focus-visible, .header-actions :focus-visible');
+      header.classList.toggle('has-keyboard-focus', Boolean(focusedControl));
+    }
+    document.addEventListener('click', updateNavigation);
+    document.addEventListener('focusin', updateNavigation);
+    document.addEventListener('keydown', function (event) {
+      if (event.key !== 'Escape' || !directory.open) return;
+      directory.open = false;
+      directory.querySelector('summary').focus();
+      updateHeaderFocus();
+    });
+  }
+
+  function visibleHeaderHeight() {
+    return header ? header.getBoundingClientRect().bottom : 0;
   }
 
   function savedTheme() {
@@ -81,7 +67,6 @@
       document.documentElement.dataset.theme = theme;
       buttons.forEach(function (button) {
         button.setAttribute('aria-pressed', String(theme === 'dark'));
-        button.querySelector('.material-symbols-rounded').textContent = theme === 'dark' ? 'light_mode' : 'dark_mode';
       });
       var themeColor = document.querySelector('meta[name="theme-color"]');
       if (themeColor) themeColor.setAttribute('content', theme === 'dark' ? '#0B0F17' : '#F8F9FB');
@@ -148,7 +133,7 @@
 
     var activeHeading;
     function updateActiveHeading() {
-      var offset = (header ? header.getBoundingClientRect().height : 0) + 48;
+      var offset = visibleHeaderHeight() + 48;
       var current = headings[0];
       headings.forEach(function (heading) {
         if (heading.getBoundingClientRect().top <= offset) current = heading;
@@ -180,7 +165,7 @@
       framePending = false;
       if (progress) {
         var bounds = content.getBoundingClientRect();
-        var headerHeight = header ? header.getBoundingClientRect().height : 0;
+        var headerHeight = visibleHeaderHeight();
         var distance = bounds.height - window.innerHeight + headerHeight;
         var fraction = distance > 0 ? (headerHeight - bounds.top) / distance : (bounds.top <= headerHeight ? 1 : 0);
         progress.style.width = Math.min(100, Math.max(0, fraction * 100)) + '%';
@@ -201,6 +186,7 @@
   }
 
   setupTheme();
+  setupNavigation();
   setupArticleReading();
 
   function loadSearchIndex() {
@@ -254,6 +240,7 @@
 
   function openSearch() {
     if (!searchDialog) return;
+    if (directory) directory.open = false;
     searchDialog.showModal();
     loadSearchIndex().then(function (entries) {
       searchDialog._entries = entries;
@@ -310,14 +297,6 @@
     } else if (event.key === '/' && !event.metaKey && !event.ctrlKey && !event.altKey && !isEditableTarget(event.target) && (!searchDialog || !searchDialog.open)) {
       event.preventDefault();
       openSearch();
-    }
-    if (event.key === 'Escape') {
-      closeNavDropdowns(null);
-      if (header && mobileTrigger) {
-        header.classList.remove('mobile-menu-open');
-        mobileTrigger.setAttribute('aria-expanded', 'false');
-        mobileTrigger.querySelector('.material-symbols-rounded').textContent = 'menu';
-      }
     }
   });
 

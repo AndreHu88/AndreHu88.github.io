@@ -3,6 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
+const { readNavigation, validateNavigation } = require('./navigation');
 
 const projectRoot = path.resolve(__dirname, '..');
 
@@ -97,44 +98,32 @@ test('site head declares the responsive mobile viewport', () => {
   assert.match(readProjectFile('_includes/head.html'), /<meta name="viewport" content="width=device-width, initial-scale=1">/);
 });
 
-test('two-tier navigation exposes minimal 4-item primary header, global 8-module Cockpit Bar, and grouped mobile links', () => {
+test('the shared header includes shortcuts and a grouped directory on every layout', () => {
   const header = readProjectFile('_includes/site-header.html');
   const cockpit = readProjectFile('_includes/cockpit-bar.html');
   const defaultLayout = readProjectFile('_layouts/default.html');
-
-  [
-    ['/brief/', '晨报'],
-    ['/tools/', '工具'],
-    ['/about/', '关于']
-  ].forEach(([href, label]) => {
-    assert.match(header, new RegExp('href="\\{\\{ site\\.baseurl \\}\\}' + href.replace('/', '\\/') + '">' + label + '<'));
-  });
-  assert.match(header, /id="nav-read-menu"/);
-  assert.doesNotMatch(header, /id="nav-ai-menu"/);
-  assert.doesNotMatch(header, /id="nav-radar-menu"/);
-  assert.match(header, /href="\{\{ site\.baseurl \}\}\/archive\/"[\s\S]*?文章归档/);
-  assert.match(header, /href="\{\{ site\.baseurl \}\}\/topics\/"[\s\S]*?知识库/);
-  assert.match(header, /data-mobile-menu[\s\S]*?mobile-nav__group[\s\S]*?\/models\/">模型图谱<[\s\S]*?\/models\/cost\/">成本罗盘<[\s\S]*?\/models\/subscriptions\/">AI 订阅<[\s\S]*?\/models\/jargon\/">黑话辞典<[\s\S]*?\/skills\/">Skill 广场</);
-  assert.doesNotMatch(header, /article-popover/);
-  assert.match(header, /active_section == 'tools'/);
-  assert.match(header, /active_section == 'read'/);
-  assert.doesNotMatch(header, /\/lab\/|\/ai\//);
-  assert.doesNotMatch(header, /nav-link--library/);
-
-  assert.match(defaultLayout, /unless page\.collection == 'posts' or page\.collection == 'library'[\s\S]*?include cockpit-bar\.html/);
-  assert.match(cockpit, /data-cockpit-bar/);
-  [
-    ['/market/', '市场看板'],
-    ['/indie/', '掘金'],
-    ['/releases/', '版本雷达'],
-    ['/models/', '模型图谱'],
-    ['/models/cost/', '成本罗盘'],
-    ['/models/subscriptions/', 'AI 订阅'],
-    ['/models/jargon/', '黑话辞典'],
-    ['/skills/', 'Skill 广场']
-  ].forEach(([href, label]) => {
-    assert.match(cockpit, new RegExp('href="\\{\\{ site\\.baseurl \\}\\}' + href.replace(/\//g, '\\/') + '"[\\s\\S]*?' + label));
-  });
+  assert.match(defaultLayout, /include site-header.html/);
+  assert.match(readProjectFile('404.html'), /^---\s+layout: default\s/);
+  assert.doesNotMatch(defaultLayout, /include cockpit-bar.html/);
+  assert.match(header, /site.navigation \| where_exp: "item", "item.pin" \| sort: "pin"/);
+  assert.match(header, /include cockpit-bar.html/);
+  assert.match(cockpit, /for item in pinned/);
+  assert.doesNotMatch(cockpit, /<small\b|cb_\w+_count/);
+  assert.match(header, /site.navigation \| group_by: "group"/);
+  assert.match(header, /<details[^>]+data-site-directory[\s\S]*?全部栏目[\s\S]*?for item in group.items/);
+  const link = readProjectFile('_includes/navigation-link.html');
+  for (const template of [header, cockpit]) {
+    assert.match(template, /include navigation-link.html item=item/);
+  }
+  assert.match(link, /href="{{ site.baseurl }}{{ include.item.url \| escape }}"/);
+  assert.match(link, /include.item.url == current_item.url[\s\S]*?aria-current=/);
+  assert.match(link, /include.item.name \| escape/);
+  assert.match(header, /item.url.size > matched_length/);
+  assert.match(header, /item.collection == page.collection/);
+  assert.match(header, /current_item and current_item.pin == nil[\s\S]*?class="is-current"/);
+  assert.doesNotMatch(header, /\/archive\/|\/topics\//);
+  assert.match(header, /include navigation-icon.html group=group.name/);
+  assert.match(link, /include navigation-icon.html group=include.item.group/);
 
   assert.doesNotMatch(readProjectFile('_includes/footer.html'), /\/lab\/|\/ai\//);
   assert.match(readProjectFile('_includes/footer.html'), /\/topics\/">知识库/);
@@ -144,21 +133,53 @@ test('two-tier navigation exposes minimal 4-item primary header, global 8-module
   assert.match(readProjectFile('_includes/footer.html'), /\/skills\/">Skills/);
 
   const home = readProjectFile('index.html');
-  assert.match(home, /class="hero hero--cockpit"/);
-  assert.match(home, /class="home-ai section-shell"/);
-  assert.ok(home.indexOf('id="home-ai"') < home.indexOf('id="latest"'), 'AI section should appear above latest articles');
-  assert.match(home, /class="home-ai-card" href="\{\{ site\.baseurl \}\}\/models\/"/);
-  assert.match(home, /class="home-ai-card" href="\{\{ site\.baseurl \}\}\/models\/cost\/"/);
-  assert.match(home, /class="home-ai-card" href="\{\{ site\.baseurl \}\}\/models\/subscriptions\/"/);
-  assert.match(home, /class="home-ai-card" href="\{\{ site\.baseurl \}\}\/models\/jargon\/"/);
-  assert.match(home, /class="home-ai-card" href="\{\{ site\.baseurl \}\}\/skills\/"/);
+  assert.match(home, /{% if paginator.page == 1 %}\s*{% include home-brief.html %}/);
+  assert.ok(home.indexOf('include home-brief.html') < home.indexOf('id="home-ai"'));
+  assert.ok(home.indexOf('id="home-ai"') < home.indexOf('id="latest"'));
+  for (const url of ['/housing/', '/population/', '/models/', '/models/cost/', '/models/subscriptions/', '/models/jargon/', '/skills/']) {
+    assert.ok(home.includes('href="{{ site.baseurl }}' + url + '"'), url);
+  }
+  assert.match(home, /post\.excerpt/);
+  assert.match(home, /paginator\.next_page_path/);
+  assert.match(home, /top_hot_id/);
+  assert.match(home, /stars_7d_delta/);
+});
 
-  const siteJs = readProjectFile('assets/js/site.js');
-  assert.match(siteJs, /data-nav-dropdown/);
-  assert.match(siteJs, /data-cockpit-bar/);
-  assert.match(siteJs, /closeNavDropdowns/);
-  assert.match(siteJs, /activeElement\.blur/);
-  assert.doesNotMatch(siteJs, /setArticleMenu|data-nav-popover/);
+test('navigation URLs and pin positions are unique and all frequent destinations are pinned', () => {
+  const items = readNavigation();
+  validateNavigation(items);
+  const pins = items.filter(item => item.pin);
+  for (const collection of ['posts', 'library']) {
+    assert.ok(items.some(item => item.collection === collection), 'missing collection ' + collection);
+  }
+  for (const url of [
+    '/brief/', '/market/', '/housing/', '/population/', '/releases/',
+    '/models/', '/models/subscriptions/', '/tools/'
+  ]) {
+    assert.ok(pins.some(item => item.url === url), 'missing shortcut ' + url);
+  }
+  for (const url of ['/indie/', '/models/cost/', '/models/jargon/', '/skills/', '/tags/', '/about/']) {
+    assert.ok(items.some(item => item.url === url), 'missing directory link ' + url);
+  }
+});
+
+test('navigation validates YAML pins even with comments, blank lines and reordered fields', () => {
+  const items = readNavigation(`navigation:
+  - {name: 市场看板, group: 雷达, url: /market/, pin: 1}
+  - url: /brief/
+    name: 早报
+    group: 雷达
+    # Show the brief in the shortcut row.
+
+    pin: 1 # conflicts with the market
+`);
+  assert.throws(() => validateNavigation(items), /duplicate pin 1/);
+  items[1].pin = 2;
+  assert.doesNotThrow(() => validateNavigation(items));
+  for (const invalid of [0, -1, 1.5, '2', true, null]) {
+    items[1].pin = invalid;
+    assert.throws(() => validateNavigation(items), /positive integer/);
+  }
 });
 
 test('unified library collection, topics hub, skills plaza, and reading tokens are wired cleanly', () => {
@@ -291,7 +312,8 @@ test('mortgage combination fields follow the active tab requirements', () => {
 });
 
 test('article cards support explicit and tag-based local covers', () => {
-  const home = readProjectFile('index.html');
+  assert.match(readProjectFile('index.html'), /include article-grid.html/);
+  const home = readProjectFile('_includes/article-grid.html');
   const coverData = readProjectFile('_data/post_covers.yml');
   assert.match(home, /post\.cover/);
   assert.match(home, /site\.data\.post_covers/);

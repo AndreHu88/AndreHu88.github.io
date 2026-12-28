@@ -17,34 +17,66 @@ avatar: https://avatars.githubusercontent.com/u/18731383?v=4
 favicon: /images/jack-avatar.png
 
 
-# 菜单中的按钮
+# 全部栏目按 group 分组，按配置顺序展示。设置唯一的正整数 pin 后，按从小到大的顺序常驻顶部。
 navigation:
-  - name: 晨报
+  - name: 早报
     url: /brief/
-  - name: 文章
-    url: /archive/
-  - name: 知识库
-    url: /topics/
-  - name: 工具
-    url: /tools/
-  - name: 模型图谱
-    url: /models/
-  - name: 成本罗盘
-    url: /models/cost/
-  - name: AI 订阅
-    url: /models/subscriptions/
-  - name: 黑话辞典
-    url: /models/jargon/
-  - name: 市场
+    group: 雷达
+    pin: 1
+  - name: 市场看板
     url: /market/
+    group: 雷达
+    pin: 2
+  - name: 70城房价
+    url: /housing/
+    group: 雷达
+    pin: 3
+  - name: 城市人口
+    url: /population/
+    group: 雷达
+    pin: 4
+  - name: 工具动态
+    url: /releases/
+    group: 雷达
+    pin: 5
   - name: 掘金
     url: /indie/
-  - name: Skills
+    group: 雷达
+  - name: 模型图谱
+    url: /models/
+    group: AI 专区
+    pin: 6
+  - name: AI 订阅
+    url: /models/subscriptions/
+    group: AI 专区
+    pin: 7
+  - name: 成本罗盘
+    url: /models/cost/
+    group: AI 专区
+  - name: 黑话辞典
+    url: /models/jargon/
+    group: AI 专区
+  - name: 工具
+    url: /tools/
+    group: 开发资源
+    pin: 8
+  - name: Skill 广场
     url: /skills/
-  - name: 版本雷达
-    url: /releases/
+    group: 开发资源
+  - name: 文章归档
+    url: /archive/
+    group: 阅读与站点
+    collection: posts
+  - name: 知识库
+    url: /topics/
+    group: 阅读与站点
+    collection: library
+  - name: 全部标签
+    url: /tags/
+    group: 阅读与站点
   - name: 关于
     url: /about/
+    group: 阅读与站点
 
 # 每页的文章数
 paginate: 6

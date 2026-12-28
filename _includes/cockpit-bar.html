@@ -1,69 +1,7 @@
-{% assign cb_active = '' %}
-{% if page.url contains '/market/' %}
-  {% assign cb_active = 'market' %}
-{% elsif page.url contains '/indie/' %}
-  {% assign cb_active = 'indie' %}
-{% elsif page.url contains '/releases/' %}
-  {% assign cb_active = 'releases' %}
-{% elsif page.url contains '/models/cost/' %}
-  {% assign cb_active = 'cost' %}
-{% elsif page.url contains '/models/subscriptions/' %}
-  {% assign cb_active = 'subscriptions' %}
-{% elsif page.url contains '/models/jargon/' %}
-  {% assign cb_active = 'jargon' %}
-{% elsif page.url contains '/models/' %}
-  {% assign cb_active = 'models' %}
-{% elsif page.url contains '/skills/' %}
-  {% assign cb_active = 'skills' %}
-{% endif %}
-{% assign cb_releases_count = site.data.release_radar.summary.total_tools | default: 0 %}
-{% assign cb_models_count = site.data.ai_models.models | size %}
-{% assign cb_skills_count = site.data.skills | size %}
-<nav class="cockpit-bar" aria-label="高频雷达与 AI 快捷导航" data-cockpit-bar>
-  <div class="cockpit-bar__inner">
-    <div class="cockpit-bar__group" role="group" aria-label="雷达频道">
-      <span class="cockpit-bar__label" aria-hidden="true">雷达</span>
-      <a class="cockpit-bar__item{% if cb_active == 'market' %} is-active{% endif %}"{% if cb_active == 'market' %} aria-current="page"{% endif %} href="{{ site.baseurl }}/market/">
-        <span class="material-symbols-rounded" aria-hidden="true">thermostat</span>
-        <span>市场看板</span>
-      </a>
-      <a class="cockpit-bar__item{% if cb_active == 'indie' %} is-active{% endif %}"{% if cb_active == 'indie' %} aria-current="page"{% endif %} href="{{ site.baseurl }}/indie/">
-        <span class="material-symbols-rounded" aria-hidden="true">radar</span>
-        <span>掘金</span>
-      </a>
-      <a class="cockpit-bar__item{% if cb_active == 'releases' %} is-active{% endif %}"{% if cb_active == 'releases' %} aria-current="page"{% endif %} href="{{ site.baseurl }}/releases/">
-        <span class="material-symbols-rounded" aria-hidden="true">new_releases</span>
-        <span>版本雷达</span>
-        {% if cb_releases_count > 0 %}<small>{{ cb_releases_count }}</small>{% endif %}
-      </a>
-    </div>
-
-    <span class="cockpit-bar__divider" aria-hidden="true"></span>
-
-    <div class="cockpit-bar__group" role="group" aria-label="AI 专区频道">
-      <span class="cockpit-bar__label" aria-hidden="true">AI</span>
-      <a class="cockpit-bar__item{% if cb_active == 'models' %} is-active{% endif %}"{% if cb_active == 'models' %} aria-current="page"{% endif %} href="{{ site.baseurl }}/models/">
-        <span class="material-symbols-rounded" aria-hidden="true">deployed_code</span>
-        <span>模型图谱</span>
-        <small>{{ cb_models_count }}</small>
-      </a>
-      <a class="cockpit-bar__item{% if cb_active == 'cost' %} is-active{% endif %}"{% if cb_active == 'cost' %} aria-current="page"{% endif %} href="{{ site.baseurl }}/models/cost/">
-        <span class="material-symbols-rounded" aria-hidden="true">calculate</span>
-        <span>成本罗盘</span>
-      </a>
-      <a class="cockpit-bar__item{% if cb_active == 'subscriptions' %} is-active{% endif %}"{% if cb_active == 'subscriptions' %} aria-current="page"{% endif %} href="{{ site.baseurl }}/models/subscriptions/">
-        <span class="material-symbols-rounded" aria-hidden="true">currency_exchange</span>
-        <span>AI 订阅</span>
-      </a>
-      <a class="cockpit-bar__item{% if cb_active == 'jargon' %} is-active{% endif %}"{% if cb_active == 'jargon' %} aria-current="page"{% endif %} href="{{ site.baseurl }}/models/jargon/">
-        <span class="material-symbols-rounded" aria-hidden="true">translate</span>
-        <span>黑话辞典</span>
-      </a>
-      <a class="cockpit-bar__item{% if cb_active == 'skills' %} is-active{% endif %}"{% if cb_active == 'skills' %} aria-current="page"{% endif %} href="{{ site.baseurl }}/skills/">
-        <span class="material-symbols-rounded" aria-hidden="true">extension</span>
-        <span>Skill 广场</span>
-        <small>{{ cb_skills_count }}</small>
-      </a>
-    </div>
-  </div>
+<nav class="cockpit-bar" aria-label="常用功能" data-cockpit-bar>
+  {%- assign previous_group = '' -%}
+  {%- for item in pinned -%}
+    {%- include navigation-link.html item=item shortcut=true previous_group=previous_group -%}
+    {%- assign previous_group = item.group -%}
+  {%- endfor -%}
 </nav>

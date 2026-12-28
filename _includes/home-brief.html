@@ -1,0 +1,61 @@
+{% assign indie = site.data.indie_radar %}
+{% assign featured_product = indie.items | where: "id", indie.spotlights.top_rocket | first %}
+{% assign market = site.data.market_radar %}
+{% assign fx = site.data.fx_radar %}
+{% assign models = site.data.ai_models %}
+<section class="home-brief section-shell" data-home-brief aria-labelledby="home-brief-title">
+  <div class="home-brief__cover">
+    <div class="home-brief__masthead">
+      <div class="home-brief__title-group">
+        <div class="home-brief__kicker">
+          <span class="home-brief__pulse" aria-hidden="true"></span>
+          <span class="home-brief__date" data-brief-date>市场 · 城市 · AI · 工具</span>
+        </div>
+        <a class="home-brief__title-link" href="{{ site.baseurl }}/brief/"><h1 id="home-brief-title">最新早报</h1></a>
+      </div>
+      <div class="home-brief__links">
+        <button type="button" class="home-search-pill js-search-open" aria-label="快捷搜索城市、工具或内容">
+          <span class="material-symbols-rounded" aria-hidden="true">search</span>
+          <span>搜城市、工具、模型…</span>
+          <kbd>⌘K</kbd>
+        </button>
+        <a class="home-brief__cta" href="{{ site.baseurl }}/brief/">完整早报 <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </div>
+  <div class="home-brief__stories">
+    <a class="home-brief__story home-brief__story--market" href="{{ site.baseurl }}/market/" data-signal="sig-market">
+      <div class="home-brief__story-head">
+        <span class="home-brief__story-label"><i aria-hidden="true"></i>市场看板</span>
+        <time>{{ market.as_of | escape }}</time>
+      </div>
+      <h2>{% if market.temperature.score %}市场温度 {{ market.temperature.score | round: 1 }}° · {{ market.temperature.weather | escape }}{% else %}暂无数据{% endif %}</h2>
+      <p>{{ market.temperature.summary | escape }}</p>
+    </a>
+    <a class="home-brief__story home-brief__story--ai" href="{{ site.baseurl }}/models/" data-signal="sig-ai">
+      <div class="home-brief__story-head">
+        <span class="home-brief__story-label"><i aria-hidden="true"></i>AI 动态</span>
+        <time>{{ models.updated_at | slice: 0, 10 | escape }}</time>
+      </div>
+      <h2>{% if models.models.size > 0 %}追踪 {{ models.providers.size }} 家厂商的 {{ models.models.size }} 款模型{% else %}暂无数据{% endif %}</h2>
+      <p>查看模型定价、能力与上下文长度</p>
+    </a>
+    <a class="home-brief__story home-brief__story--fx" href="{{ site.baseurl }}/models/subscriptions/" data-signal="sig-fx">
+      <div class="home-brief__story-head">
+        <span class="home-brief__story-label"><i aria-hidden="true"></i>外区汇率</span>
+        <time>{{ fx.as_of | escape }}</time>
+      </div>
+      <h2>{% if fx.currencies.USD.display_rate %}1 美元兑换 {{ fx.currencies.USD.display_rate | escape }} 元人民币{% else %}暂无数据{% endif %}</h2>
+      <p>比较不同地区的 AI 订阅价格</p>
+    </a>
+    <a class="home-brief__story home-brief__story--builders" href="{{ site.baseurl }}/indie/" data-signal="sig-builders">
+      <div class="home-brief__story-head">
+        <span class="home-brief__story-label"><i aria-hidden="true"></i>独立开发</span>
+        <time>{{ indie.as_of | escape }}</time>
+      </div>
+      <h2>{{ featured_product.name_zh | default: featured_product.name | default: "暂无数据" | escape }}</h2>
+      <p>{{ featured_product.tagline_zh | default: featured_product.tagline | escape }}</p>
+    </a>
+  </div>
+</section>
+{% include brief-data.html summary=true %}

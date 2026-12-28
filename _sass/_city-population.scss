@@ -1,0 +1,146 @@
+// 城市人口专题页补充样式（复用 _housing-radar.scss 的基础数据终端变量与组件）
+.cp-terminal {
+  --hs-up: #DC2626;
+  --hs-down: #059669;
+  --hs-flat: #64748B;
+
+  width: min(1240px, calc(100% - 96px));
+  margin: 0 auto;
+  padding: 26px 0 72px;
+}
+
+[data-theme="dark"] .cp-terminal {
+  --hs-up: #F87171;
+  --hs-down: #34D399;
+  --hs-flat: #94A3B8;
+}
+
+.cp-mig-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 18px;
+  flex-wrap: wrap;
+  padding: 13px 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--surface) 45%, var(--surface-subtle));
+  font-size: 13.5px;
+  color: var(--ink-soft);
+
+  strong { color: var(--ink); font-family: var(--mono); }
+  b { font-family: var(--mono); }
+}
+
+.cp-mig-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.cp-mig-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  font-size: 12px;
+  color: var(--ink-soft);
+
+  b { font-family: var(--mono); font-size: 12.5px; }
+}
+
+.cp-overview-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.cp-rank-card {
+  padding: 18px 20px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  h3 {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 16px;
+    font-weight: 700;
+  }
+}
+
+.cp-rank-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cp-rank-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-subtle);
+  cursor: pointer;
+  transition: border-color .15s ease, background .15s ease;
+
+  &:hover {
+    border-color: var(--border-strong);
+    background: var(--accent-soft);
+  }
+
+  strong { font-size: 13.5px; color: var(--ink); }
+  span { font-family: var(--mono); font-size: 13px; font-weight: 600; }
+}
+
+.cp-glossary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.cp-glossary-card {
+  padding: 16px 18px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: var(--surface);
+
+  h3 {
+    margin: 0 0 6px;
+    font-size: 14.5px;
+    font-weight: 650;
+    color: var(--ink);
+  }
+
+  p {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 12.5px;
+    line-height: 1.62;
+  }
+}
+
+.hs-sort-btn em {
+  font-style: normal;
+}
+
+@media (max-width: 1024px) {
+  .cp-terminal { width: calc(100% - 40px); }
+  .cp-overview-grid { grid-template-columns: 1fr; }
+  .cp-glossary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 680px) {
+  .cp-terminal { width: calc(100% - 24px); padding: 18px 0 48px; }
+  .cp-glossary-grid { grid-template-columns: 1fr; }
+}

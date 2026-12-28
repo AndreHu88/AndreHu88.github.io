@@ -1,249 +1,242 @@
 ---
 layout: default
 ---
-{% assign home_mr = site.data.market_radar %}
-{% assign home_ir = site.data.indie_radar %}
-{% assign home_rr = site.data.release_radar %}
-{% assign home_top_indie = home_ir.items | where: "id", home_ir.spotlights.top_rocket | first %}
-{% assign home_claude_app = home_rr.tools | where: "id", "claude-desktop" | first %}
-{% assign home_codex_app = home_rr.tools | where: "id", "codex-app" | first %}
-{% assign home_ag_app = home_rr.tools | where: "id", "antigravity-app" | first %}
-
 {% if paginator.page == 1 %}
-<section class="hero hero--cockpit" aria-labelledby="hero-title">
-  <div class="hero__content">
-    <div class="hero__grid">
-      <div class="hero__main">
-        <div class="hero__badge">
-          <span class="hero__badge-dot" aria-hidden="true"></span>
-          <span>个人数字驾驶舱 · 7 路自动雷达 · 深度写作</span>
-        </div>
-        <h1 id="hero-title">在技术与生活之间，让思考留下长期的价值。</h1>
-        <p class="hero__description">持续沉淀软件工程、投资研究与阅读体系，同时用每日自动同步的晨报、版本雷达与本地工具辅助判断。</p>
-        <div class="hero__actions">
-          <a class="button button--primary" href="{{ site.baseurl }}/brief/">打开今日晨报</a>
-          <a class="button button--ghost" href="#latest">阅读最新文章</a>
-        </div>
-        <div class="hero__meta-strip" aria-label="站点内容统计">
-          <a href="{{ site.baseurl }}/archive/"><strong>{{ site.posts.size }}</strong> 篇文章</a>
-          <span aria-hidden="true">·</span>
-          <a href="{{ site.baseurl }}/topics/"><strong>{{ site.library.size }}</strong> 篇体系</a>
-          <span aria-hidden="true">·</span>
-          <a href="{{ site.baseurl }}/tools/"><strong>{{ site.data.tools | size }}</strong> 款工具</a>
-          <span aria-hidden="true">·</span>
-          <a href="{{ site.baseurl }}/models/"><strong>{{ site.data.ai_models.models | size }}</strong> 款模型</a>
-        </div>
-      </div>
+{% include home-brief.html %}
 
-      <nav class="hero__matrix hero__matrix--live" aria-label="今日实况 2×2 实时舱">
-        <a class="hero__tile hero__tile--live" data-spotlight href="{{ site.baseurl }}/brief/">
-          <div class="hero__tile-top">
-            <span class="tool-icon material-symbols-rounded" aria-hidden="true">wb_sunny</span>
-            <span class="hero__tile-pill">7 源聚合</span>
-          </div>
-          <h2>今日晨报</h2>
-          <div class="hero__tile-metric">{{ home_rr.as_of | default: home_ir.as_of }}</div>
-          <p>2 分钟看完市场、汇率、AI 与社区信号</p>
-        </a>
+{% assign mr = site.data.market_radar %}
+{% assign hr = site.data.housing_radar %}
+{% assign cp = site.data.city_population %}
+{% assign rr = site.data.release_radar %}
+{% assign jargon = site.data.ai_jargon_radar %}
+{% assign hot_term = site.data.ai_jargon | where: "id", jargon.summary.top_hot_id | first %}
+{% assign skills = site.data.skills_meta %}
+{% assign rising_skill = site.data.skills | where: "id", skills.summary.top_rising_id | first %}
+{% assign growth = skills.repos[rising_skill.id].stars_7d_delta %}
 
-        <a class="hero__tile hero__tile--live" data-spotlight href="{{ site.baseurl }}/releases/">
-          <div class="hero__tile-top">
-            <span class="tool-icon material-symbols-rounded" aria-hidden="true">new_releases</span>
-            <span class="hero__tile-pill">{{ home_rr.summary.released_7d_count }} 近7日</span>
-          </div>
-          <h2>三大 AI App</h2>
-          <div class="hero__tile-versions">
-            <span>Claude <b>{{ home_claude_app.display_version | default: "—" }}</b></span>
-            <span>Codex <b>{{ home_codex_app.display_version | default: "—" }}</b></span>
-            <span>AGY <b>{{ home_ag_app.display_version | default: "—" }}</b></span>
-          </div>
-          <p>桌面端 App 与 CLI 双轨版本监控</p>
-        </a>
-
-        <a class="hero__tile hero__tile--live" data-spotlight href="{{ site.baseurl }}/market/">
-          <div class="hero__tile-top">
-            <span class="tool-icon material-symbols-rounded" aria-hidden="true">thermostat</span>
-            <span class="hero__tile-pill">{{ home_mr.temperature.weather }}</span>
-          </div>
-          <h2>市场看板</h2>
-          <div class="hero__tile-metric">{{ home_mr.temperature.score | round: 1 }}°</div>
-          <p>中美宏观晴雨表 · {{ home_mr.valuations | size }} 只宽基估值</p>
-        </a>
-
-        <a class="hero__tile hero__tile--live" data-spotlight href="{{ site.baseurl }}/indie/">
-          <div class="hero__tile-top">
-            <span class="tool-icon material-symbols-rounded" aria-hidden="true">radar</span>
-            <span class="hero__tile-pill">{{ home_ir.summary.wild_count }} 新作</span>
-          </div>
-          <h2>掘金榜首</h2>
-          <div class="hero__tile-metric hero__tile-metric--text">{{ home_top_indie.name_zh | default: home_top_indie.name | default: "独立开发新作" }}</div>
-          <p>Show HN · GitHub · Product Hunt</p>
-        </a>
-      </nav>
-    </div>
-  </div>
-</section>
-<section class="home-ai section-shell" id="home-ai" aria-labelledby="home-ai-title" data-reveal>
+<!-- 工作台 1：宏观与城市数据 -->
+<section class="home-workbench section-shell" aria-labelledby="wb-macro-title">
   <div class="section-heading">
-    <h2 id="home-ai-title">AI 专区</h2>
-    <a href="{{ site.baseurl }}/models/">进入模型图谱</a>
+    <h2 id="wb-macro-title">宏观与城市</h2>
+    <a href="{{ site.baseurl }}/brief/">完整早报 →</a>
   </div>
-  <div class="home-ai__grid">
-    <a class="home-ai-card" href="{{ site.baseurl }}/models/" data-spotlight>
-      <div class="home-ai-card__head">
-        <span class="tool-icon material-symbols-rounded" aria-hidden="true">deployed_code</span>
-        <h3>AI 模型图谱</h3>
-        <small>{{ site.data.ai_models.models | size }} 款</small>
-      </div>
-      <p>覆盖 {{ site.data.ai_models.providers | size }} 大一线原厂在役模型，每日自动同步定价、上下文与多模态能力。</p>
-      <span class="home-ai-card__cta">查看图谱 <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span></span>
-    </a>
-    <a class="home-ai-card" href="{{ site.baseurl }}/models/cost/" data-spotlight>
-      <div class="home-ai-card__head">
-        <span class="tool-icon material-symbols-rounded" aria-hidden="true">calculate</span>
-        <h3>AI 成本罗盘</h3>
-        <small>实时精算</small>
-      </div>
-      <p>按真实调用量与缓存命中率横向测算月账单，支持多模型 PK 与预算导出。</p>
-      <span class="home-ai-card__cta">打开罗盘 <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span></span>
-    </a>
-    <a class="home-ai-card" href="{{ site.baseurl }}/models/subscriptions/" data-spotlight>
-      <div class="home-ai-card__head">
-        <span class="tool-icon material-symbols-rounded" aria-hidden="true">currency_exchange</span>
-        <h3>AI 订阅</h3>
-        <small>4 大外区</small>
-      </div>
-      <p>每日追踪美/土/日/印尼区 180 天汇率分位，实时折算主流 AI 会员月账单。</p>
-      <span class="home-ai-card__cta">算算账单 <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span></span>
-    </a>
-    <a class="home-ai-card" href="{{ site.baseurl }}/models/jargon/" data-spotlight>
-      <div class="home-ai-card__head">
-        <span class="tool-icon material-symbols-rounded" aria-hidden="true">translate</span>
-        <h3>黑话辞典</h3>
-        <small>{{ site.data.ai_jargon | size }} 词条</small>
-      </div>
-      <p>每周扫描 GitHub、HN 与 HF 热词，用「正经定义 vs 说人话」看穿圈内新词。</p>
-      <span class="home-ai-card__cta">翻看辞典 <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span></span>
-    </a>
-    <a class="home-ai-card" href="{{ site.baseurl }}/skills/" data-spotlight>
-      <div class="home-ai-card__head">
-        <span class="tool-icon material-symbols-rounded" aria-hidden="true">extension</span>
-        <h3>Skill 广场</h3>
-        <small>{{ site.data.skills | size }} 款</small>
-      </div>
-      <p>精选开源 Agent Skills 与每日涨星榜，覆盖编码、测试与自动化工作流。</p>
-      <span class="home-ai-card__cta">逛逛广场 <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span></span>
-    </a>
-  </div>
-</section>
-{% endif %}
-
-<section class="latest-section section-shell" id="latest">
-  <div class="section-heading">
-    <h2>{% if paginator.page == 1 %}最新文章{% else %}更多文章{% endif %}</h2>
-    <a href="{{ site.baseurl }}/archive/">全部 {{ site.posts.size }} 篇</a>
-  </div>
-
-  {% if site.posts.size == 0 %}
-    <p class="empty-state">暂时还没有文章。</p>
-  {% endif %}
-
-  <div class="article-grid">
-    {% for post in paginator.posts %}
-      <article class="article-card">
-        {% assign card_cover = post.cover %}
-        {% assign card_cover_alt = post.cover_alt | default: post.title %}
-        {% unless card_cover %}
-          {% for cover_category in site.data.post_covers.categories %}
-            {% assign cover_matches = false %}
-            {% for cover_tag in cover_category.tags %}
-              {% if post.tags contains cover_tag %}{% assign cover_matches = true %}{% break %}{% endif %}
-            {% endfor %}
-            {% if cover_matches %}
-              {% assign card_cover = cover_category.image %}
-              {% assign card_cover_alt = cover_category.alt %}
-              {% break %}
-            {% endif %}
-          {% endfor %}
-        {% endunless %}
-        {% unless card_cover %}
-          {% assign card_cover = site.data.post_covers.default.image %}
-          {% assign card_cover_alt = site.data.post_covers.default.alt %}
-        {% endunless %}
-        <div class="article-card__content">
-          <div class="article-card__meta">
-            <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time>
-            <span class="article-card__reading">· {{ post.content | strip_html | strip_newlines | size | divided_by: 350 | plus: 1 }} 分钟</span>
-            <ul class="tag-list" aria-label="文章标签">
-              {% for tag in post.tags limit: 1 %}
-                <li><a href="{{ site.baseurl }}/tags/#{{ tag }}">{{ tag }}</a></li>
-              {% endfor %}
-            </ul>
-          </div>
-          <h3><a href="{{ site.baseurl }}{{ post.url }}">{{ post.title }}</a></h3>
-          <p>{{ post.excerpt | strip_html | strip_newlines | truncate: 82 }}</p>
+  <div class="home-macro-grid">
+    <article class="home-bento-card">
+      <a class="home-bento-card__top" href="{{ site.baseurl }}/market/">
+        <span class="home-bento-card__icon material-symbols-rounded" aria-hidden="true">monitoring</span>
+        <div class="home-bento-card__title">
+          <h3>市场看板</h3>
+          <time>{{ mr.as_of | escape }}</time>
         </div>
-        <a class="article-card__media-link" href="{{ site.baseurl }}{{ post.url }}"><img class="article-card__media" src="{{ site.baseurl }}{{ card_cover }}" alt="{{ card_cover_alt | escape }}" decoding="async"{% if forloop.index > 3 %} loading="lazy"{% else %} fetchpriority="high"{% endif %}></a>
-      </article>
-    {% endfor %}
-  </div>
-
-  <div class="pagination">
-    {% if paginator.previous_page %}
-      <a href="{{ site.baseurl }}{{ paginator.previous_page_path }}">上一页</a>
-    {% endif %}
-    {% if paginator.next_page %}
-      <a href="{{ site.baseurl }}{{ paginator.next_page_path }}">下一页</a>
-    {% endif %}
-  </div>
-</section>
-
-{% if paginator.page == 1 %}
-<section class="home-topics section-shell" aria-labelledby="home-topics-title" data-reveal>
-  <div class="section-heading">
-    <h2 id="home-topics-title">知识库</h2>
-    <a href="{{ site.baseurl }}/topics/">全部 {{ site.library.size }} 篇体系</a>
-  </div>
-  <div class="home-topics__grid">
-    {% for domain in site.data.library_domains %}
-      {% assign domain_docs = site.library | where: "domain", domain.key %}
-      <a class="home-topic-card" data-spotlight href="{{ site.baseurl }}/topics/#{{ domain.key }}">
-        <div class="home-topic-card__head">
-          <span class="tool-icon material-symbols-rounded" aria-hidden="true">{{ domain.icon }}</span>
-          <h3>{{ domain.title }}</h3>
-          <small>{{ domain_docs | size }}</small>
-        </div>
-        <p>{{ domain.description }}</p>
+        <span class="home-bento-card__arrow" aria-hidden="true">↗</span>
       </a>
-    {% endfor %}
+      <p class="home-bento-card__summary">
+        {% if mr.temperature.score %}市场温度 <strong>{{ mr.temperature.score | round: 1 }}°</strong>（{{ mr.temperature.weather | escape }}），追踪中美股债、黄金原油与宽基 ETF 估值分红。{% else %}全球核心资产与宽基估值。{% endif %}
+      </p>
+      <div class="home-chip-strip">
+        <a href="{{ site.baseurl }}/market/#mk-macro-title">中美 10Y 国债</a>
+        <a href="{{ site.baseurl }}/market/#mk-core-title">大类资产</a>
+        <a href="{{ site.baseurl }}/market/#mk-val-title">宽基估值</a>
+      </div>
+    </article>
+
+    <article class="home-bento-card">
+      <a class="home-bento-card__top" href="{{ site.baseurl }}/housing/">
+        <span class="home-bento-card__icon home-bento-card__icon--warm material-symbols-rounded" aria-hidden="true">location_city</span>
+        <div class="home-bento-card__title">
+          <h3>70城房价</h3>
+          <time>{{ hr.as_of | escape }}</time>
+        </div>
+        <span class="home-bento-card__arrow" aria-hidden="true">↗</span>
+      </a>
+      <p class="home-bento-card__summary">
+        一手新房环比涨 <strong>{{ hr.summary.new_home.mom_up }}</strong> / 跌 <strong>{{ hr.summary.new_home.mom_down }}</strong> 城；支持单城 15 年全周期自选区间、一手/二手切换与体感换算。
+      </p>
+      <div class="home-chip-strip" data-home-housing-chips>
+        <a href="{{ site.baseurl }}/housing/?city=北京">北京</a>
+        <a href="{{ site.baseurl }}/housing/?city=上海">上海</a>
+        <a href="{{ site.baseurl }}/housing/?city=深圳">深圳</a>
+        <a href="{{ site.baseurl }}/housing/?city=杭州">杭州</a>
+      </div>
+    </article>
+
+    <article class="home-bento-card">
+      <a class="home-bento-card__top" href="{{ site.baseurl }}/population/">
+        <span class="home-bento-card__icon home-bento-card__icon--emerald material-symbols-rounded" aria-hidden="true">groups</span>
+        <div class="home-bento-card__title">
+          <h3>城市人口</h3>
+          <time>{{ cp.as_of | escape }}</time>
+        </div>
+        <span class="home-bento-card__arrow" aria-hidden="true">↗</span>
+      </a>
+      <p class="home-bento-card__summary">
+        {% assign top_pop = cp.summary.top_gainers | first %}
+        36 重点城正增长 <strong>{{ cp.summary.growing_count }}</strong> 城；{% if top_pop %}年度增量榜首 <strong>{{ top_pop.city | escape }}</strong>（{% if top_pop.delta_1y > 0 %}+{% endif %}{{ top_pop.delta_1y }}万）{% endif %}，含外来净流入与城镇化率。
+      </p>
+      <div class="home-chip-strip" data-home-pop-chips>
+        <a href="{{ site.baseurl }}/population/?city=深圳">深圳</a>
+        <a href="{{ site.baseurl }}/population/?city=广州">广州</a>
+        <a href="{{ site.baseurl }}/population/?city=杭州">杭州</a>
+        <a href="{{ site.baseurl }}/population/?city=成都">成都</a>
+      </div>
+    </article>
   </div>
 </section>
 
-<section class="home-tools section-shell" aria-labelledby="home-tools-title" data-reveal>
+<!-- 工作台 2：AI 与开发效率 -->
+<section class="home-workbench section-shell" id="home-ai" aria-labelledby="home-ai-title">
+  <div class="section-heading">
+    <h2 id="home-ai-title">AI 与开发</h2>
+    <a href="{{ site.baseurl }}/models/">模型图谱 →</a>
+  </div>
+  <div class="home-ai-grid">
+    <a class="home-ai-tile" href="{{ site.baseurl }}/models/">
+      <span class="home-ai-tile__icon material-symbols-rounded" aria-hidden="true">hub</span>
+      <div>
+        <h3>模型图谱</h3>
+        <p>对比主流大模型价格、上下文窗口与核心能力。</p>
+      </div>
+    </a>
+    <a class="home-ai-tile" href="{{ site.baseurl }}/models/cost/">
+      <span class="home-ai-tile__icon material-symbols-rounded" aria-hidden="true">calculate</span>
+      <div>
+        <h3>成本罗盘</h3>
+        <p>按输入输出与缓存比例估算 API 月度账单。</p>
+      </div>
+    </a>
+    <a class="home-ai-tile" href="{{ site.baseurl }}/models/subscriptions/">
+      <span class="home-ai-tile__icon material-symbols-rounded" aria-hidden="true">currency_exchange</span>
+      <div>
+        <h3>AI 订阅</h3>
+        <p>美/土/日/印尼区实时汇率与跨区月费比价。</p>
+      </div>
+    </a>
+    <a class="home-ai-tile" href="{{ site.baseurl }}/releases/">
+      <span class="home-ai-tile__icon material-symbols-rounded" aria-hidden="true">update</span>
+      <div>
+        <h3>工具动态</h3>
+        <p>追踪 Claude、Codex、Antigravity 与主力开发工具更新。</p>
+      </div>
+    </a>
+    <a class="home-ai-tile" href="{{ site.baseurl }}/skills/">
+      <span class="home-ai-tile__icon material-symbols-rounded" aria-hidden="true">extension</span>
+      <div>
+        <h3>Skill 广场</h3>
+        <p>{% if rising_skill and growth > 0 %}{{ rising_skill.title | escape }} 近 7 天新增 {{ growth }} 颗星。{% else %}精选开源 Agent 技能与活跃榜。{% endif %}</p>
+      </div>
+    </a>
+    <a class="home-ai-tile" href="{{ site.baseurl }}/models/jargon/">
+      <span class="home-ai-tile__icon material-symbols-rounded" aria-hidden="true">local_fire_department</span>
+      <div>
+        <h3>黑话辞典</h3>
+        <p>{% if hot_term %}本周热词：{{ hot_term.term | escape }} · {{ hot_term.zh | escape }}{% else %}用人话拆解高频 AI 术语。{% endif %}</p>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- 工作台 3：高频实用工具 -->
+<section class="home-workbench section-shell" aria-labelledby="home-tools-title" data-reveal>
   <div class="section-heading">
     <h2 id="home-tools-title">实用工具</h2>
-    <a href="{{ site.baseurl }}/tools/">全部 {{ site.data.tools | size }} 个</a>
+    <a href="{{ site.baseurl }}/tools/">全部工具 →</a>
   </div>
   <div class="home-tools__grid">
     {% assign featured_tools = site.data.tools | where: "featured", true | slice: 0, 6 %}
     {% if featured_tools.size == 0 %}
       {% assign featured_tools = site.data.tools | slice: 0, 6 %}
     {% endif %}
-    {% for tool in featured_tools %}<a data-spotlight href="{{ site.baseurl }}/tools/{{ tool.slug }}/"><span class="tool-icon material-symbols-rounded" aria-hidden="true">{{ tool.icon }}</span><div><h3>{{ tool.title }}</h3><p>{{ tool.summary }}</p></div></a>{% endfor %}
+    {% for tool in featured_tools %}
+      <a class="home-tool-tile" href="{{ site.baseurl }}/tools/{{ tool.slug }}/">
+        <span class="home-tool-tile__icon material-symbols-rounded" aria-hidden="true">{{ tool.icon | default: "build" }}</span>
+        <div class="home-tool-tile__body">
+          <h3>{{ tool.title | escape }}</h3>
+          <p>{{ tool.summary | escape }}</p>
+        </div>
+      </a>
+    {% endfor %}
   </div>
 </section>
 
-<section class="discovery-section discovery-section--tags section-shell" data-reveal>
-  <div class="tag-cloud-card">
-    <div class="section-heading section-heading--compact">
-      <h2>热门标签</h2>
-      <a href="{{ site.baseurl }}/tags/">全部标签</a>
-    </div>
-    <div class="tag-cloud">
-      {% for tag in site.tags limit: 16 %}
-        <a href="{{ site.baseurl }}/tags/#{{ tag[0] }}">{{ tag[0] }}<span>{{ tag[1] | size }}</span></a>
+<!-- 底部轻量阅读角：文章与知识库退居次位 -->
+<div class="home-quiet-reading section-shell" data-reveal>
+{% endif %}
+<section id="latest" class="{% if paginator.page == 1 %}home-quiet-posts{% else %}latest-section section-shell{% endif %}">
+  <div class="section-heading">
+    <h2>{% if paginator.page == 1 %}随笔与文章{% else %}更多文章{% endif %}</h2>
+    <a href="{{ site.baseurl }}/archive/">全部文章 →</a>
+  </div>
+
+  {% if site.posts.size == 0 %}
+    <p class="empty-state">暂时还没有文章。</p>
+  {% elsif paginator.page == 1 %}
+    <div class="home-quiet-list">
+      {% for post in paginator.posts limit: 4 %}
+        <a class="home-quiet-item" href="{{ site.baseurl }}{{ post.url }}" title="{{ post.excerpt | strip_html | strip_newlines | truncate: 80 | escape }}">
+          <span>{{ post.title | escape }}</span>
+          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time>
+        </a>
       {% endfor %}
     </div>
+  {% else %}
+    {% include article-grid.html %}
+  {% endif %}
+
+  {% if paginator.page > 1 or paginator.next_page %}
+  <div class="pagination">
+    {% if paginator.previous_page %}
+      <a href="{{ site.baseurl }}{{ paginator.previous_page_path }}">上一页</a>
+    {% endif %}
+    {% if paginator.next_page and paginator.page > 1 %}
+      <a href="{{ site.baseurl }}{{ paginator.next_page_path }}">下一页 →</a>
+    {% endif %}
   </div>
+  {% endif %}
 </section>
+
+{% if paginator.page == 1 %}
+<aside class="home-quiet-kb" aria-labelledby="home-topics-title">
+  <div class="section-heading">
+    <h2 id="home-topics-title">知识库</h2>
+    <a href="{{ site.baseurl }}/topics/">进入知识库 →</a>
+  </div>
+  <div class="home-kb-pills">
+    {% for domain in site.data.library_domains %}
+      <a href="{{ site.baseurl }}/topics/#{{ domain.key }}">
+        <span class="material-symbols-rounded" aria-hidden="true">{{ domain.icon | default: "menu_book" }}</span>
+        <span>{{ domain.title | escape }}</span>
+      </a>
+    {% endfor %}
+  </div>
+</aside>
+</div>
+
+<script>
+(function () {
+  try {
+    var raw = localStorage.getItem('sohod.housing.watchlist.v1');
+    if (!raw) return;
+    var list = JSON.parse(raw);
+    if (!Array.isArray(list)) return;
+    var clean = list.filter(function (c) { return typeof c === 'string' && c.trim().length > 0 && c.length <= 12; });
+    if (clean.length === 0) return;
+
+    function renderChips(box, cities, prefix) {
+      if (!box || cities.length === 0) return;
+      box.textContent = '';
+      cities.forEach(function (c) {
+        var a = document.createElement('a');
+        a.href = prefix + encodeURIComponent(c);
+        a.textContent = c;
+        box.appendChild(a);
+      });
+    }
+
+    renderChips(document.querySelector('[data-home-housing-chips]'), clean.slice(0, 4), '{{ site.baseurl }}/housing/?city=');
+    var popSet = new Set(['北京','上海','广州','深圳','重庆','成都','天津','苏州','武汉','杭州','西安','郑州','南京','长沙','青岛','宁波','东莞','佛山','合肥','济南','福州','厦门','无锡','沈阳','大连','昆明','南宁','哈尔滨','长春','石家庄','太原','南昌','贵阳','海口','兰州','乌鲁木齐']);
+    var popTop = clean.filter(function (c) { return popSet.has(c); }).slice(0, 4);
+    renderChips(document.querySelector('[data-home-pop-chips]'), popTop, '{{ site.baseurl }}/population/?city=');
+  } catch (e) {}
+})();
+</script>
 {% endif %}

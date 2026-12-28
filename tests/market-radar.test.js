@@ -2,6 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const { readNavigation } = require('./navigation');
 
 const ROOT = path.resolve(__dirname, '..');
 const marketRadar = require(path.join(ROOT, 'assets', 'js', 'market-radar.js'));
@@ -51,8 +52,7 @@ test('valuation sorting and daily market brief formatting work accurately', () =
 });
 
 test('market route, Cockpit Bar, header nav, footer, search index, and daily workflow are wired cleanly', () => {
-  assert.match(readFile('_includes/cockpit-bar.html'), /href="\{\{ site\.baseurl \}\}\/market\/"[\s\S]*?市场看板/);
-  assert.match(readFile('_includes/site-header.html'), /href="\{\{ site\.baseurl \}\}\/market\/">市场看板</);
+  assert.ok(readNavigation().some(item => item.name === '市场看板' && item.url === '/market/'));
   assert.match(readFile('_includes/footer.html'), /\/market\/">市场</);
   assert.match(readFile('search.json'), /"url": \{\{ "\/market\/"/);
   assert.match(readFile('market/index.html'), /permalink: \/market\//);

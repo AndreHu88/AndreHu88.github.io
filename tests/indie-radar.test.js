@@ -3,6 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
+const { readNavigation } = require('./navigation');
 const { pathToFileURL } = require('node:url');
 
 const ROOT = path.resolve(__dirname, '..');
@@ -483,8 +484,7 @@ test('indie route, XSS script escaping, plain-copy guard, nav, footer, about, se
   const syncScript = readFile('scripts/sync-indie-radar.mjs');
   const workflow = readFile('.github/workflows/sync-indie-radar.yml');
 
-  assert.match(readFile('_includes/site-header.html'), /href="\{\{ site\.baseurl \}\}\/indie\/"/);
-  assert.match(readFile('_includes/site-header.html'), /active_radar_item == 'indie'/);
+  assert.ok(readNavigation().some(item => item.name === '掘金' && item.url === '/indie/'));
   assert.match(readFile('_includes/footer.html'), /\/indie\/">掘金</);
   assert.match(readFile('about.md'), /\/indie\/"[\s\S]*?掘金/);
   assert.match(readFile('search.json'), /"url": \{\{ "\/indie\/"/);

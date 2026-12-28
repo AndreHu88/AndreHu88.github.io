@@ -1,137 +1,52 @@
+{%- assign pinned = site.navigation | where_exp: "item", "item.pin" | sort: "pin" -%}
+{%- assign groups = site.navigation | group_by: "group" -%}
+{%- assign current_item = nil -%}
+{%- assign matched_length = 0 -%}
+{%- comment -%}详情页按所属集合匹配，其他页面优先匹配最长的栏目路径。{%- endcomment -%}
+{%- for item in site.navigation -%}
+  {%- if page.collection and item.collection == page.collection -%}
+    {%- assign current_item = item -%}
+    {%- break -%}
+  {%- endif -%}
+  {%- assign prefix = page.url | slice: 0, item.url.size -%}
+  {%- if prefix == item.url and item.url.size > matched_length -%}
+    {%- assign current_item = item -%}
+    {%- assign matched_length = item.url.size -%}
+  {%- endif -%}
+{%- endfor -%}
 <header class="site-header" data-site-header>
-  {% assign active_section = '' %}
-  {% assign active_read_item = '' %}
-  {% assign active_ai_item = '' %}
-  {% assign active_radar_item = '' %}
-  {% if page.url contains '/brief/' %}
-    {% assign active_section = 'brief' %}
-  {% elsif page.url contains '/archive/' or page.collection == 'posts' %}
-    {% assign active_section = 'read' %}
-    {% assign active_read_item = 'archive' %}
-  {% elsif page.url contains '/topics/' or page.collection == 'library' %}
-    {% assign active_section = 'read' %}
-    {% assign active_read_item = 'topics' %}
-  {% elsif page.url contains '/tags/' %}
-    {% assign active_section = 'read' %}
-    {% assign active_read_item = 'tags' %}
-  {% elsif page.url contains '/tools/' %}
-    {% assign active_section = 'tools' %}
-  {% elsif page.url contains '/models/' %}
-    {% assign active_section = 'ai' %}
-    {% if page.url contains '/models/cost/' %}
-      {% assign active_ai_item = 'cost' %}
-    {% elsif page.url contains '/models/subscriptions/' %}
-      {% assign active_ai_item = 'subscriptions' %}
-    {% elsif page.url contains '/models/jargon/' %}
-      {% assign active_ai_item = 'jargon' %}
-    {% else %}
-      {% assign active_ai_item = 'models' %}
-    {% endif %}
-  {% elsif page.url contains '/skills/' %}
-    {% assign active_section = 'ai' %}
-    {% assign active_ai_item = 'skills' %}
-  {% elsif page.url contains '/market/' %}
-    {% assign active_section = 'radar' %}
-    {% assign active_radar_item = 'market' %}
-  {% elsif page.url contains '/indie/' %}
-    {% assign active_section = 'radar' %}
-    {% assign active_radar_item = 'indie' %}
-  {% elsif page.url contains '/releases/' %}
-    {% assign active_section = 'radar' %}
-    {% assign active_radar_item = 'releases' %}
-  {% elsif page.url contains '/about/' %}
-    {% assign active_section = 'about' %}
-  {% endif %}
   <div class="site-header__inner">
-    <a class="brand" href="{{ site.baseurl }}/" aria-label="返回首页"><span class="brand__mark" aria-hidden="true">JH</span><span>Jack Hu</span></a>
-
-    <nav class="desktop-nav" aria-label="主导航">
-      <a class="nav-link{% if active_section == 'brief' %} is-active{% endif %}"{% if active_section == 'brief' %} aria-current="page"{% endif %} href="{{ site.baseurl }}/brief/">晨报</a>
-
-      <div class="nav-dropdown" data-nav-dropdown>
-        <button class="nav-link nav-dropdown__trigger{% if active_section == 'read' %} is-active{% endif %}" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="nav-read-menu" data-nav-dropdown-trigger>
-          <span>阅读</span>
-          <span class="material-symbols-rounded nav-dropdown__caret" aria-hidden="true">expand_more</span>
-        </button>
-        <div class="nav-dropdown__menu" id="nav-read-menu" role="menu" aria-label="阅读与沉淀" data-nav-dropdown-menu>
-          <a class="nav-dropdown__item{% if active_read_item == 'archive' %} is-active{% endif %}" role="menuitem"{% if active_read_item == 'archive' %} aria-current="page"{% endif %} href="{{ site.baseurl }}/archive/">
-            <span class="tool-icon material-symbols-rounded" aria-hidden="true">article</span>
-            <span class="nav-dropdown__body">
-              <span class="nav-dropdown__title"><strong>文章归档</strong><small>{{ site.posts.size }}</small></span>
-              <span class="nav-dropdown__desc">深度长文、技术实践与年度复盘</span>
-            </span>
-          </a>
-          <a class="nav-dropdown__item{% if active_read_item == 'topics' %} is-active{% endif %}" role="menuitem"{% if active_read_item == 'topics' %} aria-current="page"{% endif %} href="{{ site.baseurl }}/topics/">
-            <span class="tool-icon material-symbols-rounded" aria-hidden="true">account_tree</span>
-            <span class="nav-dropdown__body">
-              <span class="nav-dropdown__title"><strong>知识库</strong><small>{{ site.library.size }}</small></span>
-              <span class="nav-dropdown__desc">六大领域系统知识树与学习路线</span>
-            </span>
-          </a>
-          <a class="nav-dropdown__item{% if active_read_item == 'tags' %} is-active{% endif %}" role="menuitem"{% if active_read_item == 'tags' %} aria-current="page"{% endif %} href="{{ site.baseurl }}/tags/">
-            <span class="tool-icon material-symbols-rounded" aria-hidden="true">sell</span>
-            <span class="nav-dropdown__body">
-              <span class="nav-dropdown__title"><strong>全部标签</strong><small>{{ site.tags.size }}</small></span>
-              <span class="nav-dropdown__desc">按主题标签交叉检索全部文章</span>
-            </span>
-          </a>
-        </div>
-      </div>
-
-      <a class="nav-link{% if active_section == 'tools' %} is-active{% endif %}"{% if active_section == 'tools' %} aria-current="page"{% endif %} href="{{ site.baseurl }}/tools/">工具</a>
-      <a class="nav-link{% if active_section == 'about' %} is-active{% endif %}"{% if active_section == 'about' %} aria-current="page"{% endif %} href="{{ site.baseurl }}/about/">关于</a>
-    </nav>
+    <a class="brand" href="{{ site.baseurl }}/" aria-label="返回首页"><span class="brand__mark">JH</span><span class="brand__name">Jack Hu</span></a>
+    {% include cockpit-bar.html %}
 
     <div class="header-actions">
-      <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换深浅色模式" aria-pressed="false">
-        <span class="material-symbols-rounded" aria-hidden="true">dark_mode</span>
+      <details class="site-directory" data-site-directory>
+        <summary{% if current_item and current_item.pin == nil %} class="is-current" aria-label="全部栏目，当前栏目为{{ current_item.name | escape }}"{% endif %}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>
+          全部栏目
+          <svg class="site-directory__caret" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <nav class="site-directory__panel" aria-label="全部栏目">
+          {% for group in groups %}
+            <section class="site-directory__group">
+              <h2>
+                {% include navigation-icon.html group=group.name %}
+                {{ group.name | escape }}
+              </h2>
+              {% for item in group.items %}
+                {% include navigation-link.html item=item %}
+              {% endfor %}
+            </section>
+          {% endfor %}
+        </nav>
+      </details>
+      <button type="button" class="search-trigger js-search-open" aria-label="搜索全站内容" title="搜索全站内容 (⌘/Ctrl + K)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
       </button>
-      <button class="search-trigger js-search-open" type="button" aria-label="搜索全站内容">
-        <span class="material-symbols-rounded" aria-hidden="true">search</span>
-        <span>搜索</span>
-        <kbd>⌘ K</kbd>
-      </button>
-      <button class="mobile-menu-trigger" type="button" aria-expanded="false" aria-label="打开导航" data-mobile-menu-trigger>
-        <span class="material-symbols-rounded" aria-hidden="true">menu</span>
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label="切换深浅色模式" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5m11 11 1.5 1.5M5 19l1.5-1.5m11-11L19 5"/></svg>
       </button>
     </div>
   </div>
-
-  <nav class="mobile-nav" aria-label="移动端导航" data-mobile-menu>
-    <div class="mobile-nav__group">
-      <span class="mobile-nav__label">高频雷达</span>
-      <div class="mobile-nav__grid">
-        <a{% if active_section == 'brief' %} class="is-active" aria-current="page"{% endif %} href="{{ site.baseurl }}/brief/">晨报</a>
-        <a{% if active_radar_item == 'market' %} class="is-active" aria-current="page"{% endif %} href="{{ site.baseurl }}/market/">市场看板</a>
-        <a{% if active_radar_item == 'indie' %} class="is-active" aria-current="page"{% endif %} href="{{ site.baseurl }}/indie/">掘金</a>
-        <a{% if active_radar_item == 'releases' %} class="is-active" aria-current="page"{% endif %} href="{{ site.baseurl }}/releases/">版本雷达</a>
-      </div>
-    </div>
-    <div class="mobile-nav__group">
-      <span class="mobile-nav__label">AI 专区</span>
-      <div class="mobile-nav__grid">
-        <a{% if active_ai_item == 'models' %} class="is-active" aria-current="page"{% endif %} href="{{ site.baseurl }}/models/">模型图谱</a>
-        <a{% if active_ai_item == 'cost' %} class="is-active" aria-current="page"{% endif %} href="{{ site.baseurl }}/models/cost/">成本罗盘</a>
-        <a{% if active_ai_item == 'subscriptions' %} class="is-active" aria-current="page"{% endif %} href="{{ site.baseurl }}/models/subscriptions/">AI 订阅</a>
-        <a{% if active_ai_item == 'jargon' %} class="is-active" aria-current="page"{% endif %} href="{{ site.baseurl }}/models/jargon/">黑话辞典</a>
-        <a{% if active_ai_item == 'skills' %} class="is-active" aria-current="page"{% endif %} href="{{ site.baseurl }}/skills/">Skill 广场</a>
-      </div>
-    </div>
-    <div class="mobile-nav__group">
-      <span class="mobile-nav__label">阅读与更多</span>
-      <div class="mobile-nav__grid">
-        <a{% if active_read_item == 'archive' %} class="is-active" aria-current="page"{% endif %} href="{{ site.baseurl }}/archive/">文章归档</a>
-        <a{% if active_read_item == 'topics' %} class="is-active" aria-current="page"{% endif %} href="{{ site.baseurl }}/topics/">知识库</a>
-        <a{% if active_read_item == 'tags' %} class="is-active" aria-current="page"{% endif %} href="{{ site.baseurl }}/tags/">全部标签</a>
-        <a{% if active_section == 'tools' %} class="is-active" aria-current="page"{% endif %} href="{{ site.baseurl }}/tools/">工具</a>
-        <a{% if active_section == 'about' %} class="is-active" aria-current="page"{% endif %} href="{{ site.baseurl }}/about/">关于</a>
-      </div>
-    </div>
-    <div class="mobile-nav__actions">
-      <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换深浅色模式" aria-pressed="false">
-        <span class="material-symbols-rounded" aria-hidden="true">dark_mode</span>
-      </button>
-      <button class="js-search-open" type="button"><span class="material-symbols-rounded">search</span>搜索全站</button>
-    </div>
-  </nav>
 </header>

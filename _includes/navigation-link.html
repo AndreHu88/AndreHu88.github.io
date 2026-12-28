@@ -1,0 +1,7 @@
+<a{% if include.shortcut %} class="cockpit-bar__item"{% endif %} href="{{ site.baseurl }}{{ include.item.url | escape }}"
+  {%- if include.item.url == current_item.url %} aria-current="{% if include.item.url == page.url %}page{% else %}location{% endif %}"{% endif %}>
+  {%- if include.shortcut and include.item.group != include.previous_group -%}
+    {%- include navigation-icon.html group=include.item.group shortcut=true -%}
+  {%- endif -%}
+  {{- include.item.name | escape -}}
+</a>

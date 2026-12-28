@@ -1,7 +1,9 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
+const vm = require('node:vm');
 const path = require('node:path');
+const { readNavigation } = require('./navigation');
 
 const ROOT = path.resolve(__dirname, '..');
 const brief = require(path.join(ROOT, 'assets', 'js', 'daily-brief.js'));
@@ -17,6 +19,7 @@ function buildPayloadFromData() {
   const jr = JSON.parse(readFile('_data/ai_jargon_radar.json'));
   const ir = JSON.parse(readFile('_data/indie_radar.json'));
   const sm = JSON.parse(readFile('_data/skills_meta.json'));
+  const hr = JSON.parse(readFile('_data/housing_radar.json'));
 
   const marketSeries = {};
   ['SSEC', 'HSI', 'SP500', 'NASDAQCOM', 'GOLD', 'DCOILWTICO', 'CN10Y', 'DGS10', 'CN_US_SPREAD_10Y', 'DEXCHUS'].forEach((k) => {
@@ -116,20 +119,27 @@ function buildPayloadFromData() {
       updated_at: sm.updated_at,
       summary: sm.summary,
       items: skillsItems
+    },
+    housing: {
+      as_of: hr.as_of,
+      updated_at: '2026-12-27T08:00:00Z',
+      base_month: hr.base_month,
+      secondhand: hr.summary.secondhand,
+      new_home: hr.summary.new_home
     }
   };
 }
 
-test('computeFreshness evaluates all 7 radar sources and flags stale dates accurately', () => {
+test('computeFreshness evaluates all 8 radar sources and flags stale dates accurately', () => {
   const payload = buildPayloadFromData();
   const fresh = brief.computeFreshness(payload, new Date('2026-12-27T12:00:00Z'));
-  assert.equal(fresh.total, 7);
+  assert.equal(fresh.total, 8);
   assert.equal(fresh.staleCount, 0);
-  assert.equal(fresh.items.length, 7);
+  assert.equal(fresh.items.length, 8);
   assert.match(fresh.latestDate, /^\d{4}-\d{2}-\d{2}$/);
 
-  const aged = brief.computeFreshness(payload, new Date('2027-01-20T12:00:00Z'));
-  assert.equal(aged.staleCount, 7);
+  const aged = brief.computeFreshness(payload, new Date('2027-03-01T12:00:00Z'));
+  assert.equal(aged.staleCount, 8);
   assert.ok(aged.items.every((item) => item.status === 'stale'));
 });
 
@@ -161,7 +171,7 @@ test('deriveSignals extracts actionable signals across market, FX, AI, and indie
     models: {
       ...payload.models,
       price_changes: [
-        { name: 'Test Model X', provider_name: 'Acme', change_pct: -35.5, direction: 'down' }
+        { date: brief.computeFreshness(payload).latestDate, name: 'Test Model X', provider_name: 'Acme', change_pct: -35.5, direction: 'down' }
       ]
     }
   };
@@ -183,8 +193,8 @@ test('computeBestT20Deals computes lowest regional CNY monthly cost and savings'
 test('formatBriefText renders clean markdown and plain text without undefined or NaN', () => {
   const payload = buildPayloadFromData();
   const md = brief.formatBriefText(payload, 'markdown');
-  assert.match(md, /^# 今日晨报 · \d{4}-\d{2}-\d{2}/);
-  assert.match(md, /## 一、今日关键信号/);
+  assert.match(md, /^# (?:今日|最新)早报 · \d{4}-\d{2}-\d{2}/);
+  assert.match(md, /## 一、关键信号/);
   assert.match(md, /## 二、市场与宽基估值/);
   assert.match(md, /## 三、外区汇率与 AI 订阅/);
   assert.match(md, /## 四、三大 AI 工具版本与模型动态/);
@@ -194,7 +204,7 @@ test('formatBriefText renders clean markdown and plain text without undefined or
   assert.doesNotMatch(md, /undefined|NaN/);
 
   const plain = brief.formatBriefText(payload, 'plain');
-  assert.match(plain, /^【今日晨报 · \d{4}-\d{2}-\d{2}】/);
+  assert.match(plain, /^【(?:今日|最新)早报 · \d{4}-\d{2}-\d{2}】/);
   assert.doesNotMatch(plain, /undefined|NaN/);
 });
 
@@ -231,35 +241,117 @@ test('escapeHtml and safeUrl sanitize untrusted strings and javascript URLs', ()
   assert.equal(brief.safeUrl('https://github.com/AndreHu88'), 'https://github.com/AndreHu88');
 });
 
-test('daily brief page, styles, navigation, homepage live cockpit, about, and search are wired cleanly', () => {
+test('daily brief page, styles, navigation, homepage digest, about, and search are wired cleanly', () => {
   const briefPage = readFile('brief/index.html');
   assert.match(briefPage, /permalink: \/brief\//);
   assert.match(briefPage, /data-brief-hub/);
   assert.match(briefPage, /data-bf-apps/);
-  assert.match(briefPage, /id="daily-brief-data"/);
-  assert.match(briefPage, /assets\/js\/daily-brief\.js/);
+  assert.match(briefPage, /include brief-data.html/);
+  const data = readFile('_includes/brief-data.html');
+  assert.match(data, /id="daily-brief-data"/);
+  assert.match(data, /assets\/js\/daily-brief\.js/);
 
-  const header = readFile('_includes/site-header.html');
-  assert.match(header, /active_section == 'brief'/);
-  assert.match(header, /href="\{\{ site\.baseurl \}\}\/brief\/">晨报</);
+  assert.ok(readNavigation().some(item => item.name === '早报' && item.url === '/brief/'));
 
   const footer = readFile('_includes/footer.html');
-  assert.match(footer, /\/brief\/">晨报</);
+  assert.match(footer, /\/brief\/">早报</);
 
   const about = readFile('about.md');
-  assert.match(about, /href="\/brief\/"[\s\S]*?今日晨报/);
+  assert.match(about, /href="\/brief\/"[\s\S]*?今日早报/);
 
   const search = readFile('search.json');
   assert.match(search, /"url": \{\{ "\/brief\/"/);
-  assert.match(search, /"source": "晨报"/);
+  assert.match(search, /"source": "早报"/);
 
-  const home = readFile('index.html');
-  assert.match(home, /hero__matrix--live/);
+  const home = readFile('_includes/home-brief.html');
+  assert.match(home, /include brief-data.html summary=true/);
+  assert.doesNotMatch(home, /home-brief__versions|claude-desktop,codex-app,antigravity-app/);
+  assert.match(home, /js-search-open/);
+  for (const signal of brief.deriveSignals({})) {
+    assert.ok(home.includes('data-signal="' + signal.id + '"'));
+  }
   assert.match(home, /href="\{\{ site\.baseurl \}\}\/brief\/"/);
-  assert.match(home, /href="\{\{ site\.baseurl \}\}\/releases\/"/);
   assert.match(home, /href="\{\{ site\.baseurl \}\}\/market\/"/);
   assert.match(home, /href="\{\{ site\.baseurl \}\}\/indie\/"/);
 
   const styles = readFile('style.scss');
   assert.match(styles, /@use "daily-brief";/);
+});
+
+function renderHomepage(payload) {
+  const nodes = new Map();
+  function element(key) {
+    if (!nodes.has(key)) {
+      nodes.set(key, { textContent: '', querySelector: selector => element(key + ' ' + selector) });
+    }
+    return nodes.get(key);
+  }
+  const document = {
+    readyState: 'complete',
+    querySelector: selector => selector === '[data-home-brief]' ? element('home') : null,
+    getElementById: id => id === 'daily-brief-data' ? { textContent: JSON.stringify(payload) } : null
+  };
+  vm.runInNewContext(readFile('assets/js/daily-brief.js'), { document });
+  return element('home');
+}
+
+test('home stories use brief headlines, each with its own snapshot date', () => {
+  const payload = buildPayloadFromData();
+  const home = renderHomepage(payload);
+  const sources = ['market', 'fx', 'models', 'indie'];
+  brief.deriveSignals(payload).forEach((signal, i) => {
+    const story = home.querySelector('[data-signal="' + signal.id + '"]');
+    const source = payload[sources[i]];
+    assert.equal(story.querySelector('h2').textContent, signal.headline);
+    assert.equal(story.querySelector('time').dateTime, (source.as_of || source.updated_at).slice(0, 10));
+  });
+});
+
+test('delayed and absent sources do not produce fresh or zero-valued home headlines', () => {
+  const home = renderHomepage({
+    market: { as_of: '2020-12-31', temperature: { score: null } },
+    fx: { currencies: { USD: { percentile: null } } },
+    indie: { as_of: '2021-01-01', items: [{ name: 'Example' }] }
+  });
+  assert.equal(home.querySelector('h1').textContent, '最新早报');
+  assert.match(home.querySelector('[data-brief-date]').textContent, /2021 年 1 月 1 日/);
+  assert.equal(home.querySelector('[data-signal="sig-market"] time').textContent, '2020-12-31');
+  assert.match(home.querySelector('[data-signal="sig-builders"] h2').textContent, /Example/);
+  for (const id of ['sig-market', 'sig-fx', 'sig-ai']) {
+    assert.equal(home.querySelector('[data-signal="' + id + '"] h2').textContent, '暂无数据');
+  }
+  assert.equal(renderHomepage({}).querySelector('[data-brief-date]').textContent, '暂无更新日期');
+});
+
+test('incomplete market and indie data do not imply neutral weather or first place', () => {
+  const signals = brief.deriveSignals({
+    market: { temperature: { score: 88 } },
+    indie: { spotlights: { top_debate: 'example' }, items: [{ id: 'example', name: 'Example' }] }
+  });
+  assert.equal(signals[0].headline, '市场温度 88.0°');
+  assert.equal(signals[3].headline, '讨论最热：Example');
+  assert.ok(brief.deriveSignals({}).every(signal => !signal.detail));
+  assert.deepEqual(brief.computeBestT20Deals({
+    currencies: { USD: { rate_cny: null } }, t20_subs: [{ currency: 'USD', amount: 20 }]
+  }), []);
+});
+
+test('export uses the actual edition date and does not invent a date for missing data', () => {
+  assert.match(brief.formatBriefText({}, 'markdown'), /^# 最新早报 · 暂无更新日期/);
+  assert.match(brief.formatBriefText({ market: { as_of: '2020-02-30' } }, 'plain'), /^【最新早报 · 暂无更新日期】/);
+  assert.match(brief.formatBriefText({ market: { as_of: '2020-02-29' } }, 'plain'), /^【最新早报 · 2020-02-29】/);
+});
+
+test('model changes use the event date and age out after seven days', () => {
+  const change = { name: 'Example', provider_name: 'Acme', direction: 'down', change_pct: -15, date: '2026-10-01' };
+  const payload = { models: {
+    updated_at: '2026-10-07', price_changes: [change],
+    recent: [{ name: 'New', provider_name: 'Acme', context: 1000000 }]
+  } };
+  const story = renderHomepage(payload).querySelector('[data-signal="sig-ai"]');
+  assert.equal(story.querySelector('time').dateTime, change.date);
+  assert.match(story.querySelector('h2').textContent, /Example/);
+  payload.market = { as_of: '2026-10-08' };
+  assert.match(brief.deriveSignals(payload)[2].headline, /New/);
+  assert.doesNotMatch(brief.formatBriefText(payload, 'plain'), /Example/);
 });

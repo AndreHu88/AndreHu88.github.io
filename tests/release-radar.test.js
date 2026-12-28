@@ -2,6 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const { readNavigation } = require('./navigation');
 const { pathToFileURL } = require('node:url');
 
 const ROOT = path.resolve(__dirname, '..');
@@ -292,18 +293,16 @@ test('Release Radar page, styles, navigation, search index, about page, and work
   const style = readFile('style.scss');
   assert.match(style, /@use "release-radar";/);
 
-  const header = readFile('_includes/site-header.html');
-  assert.match(header, /active_radar_item == 'releases'/);
-  assert.match(header, /href="\{\{ site\.baseurl \}\}\/releases\/"/);
+  assert.ok(readNavigation().some(item => item.name === '工具动态' && item.url === '/releases/'));
   assert.match(page, /data-rr-flagship/);
 
   const footer = readFile('_includes/footer.html');
-  assert.match(footer, /\/releases\/">版本雷达</);
+  assert.match(footer, /\/releases\/">工具动态</);
 
   const search = readFile('search.json');
   assert.match(search, /site\.data\.release_radar\.tools/);
   assert.match(search, /assign rr_tags = rr_tool\.tags \| join: " "/);
-  assert.match(search, /"source": "版本雷达"/);
+  assert.match(search, /"source": "工具动态"/);
 
   const about = readFile('about.md');
   assert.match(about, /href="\/releases\/"/);
