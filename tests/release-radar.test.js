@@ -293,8 +293,9 @@ test('Release Radar page, styles, navigation, search index, about page, and work
   assert.match(style, /@use "release-radar";/);
 
   const header = readFile('_includes/site-header.html');
-  assert.match(header, /active_section == 'releases'/);
-  assert.match(header, /href="\{\{ site\.baseurl \}\}\/releases\/">版本雷达</);
+  assert.match(header, /active_radar_item == 'releases'/);
+  assert.match(header, /href="\{\{ site\.baseurl \}\}\/releases\/"/);
+  assert.match(page, /data-rr-flagship/);
 
   const footer = readFile('_includes/footer.html');
   assert.match(footer, /\/releases\/">版本雷达</);
@@ -312,4 +313,41 @@ test('Release Radar page, styles, navigation, search index, about page, and work
   assert.match(workflow, /_data\/release_radar\.json/);
   assert.match(workflow, /timeout-minutes:\s*10/);
   assert.match(workflow, /node --test tests\/\*\.test\.js/);
+});
+
+test('web changelog parsers extract Antigravity, Claude Desktop, and Codex Desktop App releases cleanly', async () => {
+  const sync = await loadSyncModule();
+
+  const agEntries = sync.parseAntigravityAppHtml(`
+    <article id="rel-hub-2.43.1" data-release-time="1798070400000">
+      <h2>v2.43.1 Latest December 24, 2026</h2>
+      <p>Restores the Language setting in Appearance for returning signed-in users.</p>
+    </article>
+  `);
+  assert.equal(agEntries.length, 1);
+  assert.equal(agEntries[0].version, 'v2.43.1');
+  assert.match(agEntries[0].body, /Restores the Language setting/);
+  assert.doesNotMatch(agEntries[0].body, /v2\.43\.1 Latest/);
+
+  const claudeEntries = sync.parseClaudeDesktopHtml(`
+    <h2 id="v19-56994-1">v19.56994.1</h2>
+    <p>2026-12-22</p>
+    <p>Bundled Claude Code version: 2.1.355.</p>
+    <li>Fixed a message getting lost when a task could not start.</li>
+  `);
+  assert.equal(claudeEntries.length, 1);
+  assert.equal(claudeEntries[0].version, 'v19.56994.1');
+  assert.equal(claudeEntries[0].published_at, '2026-12-22T00:00:00Z');
+
+  const codexEntries = sync.parseCodexAppHtml(`
+    <div data-codex-topics="codex-app" aria-hidden="false">
+      <time>2026-12-10</time>
+      <h3>Codex app 26.1209</h3>
+      <li>Choose Collapse all projects from the Projects menu in the sidebar.</li>
+    </div>
+  `);
+  assert.equal(codexEntries.length, 1);
+  assert.equal(codexEntries[0].version, 'v26.1209');
+  assert.equal(codexEntries[0].published_at, '2026-12-10T00:00:00Z');
+  assert.doesNotMatch(codexEntries[0].body, /data-codex-topics=/);
 });

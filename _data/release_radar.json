@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T16:02:20.197Z",
-  "as_of": "2026-12-27",
+  "updated_at": "2026-12-28T02:12:03.982Z",
+  "as_of": "2026-12-28",
   "summary": {
-    "total_tools": 26,
-    "tracked_tools": 26,
-    "released_7d_count": 10,
-    "released_30d_count": 23,
+    "total_tools": 30,
+    "tracked_tools": 30,
+    "released_7d_count": 13,
+    "released_30d_count": 27,
     "breaking_count": 5,
-    "major_minor_count": 8,
+    "major_minor_count": 9,
     "latest_tool_id": "vercel-ai-sdk",
     "category_counts": {
-      "ai": 8,
+      "ai": 12,
       "web": 6,
       "mobile": 5,
       "infra": 7
@@ -65,7 +65,7 @@
         "TypeScript",
         "Streaming"
       ],
-      "stars": 28749,
+      "stars": 28754,
       "archived": false,
       "latest_version": "ai@7.1.21",
       "display_version": "v7.1.21",
@@ -110,7 +110,9 @@
           "bump_type": "patch",
           "highlight_count": 0
         }
-      ]
+      ],
+      "family": null,
+      "track": null
     },
     {
       "id": "vllm",
@@ -129,7 +131,7 @@
         "Serving",
         "GPU"
       ],
-      "stars": 99699,
+      "stars": 99722,
       "archived": false,
       "latest_version": "v0.36.0",
       "display_version": "v0.36.0",
@@ -194,7 +196,9 @@
           "bump_type": "minor",
           "highlight_count": 3
         }
-      ]
+      ],
+      "family": null,
+      "track": null
     },
     {
       "id": "rust",
@@ -213,7 +217,7 @@
         "Compiler",
         "Cargo"
       ],
-      "stars": 122267,
+      "stars": 122297,
       "archived": false,
       "latest_version": "1.101.0",
       "display_version": "v1.101.0",
@@ -278,7 +282,9 @@
           "bump_type": "minor",
           "highlight_count": 3
         }
-      ]
+      ],
+      "family": null,
+      "track": null
     },
     {
       "id": "vite",
@@ -297,7 +303,7 @@
         "ESM",
         "DX"
       ],
-      "stars": 85082,
+      "stars": 85090,
       "archived": false,
       "latest_version": "v8.4.6",
       "display_version": "v8.4.6",
@@ -362,7 +368,9 @@
           "bump_type": "patch",
           "highlight_count": 3
         }
-      ]
+      ],
+      "family": null,
+      "track": null
     },
     {
       "id": "ollama",
@@ -381,7 +389,7 @@
         "Inference",
         "Runtime"
       ],
-      "stars": 191593,
+      "stars": 191641,
       "archived": false,
       "latest_version": "v0.40.26",
       "display_version": "v0.40.26",
@@ -446,11 +454,99 @@
           "bump_type": "patch",
           "highlight_count": 3
         }
-      ]
+      ],
+      "family": null,
+      "track": null
+    },
+    {
+      "id": "antigravity-cli",
+      "name": "Antigravity CLI",
+      "category": "ai",
+      "category_name": "AI 编码与 Agent",
+      "source_type": "github_release",
+      "repo": "google-antigravity/antigravity-cli",
+      "repo_url": "https://github.com/google-antigravity/antigravity-cli",
+      "docs_url": null,
+      "upgrade_cmd": "agy update",
+      "summary": "Google Antigravity 官方终端 CLI，支持远程代理会话、插件审计、自定义主题与本地 Web Hub。",
+      "featured": true,
+      "tags": [
+        "Agent",
+        "CLI",
+        "Google"
+      ],
+      "stars": 3929,
+      "archived": false,
+      "latest_version": "1.6.4",
+      "display_version": "v1.6.4",
+      "prev_version": "v1.6.3",
+      "bump_type": "patch",
+      "published_at": "2026-12-24T04:25:48Z",
+      "release_url": "https://github.com/google-antigravity/antigravity-cli/releases/tag/1.6.4",
+      "latest_prerelease": null,
+      "prerelease_url": null,
+      "freshness": "recent",
+      "has_breaking": false,
+      "highlights": [
+        {
+          "kind": "feat",
+          "text": "Added an opt-in `Terminal Title` setting in `/config` (`terminalTitle` in `settings.json`, `off` by default) to show `Agent status`, `Session name`, and `Project` (or the workspace folder name for…",
+          "text_zh": "在“/config”中添加了一个可选的“终端标题”设置（“settings.json”中的“terminalTitle”，默认为“off”）以显示“代理状态”、“会话名称”和“项目”（或...的工作区文件夹名称）"
+        },
+        {
+          "kind": "feat",
+          "text": "Added a `Show Headless Sessions` setting in `/config` (`showHeadlessSessions` in `settings.json`, `on` by default) to control whether headless CLI runs (`-p` and `--input-format stream-json`) appear…",
+          "text_zh": "在`/config`中添加了`Show Headless Sessions`设置（`settings.json`中的`showHeadlessSessions`，默认为`on`）来控制是否出现无头CLI运行（`-p`和`--input-format stream-json`）..."
+        },
+        {
+          "kind": "feat",
+          "text": "Added mouse click support for `ask_question` prompts in `full screen (altscreen)` rendering mode, so unmodified left clicks activate options, scroll overflow indicators, and actionable footer hints…",
+          "text_zh": "在“全屏（altscreen）”渲染模式下添加了对“ask_question”提示的鼠标单击支持，因此未经修改的左键单击可激活选项、滚动溢出指示器和可操作的页脚提示..."
+        },
+        {
+          "kind": "fix",
+          "text": "Fixed `ask_question` prompts hanging when a permission check runs first on the same step (such as from a `PreToolUse` hook): the CLI now shows the follow-up question after approval instead of…",
+          "text_zh": "修复了当权限检查在同一步骤上首先运行时（例如从“PreToolUse”挂钩）时“ask_question”提示挂起的问题：CLI 现在在批准后显示后续问题，而不是……"
+        },
+        {
+          "kind": "fix",
+          "text": "Fixed a first message that fails while a conversation is still initializing (such as when rejected by a `UserPromptSubmit` hook) leaving the conversation stuck initializing with the unsent message…",
+          "text_zh": "修复了在对话仍在初始化时（例如被“UserPromptSubmit”挂钩拒绝时）失败的第一条消息，导致对话卡在未发送消息的初始化中......"
+        }
+      ],
+      "notes_excerpt": "- Added an opt-in `Terminal Title` setting in `/config` (`terminalTitle` in `settings.json`, `off` by default) to show `Agent status`, `Session name`, and `Project` (or the workspace folder name for the default project) in your terminal tab title without writing a script. Toggling options with `Space` previews the title live until you save with `Enter` or cancel with `Esc`, and custom title scripts still take precedence (including when paused with `/title off`).\n- Added a `Show Headless Sessions` setting in `/config` (`showHeadlessSessions` in `settings.json`, `on` by default) to control whether headless CLI runs (`-p` and `--input-format stream-json`) appear in `/resume` and Agent View before you resume them interactively, while keeping exact `/resume ` and `--continue` unfiltered. Unresumed headless runs are now also always excluded from `@conversation:` completions, `session/list` in `agy acp`, and conversation search, even when the setting is `on` (applies to runs started in 1.6.4 or later).\n- Added mouse click support for `ask_question` prompts in `full screen (altscreen)` rendering mode, so unmodified left clicks activate options, scroll overflow indicators, and actionable footer hints with hover highlighting. Clicking a single-select option advances or submits right away (matching number keys), clicking a multi-select option toggles it, and dragging still selects text; inline mode and the subagent detail view stay keyboard-only.\n- Changed `model.id` in the JSON passed to custom status line and terminal title scripts to report the model's ID instead of its display label (previously it matched the display label, which stays in `model.display_name`), falling back to the display label when no ID is available; scripts matching on `model.id` should switch to the model ID or read `model.display_name`. Both `model.id` and `model.effort` now also resolve when using the saved `model` from `settings.json`.\n- Changed the default maximum subagent nesting depth in local sessions from 10 to 5, so `invoke_subagent` calls from an agent already 5 levels deep now fail with a nesting-depth error instead of starting deeper subagents. `--remote-agent` sessions keep their existing limits.\n- Changed the `/plugin` hooks review step to require pressing `y` (or `Y`) to confirm installing or enabling a plugin, instead of also accepting `Enter` or submit shortcuts (such as…",
+      "recent_releases": [
+        {
+          "tag": "1.6.4",
+          "version": "v1.6.4",
+          "published_at": "2026-12-24T04:25:48Z",
+          "url": "https://github.com/google-antigravity/antigravity-cli/releases/tag/1.6.4",
+          "bump_type": "patch",
+          "highlight_count": 5
+        },
+        {
+          "tag": "1.6.3",
+          "version": "v1.6.3",
+          "published_at": "2026-12-23T04:03:42Z",
+          "url": "https://github.com/google-antigravity/antigravity-cli/releases/tag/1.6.3",
+          "bump_type": "patch",
+          "highlight_count": 3
+        },
+        {
+          "tag": "1.6.2",
+          "version": "v1.6.2",
+          "published_at": "2026-12-22T07:01:46Z",
+          "url": "https://github.com/google-antigravity/antigravity-cli/releases/tag/1.6.2",
+          "bump_type": "patch",
+          "highlight_count": 3
+        }
+      ],
+      "family": "antigravity",
+      "track": "cli"
     },
     {
       "id": "claude-code",
-      "name": "Claude Code",
+      "name": "Claude Code CLI",
       "category": "ai",
       "category_name": "AI 编码与 Agent",
       "source_type": "github_release",
@@ -465,7 +561,7 @@
         "CLI",
         "Anthropic"
       ],
-      "stars": 160649,
+      "stars": 160709,
       "archived": false,
       "latest_version": "v2.1.358",
       "display_version": "v2.1.358",
@@ -510,6 +606,82 @@
           "bump_type": "patch",
           "highlight_count": 1
         }
+      ],
+      "family": "claude",
+      "track": "cli"
+    },
+    {
+      "id": "antigravity-app",
+      "name": "Antigravity Desktop",
+      "family": "antigravity",
+      "track": "app",
+      "category": "ai",
+      "category_name": "AI 编码与 Agent",
+      "source_type": "antigravity_app_changelog",
+      "repo": null,
+      "repo_url": null,
+      "docs_url": "https://antigravity.google/docs/changelog/",
+      "upgrade_cmd": "Antigravity 应用内自动更新 / antigravity.google/download",
+      "summary": "Google 官方 AI 编码桌面应用与 IDE，集成多模型思维等级、并行子代理、Remote Agents 与插件市场。",
+      "featured": true,
+      "tags": [
+        "Desktop App",
+        "Agent",
+        "Google"
+      ],
+      "stars": null,
+      "archived": false,
+      "latest_version": "v2.43.1",
+      "display_version": "v2.43.1",
+      "prev_version": "v2.43.0",
+      "bump_type": "patch",
+      "published_at": "2026-12-24T00:00:00Z",
+      "release_url": "https://antigravity.google/docs/changelog/#rel-hub-2.43.1",
+      "latest_prerelease": null,
+      "prerelease_url": null,
+      "freshness": "recent",
+      "has_breaking": false,
+      "highlights": [
+        {
+          "kind": "other",
+          "text": "Restores the Language setting in Appearance for returning signed-in users.",
+          "text_zh": "恢复外观中的语言设置以返回登录用户。"
+        },
+        {
+          "kind": "other",
+          "text": "This release fixes an issue where returning signed-in users could miss the Language menu under Settings > Appearance until signing out and back in.",
+          "text_zh": "此版本修复了以下问题：返回登录的用户可能会错过“设置”>“外观”下的“语言”菜单，直到注销并重新登录为止。"
+        }
+      ],
+      "notes_excerpt": "- Restores the Language setting in Appearance for returning signed-in users.\n- This release fixes an issue where returning signed-in users could miss the Language menu under Settings > Appearance until signing out and back in.",
+      "recent_releases": [
+        {
+          "version": "v2.43.1",
+          "tag": "v2.43.1",
+          "published_at": "2026-12-24T00:00:00Z",
+          "url": "https://antigravity.google/docs/changelog/#rel-hub-2.43.1",
+          "bump_type": "patch",
+          "has_breaking": false,
+          "highlight_count": 2
+        },
+        {
+          "version": "v2.43.0",
+          "tag": "v2.43.0",
+          "published_at": "2026-12-22T00:00:00Z",
+          "url": "https://antigravity.google/docs/changelog/#rel-hub-2.43.0",
+          "bump_type": "minor",
+          "has_breaking": false,
+          "highlight_count": 3
+        },
+        {
+          "version": "v2.42.0",
+          "tag": "v2.42.0",
+          "published_at": "2026-12-17T00:00:00Z",
+          "url": "https://antigravity.google/docs/changelog/#rel-hub-2.42.0",
+          "bump_type": "minor",
+          "has_breaking": false,
+          "highlight_count": 3
+        }
       ]
     },
     {
@@ -530,7 +702,7 @@
         "OpenAI",
         "Rust"
       ],
-      "stars": 140258,
+      "stars": 140306,
       "archived": false,
       "latest_version": "rust-v0.180.0",
       "display_version": "v0.180.0",
@@ -538,8 +710,8 @@
       "bump_type": "minor",
       "published_at": "2026-12-23T01:47:07Z",
       "release_url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0",
-      "latest_prerelease": "v0.181.0-alpha.30",
-      "prerelease_url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.30",
+      "latest_prerelease": "v0.181.0-alpha.32",
+      "prerelease_url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.32",
       "freshness": "recent",
       "has_breaking": false,
       "highlights": [
@@ -595,6 +767,97 @@
           "bump_type": "minor",
           "highlight_count": 3
         }
+      ],
+      "family": "codex",
+      "track": "cli"
+    },
+    {
+      "id": "claude-desktop",
+      "name": "Claude Desktop",
+      "family": "claude",
+      "track": "app",
+      "category": "ai",
+      "category_name": "AI 编码与 Agent",
+      "source_type": "claude_desktop_changelog",
+      "repo": null,
+      "repo_url": null,
+      "docs_url": "https://claude.com/docs/cowork/changelog",
+      "upgrade_cmd": "Claude Desktop 应用内自动更新 / claude.com/download",
+      "summary": "Anthropic 官方桌面应用（内置 Claude Code 标签页与 Cowork），支持多会话并行、Diff 审阅与本地预览。",
+      "featured": true,
+      "tags": [
+        "Desktop App",
+        "Agent",
+        "Anthropic"
+      ],
+      "stars": null,
+      "archived": false,
+      "latest_version": "v19.56994.1",
+      "display_version": "v19.56994.1",
+      "prev_version": "v19.56994.0",
+      "bump_type": "patch",
+      "published_at": "2026-12-22T00:00:00Z",
+      "release_url": "https://claude.com/docs/cowork/changelog#v19-56994-1",
+      "latest_prerelease": null,
+      "prerelease_url": null,
+      "freshness": "recent",
+      "has_breaking": false,
+      "highlights": [
+        {
+          "kind": "fix",
+          "text": "Fixed a message getting lost when a task couldn’t start, for example after an expired sign-in, and you sent another message instead of trying again. Claude now gets both.",
+          "text_zh": "修复了任务无法启动时消息丢失的问题，例如登录过期后，您发送了另一条消息而不是重试。克劳德现在两者兼得。"
+        },
+        {
+          "kind": "fix",
+          "text": "Fixed a task’s newest files being lost on Linux when the app crashes, or when you log out or shut down with the app open.",
+          "text_zh": "修复了当应用程序崩溃或在应用程序打开的情况下注销或关闭时任务的最新文件在 Linux 上丢失的问题。"
+        },
+        {
+          "kind": "fix",
+          "text": "Fixed commands that Claude runs in the Claude tab on macOS sometimes losing the end of their output.",
+          "text_zh": "修复了 Claude 在 macOS 上的 Claude 选项卡中运行的命令有时会丢失输出结尾的问题。"
+        },
+        {
+          "kind": "fix",
+          "text": "Fixed local MCP servers being restarted, and losing what they held in memory, after they printed a JSON log line.",
+          "text_zh": "修复了本地 MCP 服务器在打印 JSON 日志行后重新启动并丢失内存中的内容的问题。"
+        },
+        {
+          "kind": "fix",
+          "text": "Fixed local MCP servers not starting on Windows when an installer or a setup guide adds them to Claude’s previous data folder. If one added before this update still doesn’t start, add it in Settings…",
+          "text_zh": "修复了当安装程序或设置指南将本地 MCP 服务器添加到 Claude 以前的数据文件夹时，本地 MCP 服务器无法在 Windows 上启动的问题。如果在此更新之前添加的一项仍然无法启动，请在“设置”中添加..."
+        }
+      ],
+      "notes_excerpt": "- Bundled Claude Code version: 2.1.355. For administrators of SSH hosts: SSH helper version b1ed95ffed62b0c8bc4407649cafdd5df48a5df8. SSH host launcher contracts: 1 (sessions), 2 (plugin commands). These notes also cover 19.56994.0, which some computers got first. It had Claude Code 2.1.354. General\n- Improved starting on Windows 10 computers that show a blue screen when Claude opens: after one, Claude starts in another way, which makes a repeat less likely. Started that way, the Code tab’s terminal and ! commands don’t work.\n- Fixed a message getting lost when a task couldn’t start, for example after an expired sign-in, and you sent another message instead of trying again. Claude now gets both.\n- Fixed a task’s newest files being lost on Linux when the app crashes, or when you log out or shut down with the app open.\n- Fixed commands that Claude runs in the Claude tab on macOS sometimes losing the end of their output.\n- Fixed local MCP servers being restarted, and losing what they held in memory, after they printed a JSON log line.\n- Fixed local MCP servers not starting on Windows when an installer or a setup guide adds them to Claude’s previous data folder. If one added before this update still doesn’t start, add it in Settings > Developer. This fix doesn’t apply to third-party deployments.\n- Fixed new network connections in the Claude tab’s tasks sometimes hanging for up to a minute, and slow downloads there on Windows.\n- Fixed shortcuts such as ⌘V, ⌘A and ⌘Z doing nothing on the first press right after typing with macOS’s Korean or Vietnamese keyboard.\n- Fixed sign-in and other Claude links doing nothing on Windows when other software adds a command-line option to the app.\n- Fixed tasks failing to start on Windows when the server of a mapped network drive doesn’t respond, for example while a VPN is off. Claude’s workspace now starts without that drive.\n- Fixed zip archives that the Claude tab’s tasks make on macOS containing empty copies of files that iCloud Drive, Google Drive or OneDrive had not downloaded. Claude now gets an error for those files, and the archive leaves them out. To include them, download them first.",
+      "recent_releases": [
+        {
+          "version": "v19.56994.1",
+          "tag": "v19.56994.1",
+          "published_at": "2026-12-22T00:00:00Z",
+          "url": "https://claude.com/docs/cowork/changelog#v19-56994-1",
+          "bump_type": "patch",
+          "has_breaking": false,
+          "highlight_count": 5
+        },
+        {
+          "version": "v19.56994.0",
+          "tag": "v19.56994.0",
+          "published_at": "2026-12-22T00:00:00Z",
+          "url": "https://claude.com/docs/cowork/changelog#v19-56994-0",
+          "bump_type": "minor",
+          "has_breaking": false,
+          "highlight_count": 1
+        },
+        {
+          "version": "v19.39161.7",
+          "tag": "v19.39161.7",
+          "published_at": "2026-12-21T00:00:00Z",
+          "url": "https://claude.com/docs/cowork/changelog#v19-39161-7",
+          "bump_type": "patch",
+          "has_breaking": false,
+          "highlight_count": 3
+        }
       ]
     },
     {
@@ -614,7 +877,7 @@
         "Dart",
         "Mobile"
       ],
-      "stars": 181878,
+      "stars": 181890,
       "archived": false,
       "latest_version": "3.50.4",
       "display_version": "v3.50.4",
@@ -669,7 +932,9 @@
           "bump_type": "patch",
           "highlight_count": 1
         }
-      ]
+      ],
+      "family": null,
+      "track": null
     },
     {
       "id": "homebrew",
@@ -688,7 +953,7 @@
         "CLI",
         "Package Manager"
       ],
-      "stars": 50648,
+      "stars": 50652,
       "archived": false,
       "latest_version": "7.0.22",
       "display_version": "v7.0.22",
@@ -753,7 +1018,9 @@
           "bump_type": "patch",
           "highlight_count": 3
         }
-      ]
+      ],
+      "family": null,
+      "track": null
     },
     {
       "id": "mcp-python-sdk",
@@ -772,7 +1039,7 @@
         "SDK",
         "Python"
       ],
-      "stars": 25278,
+      "stars": 25287,
       "archived": false,
       "latest_version": "v2.4.1",
       "display_version": "v2.4.1",
@@ -832,7 +1099,9 @@
           "bump_type": "minor",
           "highlight_count": 3
         }
-      ]
+      ],
+      "family": null,
+      "track": null
     },
     {
       "id": "bun",
@@ -851,7 +1120,7 @@
         "Bundler",
         "Zig"
       ],
-      "stars": 97587,
+      "stars": 97597,
       "archived": false,
       "latest_version": "bun-v1.5.0",
       "display_version": "v1.5.0",
@@ -906,7 +1175,9 @@
           "bump_type": "patch",
           "highlight_count": 2
         }
-      ]
+      ],
+      "family": null,
+      "track": null
     },
     {
       "id": "playwright",
@@ -925,7 +1196,7 @@
         "E2E",
         "Browser"
       ],
-      "stars": 103593,
+      "stars": 103645,
       "archived": false,
       "latest_version": "v1.66.1",
       "display_version": "v1.66.1",
@@ -990,7 +1261,9 @@
           "bump_type": "patch",
           "highlight_count": 1
         }
-      ]
+      ],
+      "family": null,
+      "track": null
     },
     {
       "id": "uv",
@@ -1009,7 +1282,7 @@
         "Package Manager",
         "Rust"
       ],
-      "stars": 93937,
+      "stars": 93956,
       "archived": false,
       "latest_version": "0.14.0",
       "display_version": "v0.14.0",
@@ -1074,7 +1347,9 @@
           "bump_type": "patch",
           "highlight_count": 3
         }
-      ]
+      ],
+      "family": null,
+      "track": null
     },
     {
       "id": "typescript",
@@ -1093,7 +1368,7 @@
         "Compiler",
         "Types"
       ],
-      "stars": 112226,
+      "stars": 112238,
       "archived": false,
       "latest_version": "v7.1.2",
       "display_version": "v7.1.2",
@@ -1138,7 +1413,9 @@
           "bump_type": "patch",
           "highlight_count": 3
         }
-      ]
+      ],
+      "family": null,
+      "track": null
     },
     {
       "id": "gemini-cli",
@@ -1157,7 +1434,7 @@
         "CLI",
         "Google"
       ],
-      "stars": 110307,
+      "stars": 110319,
       "archived": false,
       "latest_version": "v0.74.1",
       "display_version": "v0.74.1",
@@ -1202,7 +1479,9 @@
           "bump_type": "minor",
           "highlight_count": 3
         }
-      ]
+      ],
+      "family": null,
+      "track": null
     },
     {
       "id": "mcp-typescript-sdk",
@@ -1221,7 +1500,7 @@
         "SDK",
         "TypeScript"
       ],
-      "stars": 14007,
+      "stars": 14011,
       "archived": false,
       "latest_version": "v2.6.0",
       "display_version": "v2.6.0",
@@ -1276,7 +1555,9 @@
           "bump_type": "minor",
           "highlight_count": 3
         }
-      ]
+      ],
+      "family": null,
+      "track": null
     },
     {
       "id": "nodejs",
@@ -1295,7 +1576,7 @@
         "JavaScript",
         "LTS"
       ],
-      "stars": 122739,
+      "stars": 122753,
       "archived": false,
       "latest_version": "v26.15.1",
       "display_version": "v26.15.1",
@@ -1360,7 +1641,9 @@
           "bump_type": "minor",
           "highlight_count": 3
         }
-      ]
+      ],
+      "family": null,
+      "track": null
     },
     {
       "id": "nextjs",
@@ -1379,7 +1662,7 @@
         "Fullstack",
         "Turbopack"
       ],
-      "stars": 144123,
+      "stars": 144130,
       "archived": false,
       "latest_version": "v16.5.3",
       "display_version": "v16.5.3",
@@ -1387,8 +1670,8 @@
       "bump_type": "patch",
       "published_at": "2026-12-17T14:03:24Z",
       "release_url": "https://github.com/vercel/next.js/releases/tag/v16.5.3",
-      "latest_prerelease": "v16.6.0-canary.37",
-      "prerelease_url": "https://github.com/vercel/next.js/releases/tag/v16.6.0-canary.37",
+      "latest_prerelease": "v16.6.0-canary.38",
+      "prerelease_url": "https://github.com/vercel/next.js/releases/tag/v16.6.0-canary.38",
       "freshness": "recent",
       "has_breaking": false,
       "highlights": [
@@ -1434,7 +1717,9 @@
           "bump_type": "patch",
           "highlight_count": 3
         }
-      ]
+      ],
+      "family": null,
+      "track": null
     },
     {
       "id": "swift",
@@ -1453,7 +1738,7 @@
         "iOS",
         "Language"
       ],
-      "stars": 70769,
+      "stars": 70770,
       "archived": false,
       "latest_version": "swift-6.4.4-RELEASE",
       "display_version": "v6.4.4",
@@ -1518,7 +1803,9 @@
           "bump_type": "patch",
           "highlight_count": 0
         }
-      ]
+      ],
+      "family": null,
+      "track": null
     },
     {
       "id": "react-native",
@@ -1537,7 +1824,7 @@
         "Mobile",
         "React"
       ],
-      "stars": 127249,
+      "stars": 127251,
       "archived": false,
       "latest_version": "v0.89.1",
       "display_version": "v0.89.1",
@@ -1602,7 +1889,9 @@
           "bump_type": "patch",
           "highlight_count": 3
         }
-      ]
+      ],
+      "family": null,
+      "track": null
     },
     {
       "id": "xcode",
@@ -1632,7 +1921,7 @@
       "release_url": "https://developer.apple.com/documentation/xcode-release-notes/xcode-27_3-release-notes",
       "latest_prerelease": null,
       "prerelease_url": null,
-      "freshness": "recent",
+      "freshness": "month",
       "has_breaking": false,
       "highlights": [
         {
@@ -1682,6 +1971,97 @@
           "bump_type": "minor",
           "highlight_count": 1
         }
+      ],
+      "family": null,
+      "track": null
+    },
+    {
+      "id": "codex-app",
+      "name": "Codex Desktop",
+      "family": "codex",
+      "track": "app",
+      "category": "ai",
+      "category_name": "AI 编码与 Agent",
+      "source_type": "codex_app_changelog",
+      "repo": null,
+      "repo_url": null,
+      "docs_url": "https://developers.openai.com/codex/changelog/",
+      "upgrade_cmd": "Codex App 应用内自动更新 / openai.com/codex",
+      "summary": "OpenAI 官方桌面端编码 Agent 工作台，支持多任务并行、内置浏览器验证、本地 Worktree 与插件生态。",
+      "featured": true,
+      "tags": [
+        "Desktop App",
+        "Agent",
+        "OpenAI"
+      ],
+      "stars": null,
+      "archived": false,
+      "latest_version": "v26.1209",
+      "display_version": "v26.1209",
+      "prev_version": "v26.1204",
+      "bump_type": "minor",
+      "published_at": "2026-12-10T00:00:00Z",
+      "release_url": "https://developers.openai.com/codex/changelog/",
+      "latest_prerelease": null,
+      "prerelease_url": null,
+      "freshness": "month",
+      "has_breaking": false,
+      "highlights": [
+        {
+          "kind": "other",
+          "text": "Choose Collapse all projects from the Projects menu in the sidebar",
+          "text_zh": "从侧边栏的“项目”菜单中选择“折叠所有项目”"
+        },
+        {
+          "kind": "other",
+          "text": "to hide the chats under each project and keep the project names visible.",
+          "text_zh": "隐藏每个项目下的聊天并保持项目名称可见。"
+        },
+        {
+          "kind": "other",
+          "text": "In Code Review , open Sidebar display options and turn on",
+          "text_zh": "在 Code Review 中，打开侧边栏显示选项并打开"
+        },
+        {
+          "kind": "other",
+          "text": "Recents to revisit pull requests you’ve opened.",
+          "text_zh": "最近重新访问您已打开的拉取请求。"
+        },
+        {
+          "kind": "other",
+          "text": "To see test file changes without expanding each diff, turn off Collapse",
+          "text_zh": "要查看测试文件更改而不展开每个差异，请关闭折叠"
+        }
+      ],
+      "notes_excerpt": "- New features\n- Choose Collapse all projects from the Projects menu in the sidebar\n- to hide the chats under each project and keep the project names visible.\n- In Code Review , open Sidebar display options and turn on\n- Recents to revisit pull requests you’ve opened.\n- To see test file changes without expanding each diff, turn off Collapse\n- test files by default in the pull request’s diff options or in\n- Settings > Code Review .\n- In a ChatGPT draft, select text and paste a URL to turn the selection into\n- Performance improvements and bug fixes\n- If you leave a new comment unfinished under Summary > Activity , your\n- draft reappears when you return to that pull request with the same account.",
+      "recent_releases": [
+        {
+          "version": "v26.1209",
+          "tag": "v26.1209",
+          "published_at": "2026-12-10T00:00:00Z",
+          "url": "https://developers.openai.com/codex/changelog/",
+          "bump_type": "minor",
+          "has_breaking": false,
+          "highlight_count": 5
+        },
+        {
+          "version": "v26.1204",
+          "tag": "v26.1204",
+          "published_at": "2026-12-08T00:00:00Z",
+          "url": "https://developers.openai.com/codex/changelog/",
+          "bump_type": "minor",
+          "has_breaking": false,
+          "highlight_count": 3
+        },
+        {
+          "version": "v26.1201",
+          "tag": "v26.1201",
+          "published_at": "2026-12-04T00:00:00Z",
+          "url": "https://developers.openai.com/codex/changelog/",
+          "bump_type": "minor",
+          "has_breaking": false,
+          "highlight_count": 3
+        }
       ]
     },
     {
@@ -1701,7 +2081,7 @@
         "Cloud",
         "Systems"
       ],
-      "stars": 138654,
+      "stars": 138669,
       "archived": false,
       "latest_version": "go1.27.5",
       "display_version": "go1.27.5",
@@ -1748,7 +2128,9 @@
           "bump_type": "patch",
           "highlight_count": 1
         }
-      ]
+      ],
+      "family": null,
+      "track": null
     },
     {
       "id": "kotlin",
@@ -1767,7 +2149,7 @@
         "KMP",
         "JVM"
       ],
-      "stars": 53708,
+      "stars": 53711,
       "archived": false,
       "latest_version": "v2.5.0",
       "display_version": "v2.5.0",
@@ -1832,7 +2214,9 @@
           "bump_type": "patch",
           "highlight_count": 3
         }
-      ]
+      ],
+      "family": null,
+      "track": null
     },
     {
       "id": "docker-compose",
@@ -1851,7 +2235,7 @@
         "DevOps",
         "Docker"
       ],
-      "stars": 39573,
+      "stars": 39584,
       "archived": false,
       "latest_version": "v5.8.1",
       "display_version": "v5.8.1",
@@ -1916,7 +2300,9 @@
           "bump_type": "patch",
           "highlight_count": 3
         }
-      ]
+      ],
+      "family": null,
+      "track": null
     },
     {
       "id": "tailwindcss",
@@ -1935,7 +2321,7 @@
         "Design System",
         "UI"
       ],
-      "stars": 99282,
+      "stars": 99293,
       "archived": false,
       "latest_version": "v4.3.5",
       "display_version": "v4.3.5",
@@ -2000,7 +2386,9 @@
           "bump_type": "patch",
           "highlight_count": 3
         }
-      ]
+      ],
+      "family": null,
+      "track": null
     },
     {
       "id": "react",
@@ -2019,7 +2407,7 @@
         "Frontend",
         "JavaScript"
       ],
-      "stars": 251671,
+      "stars": 251674,
       "archived": false,
       "latest_version": "v19.3.1",
       "display_version": "v19.3.1",
@@ -2064,7 +2452,9 @@
           "bump_type": "patch",
           "highlight_count": 1
         }
-      ]
+      ],
+      "family": null,
+      "track": null
     }
   ]
 }

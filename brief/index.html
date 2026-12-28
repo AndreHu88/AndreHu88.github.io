@@ -1,7 +1,7 @@
 ---
 layout: default
 title: 今日晨报
-description: 一屏聚合市场温度计、外区汇率与 AI 订阅、一线大模型上新与调价、AI 热词雷达、掘金独立产品与 Skills 活跃榜，支持一键复制 Markdown 晨报与每日晨读打卡。
+description: 一屏聚合市场看板、外区汇率与 AI 订阅、三大主力 AI 工具版本、一线大模型动态、AI 热词周报、掘金独立产品与 Skills 活跃榜，支持一键复制 Markdown 晨报与每日晨读打卡。
 permalink: /brief/
 ---
 {% assign mr = site.data.market_radar %}
@@ -10,73 +10,83 @@ permalink: /brief/
 {% assign jr = site.data.ai_jargon_radar %}
 {% assign ir = site.data.indie_radar %}
 {% assign sm = site.data.skills_meta %}
+{% assign rr = site.data.release_radar %}
 
 <section class="bf-terminal" data-brief-hub>
-  <!-- 1. 顶栏：标题、日期新鲜度状态、操作按钮 -->
-  <header class="bf-topbar">
-    <div class="bf-topbar__left">
-      <div class="bf-topbar__title-row">
+  <!-- 1. 报刊式晨报头版：日期、一句话总评、克制操作与极简筛选栏 -->
+  <header class="bf-masthead">
+    <div class="bf-masthead__top">
+      <div class="bf-masthead__title-block">
+        <div class="bf-masthead__kicker">
+          <span class="bf-masthead__date" data-bf-date-meta>
+            <i class="bf-live-dot" aria-hidden="true"></i>
+            <span>正在汇总今日 7 路雷达快照…</span>
+          </span>
+          <button class="bf-freshness-toggle" type="button" data-bf-freshness-toggle aria-expanded="false" aria-controls="bf-freshness-drawer">
+            <span>数据源</span>
+            <span class="material-symbols-rounded" aria-hidden="true">expand_more</span>
+          </button>
+        </div>
         <h1>今日晨报</h1>
-        <span class="bf-topbar__pill">6 源聚合</span>
-        <span class="bf-read-badge" data-bf-progress aria-live="polite">0 / 6 已阅</span>
-      </div>
-      <div class="bf-topbar__meta-row">
-        <span class="bf-topbar__meta" data-bf-date-meta>
-          <i class="bf-live-dot" aria-hidden="true"></i>
-          <span>正在加载今日晨报…</span>
-        </span>
-        <button class="bf-freshness-toggle" type="button" data-bf-freshness-toggle aria-expanded="false" aria-controls="bf-freshness-drawer">
-          <span>数据源状态</span>
-          <span class="material-symbols-rounded" aria-hidden="true">expand_more</span>
-        </button>
-      </div>
-    </div>
-
-    <div class="bf-topbar__right">
-      <div class="bf-seg" role="group" aria-label="板块聚焦筛选">
-        <button class="bf-seg__btn is-active" type="button" data-bf-filter="all" aria-pressed="true">全部</button>
-        <button class="bf-seg__btn" type="button" data-bf-filter="markets" aria-pressed="false">市场汇率</button>
-        <button class="bf-seg__btn" type="button" data-bf-filter="ai" aria-pressed="false">AI 生态</button>
-        <button class="bf-seg__btn" type="button" data-bf-filter="builders" aria-pressed="false">独立开发</button>
+        <p class="bf-masthead__lead" data-bf-lead>两分钟看完市场水温、外区汇率、三大 AI 工具发版与独立开发热点。</p>
       </div>
 
-      <div class="bf-copy-group">
+      <div class="bf-masthead__actions">
         <button class="bf-action-btn bf-action-btn--primary" type="button" data-bf-copy="markdown">
           <span class="material-symbols-rounded" aria-hidden="true">content_copy</span>
-          <span data-bf-copy-label>复制 Markdown</span>
+          <span data-bf-copy-label>复制晨报</span>
         </button>
-        <button class="bf-action-btn" type="button" data-bf-copy="plain" title="复制适合粘贴微信或飞书的纯文本晨报">
+        <button class="bf-action-btn" type="button" data-bf-copy="plain" title="复制适合微信或飞书的纯文本晨报">
           <span class="material-symbols-rounded" aria-hidden="true">notes</span>
           <span>纯文本</span>
         </button>
       </div>
     </div>
+
+    <div class="bf-masthead__bar">
+      <div class="bf-tabs" role="group" aria-label="板块聚焦筛选">
+        <button class="bf-tab is-active" type="button" data-bf-filter="all" aria-pressed="true">全部</button>
+        <button class="bf-tab" type="button" data-bf-filter="markets" aria-pressed="false">市场与汇率</button>
+        <button class="bf-tab" type="button" data-bf-filter="ai" aria-pressed="false">AI 与版本</button>
+        <button class="bf-tab" type="button" data-bf-filter="builders" aria-pressed="false">独立与开源</button>
+      </div>
+
+      <div class="bf-progress-wrap">
+        <span class="bf-read-badge" data-bf-progress aria-live="polite">0 / 6 已阅</span>
+        <button class="bf-text-btn" type="button" data-bf-reset-read hidden>重置</button>
+      </div>
+    </div>
   </header>
 
-  <!-- 折叠面板：6 路数据源同步新鲜度 -->
-  <section class="bf-freshness-drawer" id="bf-freshness-drawer" data-bf-freshness-drawer hidden aria-label="6 路数据源同步状态">
+  <!-- 折叠面板：7 路数据源同步新鲜度 -->
+  <section class="bf-freshness-drawer" id="bf-freshness-drawer" data-bf-freshness-drawer hidden aria-label="7 路数据源同步状态">
     <div class="bf-freshness-grid" data-bf-freshness-grid></div>
   </section>
 
-  <!-- 2. 首屏焦点：今日行动信号条 -->
+  <!-- 2. 今日 4 条关键结论 -->
   <section class="bf-block bf-block--first" aria-labelledby="bf-signals-title">
-    <div class="bf-block__head bf-block__head--row">
-      <div>
-        <h2 id="bf-signals-title">今日关键信号</h2>
-        <p>自动扫描市场温度、低估宽基、外区汇率低位、AI 动态与社区热点，先看今天最值得留意的 4 条结论。</p>
-      </div>
-      <button class="bf-text-btn" type="button" data-bf-reset-read hidden>重置今日已阅</button>
+    <div class="bf-block__head">
+      <h2 id="bf-signals-title">今日关键结论</h2>
     </div>
     <div class="bf-signals-grid" data-bf-signals></div>
   </section>
 
-  <!-- 3. 主控制台：6 源 Bento 卡片 -->
+  <!-- 3. 三大主力 AI 工具双轨版本条（Codex · Claude Code · Antigravity） -->
+  <section class="bf-block" data-bf-apps-section aria-labelledby="bf-apps-title">
+    <div class="bf-block__head bf-block__head--row">
+      <div>
+        <h2 id="bf-apps-title">三大主力 AI 工具版本</h2>
+        <p>桌面端 App 与终端 CLI 双轨追踪，点击直达版本雷达看完整更新亮点。</p>
+      </div>
+      <a class="bf-section-link" href="{{ site.baseurl }}/releases/">全部 {{ rr.summary.total_tools | default: 30 }} 款工具链 →</a>
+    </div>
+    <div class="bf-apps-grid" data-bf-apps></div>
+  </section>
+
+  <!-- 4. 主控制台：6 源舒展 Bento 卡片 -->
   <section class="bf-block" aria-labelledby="bf-bento-title">
     <div class="bf-block__head">
-      <div>
-        <h2 id="bf-bento-title">全站雷达总览</h2>
-        <p>每张卡片聚焦核心增量信息，读完可点击右上角「已阅」打卡，或直达对应专题页深度查看。</p>
-      </div>
+      <h2 id="bf-bento-title">分板块速览</h2>
     </div>
 
     <div class="bf-bento" data-bf-bento>
@@ -89,7 +99,7 @@ permalink: /brief/
     </div>
   </section>
 
-  <!-- 4. 底部快捷条：最新写作 + 高频工具 -->
+  <!-- 5. 底部轻量工作台：最新文章 + 高频工具 -->
   <section class="bf-block" aria-labelledby="bf-quick-title">
     <div class="bf-quickbar" data-bf-quickbar>
       <div class="bf-quickbar__post">
@@ -115,7 +125,7 @@ permalink: /brief/
   </section>
 </section>
 
-{% comment %}构建期按需裁剪紧凑 JSON（约 20KB），避免内联 500KB+ 原始快照{% endcomment %}
+{% comment %}构建期按需裁剪紧凑 JSON（约 35KB 压缩态），避免内联 600KB+ 原始快照{% endcomment %}
 {% assign market_keys = "SSEC,HSI,SP500,NASDAQCOM,GOLD,DCOILWTICO,CN10Y,DGS10,CN_US_SPREAD_10Y,DEXCHUS" | split: "," %}
 {% assign fx_keys = "USD,TRY,JPY,IDR" | split: "," %}
 {% assign fx_t20 = site.data.fx_subscriptions | where: "tier", "t20" %}
@@ -132,6 +142,7 @@ permalink: /brief/
     {% assign brief_indie_ids = brief_indie_ids | push: item.id %}
   {% endunless %}
 {% endfor %}
+{% assign flagship_ids = "claude-desktop,claude-code,codex-app,codex-cli,antigravity-app,antigravity-cli" | split: "," %}
 
 <script id="daily-brief-data" type="application/json">
 {
@@ -218,6 +229,31 @@ permalink: /brief/
         "amount": {{ sub.amount | jsonify }},
         "cycle": {{ sub.cycle | jsonify }}
       }{% unless forloop.last %},{% endunless %}
+      {% endfor %}
+    ]
+  },
+  "releases": {
+    "as_of": {{ rr.as_of | jsonify }},
+    "updated_at": {{ rr.updated_at | jsonify }},
+    "summary": {{ rr.summary | jsonify }},
+    "flagships": [
+      {% assign has_fl = false %}
+      {% for fid in flagship_ids %}
+        {% assign ft = rr.tools | where: "id", fid | first %}
+        {% if ft %}
+          {% if has_fl %},{% endif %}{% assign has_fl = true %}
+          {% assign top_hl = ft.highlights | first %}
+          {
+            "id": {{ ft.id | jsonify }},
+            "name": {{ ft.name | jsonify }},
+            "family": {{ ft.family | jsonify }},
+            "track": {{ ft.track | jsonify }},
+            "display_version": {{ ft.display_version | jsonify }},
+            "published_at": {{ ft.published_at | jsonify }},
+            "release_url": {{ ft.release_url | jsonify }},
+            "highlight_zh": {{ top_hl.text_zh | default: top_hl.text | default: "" | jsonify }}
+          }
+        {% endif %}
       {% endfor %}
     ]
   },

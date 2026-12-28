@@ -17,6 +17,9 @@ export const GITHUB_API_BASE = 'https://api.github.com';
 export const XCODE_RELEASES_URL = 'https://xcodereleases.com/data.json';
 export const FLUTTER_RELEASES_URL = 'https://storage.googleapis.com/flutter_infra_release/releases/releases_macos.json';
 export const GO_DL_URL = 'https://go.dev/dl/?mode=json';
+export const ANTIGRAVITY_CHANGELOG_URL = 'https://antigravity.google/docs/changelog/';
+export const CLAUDE_DESKTOP_CHANGELOG_URL = 'https://claude.com/docs/cowork/changelog';
+export const CODEX_CHANGELOG_URL = 'https://developers.openai.com/codex/changelog/';
 
 export const FETCH_CONCURRENCY = 4;
 export const FETCH_RETRIES = 2;
@@ -117,6 +120,8 @@ export function parseToolsYaml(content) {
   return parseSimpleYamlList(content).map((item) => ({
     id: String(item.id || '').trim(),
     name: String(item.name || '').trim(),
+    family: item.family ? String(item.family).trim() : null,
+    track: item.track ? String(item.track).trim() : null,
     category: String(item.category || '').trim(),
     source_type: String(item.source_type || 'github_release').trim(),
     repo: item.repo ? String(item.repo).trim() : null,
@@ -1263,18 +1268,251 @@ async function fetchGoReleaseTool(tool, categoryMap, token, now, fetchImpl, prev
   };
 }
 
+function stripHtmlToLines(htmlSnippet) {
+  return String(htmlSnippet || '')
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<svg[\s\S]*?<\/svg>/gi, ' ')
+    .replace(/<(?:li|p|h[1-6]|div|tr|br)\b[^>]*>/gi, '\n')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/<[^>]*$/g, ' ')
+    .replace(/^[^<\n]*>/g, ' ')
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&amp;/gi, '&')
+    .replace(/&lt;/gi, '<')
+    .replace(/&gt;/gi, '>')
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;|&apos;/gi, "'")
+    .replace(/&#x27;/gi, "'")
+    .split(/\r?\n/)
+    .map((line) => line.replace(/\s+/g, ' ').trim())
+    .filter((line) => line.length >= 8 && !/^data-[a-z0-9-]+=/i.test(line));
+}
+
+function parseFlexibleDateIso(raw) {
+  if (!raw) return null;
+  const trimmed = String(raw).trim();
+  if (/^\d{4}-\d{2}-\d{2}$/.test(trimmed)) return `${trimmed}T00:00:00Z`;
+  const ms = Date.parse(trimmed);
+  if (!Number.isFinite(ms)) return null;
+  return `${formatDateUTC(new Date(ms))}T00:00:00Z`;
+}
+
+export function parseAntigravityAppHtml(html, baseUrl = ANTIGRAVITY_CHANGELOG_URL) {
+  const source = String(html || '');
+  const markerRe = /id="(rel-hub-(\d+\.\d+\.\d+))"(?:\s+[^>]*?data-release-time="(\d+)")?[^>]*>/gi;
+  const matches = [...source.matchAll(markerRe)];
+  const entries = [];
+  const seen = new Set();
+
+  for (let i = 0; i < matches.length && entries.length < 6; i += 1) {
+    const m = matches[i];
+    const anchor = m[1];
+    const ver = `v${m[2]}`;
+    if (seen.has(ver)) continue;
+    seen.add(ver);
+
+    const start = m.index + m[0].length;
+    const rawEnd = i + 1 < matches.length ? matches[i + 1].index : Math.min(source.length, start + 9000);
+    const chunk = source.slice(start, Math.min(rawEnd, start + 9000));
+
+    let publishedAt = null;
+    if (m[3] && Number.isFinite(Number(m[3]))) {
+      publishedAt = `${formatDateUTC(new Date(Number(m[3])))}T00:00:00Z`;
+    } else {
+      const dateMatch = chunk.match(/\b((?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2},\s+\d{4})\b/i);
+      if (dateMatch) publishedAt = parseFlexibleDateIso(dateMatch[1]);
+    }
+
+    const lines = stripHtmlToLines(chunk).filter(
+      (line) => !/^v?\d+\.\d+\.\d+(?:\s+Latest)?(?:\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2},\s+\d{4})?$/i.test(line) &&
+        !/^(Latest|Fixes|Improvements|New|Overview)\s*(\(\d+\))?$/i.test(line) &&
+        !/^(January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2},\s+\d{4}$/i.test(line)
+    );
+    const body = lines.slice(0, 12).map((l) => `- ${l}`).join('\n');
+    entries.push({
+      version: ver,
+      published_at: publishedAt,
+      release_url: `${baseUrl.replace(/#.*$/, '')}#${anchor}`,
+      body
+    });
+  }
+  return entries;
+}
+
+export function parseClaudeDesktopHtml(html, baseUrl = CLAUDE_DESKTOP_CHANGELOG_URL) {
+  const source = String(html || '');
+  const markerRe = /id="(v(\d+(?:-\d+){1,3}))"[^>]*>/gi;
+  const matches = [...source.matchAll(markerRe)];
+  const entries = [];
+  const seen = new Set();
+
+  for (let i = 0; i < matches.length && entries.length < 6; i += 1) {
+    const m = matches[i];
+    const anchor = m[1];
+    const ver = `v${m[2].replace(/-/g, '.')}`;
+    if (seen.has(ver)) continue;
+    seen.add(ver);
+
+    const start = m.index + m[0].length;
+    const rawEnd = i + 1 < matches.length ? matches[i + 1].index : Math.min(source.length, start + 9000);
+    const chunk = source.slice(start, Math.min(rawEnd, start + 9000));
+
+    const dateMatch = chunk.match(/\b(\d{4}-\d{2}-\d{2})\b/) ||
+      chunk.match(/\b((?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2},\s+\d{4})\b/i);
+    const publishedAt = dateMatch ? parseFlexibleDateIso(dateMatch[1]) : null;
+
+    const lines = stripHtmlToLines(chunk).filter(
+      (line) => !/^v?\d+(?:\.\d+){1,3}$/i.test(line) && !/^\d{4}-\d{2}-\d{2}$/.test(line) && !/^(General|For administrators of SSH hosts:)$/i.test(line)
+    );
+    const body = lines.slice(0, 12).map((l) => `- ${l}`).join('\n');
+    entries.push({
+      version: ver,
+      published_at: publishedAt,
+      release_url: `${baseUrl.replace(/#.*$/, '')}#${anchor}`,
+      body
+    });
+  }
+  return entries;
+}
+
+export function parseCodexAppHtml(html, baseUrl = CODEX_CHANGELOG_URL) {
+  const source = String(html || '');
+  const markerRe = /data-codex-topics="([^"]*codex-app[^"]*)"[^>]*>/gi;
+  const matches = [...source.matchAll(markerRe)];
+  const entries = [];
+  const seen = new Set();
+
+  for (let i = 0; i < matches.length && entries.length < 6; i += 1) {
+    const m = matches[i];
+    const start = m.index + m[0].length;
+    const nextTopicIdx = source.indexOf('data-codex-topics="', start);
+    const end = nextTopicIdx !== -1 ? Math.min(nextTopicIdx, start + 9000) : Math.min(source.length, start + 9000);
+    const chunk = source.slice(start, end);
+
+    const timeMatch = chunk.match(/<time[^>]*>([^<]+)<\/time>/i);
+    const publishedAt = timeMatch ? parseFlexibleDateIso(timeMatch[1]) : null;
+
+    const headingMatch = chunk.match(/<h[23][^>]*>([\s\S]*?)<\/h[23]>/i);
+    const headingText = headingMatch ? headingMatch[1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim() : '';
+    const verMatch = headingText.match(/\b(\d+\.\d+(?:\.\d+)?)\b/);
+    const ver = verMatch ? `v${verMatch[1]}` : (publishedAt ? `v${publishedAt.slice(0, 10).replace(/-/g, '.')}` : null);
+    if (!ver || seen.has(ver)) continue;
+    seen.add(ver);
+
+    const lines = stripHtmlToLines(chunk).filter(
+      (line) => !/^\d{4}-\d{2}-\d{2}$/.test(line) && line !== headingText && !/^Codex app\s+\d/i.test(line)
+    );
+    const summaryLines = headingText && !/^Codex app\s+\d/i.test(headingText)
+      ? [headingText, ...lines]
+      : lines;
+    const body = summaryLines.slice(0, 12).map((l) => `- ${l}`).join('\n');
+    entries.push({
+      version: ver,
+      published_at: publishedAt,
+      release_url: baseUrl,
+      body
+    });
+  }
+  return entries;
+}
+
+async function fetchWebChangelogTool(tool, categoryMap, now, fetchImpl, url, parserFn) {
+  const html = await fetchText(url, {
+    headers: { 'User-Agent': 'Mozilla/5.0 (compatible; ReleaseRadar/1.0)', Accept: 'text/html' },
+    timeoutMs: FETCH_TIMEOUT_MS,
+    fetchImpl
+  });
+  const entries = parserFn(html, url);
+  if (!entries.length) {
+    throw new Error(`${tool.id}: no releases parsed from ${url}`);
+  }
+
+  const latest = entries[0];
+  const prev = entries[1] || null;
+  const extracted = extractReleaseHighlights(latest.body, { maxHighlights: MAX_HIGHLIGHTS });
+  const highlights = extracted.highlights.length
+    ? extracted.highlights
+    : [{ type: 'other', text: `${tool.name} ${latest.version} updated`, text_zh: `${tool.name} ${latest.version} 已发布更新` }];
+
+  const recentReleases = entries.slice(0, MAX_RECENT_RELEASES).map((entry, idx) => {
+    const info = idx === 0 ? extracted : extractReleaseHighlights(entry.body, { maxHighlights: 3 });
+    return {
+      version: entry.version,
+      tag: entry.version,
+      published_at: entry.published_at,
+      url: entry.release_url || url,
+      bump_type: detectVersionBump(entry.version, entries[idx + 1] ? entries[idx + 1].version : null),
+      has_breaking: info.has_breaking,
+      highlight_count: info.highlights.length || 1
+    };
+  });
+
+  const catObj = categoryMap.get(tool.category);
+  return {
+    id: tool.id,
+    name: tool.name,
+    family: tool.family,
+    track: tool.track,
+    category: tool.category,
+    category_name: catObj ? catObj.name : tool.category,
+    source_type: tool.source_type,
+    repo: tool.repo,
+    repo_url: null,
+    docs_url: tool.docs_url || url,
+    upgrade_cmd: tool.upgrade_cmd,
+    summary: tool.summary,
+    featured: tool.featured,
+    tags: tool.tags,
+    stars: null,
+    archived: false,
+    latest_version: latest.version,
+    display_version: latest.version,
+    prev_version: prev ? prev.version : null,
+    bump_type: detectVersionBump(latest.version, prev ? prev.version : null),
+    published_at: latest.published_at,
+    release_url: latest.release_url || url,
+    latest_prerelease: null,
+    prerelease_url: null,
+    freshness: computeFreshness(latest.published_at, now),
+    has_breaking: extracted.has_breaking,
+    highlights,
+    notes_excerpt: String(latest.body || '').slice(0, MAX_NOTES_EXCERPT_CHARS),
+    recent_releases: recentReleases
+  };
+}
+
 async function fetchToolReleaseSnapshot(tool, categoryMap, token, now, fetchImpl, prevRecord = null) {
+  let record;
   switch (tool.source_type) {
     case 'xcode_releases':
-      return fetchXcodeReleaseTool(tool, categoryMap, now, fetchImpl);
+      record = await fetchXcodeReleaseTool(tool, categoryMap, now, fetchImpl);
+      break;
     case 'flutter_releases':
-      return fetchFlutterReleaseTool(tool, categoryMap, token, now, fetchImpl);
+      record = await fetchFlutterReleaseTool(tool, categoryMap, token, now, fetchImpl);
+      break;
     case 'go_dl':
-      return fetchGoReleaseTool(tool, categoryMap, token, now, fetchImpl, prevRecord);
+      record = await fetchGoReleaseTool(tool, categoryMap, token, now, fetchImpl, prevRecord);
+      break;
+    case 'antigravity_app_changelog':
+      record = await fetchWebChangelogTool(tool, categoryMap, now, fetchImpl, tool.docs_url || ANTIGRAVITY_CHANGELOG_URL, parseAntigravityAppHtml);
+      break;
+    case 'claude_desktop_changelog':
+      record = await fetchWebChangelogTool(tool, categoryMap, now, fetchImpl, tool.docs_url || CLAUDE_DESKTOP_CHANGELOG_URL, parseClaudeDesktopHtml);
+      break;
+    case 'codex_app_changelog':
+      record = await fetchWebChangelogTool(tool, categoryMap, now, fetchImpl, tool.docs_url || CODEX_CHANGELOG_URL, parseCodexAppHtml);
+      break;
     case 'github_release':
     default:
-      return fetchGitHubReleaseTool(tool, categoryMap, token, now, fetchImpl);
+      record = await fetchGitHubReleaseTool(tool, categoryMap, token, now, fetchImpl);
+      break;
   }
+  return {
+    ...record,
+    family: tool.family || null,
+    track: tool.track || null
+  };
 }
 
 export function buildSummary(tools, categories, now = new Date()) {

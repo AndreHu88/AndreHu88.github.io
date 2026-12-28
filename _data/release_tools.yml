@@ -9,8 +9,25 @@
 # ==============================================================================
 
 # --- AI 编码与 Agent ---
+- id: claude-desktop
+  name: Claude Desktop
+  family: claude
+  track: app
+  category: ai
+  source_type: claude_desktop_changelog
+  docs_url: https://claude.com/docs/cowork/changelog
+  upgrade_cmd: "Claude Desktop 应用内自动更新 / claude.com/download"
+  summary: Anthropic 官方桌面应用（内置 Claude Code 标签页与 Cowork），支持多会话并行、Diff 审阅与本地预览。
+  featured: true
+  tags:
+    - Desktop App
+    - Agent
+    - Anthropic
+
 - id: claude-code
-  name: Claude Code
+  name: Claude Code CLI
+  family: claude
+  track: cli
   category: ai
   source_type: github_release
   repo: anthropics/claude-code
@@ -23,8 +40,25 @@
     - CLI
     - Anthropic
 
+- id: codex-app
+  name: Codex Desktop
+  family: codex
+  track: app
+  category: ai
+  source_type: codex_app_changelog
+  docs_url: https://developers.openai.com/codex/changelog/
+  upgrade_cmd: "Codex App 应用内自动更新 / openai.com/codex"
+  summary: OpenAI 官方桌面端编码 Agent 工作台，支持多任务并行、内置浏览器验证、本地 Worktree 与插件生态。
+  featured: true
+  tags:
+    - Desktop App
+    - Agent
+    - OpenAI
+
 - id: codex-cli
   name: Codex CLI
+  family: codex
+  track: cli
   category: ai
   source_type: github_release
   repo: openai/codex
@@ -37,6 +71,37 @@
     - CLI
     - OpenAI
     - Rust
+
+- id: antigravity-app
+  name: Antigravity Desktop
+  family: antigravity
+  track: app
+  category: ai
+  source_type: antigravity_app_changelog
+  docs_url: https://antigravity.google/docs/changelog/
+  upgrade_cmd: "Antigravity 应用内自动更新 / antigravity.google/download"
+  summary: Google 官方 AI 编码桌面应用与 IDE，集成多模型思维等级、并行子代理、Remote Agents 与插件市场。
+  featured: true
+  tags:
+    - Desktop App
+    - Agent
+    - Google
+
+- id: antigravity-cli
+  name: Antigravity CLI
+  family: antigravity
+  track: cli
+  category: ai
+  source_type: github_release
+  repo: google-antigravity/antigravity-cli
+  tag_pattern: "^v?\\d+\\.\\d+\\.\\d+$"
+  upgrade_cmd: "agy update"
+  summary: Google Antigravity 官方终端 CLI，支持远程代理会话、插件审计、自定义主题与本地 Web Hub。
+  featured: true
+  tags:
+    - Agent
+    - CLI
+    - Google
 
 - id: gemini-cli
   name: Gemini CLI

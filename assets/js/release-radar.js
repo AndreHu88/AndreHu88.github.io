@@ -310,6 +310,7 @@
       onlyPrerelease: false
     };
 
+    var flagshipEl = root.querySelector('[data-rr-flagship]');
     var pulseEl = root.querySelector('[data-rr-pulse]');
     var catsEl = root.querySelector('[data-rr-cats]');
     var feedEl = root.querySelector('[data-rr-feed]');
@@ -718,10 +719,53 @@
         '<button type="button" class="rr-banner-reset" data-rr-reset-inline>清除条件</button>';
     }
 
+    function renderFlagship(nowMs) {
+      if (!flagshipEl) return;
+      var families = [
+        { key: 'claude', title: 'Claude Code', vendor: 'Anthropic', appId: 'claude-desktop', cliId: 'claude-code', tone: 'claude', icon: 'auto_awesome' },
+        { key: 'codex', title: 'Codex', vendor: 'OpenAI', appId: 'codex-app', cliId: 'codex-cli', tone: 'codex', icon: 'terminal' },
+        { key: 'antigravity', title: 'Antigravity', vendor: 'Google', appId: 'antigravity-app', cliId: 'antigravity-cli', tone: 'antigravity', icon: 'rocket_launch' }
+      ];
+
+      flagshipEl.innerHTML = families.map(function (fam) {
+        var appTool = toolById.get(fam.appId);
+        var cliTool = toolById.get(fam.cliId);
+        var leadTool = appTool || cliTool;
+        var hl = leadTool && Array.isArray(leadTool.highlights) && leadTool.highlights[0];
+        var hlText = hl ? (state.lang === 'en' ? (hl.text || hl.text_zh) : (hl.text_zh || hl.text)) : '';
+
+        function renderTrackRow(label, iconName, tool) {
+          if (!tool) {
+            return '<div class="rr-flag-track rr-flag-track--empty"><span class="rr-flag-track__tag">' + escapeHtml(label) + '</span><span>待同步</span></div>';
+          }
+          var unread = isToolUnread(tool, seenMap);
+          return '<button type="button" class="rr-flag-track" data-open-tool="' + escapeHtml(tool.id) + '">' +
+            '<span class="rr-flag-track__tag"><span class="material-symbols-rounded" aria-hidden="true">' + iconName + '</span>' + escapeHtml(label) + '</span>' +
+            '<strong class="rr-flag-track__ver">' + escapeHtml(tool.display_version || '—') + (unread ? '<i class="rr-unread-dot" aria-hidden="true"></i>' : '') + '</strong>' +
+            '<span class="rr-flag-track__date">' + escapeHtml(formatShortDate(tool.published_at)) + '</span>' +
+          '</button>';
+        }
+
+        return '<article class="rr-flag-card rr-flag-card--' + fam.tone + '" data-spotlight>' +
+          '<div class="rr-flag-card__head">' +
+            '<span class="rr-flag-card__icon material-symbols-rounded" aria-hidden="true">' + fam.icon + '</span>' +
+            '<div><h3>' + escapeHtml(fam.title) + '</h3><small>' + escapeHtml(fam.vendor) + '</small></div>' +
+            (leadTool && leadTool.docs_url ? '<a class="rr-flag-card__ext" href="' + escapeHtml(leadTool.docs_url) + '" target="_blank" rel="noopener noreferrer" aria-label="打开 ' + escapeHtml(fam.title) + ' 官方更新日志">官方日志 ↗</a>' : '') +
+          '</div>' +
+          '<div class="rr-flag-tracks">' +
+            renderTrackRow('Desktop App', 'desktop_mac', appTool) +
+            renderTrackRow('CLI', 'terminal', cliTool) +
+          '</div>' +
+          (hlText ? '<p class="rr-flag-card__hl">' + escapeHtml(hlText) + '</p>' : '') +
+        '</article>';
+      }).join('');
+    }
+
     function render() {
       var nowMs = Date.now();
       syncHeaderCounts();
       syncControlActiveStates();
+      renderFlagship(nowMs);
       renderPulse();
       renderCategories();
 

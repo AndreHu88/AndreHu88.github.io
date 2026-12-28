@@ -1,57 +1,83 @@
 ---
 layout: default
 ---
-{% assign total_writing = site.posts.size | plus: site.library.size %}
+{% assign home_mr = site.data.market_radar %}
+{% assign home_ir = site.data.indie_radar %}
+{% assign home_rr = site.data.release_radar %}
+{% assign home_top_indie = home_ir.items | where: "id", home_ir.spotlights.top_rocket | first %}
+{% assign home_claude_app = home_rr.tools | where: "id", "claude-desktop" | first %}
+{% assign home_codex_app = home_rr.tools | where: "id", "codex-app" | first %}
+{% assign home_ag_app = home_rr.tools | where: "id", "antigravity-app" | first %}
 
 {% if paginator.page == 1 %}
-<section class="hero" aria-labelledby="hero-title">
+<section class="hero hero--cockpit" aria-labelledby="hero-title">
   <div class="hero__content">
     <div class="hero__grid">
       <div class="hero__main">
         <div class="hero__badge">
           <span class="hero__badge-dot" aria-hidden="true"></span>
-          <span>写作 · 知识库 · {{ site.data.tools | size }} 款本地工具 · AI 专栏</span>
+          <span>个人数字驾驶舱 · 7 路自动雷达 · 深度写作</span>
         </div>
         <h1 id="hero-title">在技术与生活之间，让思考留下长期的价值。</h1>
-        <p class="hero__description">记录软件工程、投资研究与阅读中的长期实践，把零散经验沉淀为可检索、可复用的系统认知。</p>
+        <p class="hero__description">持续沉淀软件工程、投资研究与阅读体系，同时用每日自动同步的晨报、版本雷达与本地工具辅助判断。</p>
         <div class="hero__actions">
-          <a class="button button--primary" href="#latest">阅读最新文章</a>
-          <a class="button button--ghost" href="{{ site.baseurl }}/topics/">浏览知识库</a>
+          <a class="button button--primary" href="{{ site.baseurl }}/brief/">打开今日晨报</a>
+          <a class="button button--ghost" href="#latest">阅读最新文章</a>
+        </div>
+        <div class="hero__meta-strip" aria-label="站点内容统计">
+          <a href="{{ site.baseurl }}/archive/"><strong>{{ site.posts.size }}</strong> 篇文章</a>
+          <span aria-hidden="true">·</span>
+          <a href="{{ site.baseurl }}/topics/"><strong>{{ site.library.size }}</strong> 篇体系</a>
+          <span aria-hidden="true">·</span>
+          <a href="{{ site.baseurl }}/tools/"><strong>{{ site.data.tools | size }}</strong> 款工具</a>
+          <span aria-hidden="true">·</span>
+          <a href="{{ site.baseurl }}/models/"><strong>{{ site.data.ai_models.models | size }}</strong> 款模型</a>
         </div>
       </div>
 
-      <nav class="hero__matrix" aria-label="站点内容总览">
-        <a class="hero__tile" data-spotlight href="{{ site.baseurl }}/archive/">
+      <nav class="hero__matrix hero__matrix--live" aria-label="今日实况 2×2 实时舱">
+        <a class="hero__tile hero__tile--live" data-spotlight href="{{ site.baseurl }}/brief/">
           <div class="hero__tile-top">
-            <span class="tool-icon material-symbols-rounded" aria-hidden="true">article</span>
-            <strong>{{ site.posts.size }}</strong>
+            <span class="tool-icon material-symbols-rounded" aria-hidden="true">wb_sunny</span>
+            <span class="hero__tile-pill">7 源聚合</span>
           </div>
-          <h2>写作归档</h2>
-          <p>深度长文与年度复盘</p>
+          <h2>今日晨报</h2>
+          <div class="hero__tile-metric">{{ home_rr.as_of | default: home_ir.as_of }}</div>
+          <p>2 分钟看完市场、汇率、AI 与社区信号</p>
         </a>
-        <a class="hero__tile" data-spotlight href="{{ site.baseurl }}/topics/">
+
+        <a class="hero__tile hero__tile--live" data-spotlight href="{{ site.baseurl }}/releases/">
           <div class="hero__tile-top">
-            <span class="tool-icon material-symbols-rounded" aria-hidden="true">account_tree</span>
-            <strong>{{ site.library.size }}</strong>
+            <span class="tool-icon material-symbols-rounded" aria-hidden="true">new_releases</span>
+            <span class="hero__tile-pill">{{ home_rr.summary.released_7d_count }} 近7日</span>
           </div>
-          <h2>知识库</h2>
-          <p>{{ site.data.library_domains | size }} 大领域系统知识树</p>
+          <h2>三大 AI App</h2>
+          <div class="hero__tile-versions">
+            <span>Claude <b>{{ home_claude_app.display_version | default: "—" }}</b></span>
+            <span>Codex <b>{{ home_codex_app.display_version | default: "—" }}</b></span>
+            <span>AGY <b>{{ home_ag_app.display_version | default: "—" }}</b></span>
+          </div>
+          <p>桌面端 App 与 CLI 双轨版本监控</p>
         </a>
-        <a class="hero__tile" data-spotlight href="{{ site.baseurl }}/tools/">
+
+        <a class="hero__tile hero__tile--live" data-spotlight href="{{ site.baseurl }}/market/">
           <div class="hero__tile-top">
-            <span class="tool-icon material-symbols-rounded" aria-hidden="true">handyman</span>
-            <strong>{{ site.data.tools | size }}</strong>
+            <span class="tool-icon material-symbols-rounded" aria-hidden="true">thermostat</span>
+            <span class="hero__tile-pill">{{ home_mr.temperature.weather }}</span>
           </div>
-          <h2>本地工具</h2>
-          <p>纯浏览器效率工具箱</p>
+          <h2>市场看板</h2>
+          <div class="hero__tile-metric">{{ home_mr.temperature.score | round: 1 }}°</div>
+          <p>中美宏观晴雨表 · {{ home_mr.valuations | size }} 只宽基估值</p>
         </a>
-        <a class="hero__tile" data-spotlight href="{{ site.baseurl }}/#home-ai">
+
+        <a class="hero__tile hero__tile--live" data-spotlight href="{{ site.baseurl }}/indie/">
           <div class="hero__tile-top">
-            <span class="tool-icon material-symbols-rounded" aria-hidden="true">deployed_code</span>
-            <strong>{{ site.data.ai_models.models | size }}</strong>
+            <span class="tool-icon material-symbols-rounded" aria-hidden="true">radar</span>
+            <span class="hero__tile-pill">{{ home_ir.summary.wild_count }} 新作</span>
           </div>
-          <h2>AI 专区</h2>
-          <p>模型图谱 · 成本罗盘 · AI 订阅 · 黑话辞典</p>
+          <h2>掘金榜首</h2>
+          <div class="hero__tile-metric hero__tile-metric--text">{{ home_top_indie.name_zh | default: home_top_indie.name | default: "独立开发新作" }}</div>
+          <p>Show HN · GitHub · Product Hunt</p>
         </a>
       </nav>
     </div>
@@ -62,7 +88,7 @@ layout: default
 <section class="latest-section section-shell" id="latest">
   <div class="section-heading">
     <h2>{% if paginator.page == 1 %}最新文章{% else %}更多文章{% endif %}</h2>
-    <a href="{{ site.baseurl }}/archive/">全部文章</a>
+    <a href="{{ site.baseurl }}/archive/">全部 {{ site.posts.size }} 篇</a>
   </div>
 
   {% if site.posts.size == 0 %}
@@ -102,7 +128,7 @@ layout: default
             </ul>
           </div>
           <h3><a href="{{ site.baseurl }}{{ post.url }}">{{ post.title }}</a></h3>
-          <p>{{ post.excerpt | strip_html | strip_newlines | truncate: 86 }}</p>
+          <p>{{ post.excerpt | strip_html | strip_newlines | truncate: 82 }}</p>
         </div>
         <a class="article-card__media-link" href="{{ site.baseurl }}{{ post.url }}"><img class="article-card__media" src="{{ site.baseurl }}{{ card_cover }}" alt="{{ card_cover_alt | escape }}" decoding="async"{% if forloop.index > 3 %} loading="lazy"{% else %} fetchpriority="high"{% endif %}></a>
       </article>
@@ -120,49 +146,7 @@ layout: default
 </section>
 
 {% if paginator.page == 1 %}
-{% assign home_mr = site.data.market_radar %}
-{% assign home_ir = site.data.indie_radar %}
-{% assign home_top_indie = home_ir.items | where: "id", home_ir.spotlights.top_rocket | first %}
-<section class="home-pulse section-shell" id="home-pulse" aria-labelledby="home-pulse-title" data-reveal>
-  <div class="section-heading">
-    <h2 id="home-pulse-title">今日雷达速览</h2>
-    <a href="{{ site.baseurl }}/brief/">打开今日晨报</a>
-  </div>
-  <div class="home-pulse__grid">
-    <a class="home-pulse-card" href="{{ site.baseurl }}/brief/" data-spotlight>
-      <div class="home-pulse-card__head">
-        <span class="tool-icon material-symbols-rounded" aria-hidden="true">wb_sunny</span>
-        <h3>今日晨报</h3>
-        <small>6 源聚合</small>
-      </div>
-      <div class="home-pulse-card__metric">截至 {{ home_ir.as_of | default: home_mr.as_of }} · 一屏速览</div>
-      <p>聚合市场、汇率、AI 模型、热词、掘金与 Skills 关键信号，支持晨读打卡与一键复制 Markdown。</p>
-      <span class="home-pulse-card__cta">进入今日控制台 <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span></span>
-    </a>
-    <a class="home-pulse-card" href="{{ site.baseurl }}/market/" data-spotlight>
-      <div class="home-pulse-card__head">
-        <span class="tool-icon material-symbols-rounded" aria-hidden="true">thermostat</span>
-        <h3>市场看板</h3>
-        <small>{{ home_mr.temperature.score | round: 1 }}°</small>
-      </div>
-      <div class="home-pulse-card__metric">{{ home_mr.temperature.weather }} · {{ home_mr.valuations | size }} 只宽基估值</div>
-      <p>中美 10Y 国债、6 大核心资产 3 年走势与宽基 ETF PE 分位及股息率对比，工作日自动同步。</p>
-      <span class="home-pulse-card__cta">查看市场走势 <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span></span>
-    </a>
-    <a class="home-pulse-card" href="{{ site.baseurl }}/indie/" data-spotlight>
-      <div class="home-pulse-card__head">
-        <span class="tool-icon material-symbols-rounded" aria-hidden="true">radar</span>
-        <h3>掘金雷达</h3>
-        <small>{{ home_ir.summary.wild_count }} 款新作</small>
-      </div>
-      <div class="home-pulse-card__metric">{% if home_top_indie %}榜首：{{ home_top_indie.name_zh | default: home_top_indie.name }}{% else %}每日独立开发精选{% endif %}</div>
-      <p>每日扫描 Show HN、GitHub 与 Product Hunt，自动过滤大厂发布，支持中英切换、只看非 AI 与本地收藏。</p>
-      <span class="home-pulse-card__cta">去淘独立新作 <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span></span>
-    </a>
-  </div>
-</section>
-
-<section class="home-ai section-shell" id="home-ai" aria-labelledby="home-ai-title">
+<section class="home-ai section-shell" id="home-ai" aria-labelledby="home-ai-title" data-reveal>
   <div class="section-heading">
     <h2 id="home-ai-title">AI 专区</h2>
     <a href="{{ site.baseurl }}/models/">进入模型图谱</a>
@@ -210,7 +194,7 @@ layout: default
 <section class="home-topics section-shell" aria-labelledby="home-topics-title" data-reveal>
   <div class="section-heading">
     <h2 id="home-topics-title">知识库</h2>
-    <a href="{{ site.baseurl }}/topics/">全部知识库</a>
+    <a href="{{ site.baseurl }}/topics/">全部 {{ site.library.size }} 篇体系</a>
   </div>
   <div class="home-topics__grid">
     {% for domain in site.data.library_domains %}
@@ -233,9 +217,9 @@ layout: default
     <a href="{{ site.baseurl }}/tools/">全部 {{ site.data.tools | size }} 个</a>
   </div>
   <div class="home-tools__grid">
-    {% assign featured_tools = site.data.tools | where: "featured", true %}
+    {% assign featured_tools = site.data.tools | where: "featured", true | slice: 0, 6 %}
     {% if featured_tools.size == 0 %}
-      {% assign featured_tools = site.data.tools | slice: 0, 8 %}
+      {% assign featured_tools = site.data.tools | slice: 0, 6 %}
     {% endif %}
     {% for tool in featured_tools %}<a data-spotlight href="{{ site.baseurl }}/tools/{{ tool.slug }}/"><span class="tool-icon material-symbols-rounded" aria-hidden="true">{{ tool.icon }}</span><div><h3>{{ tool.title }}</h3><p>{{ tool.summary }}</p></div></a>{% endfor %}
   </div>

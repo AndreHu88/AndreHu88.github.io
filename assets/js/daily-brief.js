@@ -90,11 +90,21 @@
     return Math.max(0, Math.round((refUtc - parsed.getTime()) / 86400000));
   }
 
+  function formatChineseDateLabel(dateStr) {
+    if (!dateStr) return '今日';
+    var m = String(dateStr).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (!m) return dateStr;
+    var dt = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])));
+    var weekdays = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
+    return Number(m[1]) + ' 年 ' + Number(m[2]) + ' 月 ' + Number(m[3]) + ' 日 · ' + weekdays[dt.getUTCDay()];
+  }
+
   function computeFreshness(payload, now) {
     var ref = now instanceof Date ? now : (payload && payload.generated_at ? new Date(payload.generated_at) : new Date());
     var specs = [
       { id: 'market', label: '市场', date: extractDateStr(payload && payload.market && (payload.market.as_of || payload.market.updated_at)), cadence: '工作日', staleAfter: 4, href: '/market/' },
       { id: 'fx', label: '外区汇率', date: extractDateStr(payload && payload.fx && (payload.fx.as_of || payload.fx.updated_at)), cadence: '工作日', staleAfter: 4, href: '/models/subscriptions/' },
+      { id: 'releases', label: '版本雷达', date: extractDateStr(payload && payload.releases && (payload.releases.as_of || payload.releases.updated_at)), cadence: '每日', staleAfter: 3, href: '/releases/' },
       { id: 'models', label: 'AI 模型', date: extractDateStr(payload && payload.models && payload.models.updated_at), cadence: '每日', staleAfter: 3, href: '/models/' },
       { id: 'jargon', label: 'AI 黑话', date: extractDateStr(payload && payload.jargon && (payload.jargon.snapshot_date || payload.jargon.updated_at)), cadence: '每周', staleAfter: 9, href: '/models/jargon/' },
       { id: 'indie', label: '掘金', date: extractDateStr(payload && payload.indie && (payload.indie.as_of || payload.indie.updated_at)), cadence: '每日', staleAfter: 3, href: '/indie/' },
@@ -472,7 +482,28 @@
     }
 
     lines.push('');
-    lines.push(isMd ? '## 四、AI 模型与本周热词' : '—— AI 模型与热词 ——');
+    lines.push(isMd ? '## 四、三大 AI 工具版本与模型动态' : '—— 三大 AI 工具与模型 ——');
+    var flagships = Array.isArray(payload && payload.releases && payload.releases.flagships)
+      ? payload.releases.flagships
+      : [];
+    if (flagships.length) {
+      var byFam = {};
+      flagships.forEach(function (f) {
+        if (!f.family) return;
+        if (!byFam[f.family]) byFam[f.family] = {};
+        byFam[f.family][f.track || 'app'] = f;
+      });
+      [['claude', 'Claude Code'], ['codex', 'Codex'], ['antigravity', 'Antigravity']].forEach(function (pair) {
+        var row = byFam[pair[0]];
+        if (!row) return;
+        var parts = [];
+        if (row.app) parts.push('App ' + row.app.display_version);
+        if (row.cli) parts.push('CLI ' + row.cli.display_version);
+        if (parts.length) {
+          lines.push((isMd ? '- **' + pair[1] + '**：' : '• ' + pair[1] + '：') + parts.join(' / '));
+        }
+      });
+    }
     var changes = Array.isArray(models.price_changes) ? models.price_changes : [];
     if (changes.length) {
       changes.slice(0, 3).forEach(function (ch) {
@@ -901,6 +932,40 @@
     });
   }
 
+  function renderFlagshipApps(container, payload, baseurl) {
+    if (!container) return;
+    var list = Array.isArray(payload && payload.releases && payload.releases.flagships)
+      ? payload.releases.flagships
+      : [];
+    var byId = {};
+    list.forEach(function (item) { byId[item.id] = item; });
+
+    var specs = [
+      { key: 'claude', title: 'Claude Code', vendor: 'Anthropic', appId: 'claude-desktop', cliId: 'claude-code', tone: 'claude' },
+      { key: 'codex', title: 'Codex', vendor: 'OpenAI', appId: 'codex-app', cliId: 'codex-cli', tone: 'codex' },
+      { key: 'antigravity', title: 'Antigravity', vendor: 'Google', appId: 'antigravity-app', cliId: 'antigravity-cli', tone: 'antigravity' }
+    ];
+
+    container.innerHTML = specs.map(function (sp) {
+      var app = byId[sp.appId];
+      var cli = byId[sp.cliId];
+      var lead = app || cli;
+      var hl = lead && lead.highlight_zh ? lead.highlight_zh : '点击查看完整双轨发版记录与更新亮点。';
+      var href = baseurl + '/releases/#' + encodeURIComponent(lead ? lead.id : sp.appId);
+      return '<a class="bf-app-card bf-app-card--' + sp.tone + '" href="' + escapeHtml(href) + '">' +
+        '<div class="bf-app-card__head">' +
+          '<strong>' + escapeHtml(sp.title) + '</strong>' +
+          '<span>' + escapeHtml(sp.vendor) + '</span>' +
+        '</div>' +
+        '<div class="bf-app-card__tracks">' +
+          '<div><small>Desktop App</small><b>' + escapeHtml(app ? app.display_version : '—') + '</b><em>' + escapeHtml(extractDateStr(app && app.published_at) || '—') + '</em></div>' +
+          '<div><small>CLI</small><b>' + escapeHtml(cli ? cli.display_version : '—') + '</b><em>' + escapeHtml(extractDateStr(cli && cli.published_at) || '—') + '</em></div>' +
+        '</div>' +
+        '<p>' + escapeHtml(hl) + '</p>' +
+      '</a>';
+    }).join('');
+  }
+
   function initDailyBrief() {
     var rootEl = document.querySelector('[data-brief-hub]');
     var dataEl = document.getElementById('daily-brief-data');
@@ -922,9 +987,12 @@
     var signals = deriveSignals(payload);
 
     var dateMetaEl = rootEl.querySelector('[data-bf-date-meta]');
+    var leadEl = rootEl.querySelector('[data-bf-lead]');
     var progressEl = rootEl.querySelector('[data-bf-progress]');
     var resetReadBtn = rootEl.querySelector('[data-bf-reset-read]');
     var signalsEl = rootEl.querySelector('[data-bf-signals]');
+    var appsSectionEl = rootEl.querySelector('[data-bf-apps-section]');
+    var appsEl = rootEl.querySelector('[data-bf-apps]');
     var freshnessDrawer = rootEl.querySelector('[data-bf-freshness-drawer]');
     var freshnessToggle = rootEl.querySelector('[data-bf-freshness-toggle]');
     var freshnessGrid = rootEl.querySelector('[data-bf-freshness-grid]');
@@ -941,13 +1009,20 @@
 
     if (dateMetaEl) {
       var dotCls = freshness.staleCount > 0 ? 'bf-live-dot bf-live-dot--warn' : 'bf-live-dot';
-      var statusSummary = freshness.staleCount > 0
-        ? ('截至 ' + freshness.latestDate + ' · ' + freshness.freshCount + '/' + freshness.total + ' 源正常（' + freshness.staleCount + ' 源待更新）')
-        : ('截至 ' + freshness.latestDate + ' · 6 路雷达全部就绪');
-      dateMetaEl.innerHTML = '<i class="' + dotCls + '" aria-hidden="true"></i><span>' + escapeHtml(statusSummary) + '</span>';
+      var dateLabel = formatChineseDateLabel(freshness.latestDate);
+      var statusSuffix = freshness.staleCount > 0
+        ? (' · ' + freshness.freshCount + '/' + freshness.total + ' 源就绪')
+        : (' · ' + freshness.total + ' 源已同步');
+      dateMetaEl.innerHTML = '<i class="' + dotCls + '" aria-hidden="true"></i><span>' + escapeHtml(dateLabel + statusSuffix) + '</span>';
+    }
+
+    if (leadEl && signals.length >= 2) {
+      var r7 = safeNumber(payload.releases && payload.releases.summary && payload.releases.summary.released_7d_count, 0);
+      leadEl.textContent = '今日概览：市场 ' + signals[0].headline + '，' + signals[1].headline + (r7 > 0 ? '，近 7 日有 ' + r7 + ' 款主力工具链发版更新。' : '。');
     }
 
     renderFreshness(freshnessGrid, freshness, baseurl);
+    renderFlagshipApps(appsEl, payload, baseurl);
 
     function renderAllCards() {
       var renderers = {
@@ -970,6 +1045,9 @@
         el.hidden = activeFilter !== 'all' && group !== activeFilter;
       });
 
+      if (appsSectionEl) {
+        appsSectionEl.hidden = activeFilter !== 'all' && activeFilter !== 'ai';
+      }
       if (progressEl) {
         progressEl.textContent = readCount + ' / ' + CARD_IDS.length + ' 已阅';
         progressEl.classList.toggle('is-complete', readCount === CARD_IDS.length);

@@ -483,8 +483,8 @@ test('indie route, XSS script escaping, plain-copy guard, nav, footer, about, se
   const syncScript = readFile('scripts/sync-indie-radar.mjs');
   const workflow = readFile('.github/workflows/sync-indie-radar.yml');
 
-  assert.match(readFile('_includes/site-header.html'), /href="\{\{ site\.baseurl \}\}\/indie\/">掘金</);
-  assert.match(readFile('_includes/site-header.html'), /active_section == 'indie'/);
+  assert.match(readFile('_includes/site-header.html'), /href="\{\{ site\.baseurl \}\}\/indie\/"/);
+  assert.match(readFile('_includes/site-header.html'), /active_radar_item == 'indie'/);
   assert.match(readFile('_includes/footer.html'), /\/indie\/">掘金</);
   assert.match(readFile('about.md'), /\/indie\/"[\s\S]*?掘金/);
   assert.match(readFile('search.json'), /"url": \{\{ "\/indie\/"/);

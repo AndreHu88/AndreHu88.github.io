@@ -101,6 +101,16 @@ function buildPayloadFromData() {
       spotlights: ir.spotlights,
       items: ir.items.slice(0, 20)
     },
+    releases: {
+      as_of: '2026-12-27',
+      updated_at: '2026-12-27T10:00:00Z',
+      summary: { released_7d_count: 13 },
+      flagships: [
+        { id: 'claude-desktop', name: 'Claude Desktop', family: 'claude', track: 'app', display_version: 'v19.56994.1', published_at: '2026-12-22T00:00:00Z', highlight_zh: '修复任务启动时消息丢失' },
+        { id: 'codex-app', name: 'Codex Desktop', family: 'codex', track: 'app', display_version: 'v26.1209', published_at: '2026-12-10T00:00:00Z', highlight_zh: '支持侧边栏折叠全部项目' },
+        { id: 'antigravity-app', name: 'Antigravity Desktop', family: 'antigravity', track: 'app', display_version: 'v2.43.1', published_at: '2026-12-24T00:00:00Z', highlight_zh: '恢复外观语言设置' }
+      ]
+    },
     skills: {
       snapshot_date: sm.snapshot_date,
       updated_at: sm.updated_at,
@@ -110,16 +120,16 @@ function buildPayloadFromData() {
   };
 }
 
-test('computeFreshness evaluates all 6 radar sources and flags stale dates accurately', () => {
+test('computeFreshness evaluates all 7 radar sources and flags stale dates accurately', () => {
   const payload = buildPayloadFromData();
   const fresh = brief.computeFreshness(payload, new Date('2026-12-27T12:00:00Z'));
-  assert.equal(fresh.total, 6);
+  assert.equal(fresh.total, 7);
   assert.equal(fresh.staleCount, 0);
-  assert.equal(fresh.items.length, 6);
+  assert.equal(fresh.items.length, 7);
   assert.match(fresh.latestDate, /^\d{4}-\d{2}-\d{2}$/);
 
   const aged = brief.computeFreshness(payload, new Date('2027-01-20T12:00:00Z'));
-  assert.equal(aged.staleCount, 6);
+  assert.equal(aged.staleCount, 7);
   assert.ok(aged.items.every((item) => item.status === 'stale'));
 });
 
@@ -177,7 +187,9 @@ test('formatBriefText renders clean markdown and plain text without undefined or
   assert.match(md, /## 一、今日关键信号/);
   assert.match(md, /## 二、市场与宽基估值/);
   assert.match(md, /## 三、外区汇率与 AI 订阅/);
-  assert.match(md, /## 四、AI 模型与本周热词/);
+  assert.match(md, /## 四、三大 AI 工具版本与模型动态/);
+  assert.match(md, /Claude Code/);
+  assert.match(md, /Antigravity/);
   assert.match(md, /## 五、掘金独立新作 & Skills 活跃榜/);
   assert.doesNotMatch(md, /undefined|NaN/);
 
@@ -219,10 +231,11 @@ test('escapeHtml and safeUrl sanitize untrusted strings and javascript URLs', ()
   assert.equal(brief.safeUrl('https://github.com/AndreHu88'), 'https://github.com/AndreHu88');
 });
 
-test('daily brief page, styles, navigation, homepage pulse, about, and search are wired cleanly', () => {
+test('daily brief page, styles, navigation, homepage live cockpit, about, and search are wired cleanly', () => {
   const briefPage = readFile('brief/index.html');
   assert.match(briefPage, /permalink: \/brief\//);
   assert.match(briefPage, /data-brief-hub/);
+  assert.match(briefPage, /data-bf-apps/);
   assert.match(briefPage, /id="daily-brief-data"/);
   assert.match(briefPage, /assets\/js\/daily-brief\.js/);
 
@@ -241,8 +254,9 @@ test('daily brief page, styles, navigation, homepage pulse, about, and search ar
   assert.match(search, /"source": "晨报"/);
 
   const home = readFile('index.html');
-  assert.match(home, /class="home-pulse section-shell"/);
+  assert.match(home, /hero__matrix--live/);
   assert.match(home, /href="\{\{ site\.baseurl \}\}\/brief\/"/);
+  assert.match(home, /href="\{\{ site\.baseurl \}\}\/releases\/"/);
   assert.match(home, /href="\{\{ site\.baseurl \}\}\/market\/"/);
   assert.match(home, /href="\{\{ site\.baseurl \}\}\/indie\/"/);
 
