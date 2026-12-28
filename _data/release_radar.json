@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T02:12:03.982Z",
+  "updated_at": "2026-12-28T08:08:20.603Z",
   "as_of": "2026-12-28",
   "summary": {
     "total_tools": 30,
@@ -65,7 +65,7 @@
         "TypeScript",
         "Streaming"
       ],
-      "stars": 28754,
+      "stars": 28764,
       "archived": false,
       "latest_version": "ai@7.1.21",
       "display_version": "v7.1.21",
@@ -131,7 +131,7 @@
         "Serving",
         "GPU"
       ],
-      "stars": 99722,
+      "stars": 99743,
       "archived": false,
       "latest_version": "v0.36.0",
       "display_version": "v0.36.0",
@@ -217,7 +217,7 @@
         "Compiler",
         "Cargo"
       ],
-      "stars": 122297,
+      "stars": 122315,
       "archived": false,
       "latest_version": "1.101.0",
       "display_version": "v1.101.0",
@@ -303,7 +303,7 @@
         "ESM",
         "DX"
       ],
-      "stars": 85090,
+      "stars": 85094,
       "archived": false,
       "latest_version": "v8.4.6",
       "display_version": "v8.4.6",
@@ -389,7 +389,7 @@
         "Inference",
         "Runtime"
       ],
-      "stars": 191641,
+      "stars": 191670,
       "archived": false,
       "latest_version": "v0.40.26",
       "display_version": "v0.40.26",
@@ -475,7 +475,7 @@
         "CLI",
         "Google"
       ],
-      "stars": 3929,
+      "stars": 3934,
       "archived": false,
       "latest_version": "1.6.4",
       "display_version": "v1.6.4",
@@ -561,7 +561,7 @@
         "CLI",
         "Anthropic"
       ],
-      "stars": 160709,
+      "stars": 160745,
       "archived": false,
       "latest_version": "v2.1.358",
       "display_version": "v2.1.358",
@@ -702,7 +702,7 @@
         "OpenAI",
         "Rust"
       ],
-      "stars": 140306,
+      "stars": 140352,
       "archived": false,
       "latest_version": "rust-v0.180.0",
       "display_version": "v0.180.0",
@@ -710,8 +710,8 @@
       "bump_type": "minor",
       "published_at": "2026-12-23T01:47:07Z",
       "release_url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0",
-      "latest_prerelease": "v0.181.0-alpha.32",
-      "prerelease_url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.32",
+      "latest_prerelease": "v0.181.0-alpha.33",
+      "prerelease_url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.33",
       "freshness": "recent",
       "has_breaking": false,
       "highlights": [
@@ -877,7 +877,7 @@
         "Dart",
         "Mobile"
       ],
-      "stars": 181890,
+      "stars": 181895,
       "archived": false,
       "latest_version": "3.50.4",
       "display_version": "v3.50.4",
@@ -953,7 +953,7 @@
         "CLI",
         "Package Manager"
       ],
-      "stars": 50652,
+      "stars": 50653,
       "archived": false,
       "latest_version": "7.0.22",
       "display_version": "v7.0.22",
@@ -1039,7 +1039,7 @@
         "SDK",
         "Python"
       ],
-      "stars": 25287,
+      "stars": 25291,
       "archived": false,
       "latest_version": "v2.4.1",
       "display_version": "v2.4.1",
@@ -1120,7 +1120,7 @@
         "Bundler",
         "Zig"
       ],
-      "stars": 97597,
+      "stars": 97603,
       "archived": false,
       "latest_version": "bun-v1.5.0",
       "display_version": "v1.5.0",
@@ -1196,7 +1196,7 @@
         "E2E",
         "Browser"
       ],
-      "stars": 103645,
+      "stars": 103670,
       "archived": false,
       "latest_version": "v1.66.1",
       "display_version": "v1.66.1",
@@ -1282,7 +1282,7 @@
         "Package Manager",
         "Rust"
       ],
-      "stars": 93956,
+      "stars": 93966,
       "archived": false,
       "latest_version": "0.14.0",
       "display_version": "v0.14.0",
@@ -1368,7 +1368,7 @@
         "Compiler",
         "Types"
       ],
-      "stars": 112238,
+      "stars": 112245,
       "archived": false,
       "latest_version": "v7.1.2",
       "display_version": "v7.1.2",
@@ -1434,7 +1434,7 @@
         "CLI",
         "Google"
       ],
-      "stars": 110319,
+      "stars": 110330,
       "archived": false,
       "latest_version": "v0.74.1",
       "display_version": "v0.74.1",
@@ -1500,7 +1500,7 @@
         "SDK",
         "TypeScript"
       ],
-      "stars": 14011,
+      "stars": 14010,
       "archived": false,
       "latest_version": "v2.6.0",
       "display_version": "v2.6.0",
@@ -1576,7 +1576,7 @@
         "JavaScript",
         "LTS"
       ],
-      "stars": 122753,
+      "stars": 122758,
       "archived": false,
       "latest_version": "v26.15.1",
       "display_version": "v26.15.1",
@@ -1662,7 +1662,7 @@
         "Fullstack",
         "Turbopack"
       ],
-      "stars": 144130,
+      "stars": 144137,
       "archived": false,
       "latest_version": "v16.5.3",
       "display_version": "v16.5.3",
@@ -1738,7 +1738,7 @@
         "iOS",
         "Language"
       ],
-      "stars": 70770,
+      "stars": 70774,
       "archived": false,
       "latest_version": "swift-6.4.4-RELEASE",
       "display_version": "v6.4.4",
@@ -1824,7 +1824,7 @@
         "Mobile",
         "React"
       ],
-      "stars": 127251,
+      "stars": 127254,
       "archived": false,
       "latest_version": "v0.89.1",
       "display_version": "v0.89.1",
@@ -2081,7 +2081,7 @@
         "Cloud",
         "Systems"
       ],
-      "stars": 138669,
+      "stars": 138674,
       "archived": false,
       "latest_version": "go1.27.5",
       "display_version": "go1.27.5",
@@ -2149,7 +2149,7 @@
         "KMP",
         "JVM"
       ],
-      "stars": 53711,
+      "stars": 53713,
       "archived": false,
       "latest_version": "v2.5.0",
       "display_version": "v2.5.0",
@@ -2235,7 +2235,7 @@
         "DevOps",
         "Docker"
       ],
-      "stars": 39584,
+      "stars": 39593,
       "archived": false,
       "latest_version": "v5.8.1",
       "display_version": "v5.8.1",
@@ -2321,7 +2321,7 @@
         "Design System",
         "UI"
       ],
-      "stars": 99293,
+      "stars": 99297,
       "archived": false,
       "latest_version": "v4.3.5",
       "display_version": "v4.3.5",
@@ -2407,7 +2407,7 @@
         "Frontend",
         "JavaScript"
       ],
-      "stars": 251674,
+      "stars": 251675,
       "archived": false,
       "latest_version": "v19.3.1",
       "display_version": "v19.3.1",
