@@ -70,3 +70,13 @@ test('post layout renders tag-matched related reading and default layout exposes
   const defaultLayout = readFile('_layouts/default.html');
   assert.match(defaultLayout, /data-back-to-top/);
 });
+
+test('Baidu Analytics is configured and loaded asynchronously without blocking or local pollution', () => {
+  const config = readFile('_config.yml');
+  assert.match(config, /^baidu_analytics:\s*ee103fe8165dc72eb3fd485fbb7b9c6c/m);
+
+  const analytics = readFile('_includes/analytics.html');
+  assert.match(analytics, /hm\.async = true;/);
+  assert.match(analytics, /https:\/\/hm\.baidu\.com\/hm\.js\?\{\{ site\.baidu_analytics \}\}/);
+  assert.match(analytics, /localhost/);
+});
