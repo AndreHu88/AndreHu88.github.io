@@ -154,9 +154,9 @@ test('extractEmergingPhrases filters stop words, excludes curated terms, and ded
   assert.ok(vlMatches.length <= 1, `expected deduplicated vision-language entry, got: ${vlMatches.join(', ')}`);
 });
 
-test('jargon route, AI subnav, footer, homepage link, search index, and workflow are wired', () => {
+test('jargon route, Cockpit Bar, footer, homepage link, search index, and workflow are wired', () => {
   const page = fs.readFileSync(path.join(projectRoot, 'models/jargon.html'), 'utf8');
-  const subnav = fs.readFileSync(path.join(projectRoot, '_includes/ai-subnav.html'), 'utf8');
+  const cockpit = fs.readFileSync(path.join(projectRoot, '_includes/cockpit-bar.html'), 'utf8');
   const footer = fs.readFileSync(path.join(projectRoot, '_includes/footer.html'), 'utf8');
   const home = fs.readFileSync(path.join(projectRoot, 'index.html'), 'utf8');
   const search = fs.readFileSync(path.join(projectRoot, 'search.json'), 'utf8');
@@ -164,10 +164,10 @@ test('jargon route, AI subnav, footer, homepage link, search index, and workflow
   const workflow = fs.readFileSync(path.join(projectRoot, '.github/workflows/sync-ai-jargon.yml'), 'utf8');
 
   assert.ok(page.includes('permalink: /models/jargon/'));
-  assert.ok(page.includes('ai-subnav.html active="jargon"'));
+  assert.ok(!page.includes('ai-subnav.html'));
   assert.ok(page.includes('assets/js/ai-jargon.js'));
 
-  assert.ok(subnav.includes('/models/jargon/'));
+  assert.ok(cockpit.includes('/models/jargon/'));
   assert.ok(footer.includes('/models/jargon/'));
   assert.ok(home.includes('/models/jargon/'));
   assert.ok(search.includes('for item in site.data.ai_jargon'));

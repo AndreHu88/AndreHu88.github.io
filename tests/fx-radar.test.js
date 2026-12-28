@@ -102,9 +102,9 @@ test('fx_subscriptions.yml covers 5 AI products x 3 tiers x 4 regions with uniqu
   assert.deepEqual([...new Set(currencies)].sort(), ['IDR', 'JPY', 'TRY', 'USD']);
 });
 
-test('subscriptions route, AI subnav, header, footer, homepage, search index, and workflow are wired', () => {
+test('subscriptions route, Cockpit Bar, header, footer, homepage, search index, and workflow are wired', () => {
   const page = fs.readFileSync(path.join(projectRoot, 'models/subscriptions.html'), 'utf8');
-  const subnav = fs.readFileSync(path.join(projectRoot, '_includes/ai-subnav.html'), 'utf8');
+  const cockpit = fs.readFileSync(path.join(projectRoot, '_includes/cockpit-bar.html'), 'utf8');
   const header = fs.readFileSync(path.join(projectRoot, '_includes/site-header.html'), 'utf8');
   const footer = fs.readFileSync(path.join(projectRoot, '_includes/footer.html'), 'utf8');
   const home = fs.readFileSync(path.join(projectRoot, 'index.html'), 'utf8');
@@ -113,11 +113,11 @@ test('subscriptions route, AI subnav, header, footer, homepage, search index, an
   const workflow = fs.readFileSync(path.join(projectRoot, '.github/workflows/sync-fx-radar.yml'), 'utf8');
 
   assert.ok(page.includes('permalink: /models/subscriptions/'));
-  assert.ok(page.includes('ai-subnav.html active="subscriptions"'));
+  assert.ok(!page.includes('ai-subnav.html'));
   assert.ok(page.includes('assets/js/fx-radar.js'));
 
-  assert.ok(subnav.includes('/models/subscriptions/'));
-  assert.ok(subnav.includes('AI 订阅'));
+  assert.ok(cockpit.includes('/models/subscriptions/'));
+  assert.ok(cockpit.includes('AI 订阅'));
   assert.ok(header.includes('/models/subscriptions/'));
   assert.ok(footer.includes('/models/subscriptions/'));
   assert.ok(home.includes('/models/subscriptions/'));

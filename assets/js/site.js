@@ -54,6 +54,15 @@
     });
   }
 
+  var cockpitBar = document.querySelector('[data-cockpit-bar]');
+  if (cockpitBar) {
+    var cockpitTrack = cockpitBar.querySelector('.cockpit-bar__inner');
+    var cockpitActive = cockpitBar.querySelector('.cockpit-bar__item.is-active');
+    if (cockpitTrack && cockpitActive && cockpitTrack.scrollWidth > cockpitTrack.clientWidth + 4 && typeof cockpitActive.scrollIntoView === 'function') {
+      cockpitActive.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'instant' });
+    }
+  }
+
   function savedTheme() {
     try {
       var preference = localStorage.getItem('theme');

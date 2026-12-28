@@ -530,11 +530,13 @@
   .home-ai-card:nth-child(2) { --card-tint: #10B981; }
   .home-ai-card:nth-child(3) { --card-tint: #F59E0B; }
   .home-ai-card:nth-child(4) { --card-tint: #0EA5E9; }
+  .home-ai-card:nth-child(5) { --card-tint: #8B5CF6; }
 
   [data-theme="dark"] .home-ai-card:nth-child(1) { --card-tint: #60A5FA; }
   [data-theme="dark"] .home-ai-card:nth-child(2) { --card-tint: #34D399; }
   [data-theme="dark"] .home-ai-card:nth-child(3) { --card-tint: #FBBF24; }
   [data-theme="dark"] .home-ai-card:nth-child(4) { --card-tint: #38BDF8; }
+  [data-theme="dark"] .home-ai-card:nth-child(5) { --card-tint: #A78BFA; }
 
   .home-ai-card:hover,
   .home-ai-card:focus-visible {

@@ -50,8 +50,9 @@ test('valuation sorting and daily market brief formatting work accurately', () =
   assert.match(brief, /10Y 中债/);
 });
 
-test('market route, header nav, footer, search index, and daily workflow are wired cleanly', () => {
-  assert.match(readFile('_includes/site-header.html'), /href="\{\{ site\.baseurl \}\}\/market\/">市场</);
+test('market route, Cockpit Bar, header nav, footer, search index, and daily workflow are wired cleanly', () => {
+  assert.match(readFile('_includes/cockpit-bar.html'), /href="\{\{ site\.baseurl \}\}\/market\/"[\s\S]*?市场看板/);
+  assert.match(readFile('_includes/site-header.html'), /href="\{\{ site\.baseurl \}\}\/market\/">市场看板</);
   assert.match(readFile('_includes/footer.html'), /\/market\/">市场</);
   assert.match(readFile('search.json'), /"url": \{\{ "\/market\/"/);
   assert.match(readFile('market/index.html'), /permalink: \/market\//);

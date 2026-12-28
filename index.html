@@ -83,6 +83,59 @@ layout: default
     </div>
   </div>
 </section>
+<section class="home-ai section-shell" id="home-ai" aria-labelledby="home-ai-title" data-reveal>
+  <div class="section-heading">
+    <h2 id="home-ai-title">AI 专区</h2>
+    <a href="{{ site.baseurl }}/models/">进入模型图谱</a>
+  </div>
+  <div class="home-ai__grid">
+    <a class="home-ai-card" href="{{ site.baseurl }}/models/" data-spotlight>
+      <div class="home-ai-card__head">
+        <span class="tool-icon material-symbols-rounded" aria-hidden="true">deployed_code</span>
+        <h3>AI 模型图谱</h3>
+        <small>{{ site.data.ai_models.models | size }} 款</small>
+      </div>
+      <p>覆盖 {{ site.data.ai_models.providers | size }} 大一线原厂在役模型，每日自动同步定价、上下文与多模态能力。</p>
+      <span class="home-ai-card__cta">查看图谱 <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span></span>
+    </a>
+    <a class="home-ai-card" href="{{ site.baseurl }}/models/cost/" data-spotlight>
+      <div class="home-ai-card__head">
+        <span class="tool-icon material-symbols-rounded" aria-hidden="true">calculate</span>
+        <h3>AI 成本罗盘</h3>
+        <small>实时精算</small>
+      </div>
+      <p>按真实调用量与缓存命中率横向测算月账单，支持多模型 PK 与预算导出。</p>
+      <span class="home-ai-card__cta">打开罗盘 <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span></span>
+    </a>
+    <a class="home-ai-card" href="{{ site.baseurl }}/models/subscriptions/" data-spotlight>
+      <div class="home-ai-card__head">
+        <span class="tool-icon material-symbols-rounded" aria-hidden="true">currency_exchange</span>
+        <h3>AI 订阅</h3>
+        <small>4 大外区</small>
+      </div>
+      <p>每日追踪美/土/日/印尼区 180 天汇率分位，实时折算主流 AI 会员月账单。</p>
+      <span class="home-ai-card__cta">算算账单 <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span></span>
+    </a>
+    <a class="home-ai-card" href="{{ site.baseurl }}/models/jargon/" data-spotlight>
+      <div class="home-ai-card__head">
+        <span class="tool-icon material-symbols-rounded" aria-hidden="true">translate</span>
+        <h3>黑话辞典</h3>
+        <small>{{ site.data.ai_jargon | size }} 词条</small>
+      </div>
+      <p>每周扫描 GitHub、HN 与 HF 热词，用「正经定义 vs 说人话」看穿圈内新词。</p>
+      <span class="home-ai-card__cta">翻看辞典 <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span></span>
+    </a>
+    <a class="home-ai-card" href="{{ site.baseurl }}/skills/" data-spotlight>
+      <div class="home-ai-card__head">
+        <span class="tool-icon material-symbols-rounded" aria-hidden="true">extension</span>
+        <h3>Skill 广场</h3>
+        <small>{{ site.data.skills | size }} 款</small>
+      </div>
+      <p>精选开源 Agent Skills 与每日涨星榜，覆盖编码、测试与自动化工作流。</p>
+      <span class="home-ai-card__cta">逛逛广场 <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span></span>
+    </a>
+  </div>
+</section>
 {% endif %}
 
 <section class="latest-section section-shell" id="latest">
@@ -146,51 +199,6 @@ layout: default
 </section>
 
 {% if paginator.page == 1 %}
-<section class="home-ai section-shell" id="home-ai" aria-labelledby="home-ai-title" data-reveal>
-  <div class="section-heading">
-    <h2 id="home-ai-title">AI 专区</h2>
-    <a href="{{ site.baseurl }}/models/">进入模型图谱</a>
-  </div>
-  <div class="home-ai__grid">
-    <a class="home-ai-card" href="{{ site.baseurl }}/models/" data-spotlight>
-      <div class="home-ai-card__head">
-        <span class="tool-icon material-symbols-rounded" aria-hidden="true">deployed_code</span>
-        <h3>AI 模型图谱</h3>
-        <small>{{ site.data.ai_models.models | size }} 款模型</small>
-      </div>
-      <p>覆盖 {{ site.data.ai_models.providers | size }} 大一线原厂在役主力模型，每日自动同步官方定价、上下文窗口与多模态能力。</p>
-      <span class="home-ai-card__cta">查看模型图谱 <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span></span>
-    </a>
-    <a class="home-ai-card" href="{{ site.baseurl }}/models/cost/" data-spotlight>
-      <div class="home-ai-card__head">
-        <span class="tool-icon material-symbols-rounded" aria-hidden="true">calculate</span>
-        <h3>AI 成本罗盘</h3>
-        <small>实时精算</small>
-      </div>
-      <p>输入真实调用频次与 Prompt Cache 命中率，横向测算各模型人民币/美元月账单，支持多模型 PK 与预算导出。</p>
-      <span class="home-ai-card__cta">打开成本罗盘 <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span></span>
-    </a>
-    <a class="home-ai-card" href="{{ site.baseurl }}/models/subscriptions/" data-spotlight>
-      <div class="home-ai-card__head">
-        <span class="tool-icon material-symbols-rounded" aria-hidden="true">currency_exchange</span>
-        <h3>AI 订阅</h3>
-        <small>4 大外区</small>
-      </div>
-      <p>每日追踪美/土/日/印尼区 180 天汇率高低位，实时换算 ChatGPT、Claude、Gemini、Muse、Grok 月账单。</p>
-      <span class="home-ai-card__cta">算算订阅账单 <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span></span>
-    </a>
-    <a class="home-ai-card" href="{{ site.baseurl }}/models/jargon/" data-spotlight>
-      <div class="home-ai-card__head">
-        <span class="tool-icon material-symbols-rounded" aria-hidden="true">translate</span>
-        <h3>AI 黑话辞典</h3>
-        <small>{{ site.data.ai_jargon | size }} 个词条</small>
-      </div>
-      <p>每周自动扫描 GitHub、HN 与 Hugging Face 热词，用「正经定义 vs 说人话翻译」双栏辞典看穿 AI 圈新黑话。</p>
-      <span class="home-ai-card__cta">翻看黑话辞典 <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span></span>
-    </a>
-  </div>
-</section>
-
 <section class="home-topics section-shell" aria-labelledby="home-topics-title" data-reveal>
   <div class="section-heading">
     <h2 id="home-topics-title">知识库</h2>
@@ -225,31 +233,14 @@ layout: default
   </div>
 </section>
 
-<section class="discovery-section section-shell" data-reveal>
-  <div class="knowledge-strip">
-    <div class="knowledge-strip__intro">
-      <h2>Skill 广场</h2>
-      <a class="knowledge-strip__all" href="{{ site.baseurl }}/skills/">全部 Skills ({{ site.data.skills | size }})</a>
-    </div>
-    {% assign featured_skills = site.data.skills | where: "featured", true | slice: 0, 3 %}
-    {% if featured_skills.size == 0 %}
-      {% assign featured_skills = site.data.skills | slice: 0, 3 %}
-    {% endif %}
-    {% for skill in featured_skills %}
-      <a href="{{ skill.github_url }}" target="_blank" rel="noopener noreferrer">
-        <strong>{{ skill.title }}</strong>
-        <small>{{ skill.repo }}</small>
-      </a>
-    {% endfor %}
-  </div>
-
+<section class="discovery-section discovery-section--tags section-shell" data-reveal>
   <div class="tag-cloud-card">
     <div class="section-heading section-heading--compact">
       <h2>热门标签</h2>
       <a href="{{ site.baseurl }}/tags/">全部标签</a>
     </div>
     <div class="tag-cloud">
-      {% for tag in site.tags limit: 12 %}
+      {% for tag in site.tags limit: 16 %}
         <a href="{{ site.baseurl }}/tags/#{{ tag[0] }}">{{ tag[0] }}<span>{{ tag[1] | size }}</span></a>
       {% endfor %}
     </div>

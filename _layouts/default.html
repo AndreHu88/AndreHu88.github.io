@@ -3,6 +3,9 @@
   {% include head.html %}
   <body class="{% if page.url == '/' %}home-page{% else %}inner-page{% endif %}{% if page.local_only %} local-page{% endif %}">
     {% include site-header.html %}
+    {% unless page.collection == 'posts' or page.collection == 'library' %}
+      {% include cockpit-bar.html %}
+    {% endunless %}
 
     <main id="main" class="site-main" role="main">
       {{ content }}

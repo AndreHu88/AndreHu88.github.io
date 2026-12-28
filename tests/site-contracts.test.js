@@ -97,8 +97,11 @@ test('site head declares the responsive mobile viewport', () => {
   assert.match(readProjectFile('_includes/head.html'), /<meta name="viewport" content="width=device-width, initial-scale=1">/);
 });
 
-test('desktop navigation exposes 6-item scalable structure with Read/AI/Radar dropdowns and flat mobile links', () => {
+test('two-tier navigation exposes minimal 4-item primary header, global 8-module Cockpit Bar, and grouped mobile links', () => {
   const header = readProjectFile('_includes/site-header.html');
+  const cockpit = readProjectFile('_includes/cockpit-bar.html');
+  const defaultLayout = readProjectFile('_layouts/default.html');
+
   [
     ['/brief/', '晨报'],
     ['/tools/', '工具'],
@@ -107,45 +110,52 @@ test('desktop navigation exposes 6-item scalable structure with Read/AI/Radar dr
     assert.match(header, new RegExp('href="\\{\\{ site\\.baseurl \\}\\}' + href.replace('/', '\\/') + '">' + label + '<'));
   });
   assert.match(header, /id="nav-read-menu"/);
-  assert.match(header, /id="nav-ai-menu"/);
-  assert.match(header, /id="nav-radar-menu"/);
+  assert.doesNotMatch(header, /id="nav-ai-menu"/);
+  assert.doesNotMatch(header, /id="nav-radar-menu"/);
   assert.match(header, /href="\{\{ site\.baseurl \}\}\/archive\/"[\s\S]*?文章归档/);
   assert.match(header, /href="\{\{ site\.baseurl \}\}\/topics\/"[\s\S]*?知识库/);
-  assert.match(header, /href="\{\{ site\.baseurl \}\}\/models\/"[\s\S]*?模型图谱/);
-  assert.match(header, /href="\{\{ site\.baseurl \}\}\/models\/cost\/"[\s\S]*?成本罗盘/);
-  assert.match(header, /href="\{\{ site\.baseurl \}\}\/models\/subscriptions\/"[\s\S]*?AI 订阅/);
-  assert.match(header, /href="\{\{ site\.baseurl \}\}\/models\/jargon\/"[\s\S]*?黑话辞典/);
-  assert.match(header, /href="\{\{ site\.baseurl \}\}\/skills\/"[\s\S]*?Skill 广场/);
-  assert.match(header, /href="\{\{ site\.baseurl \}\}\/market\/"[\s\S]*?市场看板/);
-  assert.match(header, /href="\{\{ site\.baseurl \}\}\/indie\/"[\s\S]*?掘金/);
-  assert.match(header, /href="\{\{ site\.baseurl \}\}\/releases\/"[\s\S]*?版本雷达/);
-  assert.match(header, /data-mobile-menu[\s\S]*?\/models\/">模型图谱<[\s\S]*?\/models\/cost\/">成本罗盘<[\s\S]*?\/models\/subscriptions\/">AI 订阅<[\s\S]*?\/models\/jargon\/">黑话辞典</);
+  assert.match(header, /data-mobile-menu[\s\S]*?mobile-nav__group[\s\S]*?\/models\/">模型图谱<[\s\S]*?\/models\/cost\/">成本罗盘<[\s\S]*?\/models\/subscriptions\/">AI 订阅<[\s\S]*?\/models\/jargon\/">黑话辞典<[\s\S]*?\/skills\/">Skill 广场</);
   assert.doesNotMatch(header, /article-popover/);
   assert.match(header, /active_section == 'tools'/);
   assert.match(header, /active_section == 'read'/);
-  assert.match(header, /active_section == 'ai'/);
-  assert.match(header, /active_section == 'radar'/);
-  assert.match(header, /active_ai_item == 'cost'/);
-  assert.match(header, /active_ai_item == 'jargon'/);
-  assert.match(header, /active_ai_item == 'skills'/);
   assert.doesNotMatch(header, /\/lab\/|\/ai\//);
+  assert.doesNotMatch(header, /nav-link--library/);
+
+  assert.match(defaultLayout, /unless page\.collection == 'posts' or page\.collection == 'library'[\s\S]*?include cockpit-bar\.html/);
+  assert.match(cockpit, /data-cockpit-bar/);
+  [
+    ['/market/', '市场看板'],
+    ['/indie/', '掘金'],
+    ['/releases/', '版本雷达'],
+    ['/models/', '模型图谱'],
+    ['/models/cost/', '成本罗盘'],
+    ['/models/subscriptions/', 'AI 订阅'],
+    ['/models/jargon/', '黑话辞典'],
+    ['/skills/', 'Skill 广场']
+  ].forEach(([href, label]) => {
+    assert.match(cockpit, new RegExp('href="\\{\\{ site\\.baseurl \\}\\}' + href.replace(/\//g, '\\/') + '"[\\s\\S]*?' + label));
+  });
+
   assert.doesNotMatch(readProjectFile('_includes/footer.html'), /\/lab\/|\/ai\//);
   assert.match(readProjectFile('_includes/footer.html'), /\/topics\/">知识库/);
   assert.match(readProjectFile('_includes/footer.html'), /\/models\/">模型图谱/);
   assert.match(readProjectFile('_includes/footer.html'), /\/models\/cost\/">成本罗盘/);
   assert.match(readProjectFile('_includes/footer.html'), /\/models\/jargon\/">黑话辞典/);
   assert.match(readProjectFile('_includes/footer.html'), /\/skills\/">Skills/);
-  assert.doesNotMatch(header, /nav-link--library/);
 
   const home = readProjectFile('index.html');
   assert.match(home, /class="hero hero--cockpit"/);
   assert.match(home, /class="home-ai section-shell"/);
+  assert.ok(home.indexOf('id="home-ai"') < home.indexOf('id="latest"'), 'AI section should appear above latest articles');
   assert.match(home, /class="home-ai-card" href="\{\{ site\.baseurl \}\}\/models\/"/);
   assert.match(home, /class="home-ai-card" href="\{\{ site\.baseurl \}\}\/models\/cost\/"/);
+  assert.match(home, /class="home-ai-card" href="\{\{ site\.baseurl \}\}\/models\/subscriptions\/"/);
   assert.match(home, /class="home-ai-card" href="\{\{ site\.baseurl \}\}\/models\/jargon\/"/);
+  assert.match(home, /class="home-ai-card" href="\{\{ site\.baseurl \}\}\/skills\/"/);
 
   const siteJs = readProjectFile('assets/js/site.js');
   assert.match(siteJs, /data-nav-dropdown/);
+  assert.match(siteJs, /data-cockpit-bar/);
   assert.match(siteJs, /closeNavDropdowns/);
   assert.match(siteJs, /activeElement\.blur/);
   assert.doesNotMatch(siteJs, /setArticleMenu|data-nav-popover/);
@@ -472,12 +482,12 @@ test('legacy /lab/ and /ai/ are removed while /models/ and /models/cost/ are cle
 
   const modelsPage = readProjectFile('models/index.html');
   assert.match(modelsPage, /permalink: \/models\//);
-  assert.match(modelsPage, /include ai-subnav\.html active="models"/);
+  assert.doesNotMatch(modelsPage, /ai-subnav\.html/);
   assert.match(modelsPage, /assets\/js\/ai-models-catalog\.js/);
 
   const costPage = readProjectFile('models/cost.html');
   assert.match(costPage, /permalink: \/models\/cost\//);
-  assert.match(costPage, /include ai-subnav\.html active="cost"/);
+  assert.doesNotMatch(costPage, /ai-subnav\.html/);
   assert.match(costPage, /assets\/js\/ai-models-app\.js/);
 
   const skillsPage = readProjectFile('skills/index.html');

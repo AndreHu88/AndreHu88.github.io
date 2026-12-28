@@ -1,66 +1,8 @@
-/* AI Channel Sub-navigation & Precision Telemetry Models Compass */
-.ai-subnav {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  max-width: 100%;
-  margin-bottom: 22px;
-  padding: 5px;
-  overflow-x: auto;
-  scrollbar-width: none;
-  border: 1px solid var(--border);
-  border-radius: 13px;
-  background: color-mix(in srgb, var(--surface) 88%, var(--surface-subtle));
-  box-shadow: 0 2px 10px -4px rgba(15, 23, 42, 0.08);
-}
-
-.ai-subnav::-webkit-scrollbar {
-  display: none;
-}
-
-.ai-subnav__tab {
-  display: inline-flex;
-  flex-shrink: 0;
-  align-items: center;
-  gap: 7px;
-  min-height: 38px;
-  padding: 0 15px;
-  border-radius: 9px;
-  color: var(--ink-soft);
-  font-size: 14px;
-  font-weight: 500;
-  white-space: nowrap;
-  transition: background .18s, color .18s, box-shadow .18s;
-}
-
-.ai-subnav__tab:hover {
-  color: var(--ink);
-  background: var(--surface-subtle);
-}
-
-.ai-subnav__tab.is-active {
-  color: var(--cta-ink);
-  background: linear-gradient(135deg, var(--cta-bg), color-mix(in srgb, var(--cta-bg) 78%, #6366F1));
-  font-weight: 600;
-  box-shadow: 0 4px 14px -4px color-mix(in srgb, var(--cta-bg) 55%, transparent);
-}
-
-.ai-subnav__tab small {
-  padding: 1px 7px;
-  border-radius: 999px;
-  background: rgba(127, 127, 127, 0.14);
-  font: 600 11px/1.4 var(--mono);
-}
-
-.ai-subnav__tab.is-active small {
-  background: rgba(255, 255, 255, 0.22);
-  color: var(--cta-ink);
-}
-
+/* Precision Telemetry Models Compass */
 .ai-hub {
   width: min(1240px, calc(100% - 64px));
   margin: 0 auto;
-  padding: 34px 0 104px;
+  padding: 28px 0 104px;
 }
 
 .ai-hub [hidden] {
