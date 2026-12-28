@@ -34,6 +34,44 @@ layout: default
   {% include disqus.html %}
 </article>
 
+{% assign related_posts = "" | split: "" %}
+{% if page.tags and page.tags.size > 0 %}
+  {% for candidate in site.posts %}
+    {% if candidate.url != page.url %}
+      {% assign shared_tag = false %}
+      {% for t in page.tags %}
+        {% if candidate.tags contains t %}
+          {% assign shared_tag = true %}
+          {% break %}
+        {% endif %}
+      {% endfor %}
+      {% if shared_tag %}
+        {% assign related_posts = related_posts | push: candidate %}
+        {% if related_posts.size == 3 %}{% break %}{% endif %}
+      {% endif %}
+    {% endif %}
+  {% endfor %}
+{% endif %}
+{% if related_posts.size > 0 %}
+<section class="related-posts" aria-labelledby="related-posts-title">
+  <div class="related-posts__head">
+    <h2 id="related-posts-title">相关阅读</h2>
+    <a href="{{ site.baseurl }}/archive/">全部文章</a>
+  </div>
+  <div class="related-posts__grid">
+    {% for rel in related_posts %}
+    <a class="related-post-card" href="{{ site.baseurl }}{{ rel.url }}" data-spotlight>
+      <div class="related-post-card__meta">
+        <time datetime="{{ rel.date | date_to_xmlschema }}">{{ rel.date | date: "%Y-%m-%d" }}</time>
+        {% if rel.tags.size > 0 %}<span>{{ rel.tags | first }}</span>{% endif %}
+      </div>
+      <strong>{{ rel.title }}</strong>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
 <nav class="post-navigation" aria-label="相邻文章">
   {% if page.previous.url %}<a href="{{ site.baseurl }}{{ page.previous.url }}"><small>上一篇</small><strong>{{ page.previous.title }}</strong></a>{% endif %}
   {% if page.next.url %}<a href="{{ site.baseurl }}{{ page.next.url }}"><small>下一篇</small><strong>{{ page.next.title }}</strong></a>{% endif %}

@@ -196,18 +196,9 @@
 
   function loadSearchIndex() {
     if (searchIndexPromise) return searchIndexPromise;
-    searchIndexPromise = Promise.all([
-      fetch('/search.json').then(function (response) { return response.ok ? response.json() : []; }).catch(function () { return []; }),
-      fetch('/book/search_plus_index.json').then(function (response) { return response.ok ? response.json() : {}; }).catch(function () { return {}; })
-    ]).then(function (data) {
-      var blogEntries = data[0];
-      var bookEntries = Object.keys(data[1]).map(function (key) {
-        var item = data[1][key];
-        var path = item.url === './' ? '' : item.url;
-        return { title: item.title, url: '/book/' + path, date: '', tags: item.keywords || '', body: item.body || '', source: '知识库' };
-      });
-      return blogEntries.concat(bookEntries);
-    });
+    searchIndexPromise = fetch('/search.json')
+      .then(function (response) { return response.ok ? response.json() : []; })
+      .catch(function () { return []; });
     return searchIndexPromise;
   }
 
@@ -261,13 +252,33 @@
     });
   }
 
-  document.querySelectorAll('.js-search-open').forEach(function (button) { button.addEventListener('click', openSearch); });
+  function prefetchSearchIndex() {
+    if (!searchDialog || searchIndexPromise) return;
+    loadSearchIndex().then(function (entries) {
+      searchDialog._entries = entries;
+    });
+  }
+
+  function isEditableTarget(target) {
+    if (!target) return false;
+    var tag = String(target.tagName || '').toUpperCase();
+    return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || Boolean(target.isContentEditable);
+  }
+
+  document.querySelectorAll('.js-search-open').forEach(function (button) {
+    button.addEventListener('click', openSearch);
+    button.addEventListener('pointerenter', prefetchSearchIndex, { once: true, passive: true });
+    button.addEventListener('focus', prefetchSearchIndex, { once: true });
+  });
   if (searchDialog) {
     searchDialog.querySelector('[data-search-close]').addEventListener('click', function () { searchDialog.close(); });
     searchDialog.addEventListener('click', function (event) { if (event.target === searchDialog) searchDialog.close(); });
     searchInput.addEventListener('input', function () { renderSearchResults(searchInput.value, searchDialog._entries || []); });
     searchInput.addEventListener('keydown', function (event) {
-      if (event.key === 'ArrowDown') {
+      if (event.key === 'Escape' && searchDialog.open) {
+        event.preventDefault();
+        searchDialog.close();
+      } else if (event.key === 'ArrowDown') {
         event.preventDefault();
         moveSearchSelection(1);
       } else if (event.key === 'ArrowUp') {
@@ -284,7 +295,10 @@
   }
 
   document.addEventListener('keydown', function (event) {
-    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+    if ((event.metaKey || event.ctrlKey) && event.key && event.key.toLowerCase() === 'k') {
+      event.preventDefault();
+      openSearch();
+    } else if (event.key === '/' && !event.metaKey && !event.ctrlKey && !event.altKey && !isEditableTarget(event.target) && (!searchDialog || !searchDialog.open)) {
       event.preventDefault();
       openSearch();
     }
@@ -360,7 +374,7 @@
     if (!content || typeof content.querySelectorAll !== 'function') return;
     var blocks = Array.from(content.querySelectorAll('pre'));
     blocks.forEach(function (pre) {
-      if (!pre || typeof pre.closest !== 'function' || pre.closest('.code-block-shell')) return;
+      if (!pre || String(pre.tagName || '').toUpperCase() !== 'PRE' || typeof pre.closest !== 'function' || pre.closest('.code-block-shell')) return;
       var codeEl = pre.querySelector('code') || pre;
       var shell = document.createElement('div');
       shell.className = 'code-block-shell';
@@ -419,11 +433,85 @@
     });
   }
 
+  function setupArticleImages() {
+    var content = document.querySelector('.article-content');
+    if (!content || typeof content.querySelectorAll !== 'function') return;
+    Array.from(content.querySelectorAll('img')).forEach(function (img, idx) {
+      if (!img || String(img.tagName || '').toUpperCase() !== 'IMG') return;
+      if (!img.getAttribute || !img.getAttribute('decoding')) img.setAttribute('decoding', 'async');
+      if (idx > 0 && (!img.getAttribute || !img.getAttribute('loading'))) img.setAttribute('loading', 'lazy');
+    });
+  }
+
+  function setupOnDemandComments() {
+    var loadBtn = document.querySelector('[data-load-disqus]');
+    var thread = document.getElementById('disqus_thread');
+    var prompt = document.querySelector('[data-comments-prompt]');
+    if (!loadBtn || !thread) return;
+    var loaded = false;
+
+    loadBtn.addEventListener('click', function () {
+      if (loaded) return;
+      var shortname = loadBtn.getAttribute('data-load-disqus');
+      if (!shortname || !/^[a-zA-Z0-9_-]+$/.test(shortname)) return;
+      loaded = true;
+      loadBtn.disabled = true;
+      var label = loadBtn.querySelector('span:last-child');
+      if (label) label.textContent = '正在加载评论…';
+      thread.hidden = false;
+
+      var script = document.createElement('script');
+      script.async = true;
+      script.src = 'https://' + shortname + '.disqus.com/embed.js';
+      script.setAttribute('data-timestamp', String(Date.now()));
+      script.onload = function () {
+        if (prompt) prompt.hidden = true;
+      };
+      script.onerror = function () {
+        loaded = false;
+        loadBtn.disabled = false;
+        if (label) label.textContent = '加载失败（网络受限），点击重试';
+      };
+      (document.head || document.body).appendChild(script);
+    });
+  }
+
+  function setupScrollChrome() {
+    var backToTop = document.querySelector('[data-back-to-top]');
+    var lastScrolled = null;
+    var lastShowTop = null;
+
+    function updateChrome() {
+      var y = window.scrollY || 0;
+      var scrolled = y > 24;
+      if (header && scrolled !== lastScrolled) {
+        lastScrolled = scrolled;
+        header.classList.toggle('is-scrolled', scrolled);
+      }
+      var showTop = y >= 520;
+      if (backToTop && showTop !== lastShowTop) {
+        lastShowTop = showTop;
+        backToTop.hidden = !showTop;
+      }
+    }
+
+    if (backToTop) {
+      backToTop.addEventListener('click', function () {
+        var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (typeof window.scrollTo === 'function') {
+          window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+        }
+      });
+    }
+
+    updateChrome();
+    window.addEventListener('scroll', updateChrome, { passive: true });
+  }
+
   setupSpotlightCards();
   setupRevealAnimations();
   setupCodeCopy();
-
-  window.addEventListener('scroll', function () {
-    if (header) header.classList.toggle('is-scrolled', window.scrollY > 24);
-  }, { passive: true });
+  setupArticleImages();
+  setupOnDemandComments();
+  setupScrollChrome();
 })();

@@ -14,11 +14,13 @@ description: 长期写作，持续思考，让知识系统化
 avatar: https://avatars.githubusercontent.com/u/18731383?v=4
 
 # 你的favicon（出现在浏览器tab上）图片URL，建议使用较小(64px × 64px)的图片
-favicon: https://avatars.githubusercontent.com/u/18731383?v=4
+favicon: /images/jack-avatar.png
 
 
 # 菜单中的按钮
 navigation:
+  - name: 晨报
+    url: /brief/
   - name: 文章
     url: /archive/
   - name: 知识库
@@ -35,6 +37,8 @@ navigation:
     url: /models/jargon/
   - name: 市场
     url: /market/
+  - name: 掘金
+    url: /indie/
   - name: Skills
     url: /skills/
   - name: 版本雷达
@@ -56,7 +60,7 @@ footer-links:
   instagram: #https://instagram.com/<>
   linkedin: #https://www.linkedin.com/in/<>
   pinterest: #https://www.pinterest.com/<>
-  rss: #随便填点啥RSS就能用了
+  rss: feed.xml
   stackoverflow: # http://stackoverflow.com/<>
   tumblr: # https://<username>.tumblr.com
   twitter: # https://www.twitter.com/<your_twitter_username> 
@@ -114,7 +118,7 @@ kramdown:
 
 # Set the Sass partials directory, as we're using @imports
 sass:
-  style: :expanded # You might prefer to minify using :compressed
+  style: :compressed
 
 # Use the following plug-ins
 plugins:
@@ -132,5 +136,8 @@ exclude:
   - design-qa.md
   - .design-qa
   - tests
+  - scripts
+  - serve.sh
+  - upload.sh
 
 excerpt_separator: ---

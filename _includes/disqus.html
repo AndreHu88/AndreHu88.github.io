@@ -1,17 +1,23 @@
 {% if site.disqus %}
-<div class="comments">
-	<div id="disqus_thread"></div>
-	<script type="text/javascript">
-
-	    var disqus_shortname = '{{ site.disqus }}';
-
-	    (function() {
-	        var dsq = document.createElement('script'); dsq.type = 'text/javascript'; dsq.async = true;
-	        dsq.src = '//' + disqus_shortname + '.disqus.com/embed.js';
-	        (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(dsq);
-	    })();
-
-	</script>
-	<noscript>Please enable JavaScript to view the <a href="http://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
-</div>
+<section class="comments comments-shell" aria-label="文章评论" data-comments-shell>
+  <div class="comments-shell__prompt" data-comments-prompt>
+    <div>
+      <h2>参与讨论</h2>
+      <p>为保障首屏速度与访问体验，Disqus 评论默认按需加载；也可以直接发邮件交流。</p>
+    </div>
+    <div class="comments-shell__actions">
+      <button class="button button--ghost" type="button" data-load-disqus="{{ site.disqus }}">
+        <span class="material-symbols-rounded" aria-hidden="true">forum</span>
+        <span>加载 Disqus 评论</span>
+      </button>
+      {% if site.footer-links.email %}
+      <a class="button button--ghost" href="mailto:{{ site.footer-links.email }}?subject={{ page.title | url_encode }}">
+        <span class="material-symbols-rounded" aria-hidden="true">mail</span>
+        <span>邮件交流</span>
+      </a>
+      {% endif %}
+    </div>
+  </div>
+  <div id="disqus_thread" hidden></div>
+</section>
 {% endif %}

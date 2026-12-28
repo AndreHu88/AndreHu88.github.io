@@ -1,155 +1,50 @@
 ---
 layout: null
 ---
-[
-{% assign has_search_entry = false %}
-{% for post in site.posts %}
-  {% if has_search_entry %},{% endif %}{% assign has_search_entry = true %}
-  {
-    "title": {{ post.title | jsonify }},
-    "url": {{ post.url | prepend: site.baseurl | jsonify }},
-    "date": {{ post.date | date: "%Y-%m-%d" | jsonify }},
-    "tags": {{ post.tags | join: " " | jsonify }},
-    "body": {{ post.content | strip_html | strip_newlines | replace: '"', '' | truncate: 360 | jsonify }},
-    "source": "文章"
-  }
-{% endfor %}
-{% for doc in site.library %}
-  {% if has_search_entry %},{% endif %}{% assign has_search_entry = true %}
-  {
-    "title": {{ doc.title | jsonify }},
-    "url": {{ doc.url | prepend: site.baseurl | jsonify }},
-    "date": "",
-    "tags": {{ doc.domain_title | append: " " | append: doc.section_title | jsonify }},
-    "body": {{ doc.content | strip_html | strip_newlines | replace: '"', '' | truncate: 320 | jsonify }},
-    "source": "体系"
-  }
-{% endfor %}
-{% for tool in site.data.tools %}
-  {% if has_search_entry %},{% endif %}{% assign has_search_entry = true %}
-  {
-    "title": {{ tool.title | jsonify }},
-    "url": {{ "/tools/" | append: tool.slug | append: "/" | prepend: site.baseurl | jsonify }},
-    "date": "",
-    "tags": {{ tool.keywords | jsonify }},
-    "body": {{ tool.summary | jsonify }},
-    "source": "工具"
-  }
-{% endfor %}
-{% for skill in site.data.skills %}
-  {% if has_search_entry %},{% endif %}{% assign has_search_entry = true %}
-  {
-    "title": {{ skill.title | jsonify }},
-    "url": {{ "/skills/#" | append: skill.id | prepend: site.baseurl | jsonify }},
-    "date": "",
-    "tags": {{ skill.tags | join: " " | append: " " | append: skill.category_name | jsonify }},
-    "body": {{ skill.summary | jsonify }},
-    "source": "Skill"
-  }
-{% endfor %}
-{% for model in site.data.ai_models.models %}
-  {% if has_search_entry %},{% endif %}{% assign has_search_entry = true %}
-  {
-    "title": {{ model.name | jsonify }},
-    "url": {{ "/models/#" | append: model.anchor | prepend: site.baseurl | jsonify }},
-    "date": {{ model.release_date | jsonify }},
-    "tags": {{ model.provider_name | append: " " | append: model.id | append: " " | append: model.region | jsonify }},
-    "body": {{ model.provider_name | append: " · 输入 $" | append: model.cost.input | append: " / 输出 $" | append: model.cost.output | append: " 每百万 Token" | jsonify }},
-    "source": "AI 模型"
-  }
-{% endfor %}
-{% for item in site.data.ai_jargon %}
-  {% if has_search_entry %},{% endif %}{% assign has_search_entry = true %}
-  {
-    "title": {{ item.term | append: " · " | append: item.zh | jsonify }},
-    "url": {{ "/models/jargon/#" | append: item.id | prepend: site.baseurl | jsonify }},
-    "date": {{ item.first_wave | jsonify }},
-    "tags": {{ item.category_name | append: " " | append: item.aliases | join: " " | jsonify }},
-    "body": {{ "说人话：" | append: item.human | append: "｜正经解释：" | append: item.formal | jsonify }},
-    "source": "AI 黑话"
-  }
-{% endfor %}
-{% if has_search_entry %},{% endif %}{% assign has_search_entry = true %}
-  {
-    "title": "AI 订阅与外区汇率雷达（美区 / 土区 / 日区 / 印尼区）",
-    "url": {{ "/models/subscriptions/" | prepend: site.baseurl | jsonify }},
-    "date": {{ site.data.fx_radar.as_of | jsonify }},
-    "tags": "AI 订阅 汇率 USD TRY JPY IDR ChatGPT Claude Gemini Muse Grok",
-    "body": "每日自动同步美元、土耳其里拉、日元、印尼盾 180 天汇率，实时对比 ChatGPT、Claude、Gemini、Muse、Grok $20/$100/$200 各档位跨区人民币月账单。",
-    "source": "AI 订阅"
-  }
-{% assign featured_fx_subs = site.data.fx_subscriptions | where: "tier", "t20" | where: "region", "US" %}
-{% for sub in featured_fx_subs %}
-  ,
-  {
-    "title": {{ sub.category_label | append: " 跨区订阅比价 ($20/$100/$200)" | jsonify }},
-    "url": {{ "/models/subscriptions/" | prepend: site.baseurl | jsonify }},
-    "date": "",
-    "tags": {{ sub.category_label | append: " 美区 土区 日区 印尼区 USD TRY JPY IDR 订阅 汇率" | jsonify }},
-    "body": {{ sub.category_label | append: " 美/土/日/印尼区实时汇率折算与月账单计算 · " | append: sub.note | jsonify }},
-    "source": "AI 订阅"
-  }
-{% endfor %}
-  ,
-  {
-    "title": "今日晨报 / Today 控制台（6 源雷达聚合）",
-    "url": {{ "/brief/" | prepend: site.baseurl | jsonify }},
-    "date": {{ site.data.indie_radar.as_of | default: site.data.market_radar.as_of | jsonify }},
-    "tags": "晨报 今日 日报 仪表盘 控制台 市场 汇率 AI 模型 黑话 掘金 Skills",
-    "body": "一屏聚合市场看板、外区汇率、AI 模型动态、每周黑话、掘金独立新作与 Skills 活跃榜，支持关键信号提炼、每日已阅打卡与一键复制 Markdown 晨报。",
-    "source": "晨报"
-  },
-  {
-    "title": "市场温度计与宏观仪表盘（美债 / 中债 / 标普 / 沪深300 / 恒生 / 黄金 / 宽基估值）",
-    "url": {{ "/market/" | prepend: site.baseurl | jsonify }},
-    "date": {{ site.data.market_radar.as_of | jsonify }},
-    "tags": "市场 温度计 宏观 中债 美债 标普500 纳斯达克 上证 恒生 黄金 原油 宽基 ETF 估值 股息率",
-    "body": "工作日自动同步中美宏观晴雨表、6 大全球核心资产 3 年走势与核心宽基 ETF 估值分红表。",
-    "source": "市场"
-  },
-  {
-    "title": "掘金（Show HN & 全球独立开发新作）",
-    "url": {{ "/indie/" | prepend: site.baseurl | jsonify }},
-    "date": {{ site.data.indie_radar.as_of | jsonify }},
-    "tags": "掘金 独立开发者 Show HN GitHub Product Hunt 开源平替 一人公司 非AI",
-    "body": "每日自动扫描 Show HN、GitHub 个人新项目与 Product Hunt，自动过滤大厂发布，支持只看非 AI、随机逛逛与本地收藏。",
-    "source": "掘金"
-  }
-{% assign featured_indie = site.data.indie_radar.items | where: "is_bigtech", false | slice: 0, 15 %}
-{% for indie in featured_indie %}
-  {% assign indie_desc = indie.tagline_zh | default: indie.tagline %}
-  {% assign indie_cat_obj = site.data.indie_radar.categories | where: "id", indie.category | first %}
-  ,
-  {
-    "title": {{ indie.name_zh | default: indie.name | jsonify }},
-    "url": {{ "/indie/#" | append: indie.id | prepend: site.baseurl | jsonify }},
-    "date": {{ indie.created_at | slice: 0, 10 | jsonify }},
-    "tags": {{ indie.name | append: " " | append: indie.category | append: " " | append: indie_cat_obj.name | append: " " | append: indie.language | append: " " | append: indie.alternative_to | jsonify }},
-    "body": {% if indie_desc and indie_desc != "" %}{{ indie_desc | append: " · " | append: indie.zh_digest | truncate: 220 | jsonify }}{% else %}{{ indie.zh_digest | truncate: 220 | jsonify }}{% endif %},
-    "source": "掘金"
-  }
-{% endfor %}
-  ,
-  {
-    "title": "核心工具链版本雷达（Claude Code / Codex / MCP / Next.js / Xcode / Swift / Rust）",
-    "url": {{ "/releases/" | prepend: site.baseurl | jsonify }},
-    "date": {{ site.data.release_radar.as_of | jsonify }},
-    "tags": "版本雷达 Release Radar Claude Code Codex CLI Gemini CLI MCP SDK Ollama Next.js Vite Xcode Swift Flutter Rust Go uv",
-    "body": "每日自动监控高频开源工具链与 SDK 的最新稳定版本、发布时间、Breaking 提示与中英双语更新亮点。",
-    "source": "版本雷达"
-  }
-{% for rr_tool in site.data.release_radar.tools %}
-  {% assign rr_top = rr_tool.highlights | first %}
-  {% assign rr_hl_text = rr_top.text_zh | default: rr_top.text | default: "" %}
-  {% assign rr_tags = rr_tool.tags | join: " " %}
-  ,
-  {
-    "title": {{ rr_tool.name | append: " " | append: rr_tool.display_version | jsonify }},
-    "url": {{ "/releases/#" | append: rr_tool.id | prepend: site.baseurl | jsonify }},
-    "date": {{ rr_tool.published_at | default: "" | slice: 0, 10 | jsonify }},
-    "tags": {{ rr_tool.name | append: " " | append: rr_tool.repo | append: " " | append: rr_tool.category_name | append: " " | append: rr_tool.display_version | append: " " | append: rr_tags | jsonify }},
-    "body": {% if rr_hl_text != "" %}{{ rr_tool.summary | append: " · 最新亮点：" | append: rr_hl_text | truncate: 220 | jsonify }}{% else %}{{ rr_tool.summary | truncate: 220 | jsonify }}{% endif %},
-    "source": "版本雷达"
-  }
-{% endfor %}
-]
+[{%- assign has_search_entry = false -%}
+{%- for post in site.posts -%}
+{%- if has_search_entry -%},{%- endif -%}{%- assign has_search_entry = true -%}
+{"title": {{ post.title | jsonify }},"url": {{ post.url | prepend: site.baseurl | jsonify }},"date": {{ post.date | date: "%Y-%m-%d" | jsonify }},"tags": {{ post.tags | join: " " | jsonify }},"body": {{ post.content | strip_html | strip_newlines | replace: '"', '' | truncate: 240 | jsonify }},"source": "文章"}
+{%- endfor -%}
+{%- for doc in site.library -%}
+{%- if has_search_entry -%},{%- endif -%}{%- assign has_search_entry = true -%}
+{"title": {{ doc.title | jsonify }},"url": {{ doc.url | prepend: site.baseurl | jsonify }},"date": "","tags": {{ doc.domain_title | append: " " | append: doc.section_title | jsonify }},"body": {{ doc.content | strip_html | strip_newlines | replace: '"', '' | truncate: 220 | jsonify }},"source": "体系"}
+{%- endfor -%}
+{%- for tool in site.data.tools -%}
+{%- if has_search_entry -%},{%- endif -%}{%- assign has_search_entry = true -%}
+{"title": {{ tool.title | jsonify }},"url": {{ "/tools/" | append: tool.slug | append: "/" | prepend: site.baseurl | jsonify }},"date": "","tags": {{ tool.keywords | jsonify }},"body": {{ tool.summary | jsonify }},"source": "工具"}
+{%- endfor -%}
+{%- for skill in site.data.skills -%}
+{%- if has_search_entry -%},{%- endif -%}{%- assign has_search_entry = true -%}
+{"title": {{ skill.title | jsonify }},"url": {{ "/skills/#" | append: skill.id | prepend: site.baseurl | jsonify }},"date": "","tags": {{ skill.tags | join: " " | append: " " | append: skill.category_name | jsonify }},"body": {{ skill.summary | jsonify }},"source": "Skill"}
+{%- endfor -%}
+{%- for model in site.data.ai_models.models -%}
+{%- if has_search_entry -%},{%- endif -%}{%- assign has_search_entry = true -%}
+{"title": {{ model.name | jsonify }},"url": {{ "/models/#" | append: model.anchor | prepend: site.baseurl | jsonify }},"date": {{ model.release_date | jsonify }},"tags": {{ model.provider_name | append: " " | append: model.id | append: " " | append: model.region | jsonify }},"body": {{ model.provider_name | append: " · 输入 $" | append: model.cost.input | append: " / 输出 $" | append: model.cost.output | append: " 每百万 Token" | jsonify }},"source": "AI 模型"}
+{%- endfor -%}
+{%- for item in site.data.ai_jargon -%}
+{%- if has_search_entry -%},{%- endif -%}{%- assign has_search_entry = true -%}
+{"title": {{ item.term | append: " · " | append: item.zh | jsonify }},"url": {{ "/models/jargon/#" | append: item.id | prepend: site.baseurl | jsonify }},"date": {{ item.first_wave | jsonify }},"tags": {{ item.category_name | append: " " | append: item.aliases | join: " " | jsonify }},"body": {{ "说人话：" | append: item.human | append: "｜正经解释：" | append: item.formal | truncate: 200 | jsonify }},"source": "AI 黑话"}
+{%- endfor -%}
+{%- if has_search_entry -%},{%- endif -%}{%- assign has_search_entry = true -%}
+{"title": "AI 订阅与外区汇率雷达（美区 / 土区 / 日区 / 印尼区）","url": {{ "/models/subscriptions/" | prepend: site.baseurl | jsonify }},"date": {{ site.data.fx_radar.as_of | jsonify }},"tags": "AI 订阅 汇率 USD TRY JPY IDR ChatGPT Claude Gemini Muse Grok","body": "每日自动同步美元、土耳其里拉、日元、印尼盾 180 天汇率，实时对比 ChatGPT、Claude、Gemini、Muse、Grok $20/$100/$200 各档位跨区人民币月账单。","source": "AI 订阅"}
+{%- assign featured_fx_subs = site.data.fx_subscriptions | where: "tier", "t20" | where: "region", "US" -%}
+{%- for sub in featured_fx_subs -%},
+{"title": {{ sub.category_label | append: " 跨区订阅比价 ($20/$100/$200)" | jsonify }},"url": {{ "/models/subscriptions/" | prepend: site.baseurl | jsonify }},"date": "","tags": {{ sub.category_label | append: " 美区 土区 日区 印尼区 USD TRY JPY IDR 订阅 汇率" | jsonify }},"body": {{ sub.category_label | append: " 美/土/日/印尼区实时汇率折算与月账单计算 · " | append: sub.note | jsonify }},"source": "AI 订阅"}
+{%- endfor -%},
+{"title": "今日晨报 / Today 控制台（6 源雷达聚合）","url": {{ "/brief/" | prepend: site.baseurl | jsonify }},"date": {{ site.data.indie_radar.as_of | default: site.data.market_radar.as_of | jsonify }},"tags": "晨报 今日 日报 仪表盘 控制台 市场 汇率 AI 模型 黑话 掘金 Skills","body": "一屏聚合市场看板、外区汇率、AI 模型动态、每周黑话、掘金独立新作与 Skills 活跃榜，支持关键信号提炼、每日已阅打卡与一键复制 Markdown 晨报。","source": "晨报"},
+{"title": "市场温度计与宏观仪表盘（美债 / 中债 / 标普 / 沪深300 / 恒生 / 黄金 / 宽基估值）","url": {{ "/market/" | prepend: site.baseurl | jsonify }},"date": {{ site.data.market_radar.as_of | jsonify }},"tags": "市场 温度计 宏观 中债 美债 标普500 纳斯达克 上证 恒生 黄金 原油 宽基 ETF 估值 股息率","body": "工作日自动同步中美宏观晴雨表、6 大全球核心资产 3 年走势与核心宽基 ETF 估值分红表。","source": "市场"},
+{"title": "掘金（Show HN & 全球独立开发新作）","url": {{ "/indie/" | prepend: site.baseurl | jsonify }},"date": {{ site.data.indie_radar.as_of | jsonify }},"tags": "掘金 独立开发者 Show HN GitHub Product Hunt 开源平替 一人公司 非AI","body": "每日自动扫描 Show HN、GitHub 个人新项目与 Product Hunt，自动过滤大厂发布，支持只看非 AI、随机逛逛与本地收藏。","source": "掘金"}
+{%- assign featured_indie = site.data.indie_radar.items | where: "is_bigtech", false | slice: 0, 15 -%}
+{%- for indie in featured_indie -%}
+{%- assign indie_desc = indie.tagline_zh | default: indie.tagline -%}
+{%- assign indie_cat_obj = site.data.indie_radar.categories | where: "id", indie.category | first -%},
+{"title": {{ indie.name_zh | default: indie.name | jsonify }},"url": {{ "/indie/#" | append: indie.id | prepend: site.baseurl | jsonify }},"date": {{ indie.created_at | slice: 0, 10 | jsonify }},"tags": {{ indie.name | append: " " | append: indie.category | append: " " | append: indie_cat_obj.name | append: " " | append: indie.language | append: " " | append: indie.alternative_to | jsonify }},"body": {% if indie_desc and indie_desc != "" %}{{ indie_desc | append: " · " | append: indie.zh_digest | truncate: 180 | jsonify }}{% else %}{{ indie.zh_digest | truncate: 180 | jsonify }}{% endif %},"source": "掘金"}
+{%- endfor -%},
+{"title": "版本雷达（核心工具链 & SDK 更新追踪）","url": {{ "/releases/" | prepend: site.baseurl | jsonify }},"date": {{ site.data.release_radar.as_of | jsonify }},"tags": "版本雷达 Release Radar Claude Code Codex CLI Gemini CLI MCP SDK Ollama Next.js Vite Xcode Swift Flutter Rust Go uv","body": "每日自动监控高频开源工具链与 SDK 的最新稳定版本、发布时间、Breaking 提示与中英双语更新亮点。","source": "版本雷达"}
+{%- for rr_tool in site.data.release_radar.tools -%}
+{%- assign rr_top = rr_tool.highlights | first -%}
+{%- assign rr_hl_text = rr_top.text_zh | default: rr_top.text | default: "" -%}
+{%- assign rr_tags = rr_tool.tags | join: " " -%},
+{"title": {{ rr_tool.name | append: " " | append: rr_tool.display_version | jsonify }},"url": {{ "/releases/#" | append: rr_tool.id | prepend: site.baseurl | jsonify }},"date": {{ rr_tool.published_at | default: "" | slice: 0, 10 | jsonify }},"tags": {{ rr_tool.name | append: " " | append: rr_tool.repo | append: " " | append: rr_tool.category_name | append: " " | append: rr_tool.display_version | append: " " | append: rr_tags | jsonify }},"body": {% if rr_hl_text != "" %}{{ rr_tool.summary | append: " · 最新亮点：" | append: rr_hl_text | truncate: 180 | jsonify }}{% else %}{{ rr_tool.summary | truncate: 180 | jsonify }}{% endif %},"source": "版本雷达"}
+{%- endfor -%}]
