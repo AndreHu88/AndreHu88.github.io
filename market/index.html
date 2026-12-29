@@ -39,6 +39,17 @@ permalink: /market/
     <div class="mk-anchor-grid" data-mk-macro></div>
   </section>
 
+  <!-- 2.5 中国流动性与通胀（M1/M2 & CPI/PPI 剪刀差） -->
+  <section class="mk-block" id="mk-cn-macro" aria-labelledby="mk-cn-macro-title">
+    <div class="mk-block__head">
+      <div>
+        <h2 id="mk-cn-macro-title">中国流动性与通胀水温</h2>
+        <p>追踪央行 M1/M2 货币供应量与国家统计局 CPI/PPI 同比走势及剪刀差，辅助判断国内资金活化度与内需周期。</p>
+      </div>
+    </div>
+    <div class="mk-cn-grid" data-mk-cn-macro></div>
+  </section>
+
   <!-- 3. 中段主角：6 大全球代表资产 3×2 大看板 -->
   <section class="mk-block" aria-labelledby="mk-core-title">
     <div class="mk-block__head">
@@ -86,5 +97,6 @@ permalink: /market/
   </dialog>
 </section>
 
-<script id="market-radar-data" type="application/json">{{ site.data.market_radar | jsonify }}</script>
+<script id="market-radar-data" type="application/json">{{ site.data.market_radar | jsonify | replace: '</', '<\/' | replace: '<!--', '\u003c!--' }}</script>
+<script id="cn-macro-data" type="application/json">{{ site.data.cn_macro | jsonify | replace: '</', '<\/' | replace: '<!--', '\u003c!--' }}</script>
 <script src="{{ site.baseurl }}/assets/js/market-radar.js?v={{ site.time | date: '%s' }}"></script>

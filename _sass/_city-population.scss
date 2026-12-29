@@ -1,18 +1,136 @@
-// 城市人口专题页补充样式（复用 _housing-radar.scss 的基础数据终端变量与组件）
+// 人口看板（新生儿 / 31省人口 / 36城人口）统一终端样式
+// 复用 _housing-radar.scss 的基础卡片、KPI、图表与表格系统，增强视觉呼吸感与深浅色质感
 .cp-terminal {
   --hs-up: #DC2626;
+  --hs-up-soft: rgba(220, 38, 38, .10);
   --hs-down: #059669;
+  --hs-down-soft: rgba(5, 150, 105, .10);
   --hs-flat: #64748B;
+  --hs-flat-soft: rgba(100, 116, 139, .14);
 
   width: min(1240px, calc(100% - 96px));
   margin: 0 auto;
   padding: 26px 0 72px;
+
+  [hidden] {
+    display: none !important;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .hs-table-tools {
+    max-width: 100%;
+  }
+
+  .hs-seg {
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar { display: none; }
+  }
 }
 
 [data-theme="dark"] .cp-terminal {
   --hs-up: #F87171;
+  --hs-up-soft: rgba(248, 113, 113, .14);
   --hs-down: #34D399;
+  --hs-down-soft: rgba(52, 211, 153, .14);
   --hs-flat: #94A3B8;
+  --hs-flat-soft: rgba(148, 163, 184, .16);
+}
+
+.pop-topbar {
+  padding-bottom: 14px;
+  border-bottom: 0;
+}
+
+// 独立二级子导航条：宏观（新生儿）→ 中观（31省）→ 微观（36城）
+.pop-subnav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px;
+  margin-bottom: 18px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface-subtle);
+  overflow-x: auto;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar { display: none; }
+}
+
+.pop-subnav__tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background .16s ease, color .16s ease, border-color .16s ease, box-shadow .16s ease;
+
+  .material-symbols-rounded {
+    font-size: 18px;
+    opacity: .78;
+  }
+
+  &:hover {
+    color: var(--ink);
+    background: color-mix(in srgb, var(--surface) 60%, transparent);
+  }
+
+  &.is-active {
+    background: var(--surface);
+    color: var(--ink);
+    border-color: var(--border);
+    box-shadow: 0 2px 6px rgba(15, 23, 42, .06);
+
+    .material-symbols-rounded {
+      color: var(--accent);
+      opacity: 1;
+    }
+
+    .pop-subnav__badge {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+  }
+}
+
+[data-theme="dark"] .pop-subnav__tab.is-active {
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .28);
+}
+
+.pop-subnav__badge {
+  font-style: normal;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--border) 65%, transparent);
+  color: var(--ink-soft);
+}
+
+.pop-panel[hidden] {
+  display: none;
 }
 
 .cp-mig-bar {
@@ -26,6 +144,7 @@
   border-radius: 12px;
   background: color-mix(in srgb, var(--surface) 45%, var(--surface-subtle));
   font-size: 13.5px;
+  line-height: 1.55;
   color: var(--ink-soft);
 
   strong { color: var(--ink); font-family: var(--mono); }
@@ -53,6 +172,132 @@
   b { font-family: var(--mono); font-size: 12.5px; }
 }
 
+// 省内重点城联动条
+.pop-linked-cities {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  border: 1px dashed var(--border);
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--accent-soft) 32%, var(--surface));
+  font-size: 12.5px;
+  color: var(--ink-soft);
+}
+
+.pop-linked-cities__label {
+  font-weight: 600;
+  color: var(--ink);
+  margin-right: 2px;
+}
+
+.pop-linked-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 550;
+  cursor: pointer;
+  transition: border-color .15s ease, color .15s ease, background .15s ease;
+
+  em {
+    font-style: normal;
+    font-family: var(--mono);
+    font-size: 11.5px;
+  }
+
+  &:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+}
+
+// 柔和低饱和四象限 & 人房象限徽章
+.pop-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+
+.pop-badge--dual {
+  background: rgba(220, 38, 38, .10);
+  color: #B91C1C;
+  border-color: rgba(220, 38, 38, .20);
+}
+
+.pop-badge--inflow {
+  background: rgba(37, 99, 235, .10);
+  color: #1D4ED8;
+  border-color: rgba(37, 99, 235, .20);
+}
+
+.pop-badge--outflow {
+  background: rgba(217, 119, 6, .11);
+  color: #B45309;
+  border-color: rgba(217, 119, 6, .22);
+}
+
+.pop-badge--shrink {
+  background: rgba(100, 116, 139, .12);
+  color: #475569;
+  border-color: rgba(100, 116, 139, .22);
+}
+
+[data-theme="dark"] .pop-badge--dual {
+  background: rgba(248, 113, 113, .16);
+  color: #FCA5A5;
+  border-color: rgba(248, 113, 113, .28);
+}
+
+[data-theme="dark"] .pop-badge--inflow {
+  background: rgba(96, 165, 250, .16);
+  color: #93C5FD;
+  border-color: rgba(96, 165, 250, .28);
+}
+
+[data-theme="dark"] .pop-badge--outflow {
+  background: rgba(251, 191, 36, .15);
+  color: #FCD34D;
+  border-color: rgba(251, 191, 36, .28);
+}
+
+[data-theme="dark"] .pop-badge--shrink {
+  background: rgba(148, 163, 184, .16);
+  color: #CBD5E1;
+  border-color: rgba(148, 163, 184, .26);
+}
+
+.pop-housing-link-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  text-decoration: none;
+  font-family: var(--mono);
+  font-weight: 600;
+  font-size: 13px;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.cp-terminal .hs-table tbody tr.is-focused {
+  background: color-mix(in srgb, var(--accent-soft) 55%, var(--surface));
+}
+
 .cp-overview-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -73,6 +318,7 @@
     font-family: var(--serif);
     font-size: 16px;
     font-weight: 700;
+    color: var(--ink);
   }
 }
 
@@ -87,11 +333,12 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 8px 10px;
+  padding: 8px 11px;
   border: 1px solid var(--border);
   border-radius: 10px;
   background: var(--surface-subtle);
   cursor: pointer;
+  text-align: left;
   transition: border-color .15s ease, background .15s ease;
 
   &:hover {
@@ -134,45 +381,6 @@
   font-style: normal;
 }
 
-.pp-title-row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.pp-view-switch {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  padding: 3px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: var(--surface-subtle);
-}
-
-.pp-view-switch__link {
-  display: inline-flex;
-  align-items: center;
-  padding: 4px 10px;
-  border-radius: 7px;
-  font-size: 12.5px;
-  font-weight: 550;
-  color: var(--ink-soft);
-  text-decoration: none;
-  transition: background .15s ease, color .15s ease;
-
-  &:hover {
-    color: var(--ink);
-  }
-
-  &.is-active {
-    background: var(--surface);
-    color: var(--ink);
-    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
-  }
-}
-
 .pp-chart-head-left {
   display: flex;
   align-items: center;
@@ -195,6 +403,29 @@
   }
 }
 
+.pop-redirect-shell {
+  padding-top: 64px;
+}
+
+.pop-redirect-card {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 28px 30px;
+  text-align: center;
+
+  h1 {
+    margin: 0 0 10px;
+    font-family: var(--serif);
+    font-size: 22px;
+  }
+
+  p {
+    margin: 0 0 18px;
+    color: var(--ink-soft);
+    font-size: 14px;
+  }
+}
+
 @media (max-width: 1024px) {
   .cp-terminal { width: calc(100% - 40px); }
   .cp-overview-grid { grid-template-columns: 1fr; }
@@ -204,4 +435,5 @@
 @media (max-width: 680px) {
   .cp-terminal { width: calc(100% - 24px); padding: 18px 0 48px; }
   .cp-glossary-grid { grid-template-columns: 1fr; }
+  .pop-subnav__tab { padding: 8px 12px; font-size: 13px; }
 }

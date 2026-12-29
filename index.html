@@ -7,6 +7,7 @@ layout: default
 {% assign mr = site.data.market_radar %}
 {% assign hr = site.data.housing_radar %}
 {% assign cp = site.data.city_population %}
+{% assign pp = site.data.province_population %}
 {% assign rr = site.data.release_radar %}
 {% assign jargon = site.data.ai_jargon_radar %}
 {% assign hot_term = site.data.ai_jargon | where: "id", jargon.summary.top_hot_id | first %}
@@ -35,6 +36,7 @@ layout: default
       </p>
       <div class="home-chip-strip">
         <a href="{{ site.baseurl }}/market/#mk-macro-title">中美 10Y 国债</a>
+        <a href="{{ site.baseurl }}/market/#mk-cn-macro-title">M1/M2·通胀</a>
         <a href="{{ site.baseurl }}/market/#mk-core-title">大类资产</a>
         <a href="{{ site.baseurl }}/market/#mk-val-title">宽基估值</a>
       </div>
@@ -53,10 +55,10 @@ layout: default
         一手新房环比涨 <strong>{{ hr.summary.new_home.mom_up }}</strong> / 跌 <strong>{{ hr.summary.new_home.mom_down }}</strong> 城；支持单城 15 年全周期自选区间、一手/二手切换与体感换算。
       </p>
       <div class="home-chip-strip" data-home-housing-chips>
+        <a href="{{ site.baseurl }}/housing/?tab=lpr">LPR 利率</a>
         <a href="{{ site.baseurl }}/housing/?city=北京">北京</a>
         <a href="{{ site.baseurl }}/housing/?city=上海">上海</a>
         <a href="{{ site.baseurl }}/housing/?city=深圳">深圳</a>
-        <a href="{{ site.baseurl }}/housing/?city=杭州">杭州</a>
       </div>
     </article>
 
@@ -64,20 +66,19 @@ layout: default
       <a class="home-bento-card__top" href="{{ site.baseurl }}/population/">
         <span class="home-bento-card__icon home-bento-card__icon--emerald material-symbols-rounded" aria-hidden="true">groups</span>
         <div class="home-bento-card__title">
-          <h3>城市人口</h3>
-          <time>{{ cp.as_of | escape }}</time>
+          <h3>人口看板</h3>
+          <time>{{ pp.as_of | escape }}</time>
         </div>
         <span class="home-bento-card__arrow" aria-hidden="true">↗</span>
       </a>
       <p class="home-bento-card__summary">
-        {% assign top_pop = cp.summary.top_gainers | first %}
-        36 重点城正增长 <strong>{{ cp.summary.growing_count }}</strong> 城；{% if top_pop %}年度增量榜首 <strong>{{ top_pop.city | escape }}</strong>（{% if top_pop.delta_1y > 0 %}+{% endif %}{{ top_pop.delta_1y }}万）{% endif %}，含外来净流入与城镇化率。
+        全国新生 <strong>{{ pp.national.latest_births }}</strong> 万（结婚 {{ pp.national.latest_marriages }} 万对）；31 省双轮扩容 <strong>{{ pp.summary.quadrant_counts.dual_growth }}</strong> 省，36 城正增长 <strong>{{ cp.summary.growing_count }}</strong> 城。
       </p>
       <div class="home-chip-strip" data-home-pop-chips>
-        <a href="{{ site.baseurl }}/population/provinces/">31省新生儿</a>
-        <a href="{{ site.baseurl }}/population/?city=深圳">深圳</a>
-        <a href="{{ site.baseurl }}/population/?city=广州">广州</a>
-        <a href="{{ site.baseurl }}/population/?city=杭州">杭州</a>
+        <a href="{{ site.baseurl }}/population/?tab=births">新生儿</a>
+        <a href="{{ site.baseurl }}/population/?tab=provinces">31省人口</a>
+        <a href="{{ site.baseurl }}/population/?tab=cities">36城人口</a>
+        <a href="{{ site.baseurl }}/population/?tab=cities&city=深圳">深圳</a>
       </div>
     </article>
   </div>

@@ -24,6 +24,21 @@ function round(val, digits = 2) {
   return Math.round(val * f) / f;
 }
 
+export const GROWTH_QUADRANTS = {
+  dual_growth: { key: 'dual_growth', label: '双轮扩容', desc: '自然正增长 + 跨省净流入' },
+  migration_driven: { key: 'migration_driven', label: '抢人托底', desc: '自然负增长但靠跨省流入托底' },
+  natural_outflow: { key: 'natural_outflow', label: '生多外流', desc: '自然正增长但人口跨省流出' },
+  dual_shrink: { key: 'dual_shrink', label: '双重收缩', desc: '自然负增长 + 跨省净流出' }
+};
+
+export function classifyGrowthQuadrant(naturalGrowthWan, netMigrationWan) {
+  if (!Number.isFinite(naturalGrowthWan) || !Number.isFinite(netMigrationWan)) return null;
+  if (naturalGrowthWan > 0 && netMigrationWan >= 0) return GROWTH_QUADRANTS.dual_growth;
+  if (naturalGrowthWan <= 0 && netMigrationWan > 0) return GROWTH_QUADRANTS.migration_driven;
+  if (naturalGrowthWan > 0 && netMigrationWan < 0) return GROWTH_QUADRANTS.natural_outflow;
+  return GROWTH_QUADRANTS.dual_shrink;
+}
+
 function stripHtml(html) {
   return String(html || '')
     .replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, ' ')
@@ -206,6 +221,7 @@ export function buildProvincePopulationSnapshot(raw, liveUpdates = {}, options =
   const natBirths = years.map((y, idx) => (idx < (natBase.births || []).length ? natBase.births[idx] : null));
   const natBirthRate = years.map((y, idx) => (idx < (natBase.birth_rate || []).length ? natBase.birth_rate[idx] : null));
   const natNaturalRate = years.map((y, idx) => (idx < (natBase.natural_rate || []).length ? natBase.natural_rate[idx] : null));
+  const natMarriages = years.map((y, idx) => (idx < (natBase.marriages || []).length ? natBase.marriages[idx] : null));
 
   const provinces = (raw.provinces || []).map((item) => {
     const popByYear = new Map();
@@ -304,6 +320,7 @@ export function buildProvincePopulationSnapshot(raw, liveUpdates = {}, options =
     const netMigrationWan = popDelta1y !== null && naturalGrowthWan !== null
       ? round(popDelta1y - naturalGrowthWan, 2)
       : null;
+    const quadrant = classifyGrowthQuadrant(naturalGrowthWan, netMigrationWan);
 
     const urbRate = live && live.year > baseMaxYear && Number.isFinite(live.urbRate)
       ? live.urbRate
@@ -331,6 +348,8 @@ export function buildProvincePopulationSnapshot(raw, liveUpdates = {}, options =
       latest_natural_rate: latestNaturalRate,
       natural_growth_wan: naturalGrowthWan,
       net_migration_wan: netMigrationWan,
+      growth_quadrant: quadrant ? quadrant.key : null,
+      growth_quadrant_label: quadrant ? quadrant.label : null,
       urbanization_rate: urbRate,
       source_title: (live && live.source_title) || (prevRec && prevRec.item.source_title) || `${item.full_name}${latestYear}年国民经济和社会发展统计公报`,
       source_url: (live && live.source_url) || (prevRec && prevRec.item.source_url) || null,
@@ -373,6 +392,14 @@ export function buildProvincePopulationSnapshot(raw, liveUpdates = {}, options =
   const natBirthDeltas = natBirths.map((v, i) => (i === 0 || !Number.isFinite(v) || !Number.isFinite(natBirths[i - 1]) ? null : round(v - natBirths[i - 1], 2)));
   const natPeakBirths = Math.max(...natBirths.filter(Number.isFinite));
   const natPeakYear = years[natBirths.indexOf(natPeakBirths)];
+  const validMarriages = natMarriages.filter(Number.isFinite);
+  const latestMarriages = natMarriages[latestIdx];
+  const prevMarriages = latestIdx > 0 ? natMarriages[latestIdx - 1] : null;
+  const marriagesDelta1y = Number.isFinite(latestMarriages) && Number.isFinite(prevMarriages) ? round(latestMarriages - prevMarriages, 1) : null;
+  const marriagesPct1y = marriagesDelta1y !== null && prevMarriages > 0 ? round((marriagesDelta1y / prevMarriages) * 100, 1) : null;
+  const peakMarriages = validMarriages.length ? Math.max(...validMarriages) : null;
+  const peakMarriagesYear = peakMarriages !== null ? years[natMarriages.indexOf(peakMarriages)] : null;
+  const marriagesFromPeakPct = Number.isFinite(latestMarriages) && peakMarriages > 0 ? round(((latestMarriages - peakMarriages) / peakMarriages) * 100, 1) : null;
 
   const national = {
     province: '全国',
@@ -394,13 +421,20 @@ export function buildProvincePopulationSnapshot(raw, liveUpdates = {}, options =
     births_share_pct: 100,
     latest_birth_rate: natBirthRate[latestIdx],
     latest_natural_rate: natNaturalRate[latestIdx],
+    latest_marriages: latestMarriages,
+    marriages_delta_1y: marriagesDelta1y,
+    marriages_pct_1y: marriagesPct1y,
+    marriages_peak: peakMarriages,
+    marriages_peak_year: peakMarriagesYear,
+    marriages_from_peak_pct: marriagesFromPeakPct,
     urbanization_rate: natBase.urbanization_rate || null,
     population: natPop,
     annual_pop_deltas: natPopDeltas,
     births: natBirths,
     annual_birth_deltas: natBirthDeltas,
     birth_rate: natBirthRate,
-    natural_rate: natNaturalRate
+    natural_rate: natNaturalRate,
+    marriages: natMarriages
   };
 
   const popGrowingCount = provinces.filter((p) => Number.isFinite(p.pop_delta_1y) && p.pop_delta_1y > 0).length;
@@ -430,6 +464,13 @@ export function buildProvincePopulationSnapshot(raw, liveUpdates = {}, options =
       pop_shrinking_count: popShrinkingCount,
       natural_positive_count: naturalPositive.length,
       birth_rate_over_7_count: provinces.filter((p) => Number.isFinite(p.latest_birth_rate) && p.latest_birth_rate >= 7).length,
+      cr5_births_share_pct: round(byBirthsDesc.slice(0, 5).reduce((s, p) => s + (p.births_share_pct || 0), 0), 1),
+      quadrant_counts: {
+        dual_growth: provinces.filter((p) => p.growth_quadrant === 'dual_growth').length,
+        migration_driven: provinces.filter((p) => p.growth_quadrant === 'migration_driven').length,
+        natural_outflow: provinces.filter((p) => p.growth_quadrant === 'natural_outflow').length,
+        dual_shrink: provinces.filter((p) => p.growth_quadrant === 'dual_shrink').length
+      },
       top_births: byBirthsDesc.slice(0, 5).map((p) => ({
         province: p.province,
         latest_births: p.latest_births,

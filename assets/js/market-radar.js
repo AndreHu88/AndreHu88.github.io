@@ -214,7 +214,13 @@
 
     var coreGridEl = rootEl.querySelector('[data-mk-core-grid]');
     var macroEl = rootEl.querySelector('[data-mk-macro]');
+    var cnMacroEl = rootEl.querySelector('[data-mk-cn-macro]');
     var valEl = rootEl.querySelector('[data-mk-valuations]');
+    var cnMacroElScript = document.getElementById('cn-macro-data');
+    var cnMacro = null;
+    try { if (cnMacroElScript) cnMacro = JSON.parse(cnMacroElScript.textContent); } catch (e) { cnMacro = null; }
+    var cnHoverMoney = null;
+    var cnHoverPrice = null;
     var copyBtn = rootEl.querySelector('[data-mk-copy-brief]');
     var modalEl = rootEl.querySelector('[data-mk-modal]');
     var modalTitle = rootEl.querySelector('[data-modal-title]');
@@ -531,6 +537,7 @@
         rootEl.querySelectorAll('[data-mk-window]').forEach(function (b) { b.classList.toggle('is-active', b === btn); });
         renderCoreGrid();
         renderMacroAnchors();
+        renderCnMacro();
       });
     });
 
@@ -582,8 +589,141 @@
       modalEl.addEventListener('click', function (ev) { if (ev.target === modalEl) modalEl.close(); });
     }
 
+    function buildCnDualChartSvg(months, lineA, lineB, spread, opts) {
+      if (!months || months.length < 2) return '';
+      var w = 540, h = 196, padL = 44, padR = 26, padT = 14, padB = 26;
+      var plotW = w - padL - padR, plotH = h - padT - padB;
+      var all = lineA.concat(lineB, spread).filter(Number.isFinite);
+      if (!all.length) return '';
+      var minV = Math.min.apply(null, all.concat([0]));
+      var maxV = Math.max.apply(null, all.concat([0]));
+      var span = (maxV - minV) || 4;
+      minV -= span * 0.1;
+      maxV += span * 0.1;
+      var n = months.length;
+      var xOf = function (i) { return padL + (i / (n - 1)) * plotW; };
+      var yOf = function (v) { return padT + (1 - (v - minV) / (maxV - minV || 1)) * plotH; };
+      var zeroY = yOf(0);
+      var hoverIdx = opts.hoverIdx;
+      var stepW = Math.max(3, Math.min(10, (plotW / n) * 0.55));
+
+      var grid = '', bars = '', ptsA = [], ptsB = [], xLabels = '';
+      for (var g = 0; g <= 3; g += 1) {
+        var gy = padT + (g / 3) * plotH;
+        var gv = maxV - (g / 3) * (maxV - minV);
+        grid += '<line x1="' + padL + '" y1="' + gy.toFixed(1) + '" x2="' + (w - padR) + '" y2="' + gy.toFixed(1) + '" stroke="var(--border)" stroke-dasharray="3 3"/>';
+        grid += '<text x="' + (padL - 6) + '" y="' + (gy + 3.5).toFixed(1) + '" text-anchor="end" font-size="10.5" fill="var(--muted)" font-family="var(--mono)">' + gv.toFixed(1) + '%</text>';
+      }
+      grid += '<line x1="' + padL + '" y1="' + zeroY.toFixed(1) + '" x2="' + (w - padR) + '" y2="' + zeroY.toFixed(1) + '" stroke="var(--ink-soft)" stroke-opacity="0.35" stroke-width="1"/>';
+
+      for (var i = 0; i < n; i += 1) {
+        var cx = xOf(i);
+        if (Number.isFinite(spread[i])) {
+          var sy = yOf(spread[i]);
+          var bh = Math.max(1.5, Math.abs(sy - zeroY));
+          var by = spread[i] >= 0 ? sy : zeroY;
+          bars += '<rect x="' + (cx - stepW / 2).toFixed(1) + '" y="' + by.toFixed(1) + '" width="' + stepW.toFixed(1) + '" height="' + bh.toFixed(1) + '" rx="1.5" fill="' + (spread[i] >= 0 ? '#DC2626' : '#059669') + '" fill-opacity="' + (hoverIdx === i ? '0.45' : '0.18') + '"/>';
+        }
+        if (Number.isFinite(lineA[i])) ptsA.push(cx.toFixed(1) + ',' + yOf(lineA[i]).toFixed(1));
+        if (Number.isFinite(lineB[i])) ptsB.push(cx.toFixed(1) + ',' + yOf(lineB[i]).toFixed(1));
+      }
+
+      var tickIdxs = [0, Math.floor((n - 1) / 2), n - 1];
+      tickIdxs.forEach(function (ti, pos) {
+        var anchor = pos === 0 ? 'start' : (pos === tickIdxs.length - 1 ? 'end' : 'middle');
+        xLabels += '<text x="' + xOf(ti).toFixed(1) + '" y="' + (h - 7) + '" text-anchor="' + anchor + '" font-size="10.5" fill="var(--muted)" font-family="var(--mono)">' + escapeHtml(months[ti]) + '</text>';
+      });
+
+      var guide = '';
+      if (hoverIdx !== null && hoverIdx >= 0 && hoverIdx < n) {
+        var gx = xOf(hoverIdx).toFixed(1);
+        guide += '<line x1="' + gx + '" y1="' + padT + '" x2="' + gx + '" y2="' + (padT + plotH) + '" stroke="var(--ink-soft)" stroke-dasharray="3 3" stroke-opacity="0.5"/>';
+        if (Number.isFinite(lineA[hoverIdx])) guide += '<circle cx="' + gx + '" cy="' + yOf(lineA[hoverIdx]).toFixed(1) + '" r="4" fill="' + opts.colorA + '" stroke="var(--surface)" stroke-width="1.5"/>';
+        if (Number.isFinite(lineB[hoverIdx])) guide += '<circle cx="' + gx + '" cy="' + yOf(lineB[hoverIdx]).toFixed(1) + '" r="4" fill="' + opts.colorB + '" stroke="var(--surface)" stroke-width="1.5"/>';
+      }
+
+      return '<svg class="mk-cn-svg" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' + escapeHtml(opts.ariaLabel) + '">' +
+        grid + bars +
+        (ptsA.length >= 2 ? '<polyline fill="none" stroke="' + opts.colorA + '" stroke-width="2.2" stroke-linejoin="round" points="' + ptsA.join(' ') + '"/>' : '') +
+        (ptsB.length >= 2 ? '<polyline fill="none" stroke="' + opts.colorB + '" stroke-width="2" stroke-linejoin="round" stroke-dasharray="4 3" points="' + ptsB.join(' ') + '"/>' : '') +
+        guide + xLabels +
+        '<rect data-cn-hitbox="' + opts.id + '" x="' + padL + '" y="' + padT + '" width="' + plotW + '" height="' + plotH + '" fill="transparent" style="cursor:crosshair"/>' +
+      '</svg>';
+    }
+
+    function renderCnMacro() {
+      if (!cnMacroEl || !cnMacro || !Array.isArray(cnMacro.months) || cnMacro.months.length < 2) return;
+      var count = state.windowDays <= 90 ? 12 : (state.windowDays <= 365 ? 36 : 60);
+      var sliceStart = Math.max(0, cnMacro.months.length - count);
+      var months = cnMacro.months.slice(sliceStart);
+      var s = cnMacro.series || {};
+      var m1 = (s.m1_yoy || []).slice(sliceStart);
+      var m2 = (s.m2_yoy || []).slice(sliceStart);
+      var mSpread = (s.m1_m2_spread || []).slice(sliceStart);
+      var cpi = (s.cpi_yoy || []).slice(sliceStart);
+      var ppi = (s.ppi_yoy || []).slice(sliceStart);
+      var pSpread = (s.cpi_ppi_spread || []).slice(sliceStart);
+      var lat = cnMacro.latest || {};
+
+      var mIdx = cnHoverMoney !== null && cnHoverMoney < months.length ? cnHoverMoney : months.length - 1;
+      var pIdx = cnHoverPrice !== null && cnHoverPrice < months.length ? cnHoverPrice : months.length - 1;
+
+      var fmtPct = function (v) { return Number.isFinite(v) ? ((v > 0 ? '+' : '') + v.toFixed(1) + '%') : '—'; };
+      var moneyHint = Number.isFinite(lat.m1_m2_spread)
+        ? (lat.m1_m2_spread >= 0 ? 'M1 高于 M2，企业活期资金充裕、交易活化度高' : 'M1 低于 M2，资金偏定期沉淀，关注剪刀差收窄拐点')
+        : '';
+      var priceHint = Number.isFinite(lat.cpi_yoy)
+        ? (lat.cpi_yoy < 0.5 ? 'CPI 处于低位温和区间，内需修复仍有空间' : 'CPI 温和回升，关注上游 PPI 向消费端传导')
+        : '';
+
+      cnMacroEl.innerHTML =
+        '<article class="mk-cn-card">' +
+          '<div class="mk-cn-card__head">' +
+            '<div><h3>M1 / M2 货币供应量与剪刀差</h3><p>' + escapeHtml(moneyHint) + '</p></div>' +
+            '<span class="mk-cn-asof">截至 ' + escapeHtml(lat.money_month || cnMacro.as_of) + '</span>' +
+          '</div>' +
+          '<div class="mk-cn-kpis">' +
+            '<div><span>M1 同比</span><strong style="color:#2463EB">' + fmtPct(lat.m1_yoy) + '</strong></div>' +
+            '<div><span>M2 同比</span><strong style="color:#D97706">' + fmtPct(lat.m2_yoy) + '</strong></div>' +
+            '<div><span>M1−M2 剪刀差</span><strong class="' + (lat.m1_m2_spread >= 0 ? 'is-up' : 'is-down') + '">' + fmtPct(lat.m1_m2_spread) + '</strong></div>' +
+          '</div>' +
+          '<div class="mk-cn-readout"><strong>' + escapeHtml(months[mIdx]) + '</strong> · M1 <b>' + fmtPct(m1[mIdx]) + '</b> · M2 <b>' + fmtPct(m2[mIdx]) + '</b> · 剪刀差 <b>' + fmtPct(mSpread[mIdx]) + '</b></div>' +
+          buildCnDualChartSvg(months, m1, m2, mSpread, { id: 'money', colorA: '#2463EB', colorB: '#D97706', hoverIdx: cnHoverMoney, ariaLabel: '中国 M1 与 M2 同比及剪刀差走势图' }) +
+        '</article>' +
+        '<article class="mk-cn-card">' +
+          '<div class="mk-cn-card__head">' +
+            '<div><h3>CPI / PPI 价格指数与剪刀差</h3><p>' + escapeHtml(priceHint) + '</p></div>' +
+            '<span class="mk-cn-asof">截至 ' + escapeHtml(lat.price_month || cnMacro.as_of) + '</span>' +
+          '</div>' +
+          '<div class="mk-cn-kpis">' +
+            '<div><span>CPI 同比</span><strong style="color:#2463EB">' + fmtPct(lat.cpi_yoy) + '</strong></div>' +
+            '<div><span>PPI 同比</span><strong style="color:#7C3AED">' + fmtPct(lat.ppi_yoy) + '</strong></div>' +
+            '<div><span>CPI−PPI 剪刀差</span><strong class="' + (lat.cpi_ppi_spread >= 0 ? 'is-up' : 'is-down') + '">' + fmtPct(lat.cpi_ppi_spread) + '</strong></div>' +
+          '</div>' +
+          '<div class="mk-cn-readout"><strong>' + escapeHtml(months[pIdx]) + '</strong> · CPI <b>' + fmtPct(cpi[pIdx]) + '</b> · PPI <b>' + fmtPct(ppi[pIdx]) + '</b> · 剪刀差 <b>' + fmtPct(pSpread[pIdx]) + '</b></div>' +
+          buildCnDualChartSvg(months, cpi, ppi, pSpread, { id: 'price', colorA: '#2463EB', colorB: '#7C3AED', hoverIdx: cnHoverPrice, ariaLabel: '中国 CPI 与 PPI 同比及剪刀差走势图' }) +
+        '</article>';
+
+      cnMacroEl.querySelectorAll('[data-cn-hitbox]').forEach(function (hb) {
+        var which = hb.getAttribute('data-cn-hitbox');
+        hb.addEventListener('mousemove', function (ev) {
+          var rect = hb.getBoundingClientRect();
+          if (!rect.width) return;
+          var ratio = Math.max(0, Math.min(1, (ev.clientX - rect.left) / rect.width));
+          var idx = Math.round(ratio * (months.length - 1));
+          if (which === 'money' && idx !== cnHoverMoney) { cnHoverMoney = idx; renderCnMacro(); }
+          if (which === 'price' && idx !== cnHoverPrice) { cnHoverPrice = idx; renderCnMacro(); }
+        });
+        hb.addEventListener('mouseleave', function () {
+          if (which === 'money' && cnHoverMoney !== null) { cnHoverMoney = null; renderCnMacro(); }
+          if (which === 'price' && cnHoverPrice !== null) { cnHoverPrice = null; renderCnMacro(); }
+        });
+      });
+    }
+
     renderCoreGrid();
     renderMacroAnchors();
+    renderCnMacro();
     renderValuations();
   }
 

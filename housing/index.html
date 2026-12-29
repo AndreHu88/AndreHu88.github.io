@@ -1,37 +1,40 @@
 ---
 layout: default
 title: 70城房价
-description: 国家统计局 70 个大中城市 2011 年至今新建商品住宅与二手住宅全周期月度指数，支持单城全景聚焦、任意起止年月自定义区间、购买力体感换算、逐年涨跌分解与 70 城交互排行。
+description: 国家统计局 70 个大中城市 2011 年至今新建商品住宅与二手住宅全周期月度指数，及 2019 年至今 1Y/5Y+ LPR 利率走势与房贷月供降息体感。
 permalink: /housing/
 ---
 {% assign hr = site.data.housing_radar %}
+{% assign lpr = site.data.lpr_radar %}
 
 <section class="hs-terminal" data-housing-hub>
-  <!-- 1. 顶部工具栏：标题 + 自定义时间区间 + 快捷周期 + 复制速报 -->
-  <header class="hs-topbar">
+  <!-- 1. 顶部工具栏：标题 + 动态口径 + 房价周期控件 + 复制速报 -->
+  <header class="hs-topbar pop-topbar">
     <div class="hs-topbar__left">
       <h1>70城房价</h1>
       <span class="hs-topbar__meta">
         <i class="hs-live-dot" aria-hidden="true"></i>
-        {{ hr.earliest_month }} 至 {{ hr.as_of }} · 国家统计局 70 城 · 红涨绿跌
+        <span data-hs-meta-text>{{ hr.earliest_month }} 至 {{ hr.as_of }} · 国家统计局 70 城 · 红涨绿跌</span>
       </span>
     </div>
     <div class="hs-topbar__right">
-      <div class="hs-seg" role="group" aria-label="住宅口径">
-        <button class="hs-seg__btn is-active" type="button" data-hs-track="new_home" aria-pressed="true">一手新房</button>
-        <button class="hs-seg__btn" type="button" data-hs-track="secondhand" aria-pressed="false">二手住宅</button>
-      </div>
-      <div class="hs-seg" role="group" aria-label="快捷时间周期">
-        <button class="hs-seg__btn" type="button" data-hs-range="12">1Y</button>
-        <button class="hs-seg__btn" type="button" data-hs-range="36">3Y</button>
-        <button class="hs-seg__btn is-active" type="button" data-hs-range="60">5Y</button>
-        <button class="hs-seg__btn" type="button" data-hs-range="120">10Y</button>
-        <button class="hs-seg__btn" type="button" data-hs-range="all">全部</button>
-      </div>
-      <div class="hs-date-range" aria-label="自定义起止年月">
-        <select data-hs-start-month aria-label="开始年月"></select>
-        <span>至</span>
-        <select data-hs-end-month aria-label="结束年月"></select>
+      <div class="hs-topbar-housing-controls" data-hs-housing-controls>
+        <div class="hs-seg" role="group" aria-label="住宅口径">
+          <button class="hs-seg__btn is-active" type="button" data-hs-track="new_home" aria-pressed="true">一手新房</button>
+          <button class="hs-seg__btn" type="button" data-hs-track="secondhand" aria-pressed="false">二手住宅</button>
+        </div>
+        <div class="hs-seg" role="group" aria-label="快捷时间周期">
+          <button class="hs-seg__btn" type="button" data-hs-range="12">1Y</button>
+          <button class="hs-seg__btn" type="button" data-hs-range="36">3Y</button>
+          <button class="hs-seg__btn is-active" type="button" data-hs-range="60">5Y</button>
+          <button class="hs-seg__btn" type="button" data-hs-range="120">10Y</button>
+          <button class="hs-seg__btn" type="button" data-hs-range="all">全部</button>
+        </div>
+        <div class="hs-date-range" aria-label="自定义起止年月">
+          <select data-hs-start-month aria-label="开始年月"></select>
+          <span>至</span>
+          <select data-hs-end-month aria-label="结束年月"></select>
+        </div>
       </div>
       <button class="hs-copy-btn" type="button" data-hs-copy-brief>
         <span class="material-symbols-rounded" aria-hidden="true">content_copy</span>
@@ -40,129 +43,244 @@ permalink: /housing/
     </div>
   </header>
 
-  <!-- 2. 首屏主角：单城全景聚焦卡 -->
-  <section class="hs-block hs-block--first" aria-labelledby="hs-focus-title">
-    <div class="hs-card hs-focus-card">
-      <div class="hs-focus-head">
-        <div class="hs-focus-picker">
-          <label class="hs-city-select-wrap">
-            <span class="material-symbols-rounded" aria-hidden="true">location_city</span>
-            <select data-hs-focus-select aria-label="选择聚焦城市"></select>
+  <!-- 2. 独立二级子导航（与人口看板保持统一设计语言） -->
+  <nav class="pop-subnav" role="tablist" aria-label="房价与利率视角切换">
+    <button class="pop-subnav__tab is-active" type="button" role="tab" aria-selected="true" data-hs-tab="prices">
+      <span class="material-symbols-rounded" aria-hidden="true">location_city</span>
+      <span>70城房价</span>
+      <em class="pop-subnav__badge">截至 {{ hr.as_of }}</em>
+    </button>
+    <button class="pop-subnav__tab" type="button" role="tab" aria-selected="false" data-hs-tab="lpr">
+      <span class="material-symbols-rounded" aria-hidden="true">percent</span>
+      <span>LPR 利率</span>
+      <em class="pop-subnav__badge">5Y {{ lpr.latest.lpr_5y }}%</em>
+    </button>
+  </nav>
+
+  <!-- ==================== 视图一：70城房价 ==================== -->
+  <div class="hs-panel" data-hs-panel="prices">
+    <!-- 首屏主角：单城全景聚焦卡 -->
+    <section class="hs-block hs-block--first" aria-labelledby="hs-focus-title">
+      <div class="hs-card hs-focus-card">
+        <div class="hs-focus-head">
+          <div class="hs-focus-picker">
+            <label class="hs-city-select-wrap">
+              <span class="material-symbols-rounded" aria-hidden="true">location_city</span>
+              <select data-hs-focus-select aria-label="选择聚焦城市"></select>
+            </label>
+            <button type="button" class="hs-star-btn hs-star-btn--focus" data-hs-focus-star title="收藏/取消自选">☆</button>
+            <a class="hs-pop-link" href="{{ site.baseurl }}/population/" data-hs-pop-link hidden>
+              <span class="material-symbols-rounded" aria-hidden="true">groups</span>
+              <span>查看该城人口 →</span>
+            </a>
+          </div>
+          <div class="hs-quick-cities" data-hs-quick-cities aria-label="快捷切换城市"></div>
+        </div>
+
+        <!-- 购买力体感换算条 -->
+        <div class="hs-feel-bar">
+          <div class="hs-feel-bar__text" data-hs-feel-text>—</div>
+          <div class="hs-seg hs-seg--compact" role="group" aria-label="换算基准金额">
+            <button class="hs-seg__btn is-active" type="button" data-hs-amount="100">100万</button>
+            <button class="hs-seg__btn" type="button" data-hs-amount="300">300万</button>
+            <button class="hs-seg__btn" type="button" data-hs-amount="500">500万</button>
+          </div>
+        </div>
+
+        <!-- 城市人口与省域新生儿基本面联动条 -->
+        <div class="hs-pop-strip" data-hs-pop-strip hidden></div>
+
+        <!-- 4 格单城核心指标 -->
+        <div class="hs-focus-kpis" data-hs-focus-kpis></div>
+
+        <!-- 单城二手+新房双线定基走势图 -->
+        <div class="hs-focus-chart-head">
+          <div class="hs-focus-legend" data-hs-focus-legend></div>
+          <div class="hs-chart-readout" data-hs-focus-readout>滑动曲线查看任意月份精确指数与当月环比</div>
+        </div>
+        <div class="hs-chart-canvas" data-hs-focus-chart></div>
+
+        <!-- 逐年涨跌分解 -->
+        <div class="hs-yearly-wrap">
+          <div class="hs-yearly-head">
+            <h3 id="hs-focus-title" data-hs-yearly-title>区间逐年涨跌（新建商品住宅）</h3>
+            <span data-hs-yearly-note>按每年各月环比累乘计算</span>
+          </div>
+          <div class="hs-yearly-grid" data-hs-yearly></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 宏观水温与分线均值 -->
+    <section class="hs-block" aria-labelledby="hs-overview-title">
+      <div class="hs-block__head">
+        <div>
+          <h2 id="hs-overview-title">70 城全景水温与分线均值</h2>
+          <p data-hs-overview-sub>当月涨跌家数分布及一、二、三线城市在所选周期内的表现。</p>
+        </div>
+      </div>
+      <div class="hs-overview-grid">
+        <article class="hs-card hs-breadth-card" data-hs-breadth></article>
+        <div class="hs-tiers-grid" data-hs-tiers></div>
+      </div>
+    </section>
+
+    <!-- 多城叠加对比（勾选任意城市自动展开） -->
+    <section class="hs-block" data-hs-compare-section hidden aria-labelledby="hs-compare-title">
+      <div class="hs-block__head hs-block__head--row">
+        <div>
+          <h2 id="hs-compare-title">多城定基叠图对比</h2>
+          <p>与顶部自定义起止年月同步，在下方表格勾选最多 5 城同图对比。</p>
+        </div>
+        <button class="hs-text-clear" type="button" data-hs-clear-compare>清空对比</button>
+      </div>
+      <div class="hs-card hs-chart-card">
+        <div class="hs-chart-legend" data-hs-compare-legend></div>
+        <div class="hs-chart-readout" data-hs-compare-readout>滑动曲线查看多城同月对比</div>
+        <div class="hs-chart-canvas" data-hs-compare-chart></div>
+      </div>
+    </section>
+
+    <!-- 全 70 城交互数据明细表 -->
+    <section class="hs-block" aria-labelledby="hs-table-title">
+      <div class="hs-block__head hs-block__head--row">
+        <div>
+          <h2 id="hs-table-title">全 70 城数据明细</h2>
+          <p>点击任意城市名切换顶部「单城聚焦」；勾选可加入多城叠图对比，点星标收藏自选（同步至首页）。</p>
+        </div>
+        <div class="hs-table-tools">
+          <div class="hs-seg" role="group" aria-label="城市线级筛选">
+            <button class="hs-seg__btn is-active" type="button" data-hs-tier-filter="all">全部</button>
+            <button class="hs-seg__btn" type="button" data-hs-tier-filter="tier1">一线</button>
+            <button class="hs-seg__btn" type="button" data-hs-tier-filter="tier2">二线</button>
+            <button class="hs-seg__btn" type="button" data-hs-tier-filter="tier3">三线</button>
+            <button class="hs-seg__btn" type="button" data-hs-tier-filter="watchlist">自选</button>
+          </div>
+          <label class="hs-search-box">
+            <span class="material-symbols-rounded" aria-hidden="true">search</span>
+            <input type="search" placeholder="搜索城市…" autocomplete="off" data-hs-search>
           </label>
-          <button type="button" class="hs-star-btn hs-star-btn--focus" data-hs-focus-star title="收藏/取消自选">☆</button>
-          <a class="hs-pop-link" href="{{ site.baseurl }}/population/" data-hs-pop-link hidden>
-            <span class="material-symbols-rounded" aria-hidden="true">groups</span>
-            <span>查看该城人口 →</span>
-          </a>
-        </div>
-        <div class="hs-quick-cities" data-hs-quick-cities aria-label="快捷切换城市"></div>
-      </div>
-
-      <!-- 购买力体感换算条 -->
-      <div class="hs-feel-bar">
-        <div class="hs-feel-bar__text" data-hs-feel-text>—</div>
-        <div class="hs-seg hs-seg--compact" role="group" aria-label="换算基准金额">
-          <button class="hs-seg__btn is-active" type="button" data-hs-amount="100">100万</button>
-          <button class="hs-seg__btn" type="button" data-hs-amount="300">300万</button>
-          <button class="hs-seg__btn" type="button" data-hs-amount="500">500万</button>
         </div>
       </div>
 
-      <!-- 4 格单城核心指标 -->
-      <div class="hs-focus-kpis" data-hs-focus-kpis></div>
-
-      <!-- 单城二手+新房双线定基走势图 -->
-      <div class="hs-focus-chart-head">
-        <div class="hs-focus-legend" data-hs-focus-legend></div>
-        <div class="hs-chart-readout" data-hs-focus-readout>滑动曲线查看任意月份精确指数与当月环比</div>
-      </div>
-      <div class="hs-chart-canvas" data-hs-focus-chart></div>
-
-      <!-- 逐年涨跌分解 -->
-      <div class="hs-yearly-wrap">
-        <div class="hs-yearly-head">
-          <h3 id="hs-focus-title" data-hs-yearly-title>区间逐年涨跌（新建商品住宅）</h3>
-          <span data-hs-yearly-note>按每年各月环比累乘计算</span>
+      <div class="hs-card hs-table-card">
+        <div class="hs-table-wrap">
+          <table class="hs-table">
+            <thead>
+              <tr>
+                <th class="hs-col-act" scope="col">对比</th>
+                <th class="hs-col-star" scope="col">自选</th>
+                <th class="hs-col-city" scope="col">城市</th>
+                <th class="hs-col-num" scope="col"><button type="button" class="hs-sort-btn is-active" data-hs-sort="mom">最新环比 <span aria-hidden="true">↓</span></button></th>
+                <th class="hs-col-num" scope="col"><button type="button" class="hs-sort-btn" data-hs-sort="yoy">最新同比 <span aria-hidden="true">↕</span></button></th>
+                <th class="hs-col-num" scope="col"><button type="button" class="hs-sort-btn" data-hs-sort="range_chg">区间累计 <span aria-hidden="true">↕</span></button></th>
+                <th class="hs-col-num" scope="col"><button type="button" class="hs-sort-btn" data-hs-sort="drawdown_pct">区间距高点 <span aria-hidden="true">↕</span></button></th>
+                <th class="hs-col-spark" scope="col">区间走势</th>
+              </tr>
+            </thead>
+            <tbody data-hs-tbody></tbody>
+          </table>
         </div>
-        <div class="hs-yearly-grid" data-hs-yearly></div>
+        <div class="hs-table-empty" data-hs-empty hidden>没有匹配的城市记录。</div>
       </div>
-    </div>
-  </section>
+    </section>
+  </div>
 
-  <!-- 3. 宏观水温与分线均值 -->
-  <section class="hs-block" aria-labelledby="hs-overview-title">
-    <div class="hs-block__head">
-      <div>
-        <h2 id="hs-overview-title">70 城全景水温与分线均值</h2>
-        <p data-hs-overview-sub>当月涨跌家数分布及一、二、三线城市在所选周期内的表现。</p>
-      </div>
-    </div>
-    <div class="hs-overview-grid">
-      <article class="hs-card hs-breadth-card" data-hs-breadth></article>
-      <div class="hs-tiers-grid" data-hs-tiers></div>
-    </div>
-  </section>
-
-  <!-- 4. 多城叠加对比（勾选任意城市自动展开） -->
-  <section class="hs-block" data-hs-compare-section hidden aria-labelledby="hs-compare-title">
-    <div class="hs-block__head hs-block__head--row">
-      <div>
-        <h2 id="hs-compare-title">多城定基叠图对比</h2>
-        <p>与顶部自定义起止年月同步，在下方表格勾选最多 5 城同图对比。</p>
-      </div>
-      <button class="hs-text-clear" type="button" data-hs-clear-compare>清空对比</button>
-    </div>
-    <div class="hs-card hs-chart-card">
-      <div class="hs-chart-legend" data-hs-compare-legend></div>
-      <div class="hs-chart-readout" data-hs-compare-readout>滑动曲线查看多城同月对比</div>
-      <div class="hs-chart-canvas" data-hs-compare-chart></div>
-    </div>
-  </section>
-
-  <!-- 5. 全 70 城交互数据明细表 -->
-  <section class="hs-block" aria-labelledby="hs-table-title">
-    <div class="hs-block__head hs-block__head--row">
-      <div>
-        <h2 id="hs-table-title">全 70 城数据明细</h2>
-        <p>点击任意城市名切换顶部「单城聚焦」；勾选可加入多城叠图对比，点星标收藏自选（同步至首页）。</p>
-      </div>
-      <div class="hs-table-tools">
-        <div class="hs-seg" role="group" aria-label="城市线级筛选">
-          <button class="hs-seg__btn is-active" type="button" data-hs-tier-filter="all">全部</button>
-          <button class="hs-seg__btn" type="button" data-hs-tier-filter="tier1">一线</button>
-          <button class="hs-seg__btn" type="button" data-hs-tier-filter="tier2">二线</button>
-          <button class="hs-seg__btn" type="button" data-hs-tier-filter="tier3">三线</button>
-          <button class="hs-seg__btn" type="button" data-hs-tier-filter="watchlist">自选</button>
+  <!-- ==================== 视图二：LPR 利率（独立专注视图） ==================== -->
+  <div class="hs-panel" data-hs-panel="lpr" hidden>
+    <section class="hs-block hs-block--first" id="hs-lpr-section" aria-labelledby="hs-lpr-title">
+      <div class="hs-card hs-lpr-card" data-hs-lpr-card>
+        <div class="hs-lpr-toolbar">
+          <div>
+            <h2 id="hs-lpr-title">LPR 利率走势与月供降息体感</h2>
+            <p>全国银行间同业拆借中心月度报价（{{ lpr.earliest_month }} 至 {{ lpr.as_of_month }}），5 年期以上 LPR 为房贷定价锚。</p>
+          </div>
+          <div class="hs-lpr-controls">
+            <div class="hs-seg hs-seg--compact" role="group" aria-label="贷款本金">
+              <button class="hs-seg__btn is-active" type="button" data-lpr-amount="100">100万</button>
+              <button class="hs-seg__btn" type="button" data-lpr-amount="200">200万</button>
+              <button class="hs-seg__btn" type="button" data-lpr-amount="300">300万</button>
+              <button class="hs-seg__btn" type="button" data-lpr-amount="500">500万</button>
+            </div>
+            <div class="hs-seg hs-seg--compact" role="group" aria-label="贷款年限">
+              <button class="hs-seg__btn" type="button" data-lpr-years="20">20年</button>
+              <button class="hs-seg__btn is-active" type="button" data-lpr-years="30">30年</button>
+            </div>
+            <div class="hs-seg hs-seg--compact" role="group" aria-label="加减点口径">
+              <button class="hs-seg__btn is-active" type="button" data-lpr-bp="0">基准 LPR</button>
+              <button class="hs-seg__btn" type="button" data-lpr-bp="-50">LPR−50BP</button>
+            </div>
+          </div>
         </div>
-        <label class="hs-search-box">
-          <span class="material-symbols-rounded" aria-hidden="true">search</span>
-          <input type="search" placeholder="搜索城市…" autocomplete="off" data-hs-search>
-        </label>
-      </div>
-    </div>
 
-    <div class="hs-card hs-table-card">
-      <div class="hs-table-wrap">
-        <table class="hs-table">
-          <thead>
-            <tr>
-              <th class="hs-col-act" scope="col">对比</th>
-              <th class="hs-col-star" scope="col">自选</th>
-              <th class="hs-col-city" scope="col">城市</th>
-              <th class="hs-col-num" scope="col"><button type="button" class="hs-sort-btn is-active" data-hs-sort="mom">最新环比 <span aria-hidden="true">↓</span></button></th>
-              <th class="hs-col-num" scope="col"><button type="button" class="hs-sort-btn" data-hs-sort="yoy">最新同比 <span aria-hidden="true">↕</span></button></th>
-              <th class="hs-col-num" scope="col"><button type="button" class="hs-sort-btn" data-hs-sort="range_chg">区间累计 <span aria-hidden="true">↕</span></button></th>
-              <th class="hs-col-num" scope="col"><button type="button" class="hs-sort-btn" data-hs-sort="drawdown_pct">区间距高点 <span aria-hidden="true">↕</span></button></th>
-              <th class="hs-col-spark" scope="col">区间走势</th>
-            </tr>
-          </thead>
-          <tbody data-hs-tbody></tbody>
-        </table>
+        <div class="hs-focus-kpis" data-hs-lpr-kpis></div>
+
+        <div class="hs-focus-chart-head">
+          <div class="hs-focus-legend">
+            <span><i style="background:#2463EB"></i>5 年期以上 LPR（房贷锚）</span>
+            <span><i style="background:#D97706"></i>1 年期 LPR（短端基准）</span>
+          </div>
+          <div class="hs-chart-readout" data-hs-lpr-readout>滑动图表查看历次 LPR 报价与调息节点</div>
+        </div>
+        <div class="hs-chart-canvas" data-hs-lpr-chart></div>
       </div>
-      <div class="hs-table-empty" data-hs-empty hidden>没有匹配的城市记录。</div>
-    </div>
-  </section>
+    </section>
+
+    <!-- 历次 LPR 调息记录表 -->
+    <section class="hs-block" aria-labelledby="hs-lpr-history-title">
+      <div class="hs-block__head">
+        <div>
+          <h2 id="hs-lpr-history-title">2019 年改革以来历次 LPR 调息记录</h2>
+          <p>按时间倒序列出全部 1Y / 5Y+ 变动节点，一眼复盘本轮降息周期的节奏与累计幅度。</p>
+        </div>
+      </div>
+      <div class="hs-card hs-table-card">
+        <div class="hs-table-wrap">
+          <table class="hs-table">
+            <thead>
+              <tr>
+                <th class="hs-col-city" scope="col">公布日期</th>
+                <th class="hs-col-num" scope="col">1 年期 LPR</th>
+                <th class="hs-col-num" scope="col">1Y 单次变动</th>
+                <th class="hs-col-num" scope="col">5 年期以上 LPR</th>
+                <th class="hs-col-num" scope="col">5Y 单次变动</th>
+                <th class="hs-col-num" scope="col">期限利差 (5Y−1Y)</th>
+              </tr>
+            </thead>
+            <tbody data-hs-lpr-tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- LPR 指标说明 -->
+    <section class="hs-block" aria-labelledby="hs-lpr-glossary-title">
+      <div class="hs-block__head">
+        <h2 id="hs-lpr-glossary-title">利率与置业参考说明</h2>
+      </div>
+      <div class="cp-glossary-grid">
+        <article class="cp-glossary-card">
+          <h3>5 年期以上 LPR 与重定价日</h3>
+          <p>个人住房贷款利率按「5Y+ LPR + 加减点」定价；LPR 下调后，存量房贷通常在次年重定价日自动下调月供。</p>
+        </article>
+        <article class="cp-glossary-card">
+          <h3>1Y vs 5Y 期限利差</h3>
+          <p>1 年期锚定企业短期融资，5 年期以上锚定中长期信贷与按揭；5Y 降幅大于 1Y 往往释放明确的稳楼市与降居民负债信号。</p>
+        </article>
+        <article class="cp-glossary-card">
+          <h3>房价回撤 + 降息双轮体感</h3>
+          <p>置业门槛由总价和利率共同决定：可切回「70城房价」看目标城市距高点回撤，再结合此处月供省息综合评估性价比。</p>
+        </article>
+        <article class="cp-glossary-card">
+          <h3>与 10Y 国债的呼应</h3>
+          <p>LPR 反映实体信贷成本，市场看板里的 10Y 中债反映无风险利率锚，两者同步下行时通常利好红利高股息与长久期资产。</p>
+        </article>
+      </div>
+    </section>
+  </div>
 </section>
 
 <script id="housing-radar-data" type="application/json">{{ site.data.housing_radar | jsonify | replace: '</', '<\/' | replace: '<!--', '\u003c!--' }}</script>
+<script id="lpr-radar-data" type="application/json">{{ site.data.lpr_radar | jsonify | replace: '</', '<\/' | replace: '<!--', '\u003c!--' }}</script>
+<script id="population-brief-data" type="application/json">{"as_of":{{ site.data.city_population.as_of | jsonify }},"cities": { {% for pc in site.data.city_population.cities %}{% unless forloop.first %},{% endunless %}{{ pc.city | jsonify }}:{"pop":{{ pc.latest_pop | jsonify }},"delta":{{ pc.delta_1y | jsonify }},"mig":{{ pc.net_migration | jsonify }},"urb":{{ pc.urbanization_rate | jsonify }}}{% endfor %} },"provinces": { {% for pr in site.data.province_population.provinces %}{% unless forloop.first %},{% endunless %}{{ pr.province | jsonify }}:{"births":{{ pr.latest_births | jsonify }},"br":{{ pr.latest_birth_rate | jsonify }},"pop_delta":{{ pr.pop_delta_1y | jsonify }},"quad":{{ pr.growth_quadrant_label | jsonify }}}{% endfor %} }}</script>
 <script src="{{ site.baseurl }}/assets/js/housing-radar.js?v={{ site.time | date: '%s' }}"></script>

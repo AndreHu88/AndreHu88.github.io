@@ -5,7 +5,7 @@ const path = require('node:path');
 const { readNavigation } = require('./navigation');
 
 const ROOT = path.resolve(__dirname, '..');
-const popApp = require(path.join(ROOT, 'assets', 'js', 'city-population.js'));
+const popApp = require(path.join(ROOT, 'assets', 'js', 'population-hub.js'));
 
 function readFile(relPath) {
   return fs.readFileSync(path.join(ROOT, relPath), 'utf8');
@@ -60,13 +60,13 @@ test('city-population helpers compute range stats, parse communiques, and render
   assert.equal(byMig[0].item.city, '乙');
   assert.equal(byMig[1].item.city, '甲');
   const sz = data.cities.find((c) => c.city === '深圳');
-  const stats = popApp.computeRangeStats(sz, data.years, 0, data.years.length - 1);
+  const stats = popApp.computeCityRangeStats(sz, data.years, 0, data.years.length - 1);
   assert.equal(stats.years.length, 11);
   assert.ok(stats.range_delta > 400);
 
   const tier1 = popApp.filterAndSortCities(data.cities, {
     filter: 'tier1',
-    sortKey: 'delta_1y',
+    sortKey: 'view_delta',
     sortDir: 'desc',
     years: data.years
   });
@@ -83,12 +83,12 @@ test('city-population helpers compute range stats, parse communiques, and render
   assert.equal(slice2023[0].viewYear, 2023);
   assert.ok(Number.isFinite(slice2023[0].viewPop));
 
-  const brief = popApp.formatPopulationBriefText(data, '深圳', stats);
-  assert.match(brief, /重点城市人口速报/);
+  const brief = popApp.formatHubBriefText('cities', null, data, sz, stats);
+  assert.match(brief, /重点城市人口与人房速报/);
   assert.match(brief, /深圳/);
   assert.doesNotMatch(brief, /undefined|NaN/);
 
-  const combo = popApp.buildComboSvg(stats.years, stats.pop, stats.deltas, 2);
+  const combo = popApp.buildPopDeltaComboSvg(stats.years, stats.pop, stats.deltas, 2);
   assert.match(combo, /<polyline/);
   assert.match(combo, /<rect/);
 });
@@ -102,7 +102,7 @@ test('population route, navigation pin, footer, search index, and styles are wir
   assert.doesNotMatch(page, /hs-source-note/);
   assert.doesNotMatch(readFile('housing/index.html'), /hs-source-note/);
   assert.match(page, /city-population-data/);
-  assert.match(page, /assets\/js\/city-population\.js/);
+  assert.match(page, /assets\/js\/population-hub\.js/);
 
   const nav = readNavigation();
   const popNav = nav.find((item) => item.url === '/population/');
@@ -110,7 +110,7 @@ test('population route, navigation pin, footer, search index, and styles are wir
   assert.equal(popNav.group, '雷达');
   assert.ok(Number.isInteger(popNav.pin) && popNav.pin > 0);
 
-  assert.match(readFile('_includes/footer.html'), /\/population\/">城市人口</);
+  assert.match(readFile('_includes/footer.html'), /\/population\/">人口看板</);
   assert.match(readFile('search.json'), /"url": \{\{ "\/population\/"/);
   assert.match(readFile('style.scss'), /@use "city-population";/);
 });

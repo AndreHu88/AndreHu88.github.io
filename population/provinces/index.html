@@ -1,198 +1,24 @@
 ---
 layout: default
-title: 各省人口与新生儿
-description: 中国内地 31 省（自治区、直辖市）2016–2025 年新生人口、出生率、自然增长率与常住总人口变化趋势、多省叠图对比及按年份切片排行。
+title: 人口看板
+description: 各省人口与新生儿视图已整合至人口看板，正在自动跳转。
 permalink: /population/provinces/
 ---
-{% assign pp = site.data.province_population %}
-
-<section class="cp-terminal pp-terminal" data-province-population-hub>
-  <!-- 1. 顶部工具栏：标题 + 城市/省份视图切换 + 自定义年份区间 + 复制速报 -->
-  <header class="hs-topbar">
-    <div class="hs-topbar__left">
-      <div class="pp-title-row">
-        <h1>各省人口与新生儿</h1>
-        <nav class="pp-view-switch" aria-label="人口统计维度切换">
-          <a class="pp-view-switch__link" href="{{ site.baseurl }}/population/">36 城人口</a>
-          <a class="pp-view-switch__link is-active" href="{{ site.baseurl }}/population/provinces/" aria-current="page">31 省人口与新生儿</a>
-        </nav>
-      </div>
-      <span class="hs-topbar__meta">
-        <i class="hs-live-dot" aria-hidden="true"></i>
-        {{ pp.years | first }}–{{ pp.as_of }} · 内地 31 省 · 国家统计年鉴与统计公报口径（万人 / ‰）
-      </span>
-    </div>
-    <div class="hs-topbar__right">
-      <div class="hs-seg" role="group" aria-label="快捷年份窗口">
-        <button class="hs-seg__btn" type="button" data-pp-range="5">近 5 年</button>
-        <button class="hs-seg__btn is-active" type="button" data-pp-range="all">近 10 年</button>
-      </div>
-      <div class="hs-date-range" aria-label="自定义起止年份">
-        <select data-pp-start-year aria-label="开始年份"></select>
-        <span>至</span>
-        <select data-pp-end-year aria-label="结束年份"></select>
-      </div>
-      <button class="hs-copy-btn" type="button" data-pp-copy-brief>
-        <span class="material-symbols-rounded" aria-hidden="true">content_copy</span>
-        <span data-pp-copy-label>复制速报</span>
-      </button>
-    </div>
-  </header>
-
-  <!-- 2. 首屏主角：全国 / 单省人口与新生儿全景聚焦卡 -->
-  <section class="hs-block hs-block--first" aria-labelledby="pp-focus-title">
-    <h2 id="pp-focus-title" class="sr-only">全国及单省人口与新生儿聚焦</h2>
-    <div class="hs-card hs-focus-card">
-      <div class="hs-focus-head">
-        <div class="hs-focus-picker">
-          <label class="hs-city-select-wrap">
-            <span class="material-symbols-rounded" aria-hidden="true">child_friendly</span>
-            <select data-pp-focus-select aria-label="选择聚焦省份或全国"></select>
-          </label>
-          <button type="button" class="hs-star-btn" data-pp-focus-star title="收藏/取消自选">☆</button>
-          <a class="hs-pop-link hs-pop-link--ghost" href="#" target="_blank" rel="noopener noreferrer" data-pp-source-link hidden>
-            <span class="material-symbols-rounded" aria-hidden="true">description</span>
-            <span>官方公报 ↗</span>
-          </a>
-        </div>
-        <div class="hs-quick-cities" data-pp-quick-provinces aria-label="快捷切换省份"></div>
-      </div>
-
-      <!-- 人口拆解条（新生儿占比 / 自然增减 vs 跨省流动） -->
-      <div class="cp-mig-bar" data-pp-summary-bar></div>
-
-      <!-- 4 格核心指标 -->
-      <div class="hs-focus-kpis" data-pp-focus-kpis></div>
-
-      <!-- 双模式交互图表：新生人口与出生率 / 常住总人口与年增量 -->
-      <div class="hs-focus-chart-head">
-        <div class="pp-chart-head-left">
-          <div class="hs-seg" role="group" aria-label="图表指标切换">
-            <button class="hs-seg__btn is-active" type="button" data-pp-chart-mode="births">新生人口与出生率</button>
-            <button class="hs-seg__btn" type="button" data-pp-chart-mode="population">常住总人口与年增减</button>
-          </div>
-          <div class="hs-focus-legend" data-pp-focus-legend></div>
-        </div>
-        <div class="hs-chart-readout" data-pp-focus-readout>滑动图表查看各年份新生人口与常住总人口</div>
-      </div>
-      <div class="hs-chart-canvas" data-pp-focus-chart></div>
-    </div>
-  </section>
-
-  <!-- 3. 宏观格局：生娃大省榜 + 自然正增长省 + 总人口增减分化 -->
-  <section class="hs-block" aria-labelledby="pp-overview-title">
-    <div class="hs-block__head">
-      <div>
-        <h2 id="pp-overview-title">全国生育与人口格局（{{ pp.as_of }}）</h2>
-        <p>全国出生 {{ pp.national.latest_births }} 万人（出生率 {{ pp.national.latest_birth_rate }}‰，自然增长率 {{ pp.national.latest_natural_rate }}‰）；对比 31 省生娃规模、自然正增长与常住人口增减分化。</p>
-      </div>
-    </div>
-    <div class="cp-overview-grid" data-pp-overview></div>
-  </section>
-
-  <!-- 4. 多省叠图对比（勾选自动展开） -->
-  <section class="hs-block" data-pp-compare-section hidden aria-labelledby="pp-compare-title">
-    <div class="hs-block__head hs-block__head--row">
-      <div>
-        <h2 id="pp-compare-title">多省同屏趋势对比</h2>
-        <p data-pp-compare-sub>切换新生人口、出生率或总人口相对增速，直观对比多个省份的人口走势。</p>
-      </div>
-      <div class="hs-table-tools">
-        <div class="hs-seg" role="group" aria-label="多省对比指标">
-          <button class="hs-seg__btn is-active" type="button" data-pp-compare-metric="births">新生人口(万)</button>
-          <button class="hs-seg__btn" type="button" data-pp-compare-metric="birth_rate">出生率(‰)</button>
-          <button class="hs-seg__btn" type="button" data-pp-compare-metric="pop_index">总人口增速(起点=100)</button>
-        </div>
-        <button class="hs-text-clear" type="button" data-pp-clear-compare>清空对比</button>
-      </div>
-    </div>
-    <div class="hs-card hs-chart-card">
-      <div class="hs-chart-legend" data-pp-compare-legend></div>
-      <div class="hs-chart-readout" data-pp-compare-readout>滑动曲线查看多省同年度对比</div>
-      <div class="hs-chart-canvas" data-pp-compare-chart></div>
-    </div>
-  </section>
-
-  <!-- 5. 31 省交互总榜（含任意年份切片） -->
-  <section class="hs-block" aria-labelledby="pp-table-title">
-    <div class="hs-block__head hs-block__head--row">
-      <div>
-        <h2 id="pp-table-title">31 省新生人口与总人口明细</h2>
-        <p data-pp-table-sub>支持切换 2016–{{ pp.as_of }} 任意年份查看当年 31 省排行；点击省名切换顶部聚焦，勾选可加入多省同屏对比。</p>
-      </div>
-      <div class="hs-table-tools">
-        <label class="hs-date-range">
-          <span>年份</span>
-          <select data-pp-table-year aria-label="选择明细表年份"></select>
-        </label>
-        <div class="hs-seg" role="group" aria-label="省份区域筛选">
-          <button class="hs-seg__btn is-active" type="button" data-pp-filter="all">全部</button>
-          <button class="hs-seg__btn" type="button" data-pp-filter="华东">华东</button>
-          <button class="hs-seg__btn" type="button" data-pp-filter="华南">华南</button>
-          <button class="hs-seg__btn" type="button" data-pp-filter="华中">华中</button>
-          <button class="hs-seg__btn" type="button" data-pp-filter="华北">华北</button>
-          <button class="hs-seg__btn" type="button" data-pp-filter="西南">西南</button>
-          <button class="hs-seg__btn" type="button" data-pp-filter="西北">西北</button>
-          <button class="hs-seg__btn" type="button" data-pp-filter="东北">东北</button>
-          <button class="hs-seg__btn" type="button" data-pp-filter="watchlist">自选</button>
-        </div>
-        <label class="hs-search-box">
-          <span class="material-symbols-rounded" aria-hidden="true">search</span>
-          <input type="search" placeholder="搜索省份…" autocomplete="off" data-pp-search>
-        </label>
-      </div>
-    </div>
-
-    <div class="hs-card hs-table-card">
-      <div class="hs-table-wrap">
-        <table class="hs-table">
-          <thead>
-            <tr>
-              <th class="hs-col-act" scope="col">对比</th>
-              <th class="hs-col-star" scope="col">自选</th>
-              <th class="hs-col-city" scope="col">省份</th>
-              <th class="hs-col-num" scope="col">年份</th>
-              <th class="hs-col-num" scope="col"><button type="button" class="hs-sort-btn is-active" data-pp-sort="view_births"><em data-pp-th-births>新生人口(万)</em> <span aria-hidden="true">↓</span></button></th>
-              <th class="hs-col-num" scope="col"><button type="button" class="hs-sort-btn" data-pp-sort="view_birth_rate">出生率(‰) <span aria-hidden="true">↕</span></button></th>
-              <th class="hs-col-num" scope="col"><button type="button" class="hs-sort-btn" data-pp-sort="view_natural_rate">自然增长率(‰) <span aria-hidden="true">↕</span></button></th>
-              <th class="hs-col-num" scope="col"><button type="button" class="hs-sort-btn" data-pp-sort="view_pop"><em data-pp-th-pop>常住总人口(万)</em> <span aria-hidden="true">↕</span></button></th>
-              <th class="hs-col-num" scope="col"><button type="button" class="hs-sort-btn" data-pp-sort="view_pop_delta"><em data-pp-th-pop-delta>人口年增减</em> <span aria-hidden="true">↕</span></button></th>
-              <th class="hs-col-num" scope="col"><button type="button" class="hs-sort-btn" data-pp-sort="view_births_share">全国占比 <span aria-hidden="true">↕</span></button></th>
-              <th class="hs-col-spark" scope="col">新生儿趋势</th>
-            </tr>
-          </thead>
-          <tbody data-pp-tbody></tbody>
-        </table>
-      </div>
-      <div class="hs-table-empty" data-pp-empty hidden>没有匹配的省份记录。</div>
-    </div>
-  </section>
-
-  <!-- 6. 指标说明（大白话词典） -->
-  <section class="hs-block" aria-labelledby="pp-glossary-title">
-    <div class="hs-block__head">
-      <h2 id="pp-glossary-title">指标说明</h2>
-    </div>
-    <div class="cp-glossary-grid">
-      <article class="cp-glossary-card">
-        <h3>年度新生人口</h3>
-        <p>该省当年新出生的常住人口数量（万人）。2020 年采用第七次全国人口普查精准普查数，其余年份按国家统计局标准口径（年平均常住人口 × 出生率）推算。</p>
-      </article>
-      <article class="cp-glossary-card">
-        <h3>出生率与自然增长率</h3>
-        <p>出生率是每千名常住人口中当年新出生的人数（‰）；自然增长率 = 出生率 − 死亡率，为正代表该省仅靠自身生育仍在自然扩容。</p>
-      </article>
-      <article class="cp-glossary-card">
-        <h3>常住总人口</h3>
-        <p>年末在该省实际居住满半年以上的全部人口（万人）。全国总人口含现役军人（约 200 万），因此略高于 31 省分地区之和。</p>
-      </article>
-      <article class="cp-glossary-card">
-        <h3>自然负增长却总人口增加</h3>
-        <p>当一个省份的外来跨省净流入大于本地「生少于死」的自然缺口时，常住总人口依然会保持正增长（例如浙江、上海）。</p>
-      </article>
-    </div>
-  </section>
+<section class="cp-terminal pop-redirect-shell">
+  <div class="hs-card pop-redirect-card">
+    <h1>已整合至「人口看板」</h1>
+    <p>「31 省新生儿」「31 省人口」与「36 城人口」已收口至统一的人口看板，正在为你自动跳转…</p>
+    <p><a class="hs-pop-link" href="{{ site.baseurl }}/population/?tab=births" data-pop-redirect-link>立即前往人口看板 →</a></p>
+  </div>
 </section>
-
-<script id="province-population-data" type="application/json">{{ site.data.province_population | jsonify | replace: '</', '<\/' | replace: '<!--', '\u003c!--' }}</script>
-<script src="{{ site.baseurl }}/assets/js/province-population.js?v={{ site.time | date: '%s' }}"></script>
+<script>
+(function () {
+  var params = new URLSearchParams(window.location.search || '');
+  var province = params.get('province');
+  var tab = params.get('tab') || (province ? 'provinces' : 'births');
+  var target = '{{ site.baseurl }}/population/?tab=' + encodeURIComponent(tab) + (province ? '&province=' + encodeURIComponent(province) : '');
+  var link = document.querySelector('[data-pop-redirect-link]');
+  if (link) link.setAttribute('href', target);
+  window.location.replace(target);
+})();
+</script>

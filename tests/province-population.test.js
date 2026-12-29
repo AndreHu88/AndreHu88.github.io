@@ -5,7 +5,7 @@ const path = require('node:path');
 const { readNavigation } = require('./navigation');
 
 const ROOT = path.resolve(__dirname, '..');
-const provApp = require(path.join(ROOT, 'assets', 'js', 'province-population.js'));
+const provApp = require(path.join(ROOT, 'assets', 'js', 'population-hub.js'));
 
 function readFile(relPath) {
   return fs.readFileSync(path.join(ROOT, relPath), 'utf8');
@@ -131,17 +131,17 @@ test('province-population helpers compute range stats, slice years, sort nulls l
   assert.equal(sortedNull[1].item.province, '甲省');
 
   // 速报文案
-  const brief = provApp.formatProvinceBriefText(data, gd, stats);
-  assert.match(brief, /各省新生人口与总人口速报/);
+  const brief = provApp.formatHubBriefText('provinces', data, null, gd, stats);
+  assert.match(brief, /中国 31 省人口与增长四象限速报/);
   assert.match(brief, /广东/);
   assert.doesNotMatch(brief, /undefined|NaN/);
 
   // 图表渲染
-  const birthsSvg = provApp.buildBirthsComboSvg(stats.years, stats.births, stats.birthRate, 3);
+  const birthsSvg = provApp.buildDualSeriesBarLineSvg(stats.years, stats.births, stats.birthRate, { hoverIdx: 3 });
   assert.match(birthsSvg, /<rect/);
   assert.match(birthsSvg, /<polyline/);
 
-  const popSvg = provApp.buildPopulationComboSvg(stats.years, stats.pop, stats.popDeltas, 3);
+  const popSvg = provApp.buildPopDeltaComboSvg(stats.years, stats.pop, stats.popDeltas, 3);
   assert.match(popSvg, /<polyline/);
   assert.match(popSvg, /<rect/);
 
@@ -150,23 +150,25 @@ test('province-population helpers compute range stats, slice years, sort nulls l
 });
 
 test('province population route, switcher, navigation, homepage, footer, and search index are wired cleanly', () => {
-  const page = readFile('population/provinces/index.html');
-  assert.match(page, /permalink: \/population\/provinces\//);
-  assert.match(page, /data-province-population-hub/);
-  assert.match(page, /data-pp-table-year/);
-  assert.match(page, /province-population-data/);
-  assert.match(page, /assets\/js\/province-population\.js/);
-  assert.match(page, /\/population\/">36 城人口</);
+  const redirectPage = readFile('population/provinces/index.html');
+  assert.match(redirectPage, /permalink: \/population\/provinces\//);
+  assert.match(redirectPage, /window\.location\.replace/);
 
-  const cityPage = readFile('population/index.html');
-  assert.match(cityPage, /\/population\/provinces\/">31 省人口与新生儿</);
+  const hubPage = readFile('population/index.html');
+  assert.match(hubPage, /data-pop-tab="births"/);
+  assert.match(hubPage, /data-pop-tab="provinces"/);
+  assert.match(hubPage, /data-pop-tab="cities"/);
+  assert.match(hubPage, /data-pp-table-year/);
+  assert.match(hubPage, /province-population-data/);
+  assert.match(hubPage, /assets\/js\/population-hub\.js/);
 
   const nav = readNavigation();
-  const provNav = nav.find((item) => item.url === '/population/provinces/');
-  assert.ok(provNav, 'missing /population/provinces/ in navigation');
-  assert.equal(provNav.group, '雷达');
+  const popNav = nav.find((item) => item.url === '/population/');
+  assert.ok(popNav, 'missing /population/ in navigation');
+  assert.equal(popNav.name, '人口看板');
+  assert.equal(popNav.group, '雷达');
 
-  assert.match(readFile('index.html'), /\/population\/provinces\//);
-  assert.match(readFile('_includes/footer.html'), /\/population\/provinces\/">各省人口</);
-  assert.match(readFile('search.json'), /"url": \{\{ "\/population\/provinces\/"/);
+  assert.match(readFile('index.html'), /\/population\/\?tab=births/);
+  assert.match(readFile('_includes/footer.html'), /\/population\/">人口看板</);
+  assert.match(readFile('search.json'), /\/population\/\?tab=births&province=/);
 });

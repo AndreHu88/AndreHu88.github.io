@@ -1,188 +1,457 @@
 ---
 layout: default
-title: 城市人口
-description: 中国 36 个重点城市 2015–2025 年常住人口变化趋势、自然增减与外来净流入拆解、城镇化率及按年份切片的多城对比。
+title: 人口看板
+description: 中国人口基本面全景看板：全国与 31 省新生儿及结婚领先指标、31 省常住人口增长四象限、36 城人口抢人榜与 70 城房价人房联动。
 permalink: /population/
 ---
+{% assign pp = site.data.province_population %}
 {% assign cp = site.data.city_population %}
+{% assign hr = site.data.housing_radar %}
 
-<section class="cp-terminal" data-population-hub>
-  <!-- 1. 顶部工具栏：标题 + 自定义年份区间 + 复制速报 -->
-  <header class="hs-topbar">
+<section class="cp-terminal pop-terminal" data-population-hub>
+  <!-- 1. 顶部工具栏（单行清爽：标题 + 简短口径 + 年份区间 + 复制速报） -->
+  <header class="hs-topbar pop-topbar">
     <div class="hs-topbar__left">
-      <div class="pp-title-row">
-        <h1>城市人口</h1>
-        <nav class="pp-view-switch" aria-label="人口统计维度切换">
-          <a class="pp-view-switch__link is-active" href="{{ site.baseurl }}/population/" aria-current="page">36 城人口</a>
-          <a class="pp-view-switch__link" href="{{ site.baseurl }}/population/provinces/">31 省人口与新生儿</a>
-        </nav>
-      </div>
-      <span class="hs-topbar__meta">
+      <h1>人口看板</h1>
+      <span class="hs-topbar__meta" data-pop-meta>
         <i class="hs-live-dot" aria-hidden="true"></i>
-        {{ cp.years | first }}–{{ cp.as_of }} · 36 个重点城市 · 统计公报常住人口口径（万人）
+        <span data-pop-meta-text>{{ pp.years | first }}–{{ pp.as_of }} · 全国与 31 省 · 国家统计年鉴与民政部口径</span>
       </span>
     </div>
     <div class="hs-topbar__right">
       <div class="hs-seg" role="group" aria-label="快捷年份窗口">
-        <button class="hs-seg__btn" type="button" data-cp-range="5">近 5 年</button>
-        <button class="hs-seg__btn is-active" type="button" data-cp-range="all">近 10 年</button>
+        <button class="hs-seg__btn" type="button" data-pop-range="5">近 5 年</button>
+        <button class="hs-seg__btn is-active" type="button" data-pop-range="all">近 10 年</button>
       </div>
       <div class="hs-date-range" aria-label="自定义起止年份">
-        <select data-cp-start-year aria-label="开始年份"></select>
+        <select data-pop-start-year aria-label="开始年份"></select>
         <span>至</span>
-        <select data-cp-end-year aria-label="结束年份"></select>
+        <select data-pop-end-year aria-label="结束年份"></select>
       </div>
-      <button class="hs-copy-btn" type="button" data-cp-copy-brief>
+      <button class="hs-copy-btn" type="button" data-pop-copy-brief>
         <span class="material-symbols-rounded" aria-hidden="true">content_copy</span>
-        <span data-cp-copy-label>复制速报</span>
+        <span data-pop-copy-label>复制速报</span>
       </button>
     </div>
   </header>
 
-  <!-- 2. 首屏主角：单城人口全景聚焦卡 -->
-  <section class="hs-block hs-block--first" aria-labelledby="cp-focus-title">
-    <div class="hs-card hs-focus-card">
-      <div class="hs-focus-head">
-        <div class="hs-focus-picker">
-          <label class="hs-city-select-wrap">
-            <span class="material-symbols-rounded" aria-hidden="true">groups</span>
-            <select data-cp-focus-select aria-label="选择聚焦城市"></select>
+  <!-- 2. 独立二级子导航条（宏观 → 中观 → 微观） -->
+  <nav class="pop-subnav" role="tablist" aria-label="人口看板视角切换">
+    <button class="pop-subnav__tab is-active" type="button" role="tab" aria-selected="true" data-pop-tab="births">
+      <span class="material-symbols-rounded" aria-hidden="true">child_friendly</span>
+      <span>新生儿</span>
+      <em class="pop-subnav__badge">{{ pp.national.latest_births }}万</em>
+    </button>
+    <button class="pop-subnav__tab" type="button" role="tab" aria-selected="false" data-pop-tab="provinces">
+      <span class="material-symbols-rounded" aria-hidden="true">map</span>
+      <span>31省人口</span>
+      <em class="pop-subnav__badge">正增 {{ pp.summary.pop_growing_count }} 省</em>
+    </button>
+    <button class="pop-subnav__tab" type="button" role="tab" aria-selected="false" data-pop-tab="cities">
+      <span class="material-symbols-rounded" aria-hidden="true">location_city</span>
+      <span>36城人口</span>
+      <em class="pop-subnav__badge">正增 {{ cp.summary.growing_count }} 城</em>
+    </button>
+  </nav>
+
+  <!-- ==================== 视图一：新生儿（默认） ==================== -->
+  <div class="pop-panel" data-pop-panel="births">
+    <!-- 聚焦卡 -->
+    <section class="hs-block hs-block--first" aria-labelledby="pb-focus-title">
+      <h2 id="pb-focus-title" class="sr-only">全国及单省新生儿趋势聚焦</h2>
+      <div class="hs-card hs-focus-card">
+        <div class="hs-focus-head">
+          <div class="hs-focus-picker">
+            <label class="hs-city-select-wrap">
+              <span class="material-symbols-rounded" aria-hidden="true">child_friendly</span>
+              <select data-pb-focus-select aria-label="选择聚焦省份或全国"></select>
+            </label>
+            <button type="button" class="hs-star-btn" data-pb-focus-star title="收藏/取消自选">☆</button>
+            <a class="hs-pop-link hs-pop-link--ghost" href="#" target="_blank" rel="noopener noreferrer" data-pb-source-link hidden>
+              <span class="material-symbols-rounded" aria-hidden="true">description</span>
+              <span>官方公报 ↗</span>
+            </a>
+          </div>
+          <div class="hs-quick-cities" data-pb-quick-list aria-label="快捷切换省份"></div>
+        </div>
+
+        <!-- 学龄周期与领先指标提示条 -->
+        <div class="cp-mig-bar pop-insight-bar" data-pb-insight-bar></div>
+
+        <!-- 4 格核心指标 -->
+        <div class="hs-focus-kpis" data-pb-focus-kpis></div>
+
+        <!-- 组合图表（全国支持叠加结婚登记对数领先指标） -->
+        <div class="hs-focus-chart-head">
+          <div class="pp-chart-head-left">
+            <div class="hs-seg" role="group" aria-label="新生儿图表模式" data-pb-mode-group>
+              <button class="hs-seg__btn is-active" type="button" data-pb-chart-mode="marriage">新生儿 vs 结婚对数</button>
+              <button class="hs-seg__btn" type="button" data-pb-chart-mode="rate">新生儿与出生率</button>
+            </div>
+            <div class="hs-focus-legend" data-pb-focus-legend></div>
+          </div>
+          <div class="hs-chart-readout" data-pb-focus-readout>滑动图表查看各年份新生人口与领先指标</div>
+        </div>
+        <div class="hs-chart-canvas" data-pb-focus-chart></div>
+      </div>
+    </section>
+
+    <!-- 宏观格局 3 卡 -->
+    <section class="hs-block" aria-labelledby="pb-overview-title">
+      <div class="hs-block__head">
+        <div>
+          <h2 id="pb-overview-title">全国生育格局与集中度（{{ pp.as_of }}）</h2>
+          <p>全国出生 {{ pp.national.latest_births }} 万人（出生率 {{ pp.national.latest_birth_rate }}‰，较 2016 峰值 {{ pp.national.births_from_peak_pct }}%）；Top 5 生娃大省合计占全国 <strong>{{ pp.summary.cr5_births_share_pct }}%</strong>。</p>
+        </div>
+      </div>
+      <div class="cp-overview-grid" data-pb-overview></div>
+    </section>
+
+    <!-- 多省对比（勾选展开） -->
+    <section class="hs-block" data-pb-compare-section hidden aria-labelledby="pb-compare-title">
+      <div class="hs-block__head hs-block__head--row">
+        <div>
+          <h2 id="pb-compare-title">多省新生儿走势叠图对比</h2>
+          <p>直观比较不同省份的新生人口规模或出生率变化斜率。</p>
+        </div>
+        <div class="hs-table-tools">
+          <div class="hs-seg" role="group" aria-label="新生儿对比指标">
+            <button class="hs-seg__btn is-active" type="button" data-pb-compare-metric="births">新生人口(万)</button>
+            <button class="hs-seg__btn" type="button" data-pb-compare-metric="birth_rate">出生率(‰)</button>
+          </div>
+          <button class="hs-text-clear" type="button" data-pb-clear-compare>清空对比</button>
+        </div>
+      </div>
+      <div class="hs-card hs-chart-card">
+        <div class="hs-chart-legend" data-pb-compare-legend></div>
+        <div class="hs-chart-readout" data-pb-compare-readout>滑动曲线查看多省同年度对比</div>
+        <div class="hs-chart-canvas" data-pb-compare-chart></div>
+      </div>
+    </section>
+
+    <!-- 31 省新生儿精简明细表（8 列） -->
+    <section class="hs-block" aria-labelledby="pb-table-title">
+      <div class="hs-block__head hs-block__head--row">
+        <div>
+          <h2 id="pb-table-title">31 省新生人口明细</h2>
+          <p>支持切换 2016–{{ pp.as_of }} 任意年份查看当年排行；点击省名切换顶部聚焦，勾选加入叠图。</p>
+        </div>
+        <div class="hs-table-tools">
+          <label class="hs-date-range">
+            <span>年份</span>
+            <select data-pb-table-year aria-label="选择新生儿明细表年份"></select>
           </label>
-          <button type="button" class="hs-star-btn" data-cp-focus-star title="收藏/取消自选">☆</button>
-          <a class="hs-pop-link" href="{{ site.baseurl }}/housing/" data-cp-housing-link hidden>
-            <span class="material-symbols-rounded" aria-hidden="true">location_city</span>
-            <span>查看该城房价 →</span>
-          </a>
-          <a class="hs-pop-link hs-pop-link--ghost" href="#" target="_blank" rel="noopener noreferrer" data-cp-source-link hidden>
-            <span class="material-symbols-rounded" aria-hidden="true">description</span>
-            <span>官方公报 ↗</span>
-          </a>
+          <div class="hs-seg" role="group" aria-label="省份区域筛选">
+            <button class="hs-seg__btn is-active" type="button" data-pb-filter="all">全部</button>
+            <button class="hs-seg__btn" type="button" data-pb-filter="华东">华东</button>
+            <button class="hs-seg__btn" type="button" data-pb-filter="华南">华南</button>
+            <button class="hs-seg__btn" type="button" data-pb-filter="华中">华中</button>
+            <button class="hs-seg__btn" type="button" data-pb-filter="华北">华北</button>
+            <button class="hs-seg__btn" type="button" data-pb-filter="西南">西南</button>
+            <button class="hs-seg__btn" type="button" data-pb-filter="西北">西北</button>
+            <button class="hs-seg__btn" type="button" data-pb-filter="东北">东北</button>
+            <button class="hs-seg__btn" type="button" data-pb-filter="watchlist">自选</button>
+          </div>
+          <label class="hs-search-box">
+            <span class="material-symbols-rounded" aria-hidden="true">search</span>
+            <input type="search" placeholder="搜索省份…" autocomplete="off" data-pb-search>
+          </label>
         </div>
-        <div class="hs-quick-cities" data-cp-quick-cities aria-label="快捷切换城市"></div>
       </div>
-
-      <!-- 自然增减 vs 外来净流入拆解条 -->
-      <div class="cp-mig-bar" data-cp-mig-bar></div>
-
-      <!-- 4 格核心指标 -->
-      <div class="hs-focus-kpis" data-cp-focus-kpis></div>
-
-      <!-- 常住总人口折线 + 年度增量柱图 -->
-      <div class="hs-focus-chart-head">
-        <div class="hs-focus-legend">
-          <span><i style="background:#2463EB"></i>常住总人口（万人）</span>
-          <span><i style="background:#DC2626"></i>年度净增</span>
-          <span><i style="background:#059669"></i>年度缩量</span>
+      <div class="hs-card hs-table-card">
+        <div class="hs-table-wrap">
+          <table class="hs-table">
+            <thead>
+              <tr>
+                <th class="hs-col-act" scope="col">对比</th>
+                <th class="hs-col-star" scope="col">自选</th>
+                <th class="hs-col-city" scope="col">省份</th>
+                <th class="hs-col-num" scope="col">年份</th>
+                <th class="hs-col-num" scope="col"><button type="button" class="hs-sort-btn is-active" data-pb-sort="view_births">新生人口(万) <span aria-hidden="true">↓</span></button></th>
+                <th class="hs-col-num" scope="col"><button type="button" class="hs-sort-btn" data-pb-sort="view_birth_rate">出生率(‰) <span aria-hidden="true">↕</span></button></th>
+                <th class="hs-col-num" scope="col"><button type="button" class="hs-sort-btn" data-pb-sort="births_from_peak_pct">距峰值回撤 <span aria-hidden="true">↕</span></button></th>
+                <th class="hs-col-num" scope="col"><button type="button" class="hs-sort-btn" data-pb-sort="view_births_share">全国占比 <span aria-hidden="true">↕</span></button></th>
+                <th class="hs-col-spark" scope="col">10年趋势</th>
+              </tr>
+            </thead>
+            <tbody data-pb-tbody></tbody>
+          </table>
         </div>
-        <div class="hs-chart-readout" data-cp-focus-readout>滑动图表查看各年份常住总人口与年度增量</div>
+        <div class="hs-table-empty" data-pb-empty hidden>没有匹配的省份记录。</div>
       </div>
-      <div class="hs-chart-canvas" data-cp-focus-chart></div>
-    </div>
-  </section>
+    </section>
+  </div>
 
-  <!-- 3. 宏观概览：增长分布 + 抢人榜 + 缩量提醒 -->
-  <section class="hs-block" aria-labelledby="cp-overview-title">
+  <!-- ==================== 视图二：31省人口 ==================== -->
+  <div class="pop-panel" data-pop-panel="provinces" hidden>
+    <section class="hs-block hs-block--first" aria-labelledby="pp-focus-title">
+      <h2 id="pp-focus-title" class="sr-only">全国及单省常住人口与增长驱动聚焦</h2>
+      <div class="hs-card hs-focus-card">
+        <div class="hs-focus-head">
+          <div class="hs-focus-picker">
+            <label class="hs-city-select-wrap">
+              <span class="material-symbols-rounded" aria-hidden="true">map</span>
+              <select data-pp-focus-select aria-label="选择聚焦省份或全国"></select>
+            </label>
+            <button type="button" class="hs-star-btn" data-pp-focus-star title="收藏/取消自选">☆</button>
+            <a class="hs-pop-link hs-pop-link--ghost" href="#" target="_blank" rel="noopener noreferrer" data-pp-source-link hidden>
+              <span class="material-symbols-rounded" aria-hidden="true">description</span>
+              <span>官方公报 ↗</span>
+            </a>
+          </div>
+          <div class="hs-quick-cities" data-pp-quick-list aria-label="快捷切换省份"></div>
+        </div>
+
+        <!-- 增长驱动拆解 + 省内重点城联动条 -->
+        <div class="cp-mig-bar pop-insight-bar" data-pp-summary-bar></div>
+        <div class="pop-linked-cities" data-pp-linked-cities hidden></div>
+
+        <!-- 4 格核心指标 -->
+        <div class="hs-focus-kpis" data-pp-focus-kpis></div>
+
+        <!-- 常住总人口折线 + 年增量柱图 -->
+        <div class="hs-focus-chart-head">
+          <div class="hs-focus-legend">
+            <span><i style="background:#2463EB"></i>常住总人口（万人）</span>
+            <span><i style="background:#DC2626"></i>年度净增</span>
+            <span><i style="background:#059669"></i>年度缩量</span>
+          </div>
+          <div class="hs-chart-readout" data-pp-focus-readout>滑动图表查看各年份常住总人口与年度增量</div>
+        </div>
+        <div class="hs-chart-canvas" data-pp-focus-chart></div>
+      </div>
+    </section>
+
+    <!-- 31 省增长驱动四象限格局 -->
+    <section class="hs-block" aria-labelledby="pp-overview-title">
+      <div class="hs-block__head">
+        <div>
+          <h2 id="pp-overview-title">31 省人口增长驱动四象限（{{ pp.as_of }}）</h2>
+          <p>拆解「自然增减」与「跨省净流入」，一眼辨别双轮扩容、抢人托底、生多外流与双重收缩省份。</p>
+        </div>
+      </div>
+      <div class="cp-overview-grid" data-pp-overview></div>
+    </section>
+
+    <!-- 多省增速叠图 -->
+    <section class="hs-block" data-pp-compare-section hidden aria-labelledby="pp-compare-title">
+      <div class="hs-block__head hs-block__head--row">
+        <div>
+          <h2 id="pp-compare-title">多省常住人口增速对比（起点 = 100）</h2>
+          <p>将起始年份各省常住人口归一为 100，直观对比省域人口扩张或收缩斜率。</p>
+        </div>
+        <button class="hs-text-clear" type="button" data-pp-clear-compare>清空对比</button>
+      </div>
+      <div class="hs-card hs-chart-card">
+        <div class="hs-chart-legend" data-pp-compare-legend></div>
+        <div class="hs-chart-readout" data-pp-compare-readout>滑动曲线查看多省同年度相对增速</div>
+        <div class="hs-chart-canvas" data-pp-compare-chart></div>
+      </div>
+    </section>
+
+    <!-- 31 省人口精简明细表（9 列） -->
+    <section class="hs-block" aria-labelledby="pp-table-title">
+      <div class="hs-block__head hs-block__head--row">
+        <div>
+          <h2 id="pp-table-title">31 省常住人口与流动明细</h2>
+          <p>支持按增长驱动四象限或区域筛选；点击省名切换顶部聚焦，勾选加入多省对比。</p>
+        </div>
+        <div class="hs-table-tools">
+          <label class="hs-date-range">
+            <span>年份</span>
+            <select data-pp-table-year aria-label="选择省人口明细表年份"></select>
+          </label>
+          <div class="hs-seg" role="group" aria-label="增长驱动象限筛选">
+            <button class="hs-seg__btn is-active" type="button" data-pp-filter="all">全部</button>
+            <button class="hs-seg__btn" type="button" data-pp-filter="dual_growth">双轮扩容</button>
+            <button class="hs-seg__btn" type="button" data-pp-filter="migration_driven">抢人托底</button>
+            <button class="hs-seg__btn" type="button" data-pp-filter="natural_outflow">生多外流</button>
+            <button class="hs-seg__btn" type="button" data-pp-filter="dual_shrink">双重收缩</button>
+            <button class="hs-seg__btn" type="button" data-pp-filter="watchlist">自选</button>
+          </div>
+          <label class="hs-search-box">
+            <span class="material-symbols-rounded" aria-hidden="true">search</span>
+            <input type="search" placeholder="搜索省份…" autocomplete="off" data-pp-search>
+          </label>
+        </div>
+      </div>
+      <div class="hs-card hs-table-card">
+        <div class="hs-table-wrap">
+          <table class="hs-table">
+            <thead>
+              <tr>
+                <th class="hs-col-act" scope="col">对比</th>
+                <th class="hs-col-star" scope="col">自选</th>
+                <th class="hs-col-city" scope="col">省份</th>
+                <th class="hs-col-num" scope="col">年份</th>
+                <th class="hs-col-num" scope="col"><button type="button" class="hs-sort-btn" data-pp-sort="view_pop">常住人口(万) <span aria-hidden="true">↕</span></button></th>
+                <th class="hs-col-num" scope="col"><button type="button" class="hs-sort-btn is-active" data-pp-sort="view_pop_delta">年增减(万) <span aria-hidden="true">↓</span></button></th>
+                <th class="hs-col-num" scope="col"><button type="button" class="hs-sort-btn" data-pp-sort="view_natural_rate">自然增长率 <span aria-hidden="true">↕</span></button></th>
+                <th class="hs-col-num" scope="col"><button type="button" class="hs-sort-btn" data-pp-sort="net_migration_wan">跨省净流入 <span aria-hidden="true">↕</span></button></th>
+                <th class="hs-col-num" scope="col">驱动象限</th>
+                <th class="hs-col-spark" scope="col">人口趋势</th>
+              </tr>
+            </thead>
+            <tbody data-pp-tbody></tbody>
+          </table>
+        </div>
+        <div class="hs-table-empty" data-pp-empty hidden>没有匹配的省份记录。</div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== 视图三：36城人口 ==================== -->
+  <div class="pop-panel" data-pop-panel="cities" hidden>
+    <section class="hs-block hs-block--first" aria-labelledby="cp-focus-title">
+      <h2 id="cp-focus-title" class="sr-only">36 个重点城市常住人口与人房联动聚焦</h2>
+      <div class="hs-card hs-focus-card">
+        <div class="hs-focus-head">
+          <div class="hs-focus-picker">
+            <label class="hs-city-select-wrap">
+              <span class="material-symbols-rounded" aria-hidden="true">groups</span>
+              <select data-cp-focus-select aria-label="选择聚焦城市"></select>
+            </label>
+            <button type="button" class="hs-star-btn" data-cp-focus-star title="收藏/取消自选">☆</button>
+            <button type="button" class="hs-pop-link hs-pop-link--ghost" data-cp-province-link hidden>
+              <span class="material-symbols-rounded" aria-hidden="true">map</span>
+              <span data-cp-province-label>查看所属省份</span>
+            </button>
+            <a class="hs-pop-link" href="{{ site.baseurl }}/housing/" data-cp-housing-link hidden>
+              <span class="material-symbols-rounded" aria-hidden="true">location_city</span>
+              <span>查看该城房价 →</span>
+            </a>
+            <a class="hs-pop-link hs-pop-link--ghost" href="#" target="_blank" rel="noopener noreferrer" data-cp-source-link hidden>
+              <span class="material-symbols-rounded" aria-hidden="true">description</span>
+              <span>官方公报 ↗</span>
+            </a>
+          </div>
+          <div class="hs-quick-cities" data-cp-quick-cities aria-label="快捷切换城市"></div>
+        </div>
+
+        <!-- 自然增减 vs 外来净流入 + 70城房价联动条 -->
+        <div class="cp-mig-bar pop-insight-bar" data-cp-mig-bar></div>
+
+        <!-- 4 格核心指标 -->
+        <div class="hs-focus-kpis" data-cp-focus-kpis></div>
+
+        <!-- 常住总人口折线 + 年度增量柱图 -->
+        <div class="hs-focus-chart-head">
+          <div class="hs-focus-legend">
+            <span><i style="background:#2463EB"></i>常住总人口（万人）</span>
+            <span><i style="background:#DC2626"></i>年度净增</span>
+            <span><i style="background:#059669"></i>年度缩量</span>
+          </div>
+          <div class="hs-chart-readout" data-cp-focus-readout>滑动图表查看各年份常住总人口与年度增量</div>
+        </div>
+        <div class="hs-chart-canvas" data-cp-focus-chart></div>
+      </div>
+    </section>
+
+    <!-- 抢人榜与增长格局 -->
+    <section class="hs-block" aria-labelledby="cp-overview-title">
+      <div class="hs-block__head">
+        <div>
+          <h2 id="cp-overview-title">抢人榜与人房格局（{{ cp.as_of }}）</h2>
+          <p>对比 36 个重点城市最新年度人口增减、外来净流入（抢人能力）及与 70 城二手房价的交叉格局。</p>
+        </div>
+      </div>
+      <div class="cp-overview-grid" data-cp-overview></div>
+    </section>
+
+    <!-- 多城叠图对比 -->
+    <section class="hs-block" data-cp-compare-section hidden aria-labelledby="cp-compare-title">
+      <div class="hs-block__head hs-block__head--row">
+        <div>
+          <h2 id="cp-compare-title">多城人口增速叠图对比（起点 = 100）</h2>
+          <p>将所选起始年份各城常住人口归一为 100，直观比较不同城市的人口扩张斜率。</p>
+        </div>
+        <button class="hs-text-clear" type="button" data-cp-clear-compare>清空对比</button>
+      </div>
+      <div class="hs-card hs-chart-card">
+        <div class="hs-chart-legend" data-cp-compare-legend></div>
+        <div class="hs-chart-readout" data-cp-compare-readout>滑动曲线查看多城同年度相对增速</div>
+        <div class="hs-chart-canvas" data-cp-compare-chart></div>
+      </div>
+    </section>
+
+    <!-- 36 城交互总榜（含人房象限与二手房同比） -->
+    <section class="hs-block" aria-labelledby="cp-table-title">
+      <div class="hs-block__head hs-block__head--row">
+        <div>
+          <h2 id="cp-table-title">36 个重点城市人口与人房明细</h2>
+          <p>支持按区域或「人房象限」筛选；点击城市名聚焦，点击房价列直达该城 70 城房价全周期走势。</p>
+        </div>
+        <div class="hs-table-tools">
+          <label class="hs-date-range">
+            <span>年份</span>
+            <select data-cp-table-year aria-label="选择城市明细表年份"></select>
+          </label>
+          <div class="hs-seg" role="group" aria-label="城市分组与人房象限筛选">
+            <button class="hs-seg__btn is-active" type="button" data-cp-filter="all">全部</button>
+            <button class="hs-seg__btn" type="button" data-cp-filter="tier1">一线</button>
+            <button class="hs-seg__btn" type="button" data-cp-filter="in_down">人进价跌</button>
+            <button class="hs-seg__btn" type="button" data-cp-filter="in_up">人进价稳</button>
+            <button class="hs-seg__btn" type="button" data-cp-filter="out_down">人走价跌</button>
+            <button class="hs-seg__btn" type="button" data-cp-filter="watchlist">自选</button>
+          </div>
+          <label class="hs-search-box">
+            <span class="material-symbols-rounded" aria-hidden="true">search</span>
+            <input type="search" placeholder="搜索城市…" autocomplete="off" data-cp-search>
+          </label>
+        </div>
+      </div>
+      <div class="hs-card hs-table-card">
+        <div class="hs-table-wrap">
+          <table class="hs-table">
+            <thead>
+              <tr>
+                <th class="hs-col-act" scope="col">对比</th>
+                <th class="hs-col-star" scope="col">自选</th>
+                <th class="hs-col-city" scope="col">城市</th>
+                <th class="hs-col-num" scope="col">年份</th>
+                <th class="hs-col-num" scope="col"><button type="button" class="hs-sort-btn" data-cp-sort="view_pop">常住人口(万) <span aria-hidden="true">↕</span></button></th>
+                <th class="hs-col-num" scope="col"><button type="button" class="hs-sort-btn is-active" data-cp-sort="view_delta">当年增量 <span aria-hidden="true">↓</span></button></th>
+                <th class="hs-col-num" scope="col"><button type="button" class="hs-sort-btn" data-cp-sort="net_migration">外来净流入 <span aria-hidden="true">↕</span></button></th>
+                <th class="hs-col-num" scope="col"><button type="button" class="hs-sort-btn" data-cp-sort="housing_yoy">二手房同比 <span aria-hidden="true">↕</span></button></th>
+                <th class="hs-col-num" scope="col">人房象限</th>
+                <th class="hs-col-spark" scope="col">区间趋势</th>
+              </tr>
+            </thead>
+            <tbody data-cp-tbody></tbody>
+          </table>
+        </div>
+        <div class="hs-table-empty" data-cp-empty hidden>没有匹配的城市记录。</div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 指标说明（大白话词典） -->
+  <section class="hs-block" aria-labelledby="pop-glossary-title">
     <div class="hs-block__head">
-      <div>
-        <h2 id="cp-overview-title">抢人榜与增长格局（{{ cp.as_of }}）</h2>
-        <p>对比 36 个重点城市最新年度人口增减分布、外来净流入（抢人能力）与缩量城市。</p>
-      </div>
-    </div>
-    <div class="cp-overview-grid" data-cp-overview></div>
-  </section>
-
-  <!-- 4. 多城叠图对比（勾选自动展开） -->
-  <section class="hs-block" data-cp-compare-section hidden aria-labelledby="cp-compare-title">
-    <div class="hs-block__head hs-block__head--row">
-      <div>
-        <h2 id="cp-compare-title">多城人口增速叠图对比（起点 = 100）</h2>
-        <p>将所选起始年份各城常住人口归一为 100，直观比较不同城市的人口扩张斜率。</p>
-      </div>
-      <button class="hs-text-clear" type="button" data-cp-clear-compare>清空对比</button>
-    </div>
-    <div class="hs-card hs-chart-card">
-      <div class="hs-chart-legend" data-cp-compare-legend></div>
-      <div class="hs-chart-readout" data-cp-compare-readout>滑动曲线查看多城同年度相对增速</div>
-      <div class="hs-chart-canvas" data-cp-compare-chart></div>
-    </div>
-  </section>
-
-  <!-- 5. 36 城交互总榜（含年份切片与时间列） -->
-  <section class="hs-block" aria-labelledby="cp-table-title">
-    <div class="hs-block__head hs-block__head--row">
-      <div>
-        <h2 id="cp-table-title">36 个重点城市人口明细</h2>
-        <p data-cp-table-sub>支持切换任意年份查看当年 36 城排行；点击城市名切换顶部聚焦，勾选可加入多城增速叠图。</p>
-      </div>
-      <div class="hs-table-tools">
-        <label class="hs-date-range">
-          <span>年份</span>
-          <select data-cp-table-year aria-label="选择明细表年份"></select>
-        </label>
-        <div class="hs-seg" role="group" aria-label="城市区域与分组筛选">
-          <button class="hs-seg__btn is-active" type="button" data-cp-filter="all">全部</button>
-          <button class="hs-seg__btn" type="button" data-cp-filter="tier1">一线</button>
-          <button class="hs-seg__btn" type="button" data-cp-filter="华东">华东</button>
-          <button class="hs-seg__btn" type="button" data-cp-filter="华南">华南</button>
-          <button class="hs-seg__btn" type="button" data-cp-filter="西南">西南</button>
-          <button class="hs-seg__btn" type="button" data-cp-filter="watchlist">自选</button>
-        </div>
-        <label class="hs-search-box">
-          <span class="material-symbols-rounded" aria-hidden="true">search</span>
-          <input type="search" placeholder="搜索城市…" autocomplete="off" data-cp-search>
-        </label>
-      </div>
-    </div>
-
-    <div class="hs-card hs-table-card">
-      <div class="hs-table-wrap">
-        <table class="hs-table">
-          <thead>
-            <tr>
-              <th class="hs-col-act" scope="col">对比</th>
-              <th class="hs-col-star" scope="col">自选</th>
-              <th class="hs-col-city" scope="col">城市</th>
-              <th class="hs-col-num" scope="col">年份</th>
-              <th class="hs-col-num" scope="col"><button type="button" class="hs-sort-btn" data-cp-sort="view_pop"><em data-cp-th-pop>常住人口(万)</em> <span aria-hidden="true">↕</span></button></th>
-              <th class="hs-col-num" scope="col"><button type="button" class="hs-sort-btn is-active" data-cp-sort="view_delta"><em data-cp-th-delta>当年增量</em> <span aria-hidden="true">↓</span></button></th>
-              <th class="hs-col-num" scope="col"><button type="button" class="hs-sort-btn" data-cp-sort="net_migration">外来净流入 <span aria-hidden="true">↕</span></button></th>
-              <th class="hs-col-num" scope="col"><button type="button" class="hs-sort-btn" data-cp-sort="range_delta"><em data-cp-th-range>区间累计净增</em> <span aria-hidden="true">↕</span></button></th>
-              <th class="hs-col-num" scope="col"><button type="button" class="hs-sort-btn" data-cp-sort="urbanization_rate">城镇化率 <span aria-hidden="true">↕</span></button></th>
-              <th class="hs-col-spark" scope="col">区间趋势</th>
-            </tr>
-          </thead>
-          <tbody data-cp-tbody></tbody>
-        </table>
-      </div>
-      <div class="hs-table-empty" data-cp-empty hidden>没有匹配的城市记录。</div>
-    </div>
-  </section>
-
-  <!-- 6. 指标说明（大白话词典） -->
-  <section class="hs-block" aria-labelledby="cp-glossary-title">
-    <div class="hs-block__head">
-      <h2 id="cp-glossary-title">指标说明</h2>
+      <h2 id="pop-glossary-title">指标说明</h2>
     </div>
     <div class="cp-glossary-grid">
       <article class="cp-glossary-card">
-        <h3>常住人口</h3>
-        <p>在该市实际居住满半年以上的人口（含外地来工作或定居者），比户籍人口更能反映城市真实人气与消费规模。</p>
+        <h3>结婚对数与学龄映射</h3>
+        <p>民政部年度结婚登记对数通常是新生儿的 1–2 年领先指标；某年出生波峰或波谷，对应 +3 年入园与 +6 年小学入学需求。</p>
       </article>
       <article class="cp-glossary-card">
-        <h3>自然增减</h3>
-        <p>当年本地新出生人口减去死亡人口，反映一座城市不靠外地迁入时的「自然造血」能力。</p>
+        <h3>31 省增长驱动四象限</h3>
+        <p>结合自然增减与跨省净流入估算：双轮扩容（生得多且抢人）、抢人托底（自然负增但流入正）、生多外流（生得多但外流）、双重收缩。</p>
       </article>
       <article class="cp-glossary-card">
-        <h3>外来净流入</h3>
-        <p>当年总人口增量减去自然增减，用来衡量城市靠产业、薪资和机会从外地「净抢来」的人口规模（若公报未公布出生死亡数则显示 —）。</p>
+        <h3>外来净流入与抢人能力</h3>
+        <p>城市当年总人口增量减去本地自然增减，反映靠产业、薪资和公共服务从外地「净吸引」人口的真实竞争力。</p>
       </article>
       <article class="cp-glossary-card">
-        <h3>城镇化率</h3>
-        <p>城镇常住人口占全市常住总人口的比例，比例越高代表城市建成区越成熟，也意味着本地农村向城区的转移空间越有限。</p>
+        <h3>人房象限（33 城联动）</h3>
+        <p>交叉对比 36 城最新人口增减与国家统计局 70 城二手房价同比（苏州/东莞/佛山不在 70 城样本内），辅助分辨“人进价跌”与“人走价跌”。</p>
       </article>
     </div>
   </section>
 </section>
 
+<script id="province-population-data" type="application/json">{{ site.data.province_population | jsonify | replace: '</', '<\/' | replace: '<!--', '\u003c!--' }}</script>
 <script id="city-population-data" type="application/json">{{ site.data.city_population | jsonify | replace: '</', '<\/' | replace: '<!--', '\u003c!--' }}</script>
-<script src="{{ site.baseurl }}/assets/js/city-population.js?v={{ site.time | date: '%s' }}"></script>
+<script id="housing-brief-data" type="application/json">{"as_of":{{ hr.as_of | jsonify }},"cities": {% assign first_hb = true %}{ {% for hc in hr.cities %}{% assign matched_cp = cp.cities | where: "city", hc.city | first %}{% if matched_cp %}{% unless first_hb %},{% endunless %}{% assign first_hb = false %}{{ hc.city | jsonify }}:{"yoy":{{ hc.secondhand.yoy | jsonify }},"mom":{{ hc.secondhand.mom | jsonify }},"dd5y":{{ hc.secondhand.drawdown_5y | jsonify }},"nh_yoy":{{ hc.new_home.yoy | jsonify }}}{% endif %}{% endfor %} }}</script>
+<script src="{{ site.baseurl }}/assets/js/population-hub.js?v={{ site.time | date: '%s' }}"></script>

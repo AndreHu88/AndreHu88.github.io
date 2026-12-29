@@ -298,6 +298,84 @@
       '</svg>';
   }
 
+  var CITY_TO_PROVINCE = {
+    '北京': '北京', '上海': '上海', '天津': '天津', '重庆': '重庆',
+    '广州': '广东', '深圳': '广东', '东莞': '广东', '佛山': '广东',
+    '成都': '四川', '武汉': '湖北', '杭州': '浙江', '宁波': '浙江',
+    '西安': '陕西', '郑州': '河南', '南京': '江苏', '苏州': '江苏', '无锡': '江苏',
+    '长沙': '湖南', '青岛': '山东', '济南': '山东', '合肥': '安徽',
+    '福州': '福建', '厦门': '福建', '沈阳': '辽宁', '大连': '辽宁',
+    '昆明': '云南', '南宁': '广西', '哈尔滨': '黑龙江', '长春': '吉林',
+    '石家庄': '河北', '太原': '山西', '南昌': '江西', '贵阳': '贵州',
+    '海口': '海南', '兰州': '甘肃', '乌鲁木齐': '新疆'
+  };
+
+  function calcMonthlyPayment(principalWan, annualRatePct, years) {
+    if (!Number.isFinite(principalWan) || principalWan <= 0 || !Number.isFinite(annualRatePct) || annualRatePct < 0) return null;
+    var n = Math.round((years || 30) * 12);
+    var p = principalWan * 10000;
+    if (annualRatePct === 0) return round(p / n, 0);
+    var r = annualRatePct / 100 / 12;
+    var f = Math.pow(1 + r, n);
+    return round((p * r * f) / (f - 1), 0);
+  }
+
+  function buildLprStepSvg(lprData, hoverIdx) {
+    var months = (lprData && lprData.months) || [];
+    var s5 = (lprData && lprData.lpr_5y) || [];
+    var s1 = (lprData && lprData.lpr_1y) || [];
+    if (months.length < 2) return '<div class="hs-chart-empty">暂无 LPR 数据</div>';
+
+    var w = 820, h = 236, padL = 50, padR = 24, padT = 18, padB = 30;
+    var plotW = w - padL - padR, plotH = h - padT - padB;
+    var all = s5.concat(s1).filter(Number.isFinite);
+    var minV = Math.min.apply(null, all) - 0.2;
+    var maxV = Math.max.apply(null, all) + 0.2;
+    var n = months.length;
+    var xOf = function (i) { return padL + (i / (n - 1)) * plotW; };
+    var yOf = function (v) { return padT + (1 - (v - minV) / (maxV - minV || 1)) * plotH; };
+
+    var buildStepPath = function (arr) {
+      var d = '';
+      for (var i = 0; i < n; i += 1) {
+        if (!Number.isFinite(arr[i])) continue;
+        var x = xOf(i).toFixed(1), y = yOf(arr[i]).toFixed(1);
+        if (!d) d = 'M' + x + ',' + y;
+        else d += ' H' + x + ' V' + y;
+      }
+      return d;
+    };
+
+    var grid = '', xLabels = '';
+    for (var g = 0; g <= 3; g += 1) {
+      var gy = padT + (g / 3) * plotH;
+      var gv = maxV - (g / 3) * (maxV - minV);
+      grid += '<line x1="' + padL + '" y1="' + gy.toFixed(1) + '" x2="' + (w - padR) + '" y2="' + gy.toFixed(1) + '" stroke="var(--border)" stroke-dasharray="3 3"/>';
+      grid += '<text x="' + (padL - 8) + '" y="' + (gy + 4).toFixed(1) + '" text-anchor="end" font-size="11" fill="var(--muted)" font-family="var(--mono)">' + gv.toFixed(2) + '%</text>';
+    }
+    var tickCount = 6;
+    for (var t = 0; t < tickCount; t += 1) {
+      var ti = Math.round((t / (tickCount - 1)) * (n - 1));
+      xLabels += '<text x="' + xOf(ti).toFixed(1) + '" y="' + (h - 8) + '" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="var(--mono)">' + escapeHtml(months[ti]) + '</text>';
+    }
+
+    var guide = '';
+    if (hoverIdx !== null && hoverIdx >= 0 && hoverIdx < n) {
+      var gx = xOf(hoverIdx).toFixed(1);
+      guide += '<line x1="' + gx + '" y1="' + padT + '" x2="' + gx + '" y2="' + (padT + plotH) + '" stroke="var(--ink-soft)" stroke-dasharray="3 3" stroke-opacity="0.5"/>';
+      if (Number.isFinite(s5[hoverIdx])) guide += '<circle cx="' + gx + '" cy="' + yOf(s5[hoverIdx]).toFixed(1) + '" r="4.5" fill="#2463EB" stroke="var(--surface)" stroke-width="1.5"/>';
+      if (Number.isFinite(s1[hoverIdx])) guide += '<circle cx="' + gx + '" cy="' + yOf(s1[hoverIdx]).toFixed(1) + '" r="4.5" fill="#D97706" stroke="var(--surface)" stroke-width="1.5"/>';
+    }
+
+    return '<svg class="hs-svg" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="1年期与5年期以上 LPR 利率阶梯走势图">' +
+      grid +
+      '<path fill="none" stroke="#2463EB" stroke-width="2.5" stroke-linejoin="round" d="' + buildStepPath(s5) + '"/>' +
+      '<path fill="none" stroke="#D97706" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="5 3" d="' + buildStepPath(s1) + '"/>' +
+      guide + xLabels +
+      '<rect data-hs-lpr-hitbox x="' + padL + '" y="' + padT + '" width="' + plotW + '" height="' + plotH + '" fill="transparent" style="cursor:crosshair"/>' +
+    '</svg>';
+  }
+
   function initHousingRadar() {
     var rootEl = document.querySelector('[data-housing-hub]');
     var dataEl = document.getElementById('housing-radar-data');
@@ -342,6 +420,55 @@
     var focusSelect = rootEl.querySelector('[data-hs-focus-select]');
     var focusStar = rootEl.querySelector('[data-hs-focus-star]');
     var popLink = rootEl.querySelector('[data-hs-pop-link]');
+    var popStripEl = rootEl.querySelector('[data-hs-pop-strip]');
+    var lprKpisEl = rootEl.querySelector('[data-hs-lpr-kpis]');
+    var lprReadoutEl = rootEl.querySelector('[data-hs-lpr-readout]');
+    var lprChartEl = rootEl.querySelector('[data-hs-lpr-chart]');
+    var lprTbodyEl = rootEl.querySelector('[data-hs-lpr-tbody]');
+    var metaTextEl = rootEl.querySelector('[data-hs-meta-text]');
+    var housingControlsEl = rootEl.querySelector('[data-hs-housing-controls]');
+
+    var lprData = null;
+    var popBrief = null;
+    var lprEl = document.getElementById('lpr-radar-data');
+    var popBriefEl = document.getElementById('population-brief-data');
+    try { if (lprEl) lprData = JSON.parse(lprEl.textContent); } catch (e) { lprData = null; }
+    try { if (popBriefEl) popBrief = JSON.parse(popBriefEl.textContent); } catch (e) { popBrief = null; }
+    var lprHoverIdx = null;
+    var initialParams = new URLSearchParams(window.location.search || '');
+    var activeTab = initialParams.get('tab') === 'lpr' ? 'lpr' : 'prices';
+    var lprState = { amountWan: 100, years: 30, bp: 0 };
+
+    function syncHousingTab(nextTab, replace) {
+      activeTab = nextTab === 'lpr' ? 'lpr' : 'prices';
+      rootEl.querySelectorAll('[data-hs-tab]').forEach(function (btn) {
+        var isAct = btn.getAttribute('data-hs-tab') === activeTab;
+        btn.classList.toggle('is-active', isAct);
+        btn.setAttribute('aria-selected', isAct ? 'true' : 'false');
+      });
+      rootEl.querySelectorAll('[data-hs-panel]').forEach(function (panel) {
+        panel.hidden = panel.getAttribute('data-hs-panel') !== activeTab;
+      });
+      if (housingControlsEl) housingControlsEl.hidden = activeTab !== 'prices';
+      if (metaTextEl) {
+        metaTextEl.textContent = activeTab === 'lpr' && lprData
+          ? (lprData.earliest_month + ' 至 ' + lprData.as_of_month + ' · 全国银行间同业拆借中心 · 央行授权公布')
+          : (data.earliest_month + ' 至 ' + data.as_of + ' · 国家统计局 70 城 · 红涨绿跌');
+      }
+      if (window.history && window.history.replaceState) {
+        var params = new URLSearchParams(window.location.search || '');
+        if (activeTab === 'lpr') {
+          params.set('tab', 'lpr');
+          params.delete('city');
+        } else {
+          params.delete('tab');
+        }
+        var qs = params.toString();
+        var target = window.location.pathname + (qs ? '?' + qs : '');
+        if (replace) window.history.replaceState(null, '', target);
+        else window.history.pushState(null, '', target);
+      }
+    }
     var quickCitiesEl = rootEl.querySelector('[data-hs-quick-cities]');
     var feelTextEl = rootEl.querySelector('[data-hs-feel-text]');
     var focusKpisEl = rootEl.querySelector('[data-hs-focus-kpis]');
@@ -428,7 +555,26 @@
       if (popLink) {
         var hasPop = POP_CITIES.has(cityObj.city);
         popLink.hidden = !hasPop;
-        if (hasPop) popLink.href = '/population/?city=' + encodeURIComponent(cityObj.city);
+        if (hasPop) popLink.href = '/population/?tab=cities&city=' + encodeURIComponent(cityObj.city);
+      }
+
+      if (popStripEl) {
+        var pc = popBrief && popBrief.cities && popBrief.cities[cityObj.city];
+        var provName = CITY_TO_PROVINCE[cityObj.city];
+        var pr = provName && popBrief && popBrief.provinces && popBrief.provinces[provName];
+        if (pc) {
+          popStripEl.hidden = false;
+          var deltaTxt = (pc.delta > 0 ? '+' : '') + Number(pc.delta).toFixed(2) + ' 万';
+          var migTxt = Number.isFinite(pc.mig) ? ((pc.mig > 0 ? '+' : '') + Number(pc.mig).toFixed(2) + ' 万') : '—';
+          var provPart = pr
+            ? '<a class="hs-pop-strip__chip" href="/population/?tab=births&province=' + encodeURIComponent(provName) + '">所属' + escapeHtml(provName) + ' · 新生 ' + Number(pr.births).toFixed(1) + '万（' + escapeHtml(pr.quad || '') + '）↗</a>'
+            : '';
+          popStripEl.innerHTML =
+            '<span><strong>人口基本面（' + escapeHtml(popBrief.as_of || '') + '）</strong>：常住 <b>' + Number(pc.pop).toFixed(1) + ' 万</b> · 年增量 <b class="' + trendClass(pc.delta) + '">' + deltaTxt + '</b> · 外来净流入 <b class="' + trendClass(pc.mig) + '">' + migTxt + '</b></span>' +
+            '<span class="hs-pop-strip__links">' + provPart + '</span>';
+        } else {
+          popStripEl.hidden = true;
+        }
       }
 
       if (quickCitiesEl) {
@@ -696,6 +842,7 @@
         state.amountWan = Number(amtBtn.getAttribute('data-hs-amount')) || 100;
         rootEl.querySelectorAll('[data-hs-amount]').forEach(function (b) { b.classList.toggle('is-active', b === amtBtn); });
         renderFocus();
+        renderLpr();
         return;
       }
 
@@ -833,13 +980,28 @@
       if (idx !== state.compareHoverIdx) { state.compareHoverIdx = idx; renderCompare(); }
     });
 
-    if (copyBtn) {
+      if (copyBtn) {
       var copyTimer = null;
       copyBtn.addEventListener('click', function () {
-        var cityObj = cityMap[state.focusCity];
-        var focusSeries = cityObj ? (state.track === 'new_home' ? cityObj.new_home.mom_series : cityObj.secondhand.mom_series) : null;
-        var focusStats = focusSeries ? computeRangeSeries(focusSeries, months, state.startIdx, state.endIdx) : null;
-        var text = formatHousingBriefText(data, state.track, state.focusCity, focusStats);
+        var text;
+        if (activeTab === 'lpr' && lprData && lprData.latest) {
+          var lat = lprData.latest;
+          var effRate = Math.max(0.1, round(lat.lpr_5y + lprState.bp / 100, 2));
+          var effPeak = Math.max(0.1, round(lat.peak_5y + lprState.bp / 100, 2));
+          var payNow = calcMonthlyPayment(lprState.amountWan, effRate, lprState.years);
+          var payPeak = calcMonthlyPayment(lprState.amountWan, effPeak, lprState.years);
+          var saveM = payPeak !== null && payNow !== null ? Math.round(payPeak - payNow) : 0;
+          text = [
+            '【LPR 利率与房贷月供速报 · ' + lprData.as_of + '】',
+            '最新报价：5 年期以上 LPR ' + lat.lpr_5y.toFixed(2) + '%（较 2019 峰值累计 ' + lat.cum_change_5y_bp + ' BP），1 年期 LPR ' + lat.lpr_1y.toFixed(2) + '%（累计 ' + lat.cum_change_1y_bp + ' BP）。',
+            '月供体感：贷 ' + lprState.amountWan + ' 万 / ' + lprState.years + ' 年（' + (lprState.bp === 0 ? '基准 LPR' : 'LPR' + lprState.bp + 'BP') + '，执行 ' + effRate.toFixed(2) + '%），月供 ' + payNow.toLocaleString() + ' 元，较峰值每月少还 ' + saveM.toLocaleString() + ' 元。'
+          ].join('\n');
+        } else {
+          var cityObj = cityMap[state.focusCity];
+          var focusSeries = cityObj ? (state.track === 'new_home' ? cityObj.new_home.mom_series : cityObj.secondhand.mom_series) : null;
+          var focusStats = focusSeries ? computeRangeSeries(focusSeries, months, state.startIdx, state.endIdx) : null;
+          text = formatHousingBriefText(data, state.track, state.focusCity, focusStats);
+        }
         var done = function () {
           copyBtn.classList.add('is-copied');
           if (copyLabel) copyLabel.textContent = '已复制';
@@ -854,7 +1016,102 @@
       });
     }
 
+    function renderLprHistoryTable() {
+      if (!lprTbodyEl || !lprData || !Array.isArray(lprData.changes)) return;
+      var rows = lprData.changes.slice().reverse();
+      lprTbodyEl.innerHTML = rows.map(function (c) {
+        var d1Txt = c.delta_1y_bp === 0 ? '—' : ((c.delta_1y_bp > 0 ? '+' : '') + c.delta_1y_bp + ' BP');
+        var d5Txt = c.delta_5y_bp === 0 ? '—' : ((c.delta_5y_bp > 0 ? '+' : '') + c.delta_5y_bp + ' BP');
+        var spread = Math.round((c.lpr_5y - c.lpr_1y) * 100);
+        return '<tr>' +
+          '<td class="hs-col-city hs-mono"><strong>' + escapeHtml(c.date) + '</strong></td>' +
+          '<td class="hs-col-num hs-mono">' + c.lpr_1y.toFixed(2) + '%</td>' +
+          '<td class="hs-col-num hs-mono ' + (c.delta_1y_bp < 0 ? 'is-down' : (c.delta_1y_bp > 0 ? 'is-up' : 'hs-muted')) + '">' + d1Txt + '</td>' +
+          '<td class="hs-col-num hs-mono"><strong>' + c.lpr_5y.toFixed(2) + '%</strong></td>' +
+          '<td class="hs-col-num hs-mono ' + (c.delta_5y_bp < 0 ? 'is-down' : (c.delta_5y_bp > 0 ? 'is-up' : 'hs-muted')) + '">' + d5Txt + '</td>' +
+          '<td class="hs-col-num hs-mono">' + spread + ' BP</td>' +
+        '</tr>';
+      }).join('');
+    }
+
+    function renderLpr() {
+      if (!lprData || !lprData.latest || !lprKpisEl || !lprChartEl) return;
+      var lat = lprData.latest;
+      var amt = lprState.amountWan || 100;
+      var yrs = lprState.years || 30;
+      var bp = lprState.bp || 0;
+      var effPeak = Math.max(0.1, round(lat.peak_5y + bp / 100, 2));
+      var effNow = Math.max(0.1, round(lat.lpr_5y + bp / 100, 2));
+      var payPeak = calcMonthlyPayment(amt, effPeak, yrs);
+      var payNow = calcMonthlyPayment(amt, effNow, yrs);
+      var saveMonth = payPeak !== null && payNow !== null ? Math.round(payPeak - payNow) : null;
+      var saveTotalWan = saveMonth !== null ? round((saveMonth * yrs * 12) / 10000, 1) : null;
+
+      lprKpisEl.innerHTML =
+        '<div class="hs-kpi"><span class="hs-kpi__label">5 年期以上 LPR（房贷锚）</span><strong class="hs-kpi__val">' + lat.lpr_5y.toFixed(2) + '%</strong><span class="hs-kpi__sub is-down">较 2019 峰值累计 ' + lat.cum_change_5y_bp + ' BP</span></div>' +
+        '<div class="hs-kpi"><span class="hs-kpi__label">1 年期 LPR</span><strong class="hs-kpi__val">' + lat.lpr_1y.toFixed(2) + '%</strong><span class="hs-kpi__sub is-down">累计 ' + lat.cum_change_1y_bp + ' BP · 期限利差 ' + lat.spread_5y_1y_bp + ' BP</span></div>' +
+        '<div class="hs-kpi"><span class="hs-kpi__label">贷 ' + amt + ' 万 / ' + yrs + ' 年现月供</span><strong class="hs-kpi__val">' + (payNow !== null ? payNow.toLocaleString() + ' 元' : '—') + '</strong><span class="hs-kpi__sub">执行 ' + effNow.toFixed(2) + '%（峰值 ' + effPeak.toFixed(2) + '% 时 ' + (payPeak !== null ? payPeak.toLocaleString() : '—') + ' 元）</span></div>' +
+        '<div class="hs-kpi"><span class="hs-kpi__label">降息体感（每月少还）</span><strong class="hs-kpi__val is-down">-' + (saveMonth !== null ? saveMonth.toLocaleString() : '—') + ' 元/月</strong><span class="hs-kpi__sub">' + yrs + ' 年累计少付息约 <b>' + (saveTotalWan !== null ? saveTotalWan : '—') + ' 万</b></span></div>';
+
+      lprChartEl.innerHTML = buildLprStepSvg(lprData, lprHoverIdx);
+      var idx = lprHoverIdx !== null && lprHoverIdx < lprData.months.length ? lprHoverIdx : lprData.months.length - 1;
+      if (lprReadoutEl) {
+        lprReadoutEl.innerHTML = '<strong>' + escapeHtml(lprData.months[idx]) + '</strong> · 5Y+ LPR <b>' + lprData.lpr_5y[idx].toFixed(2) + '%</b> · 1Y LPR <b>' + lprData.lpr_1y[idx].toFixed(2) + '%</b>';
+      }
+
+      var hb = lprChartEl.querySelector('[data-hs-lpr-hitbox]');
+      if (hb && lprData.months.length >= 2) {
+        hb.addEventListener('mousemove', function (ev) {
+          var rect = hb.getBoundingClientRect();
+          if (!rect.width) return;
+          var ratio = Math.max(0, Math.min(1, (ev.clientX - rect.left) / rect.width));
+          var nextIdx = Math.round(ratio * (lprData.months.length - 1));
+          if (nextIdx !== lprHoverIdx) { lprHoverIdx = nextIdx; renderLpr(); }
+        });
+        hb.addEventListener('mouseleave', function () {
+          if (lprHoverIdx !== null) { lprHoverIdx = null; renderLpr(); }
+        });
+      }
+    }
+
+    rootEl.addEventListener('click', function (ev) {
+      var tabBtn = ev.target.closest('[data-hs-tab]');
+      if (tabBtn) {
+        syncHousingTab(tabBtn.getAttribute('data-hs-tab'), false);
+        return;
+      }
+      var lprAmt = ev.target.closest('[data-lpr-amount]');
+      if (lprAmt) {
+        lprState.amountWan = Number(lprAmt.getAttribute('data-lpr-amount')) || 100;
+        rootEl.querySelectorAll('[data-lpr-amount]').forEach(function (b) { b.classList.toggle('is-active', b === lprAmt); });
+        renderLpr();
+        return;
+      }
+      var lprYrs = ev.target.closest('[data-lpr-years]');
+      if (lprYrs) {
+        lprState.years = Number(lprYrs.getAttribute('data-lpr-years')) || 30;
+        rootEl.querySelectorAll('[data-lpr-years]').forEach(function (b) { b.classList.toggle('is-active', b === lprYrs); });
+        renderLpr();
+        return;
+      }
+      var lprBp = ev.target.closest('[data-lpr-bp]');
+      if (lprBp) {
+        lprState.bp = Number(lprBp.getAttribute('data-lpr-bp')) || 0;
+        rootEl.querySelectorAll('[data-lpr-bp]').forEach(function (b) { b.classList.toggle('is-active', b === lprBp); });
+        renderLpr();
+        return;
+      }
+    });
+
+    window.addEventListener('popstate', function () {
+      var p = new URLSearchParams(window.location.search || '');
+      syncHousingTab(p.get('tab') === 'lpr' ? 'lpr' : 'prices', true);
+    });
+
     renderAll();
+    renderLpr();
+    renderLprHistoryTable();
+    syncHousingTab(activeTab, true);
   }
 
   if (typeof document !== 'undefined') {
@@ -873,6 +1130,8 @@
     formatHousingBriefText: formatHousingBriefText,
     buildMiniSparkline: buildMiniSparkline,
     buildMultiLineSvg: buildMultiLineSvg,
+    calcMonthlyPayment: calcMonthlyPayment,
+    buildLprStepSvg: buildLprStepSvg,
     initHousingRadar: initHousingRadar
   };
 });

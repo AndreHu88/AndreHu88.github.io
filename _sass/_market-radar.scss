@@ -645,11 +645,107 @@
   }
 }
 
+/* 中国宏观流动性与通胀双卡 */
+.mk-cn-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.mk-cn-card {
+  padding: 20px 22px 18px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--studio-surface);
+  box-shadow: inset 0 1px 0 var(--studio-specular), var(--studio-elev-1);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mk-cn-card__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+
+  h3 {
+    margin: 0 0 4px;
+    font-family: var(--serif);
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  p {
+    margin: 0;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+  }
+}
+
+.mk-cn-asof {
+  flex: none;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--muted);
+  padding: 2px 8px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-subtle);
+}
+
+.mk-cn-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--surface-subtle) 65%, var(--surface));
+
+  span {
+    display: block;
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-bottom: 3px;
+  }
+
+  strong {
+    font-family: var(--mono);
+    font-size: 16px;
+    font-weight: 700;
+
+    &.is-up { color: var(--mk-up); }
+    &.is-down { color: var(--mk-down); }
+  }
+}
+
+.mk-cn-readout {
+  font-size: 12px;
+  color: var(--ink-soft);
+  font-family: var(--mono);
+
+  strong { color: var(--ink); }
+  b { color: var(--ink); }
+}
+
+.mk-cn-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
 /* Responsive */
 @media (max-width: 1040px) {
   .mk-core-grid,
   .mk-anchor-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mk-cn-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
