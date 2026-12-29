@@ -143,7 +143,7 @@ def send_email() :
     # 下面的发件人，收件人是用于邮件传输的。
     # receiver='XXX@126.com'
     # 收件人为多个收件人
-    receiver = ['huyong229@163.com', '229376483@qq.com']
+    receiver = ['dev1@example.com', 'dev2@example.com']
     subject = 'smartOffice 版本更新（此邮件为脚本自动发送）'
     # 通过Header对象编码的文本，包含utf-8编码信息和Base64编码信息。以下中文名测试ok
     # subject = '中文标题'
@@ -221,7 +221,7 @@ TARGET_NAME="TargetName"
 # ipa前缀（根据项目自行填写）
 IPA_NAME="xx"
 
-# 工程根目录#工程源码目录(这里的${WORKSPACE}是jenkins的内置变量表示(jenkins job的路径):/Users/plz/.jenkins/workspace/TestDome/)
+# 工程根目录#工程源码目录(这里的${WORKSPACE}是jenkins的内置变量表示(jenkins job的路径):$HOME/.jenkins/workspace/TestDome/)
 # ${WORKSPACE}/TestDome/ 中的TestDome根据你的项目自行修改
 CODE_PATH="${WORKSPACE}/${TARGET_NAME}"
 echo "-------------- CODE_PATH: ${CODE_PATH}"
@@ -244,7 +244,7 @@ ARCHIVE_NAME="${APP_NAME}_${DATE}.xcarchive"
 IPANAME="${IPA_NAME}_IPA"
 
 # 要上传的ipa文件路径 ${username} 需要换成自己的用户名
-ROOT_PATH="/Users/${username}/Desktop/Jenkins"
+ROOT_PATH="$HOME/Desktop/Jenkins"
 
 ARCHIVE_PATH="${ROOT_PATH}/Archive/${ARCHIVE_NAME}"
 

@@ -1029,3 +1029,31 @@ test('tools-hub matrix supports featured/local toggles, view switching, keyboard
   assert.equal(cardFx.hidden, false);
   assert.equal(emptyEl.hidden, true);
 });
+
+test('repository tracked files contain no local machine absolute paths or private agent paths', () => {
+  const { execFileSync } = require('node:child_process');
+  const tracked = execFileSync('git', ['ls-files'], { cwd: projectRoot, encoding: 'utf8' })
+    .split(/\r?\n/)
+    .filter(Boolean);
+  const textExt = /\.(md|markdown|html|yml|yaml|json|js|mjs|scss|css|sh|txt)$/i;
+  const forbidden = [
+    /\/Users\/[A-Za-z0-9._-]+\//,
+    /[A-Za-z]:\\Users\\[A-Za-z0-9._-]+\\/,
+    /\.codex\/generated_images/,
+    /Desktop\/blog\b/
+  ];
+  const violations = [];
+  for (const rel of tracked) {
+    if (!textExt.test(rel) || rel === 'tests/site-contracts.test.js') continue;
+    const full = path.join(projectRoot, rel);
+    if (!fs.existsSync(full)) continue;
+    const content = fs.readFileSync(full, 'utf8');
+    for (const re of forbidden) {
+      if (re.test(content)) {
+        violations.push(`${rel} matched ${re}`);
+        break;
+      }
+    }
+  }
+  assert.deepEqual(violations, [], `Found forbidden local paths: ${violations.join('; ')}`);
+});
