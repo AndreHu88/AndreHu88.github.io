@@ -1063,3 +1063,59 @@ test('repository tracked files contain no local machine absolute paths or privat
   }
   assert.deepEqual(violations, [], `Found forbidden local paths: ${violations.join('; ')}`);
 });
+
+test('social share metadata supports WeChat/QQ crawlers with PNG fallback, itemprop, apple-touch-icon, and non-blocking fonts', () => {
+  const meta = readProjectFile('_includes/meta.html');
+  const head = readProjectFile('_includes/head.html');
+  const fonts = readProjectFile('_includes/fonts.html');
+  const layout = readProjectFile('_layouts/default.html');
+
+  // Schema itemprop tags for WeChat/QQ fallback crawlers
+  assert.match(meta, /<meta itemprop="name" content="/);
+  assert.match(meta, /<meta itemprop="description" content="/);
+  assert.match(meta, /<meta itemprop="image" content="\{\{\s*share_image_url\s*\}\}"/);
+  // .webp / .svg covers must fall back to a PNG share image
+  assert.match(meta, /share_image_down contains '\.webp'/);
+  assert.match(meta, /assign share_image = "\/images\/jack-avatar\.png"/);
+  assert.match(meta, /<meta property="og:image" content="\{\{\s*share_image_url\s*\}\}"/);
+
+  // Explicit PNG icon and apple-touch-icon in head
+  assert.match(head, /<link rel="icon" href="\{\{\s*site\.baseurl\s*\}\}\/images\/jack-avatar\.png"[^>]*type="image\/png"/);
+  assert.match(head, /<link rel="apple-touch-icon" href="\{\{\s*site\.baseurl\s*\}\}\/images\/jack-avatar\.png"/);
+
+  // Visually hidden (non display:none) WeChat fallback image inside body
+  assert.match(layout, /class="wx-share-fallback"[^>]*aria-hidden="true"/);
+  assert.doesNotMatch(layout, /class="wx-share-fallback"[^>]*display\s*:\s*none/i);
+  assert.match(layout, /<img src="\{\{\s*wx_share_img \| absolute_url\s*\}\}" width="460" height="460"/);
+
+  // Google Fonts must not use render-blocking <link rel="stylesheet"> outside <noscript>
+  const fontsWithoutNoscript = fonts.replace(/<noscript>[\s\S]*?<\/noscript>/gi, '');
+  assert.doesNotMatch(
+    fontsWithoutNoscript,
+    /<link[^>]+fonts\.googleapis\.com[^>]+rel="stylesheet"|<link[^>]+rel="stylesheet"[^>]+fonts\.googleapis\.com/i
+  );
+
+  // Core top-level pages all declare explicit front matter descriptions
+  const corePages = [
+    'index.html',
+    'about.md',
+    'brief/index.html',
+    'market/index.html',
+    'housing/index.html',
+    'population/index.html',
+    'releases/index.html',
+    'indie/index.html',
+    'models/index.html',
+    'tools/index.html',
+    'skills/index.html',
+    'archive/index.html',
+    'topics/index.html',
+    'tags/index.html'
+  ];
+  for (const rel of corePages) {
+    const content = readProjectFile(rel);
+    const fm = content.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+    assert.ok(fm, `${rel} should have front matter`);
+    assert.match(fm[1], /^description:\s*\S+/m, `${rel} should define a non-empty description`);
+  }
+});

@@ -2,6 +2,16 @@
 <html lang="zh-Hans">
   {% include head.html %}
   <body class="{% if page.url == '/' %}home-page{% else %}inner-page{% endif %}{% if page.local_only %} local-page{% endif %}">
+    {% unless page.local_only %}
+    {% assign wx_share_img = page.cover | default: '/images/jack-avatar.png' %}
+    {% assign wx_share_img_down = wx_share_img | downcase %}
+    {% if wx_share_img_down contains '.webp' or wx_share_img_down contains '.svg' %}
+      {% assign wx_share_img = '/images/jack-avatar.png' %}
+    {% endif %}
+    <div class="wx-share-fallback" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden;opacity:0;pointer-events:none;">
+      <img src="{{ wx_share_img | absolute_url }}" width="460" height="460" alt="" loading="eager" decoding="async" />
+    </div>
+    {% endunless %}
     {% include site-header.html %}
 
     <main id="main" class="site-main" role="main">

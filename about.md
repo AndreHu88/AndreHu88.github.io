@@ -1,6 +1,7 @@
 ---
 layout: default
 title: 关于
+description: 关于 Jack Lab：介绍站点定位、长期维护的数据雷达、AI 专区、纯前端工具集与联系方式。
 permalink: /about/
 ---
 
