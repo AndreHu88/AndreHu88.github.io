@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T08:08:20.603Z",
-  "as_of": "2026-12-28",
+  "updated_at": "2026-12-29T08:21:03.722Z",
+  "as_of": "2026-12-29",
   "summary": {
     "total_tools": 30,
     "tracked_tools": 30,
-    "released_7d_count": 13,
+    "released_7d_count": 11,
     "released_30d_count": 27,
-    "breaking_count": 5,
+    "breaking_count": 6,
     "major_minor_count": 9,
-    "latest_tool_id": "vercel-ai-sdk",
+    "latest_tool_id": "antigravity-cli",
     "category_counts": {
       "ai": 12,
       "web": 6,
@@ -49,6 +49,92 @@
   ],
   "tools": [
     {
+      "id": "antigravity-cli",
+      "name": "Antigravity CLI",
+      "category": "ai",
+      "category_name": "AI 编码与 Agent",
+      "source_type": "github_release",
+      "repo": "google-antigravity/antigravity-cli",
+      "repo_url": "https://github.com/google-antigravity/antigravity-cli",
+      "docs_url": null,
+      "upgrade_cmd": "agy update",
+      "summary": "Google Antigravity 官方终端 CLI，支持远程代理会话、插件审计、自定义主题与本地 Web Hub。",
+      "featured": true,
+      "tags": [
+        "Agent",
+        "CLI",
+        "Google"
+      ],
+      "stars": 3950,
+      "archived": false,
+      "latest_version": "1.6.5",
+      "display_version": "v1.6.5",
+      "prev_version": "v1.6.4",
+      "bump_type": "patch",
+      "published_at": "2026-12-29T03:24:10Z",
+      "release_url": "https://github.com/google-antigravity/antigravity-cli/releases/tag/1.6.5",
+      "latest_prerelease": null,
+      "prerelease_url": null,
+      "freshness": "hot",
+      "has_breaking": true,
+      "highlights": [
+        {
+          "kind": "breaking",
+          "text": "Fixed headless `-p` and `--input-format stream-json` runs omitting the active project's permission rules from `-p \"/permissions\"` (showing an empty `project` scope) and skipping the startup warning…",
+          "text_zh": "修复了无头 `-p` 和 `--input-format stream-json` 运行时忽略 `-p \"/permissions\"` 中活动项目的权限规则（显示空的 `project` 范围）并跳过启动警告..."
+        },
+        {
+          "kind": "feat",
+          "text": "Added `model.quota_bucket` to the JSON passed to custom status line and terminal title scripts, reporting the key in `quota` for the tightest enabled bucket with a remaining fraction that governs…",
+          "text_zh": "在传递给自定义状态行和终端标题脚本的 JSON 中添加了“model.quota_bucket”，报告“quota”中最严格启用存储桶的密钥，以及管理…的剩余分数。"
+        },
+        {
+          "kind": "fix",
+          "text": "Fixed direct Gemini Developer API sessions (using `GEMINI_API_KEY` with `modelProvider: \"gemini\"`, Gemini API key sessions in `agy acp`, and `gemini-api://` model URLs) dropping prior-turn thinking…",
+          "text_zh": "修复了直接 Gemini 开发者 API 会话（使用“GEMINI_API_KEY”和“modelProvider：“gemini””、“agy acp”中的 Gemini API 密钥会话和“gemini-api://”模型 URL）放弃先行思维……"
+        },
+        {
+          "kind": "fix",
+          "text": "Fixed a race when multiple standalone CLI processes start at the same time and write cached MCP tool schemas and instructions, which could drop a server's instructions and force all of its…",
+          "text_zh": "修复了多个独立 CLI 进程同时启动并写入缓存的 MCP 工具模式和指令时的竞争，这可能会删除服务器的指令并强制其所有..."
+        },
+        {
+          "kind": "fix",
+          "text": "Fixed local MCP servers configured with a bare `agy-node` command (such as plugins written for the desktop app) failing to start in the standalone CLI when `agy-node` is not on `PATH`. On Linux…",
+          "text_zh": "修复了当“agy-node”不在“PATH”上时，使用裸“agy-node”命令（例如为桌面应用程序编写的插件）配置的本地 MCP 服务器无法在独立 CLI 中启动的问题。在 Linux 上..."
+        }
+      ],
+      "notes_excerpt": "- Added `model.quota_bucket` to the JSON passed to custom status line and terminal title scripts, reporting the key in `quota` for the tightest enabled bucket with a remaining fraction that governs the selected model so scripts can look up its quota directly (ties break by soonest future reset, and local Orchestrator resolves its planner model when applicable). The field is omitted before quota or model selection loads, for custom models, or when no matching bucket applies.\n- Changed `/swarm` worker briefs, tasks, and board posts to accept unquoted placeholder mentions (such as `@mention` or `@name`) instead of rejecting them, so messages using them in prose still go through. Unmatched bare `@mention` and `@name` in board posts now produce an unknown-member warning instead.\n- Improved streaming in `-p` and `--input-format stream-json` runs to emit in-progress response text as it arrives instead of pacing it through the interactive typing animation, so fast bursts appear sooner and in fewer small chunks in `text` and `stream-json` output.\n- Improved `/resume` scrolling and filtering responsiveness for large conversation histories in both flat and workspace-grouped views by reusing cached tab, group, and row lists instead of rebuilding and re-sorting them on every keystroke.\n- Fixed direct Gemini Developer API sessions (using `GEMINI_API_KEY` with `modelProvider: \"gemini\"`, Gemini API key sessions in `agy acp`, and `gemini-api://` model URLs) dropping prior-turn thinking on thinking-capable Gemini models when a turn's thought signature was attached only to a tool call or omitted. Prior-turn thinking is now sent back by default on those turns instead of only when a turn-level signature was present, while non-Gemini models and models with `supportsThinking` disabled still omit unsigned thinking.\n- Fixed a race when multiple standalone CLI processes start at the same time and write cached MCP tool schemas and instructions, which could drop a server's instructions and force all of its lazy-loaded tools to load eagerly for the rest of the session, pushing their schemas into the 20,000-token customization budget. Tool schemas and server instructions are now written atomically, which also prevents partial reads of server instructions.\n- Fixed local MCP servers configured with a bare `agy-node` command (such as plugins written for the desktop app) failing to start…",
+      "recent_releases": [
+        {
+          "tag": "1.6.5",
+          "version": "v1.6.5",
+          "published_at": "2026-12-29T03:24:10Z",
+          "url": "https://github.com/google-antigravity/antigravity-cli/releases/tag/1.6.5",
+          "bump_type": "patch",
+          "highlight_count": 5
+        },
+        {
+          "tag": "1.6.4",
+          "version": "v1.6.4",
+          "published_at": "2026-12-24T04:25:48Z",
+          "url": "https://github.com/google-antigravity/antigravity-cli/releases/tag/1.6.4",
+          "bump_type": "patch",
+          "highlight_count": 3
+        },
+        {
+          "tag": "1.6.3",
+          "version": "v1.6.3",
+          "published_at": "2026-12-23T04:03:42Z",
+          "url": "https://github.com/google-antigravity/antigravity-cli/releases/tag/1.6.3",
+          "bump_type": "patch",
+          "highlight_count": 3
+        }
+      ],
+      "family": "antigravity",
+      "track": "cli"
+    },
+    {
       "id": "vercel-ai-sdk",
       "name": "Vercel AI SDK",
       "category": "ai",
@@ -65,14 +151,14 @@
         "TypeScript",
         "Streaming"
       ],
-      "stars": 28764,
+      "stars": 28785,
       "archived": false,
-      "latest_version": "ai@7.1.21",
-      "display_version": "v7.1.21",
-      "prev_version": "v6.0.354",
+      "latest_version": "ai@7.1.22",
+      "display_version": "v7.1.22",
+      "prev_version": "v7.1.21",
       "bump_type": "patch",
-      "published_at": "2026-12-27T00:16:50Z",
-      "release_url": "https://github.com/vercel/ai/releases/tag/ai%407.1.21",
+      "published_at": "2026-12-29T02:12:22Z",
+      "release_url": "https://github.com/vercel/ai/releases/tag/ai%407.1.22",
       "latest_prerelease": null,
       "prerelease_url": null,
       "freshness": "hot",
@@ -80,12 +166,20 @@
       "highlights": [
         {
           "kind": "fix",
-          "text": "5c62c90: fix(ai): keep raw input on new dynamic tool parts so input streaming can resume, and share static and dynamic tool part updates to reduce bundle size",
-          "text_zh": "5c62c90：修复（ai）：保留新动态工具部件的原始输入，以便输入流可以恢复，并共享静态和动态工具部件更新以减少包大小"
+          "text": "fec9dbf: fix(ai): index tool parts in `processUIMessageStream` to avoid quadratic lookup cost during tool approval replay",
+          "text_zh": "fec9dbf：修复（ai）：在“processUIMessageStream”中索引工具部分，以避免工具批准重放期间的二次查找成本"
         }
       ],
-      "notes_excerpt": "## Patch Changes\n- 5c62c90: fix(ai): keep raw input on new dynamic tool parts so input streaming can resume, and share static and dynamic tool part updates to reduce bundle size",
+      "notes_excerpt": "## Patch Changes\n- fec9dbf: fix(ai): index tool parts in `processUIMessageStream` to avoid quadratic lookup cost during tool approval replay",
       "recent_releases": [
+        {
+          "tag": "ai@7.1.22",
+          "version": "v7.1.22",
+          "published_at": "2026-12-29T02:12:22Z",
+          "url": "https://github.com/vercel/ai/releases/tag/ai%407.1.22",
+          "bump_type": "patch",
+          "highlight_count": 1
+        },
         {
           "tag": "ai@7.1.21",
           "version": "v7.1.21",
@@ -95,24 +189,171 @@
           "highlight_count": 1
         },
         {
-          "tag": "ai@6.0.354",
-          "version": "v6.0.354",
-          "published_at": "2026-12-27T00:24:08Z",
-          "url": "https://github.com/vercel/ai/releases/tag/ai%406.0.354",
+          "tag": "ai@6.0.355",
+          "version": "v6.0.355",
+          "published_at": "2026-12-29T02:23:42Z",
+          "url": "https://github.com/vercel/ai/releases/tag/ai%406.0.355",
           "bump_type": "patch",
-          "highlight_count": 0
-        },
-        {
-          "tag": "ai@5.0.304",
-          "version": "v5.0.304",
-          "published_at": "2026-12-27T00:21:35Z",
-          "url": "https://github.com/vercel/ai/releases/tag/ai%405.0.304",
-          "bump_type": "patch",
-          "highlight_count": 0
+          "highlight_count": 1
         }
       ],
       "family": null,
       "track": null
+    },
+    {
+      "id": "homebrew",
+      "name": "Homebrew",
+      "category": "infra",
+      "category_name": "系统与基建",
+      "source_type": "github_release",
+      "repo": "Homebrew/brew",
+      "repo_url": "https://github.com/Homebrew/brew",
+      "docs_url": null,
+      "upgrade_cmd": "brew update",
+      "summary": "macOS 与 Linux 开发者主力包管理器，管理本地 CLI 工具与开发环境依赖。",
+      "featured": false,
+      "tags": [
+        "macOS",
+        "CLI",
+        "Package Manager"
+      ],
+      "stars": 50664,
+      "archived": false,
+      "latest_version": "7.0.23",
+      "display_version": "v7.0.23",
+      "prev_version": "v7.0.22",
+      "bump_type": "patch",
+      "published_at": "2026-12-28T14:30:02Z",
+      "release_url": "https://github.com/Homebrew/brew/releases/tag/7.0.23",
+      "latest_prerelease": null,
+      "prerelease_url": null,
+      "freshness": "hot",
+      "has_breaking": false,
+      "highlights": [
+        {
+          "kind": "feat",
+          "text": "Add cop for unsupported platform checksums (#25094)",
+          "text_zh": "为不支持的平台校验和添加警察 (#25094)"
+        },
+        {
+          "kind": "feat",
+          "text": "Add more CPU versions for matching (#25127)",
+          "text_zh": "添加更多 CPU 版本以进行匹配 (#25127)"
+        },
+        {
+          "kind": "fix",
+          "text": "Fix Sorbet LSP go-to paths from the repository root (#25091)",
+          "text_zh": "修复存储库根目录中的 Sorbet LSP 转到路径 (#25091)"
+        },
+        {
+          "kind": "fix",
+          "text": "Fix misleading command advice (#25111)",
+          "text_zh": "修复误导性命令建议 (#25111)"
+        },
+        {
+          "kind": "fix",
+          "text": "Fix unsafe `brew doctor` advice (#25109)",
+          "text_zh": "修复不安全的“brew doctor”建议（#25109）"
+        }
+      ],
+      "notes_excerpt": "## What's Changed\n- Fix Sorbet LSP go-to paths from the repository root (#25091)\n- unpack_strategy/tar: support `.tzst` extension (#25098)\n- Correct reviewer in stale approval docs (#25102)\n- Stub API in public tap visibility test (#25103)\n- Add cop for unsupported platform checksums (#25094)\n- formula_installer: keep unlinked dependencies unlinked (#25100)\n- Count clean CodeRabbit reviews for approval (#25104)\n- Use a local repository in the SVN remote test (#25105)\n- Preview trust changes in `brew bundle cleanup` (#25110)\n- Fix misleading command advice (#25111)\n- Make command output clearer and more direct (#25112)\n- Fix unsafe `brew doctor` advice (#25109)\n- Clarify help text and documentation (#25113)\n- Reword jokes and asides in code comments (#25115)\n- Remove exclamation marks from messages (#25116)\n- bundle add: start new entries on a new line (#25118)\n- Reinstall casks with invalid installed JSON (#25114)\n- Leave uninstalled gems off the load path (#25090)\n- search: treat formulae and casks alike, tighten install suggestions (#25081)\n- Extend recognised CPUs to correctly map levels (#25106)\n- pin: warn when a sibling formula is linked instead (#25108)\n- pr-pull: check replays against the pull request (#25089)\n- Hand gh tokens to Enterprise clones (#25097)\n- fetch: skip hook on unsupported OS (#25084)\n- formula_installer: keep `installed_on_request` (#25126)\n- Speed up package metadata reads (#25123)\n- Make `utils/gem_setup.rb` `typed: strict` (#25129)\n- Keep default prefixes in `brew prof` (#25128)\n- Uninstall casks with invalid installed JSON (#25122)\n- Escape GitHub Actions annotation properties (#25131)\n- Enable InternalAffairs cops for custom RuboCops (#25099)\n- Keep GHSA identifier casing in advisories (#25132)\n- Infer RuboCop node pattern types in RBIs (#25121)\n- Report each finished download once (#25137)\n- Load rarely used code on demand (#25138)\n- bump: accept case fixes and arch splits (#25107)\n- Verify attestations for developers (#25024)\n- Avoid nested sandboxing for macOS `staff` users (#25146)\n- Skip equivalent taps in trust change preview (#25139)\n- Verify each download that shares a file (#25133)\n- Uninstall renamed casks from the right tap (#25141)\n- Refuse to uninstall renamed cask dependencies (#25136)\n- Define major software distributions for forks (#25101)\n- Share curl 8.14 retry version with Ruby (#25147)\n- Remove stale PR…",
+      "recent_releases": [
+        {
+          "tag": "7.0.23",
+          "version": "v7.0.23",
+          "published_at": "2026-12-28T14:30:02Z",
+          "url": "https://github.com/Homebrew/brew/releases/tag/7.0.23",
+          "bump_type": "patch",
+          "highlight_count": 5
+        },
+        {
+          "tag": "7.0.22",
+          "version": "v7.0.22",
+          "published_at": "2026-12-21T20:16:06Z",
+          "url": "https://github.com/Homebrew/brew/releases/tag/7.0.22",
+          "bump_type": "patch",
+          "highlight_count": 3
+        },
+        {
+          "tag": "7.0.21",
+          "version": "v7.0.21",
+          "published_at": "2026-12-11T13:03:22Z",
+          "url": "https://github.com/Homebrew/brew/releases/tag/7.0.21",
+          "bump_type": "patch",
+          "highlight_count": 3
+        }
+      ],
+      "family": null,
+      "track": null
+    },
+    {
+      "id": "claude-desktop",
+      "name": "Claude Desktop",
+      "family": "claude",
+      "track": "app",
+      "category": "ai",
+      "category_name": "AI 编码与 Agent",
+      "source_type": "claude_desktop_changelog",
+      "repo": null,
+      "repo_url": null,
+      "docs_url": "https://claude.com/docs/cowork/changelog",
+      "upgrade_cmd": "Claude Desktop 应用内自动更新 / claude.com/download",
+      "summary": "Anthropic 官方桌面应用（内置 Claude Code 标签页与 Cowork），支持多会话并行、Diff 审阅与本地预览。",
+      "featured": true,
+      "tags": [
+        "Desktop App",
+        "Agent",
+        "Anthropic"
+      ],
+      "stars": null,
+      "archived": false,
+      "latest_version": "v20.3155.2",
+      "display_version": "v20.3155.2",
+      "prev_version": "v20.3155.1",
+      "bump_type": "patch",
+      "published_at": "2026-12-28T00:00:00Z",
+      "release_url": "https://claude.com/docs/cowork/changelog#v20-3155-2",
+      "latest_prerelease": null,
+      "prerelease_url": null,
+      "freshness": "hot",
+      "has_breaking": false,
+      "highlights": [
+        {
+          "kind": "other",
+          "text": "Bundled Claude Code version: 2.1.358. For administrators of SSH hosts: SSH helper version b1ed95ffed62b0c8bc4407649cafdd5df48a5df8. SSH host launcher contracts: 1 (sessions), 2 (plugin commands)…",
+          "text_zh": "捆绑的克劳德代码版本：2.1.358。对于 SSH 主机的管理员：SSH 帮助程序版本 b1ed95ffed62b0c8bc4407649cafdd5df48a5df8。 SSH 主机启动器合约：1（会话）、2（插件命令）..."
+        }
+      ],
+      "notes_excerpt": "- Bundled Claude Code version: 2.1.358. For administrators of SSH hosts: SSH helper version b1ed95ffed62b0c8bc4407649cafdd5df48a5df8. SSH host launcher contracts: 1 (sessions), 2 (plugin commands). This is an update to 20.3155.1. The notes of 20.3155.1 apply to it too.",
+      "recent_releases": [
+        {
+          "version": "v20.3155.2",
+          "tag": "v20.3155.2",
+          "published_at": "2026-12-28T00:00:00Z",
+          "url": "https://claude.com/docs/cowork/changelog#v20-3155-2",
+          "bump_type": "patch",
+          "has_breaking": false,
+          "highlight_count": 1
+        },
+        {
+          "version": "v20.3155.1",
+          "tag": "v20.3155.1",
+          "published_at": "2026-12-24T00:00:00Z",
+          "url": "https://claude.com/docs/cowork/changelog#v20-3155-1",
+          "bump_type": "patch",
+          "has_breaking": false,
+          "highlight_count": 3
+        },
+        {
+          "version": "v20.3155.0",
+          "tag": "v20.3155.0",
+          "published_at": "2026-12-24T00:00:00Z",
+          "url": "https://claude.com/docs/cowork/changelog#v20-3155-0",
+          "bump_type": "minor",
+          "has_breaking": false,
+          "highlight_count": 1
+        }
+      ]
     },
     {
       "id": "vllm",
@@ -131,7 +372,7 @@
         "Serving",
         "GPU"
       ],
-      "stars": 99743,
+      "stars": 99809,
       "archived": false,
       "latest_version": "v0.36.0",
       "display_version": "v0.36.0",
@@ -141,7 +382,7 @@
       "release_url": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0",
       "latest_prerelease": null,
       "prerelease_url": null,
-      "freshness": "hot",
+      "freshness": "recent",
       "has_breaking": true,
       "highlights": [
         {
@@ -217,7 +458,7 @@
         "Compiler",
         "Cargo"
       ],
-      "stars": 122315,
+      "stars": 122419,
       "archived": false,
       "latest_version": "1.101.0",
       "display_version": "v1.101.0",
@@ -303,7 +544,7 @@
         "ESM",
         "DX"
       ],
-      "stars": 85094,
+      "stars": 85116,
       "archived": false,
       "latest_version": "v8.4.6",
       "display_version": "v8.4.6",
@@ -389,7 +630,7 @@
         "Inference",
         "Runtime"
       ],
-      "stars": 191670,
+      "stars": 191782,
       "archived": false,
       "latest_version": "v0.40.26",
       "display_version": "v0.40.26",
@@ -459,92 +700,6 @@
       "track": null
     },
     {
-      "id": "antigravity-cli",
-      "name": "Antigravity CLI",
-      "category": "ai",
-      "category_name": "AI 编码与 Agent",
-      "source_type": "github_release",
-      "repo": "google-antigravity/antigravity-cli",
-      "repo_url": "https://github.com/google-antigravity/antigravity-cli",
-      "docs_url": null,
-      "upgrade_cmd": "agy update",
-      "summary": "Google Antigravity 官方终端 CLI，支持远程代理会话、插件审计、自定义主题与本地 Web Hub。",
-      "featured": true,
-      "tags": [
-        "Agent",
-        "CLI",
-        "Google"
-      ],
-      "stars": 3934,
-      "archived": false,
-      "latest_version": "1.6.4",
-      "display_version": "v1.6.4",
-      "prev_version": "v1.6.3",
-      "bump_type": "patch",
-      "published_at": "2026-12-24T04:25:48Z",
-      "release_url": "https://github.com/google-antigravity/antigravity-cli/releases/tag/1.6.4",
-      "latest_prerelease": null,
-      "prerelease_url": null,
-      "freshness": "recent",
-      "has_breaking": false,
-      "highlights": [
-        {
-          "kind": "feat",
-          "text": "Added an opt-in `Terminal Title` setting in `/config` (`terminalTitle` in `settings.json`, `off` by default) to show `Agent status`, `Session name`, and `Project` (or the workspace folder name for…",
-          "text_zh": "在“/config”中添加了一个可选的“终端标题”设置（“settings.json”中的“terminalTitle”，默认为“off”）以显示“代理状态”、“会话名称”和“项目”（或...的工作区文件夹名称）"
-        },
-        {
-          "kind": "feat",
-          "text": "Added a `Show Headless Sessions` setting in `/config` (`showHeadlessSessions` in `settings.json`, `on` by default) to control whether headless CLI runs (`-p` and `--input-format stream-json`) appear…",
-          "text_zh": "在`/config`中添加了`Show Headless Sessions`设置（`settings.json`中的`showHeadlessSessions`，默认为`on`）来控制是否出现无头CLI运行（`-p`和`--input-format stream-json`）..."
-        },
-        {
-          "kind": "feat",
-          "text": "Added mouse click support for `ask_question` prompts in `full screen (altscreen)` rendering mode, so unmodified left clicks activate options, scroll overflow indicators, and actionable footer hints…",
-          "text_zh": "在“全屏（altscreen）”渲染模式下添加了对“ask_question”提示的鼠标单击支持，因此未经修改的左键单击可激活选项、滚动溢出指示器和可操作的页脚提示..."
-        },
-        {
-          "kind": "fix",
-          "text": "Fixed `ask_question` prompts hanging when a permission check runs first on the same step (such as from a `PreToolUse` hook): the CLI now shows the follow-up question after approval instead of…",
-          "text_zh": "修复了当权限检查在同一步骤上首先运行时（例如从“PreToolUse”挂钩）时“ask_question”提示挂起的问题：CLI 现在在批准后显示后续问题，而不是……"
-        },
-        {
-          "kind": "fix",
-          "text": "Fixed a first message that fails while a conversation is still initializing (such as when rejected by a `UserPromptSubmit` hook) leaving the conversation stuck initializing with the unsent message…",
-          "text_zh": "修复了在对话仍在初始化时（例如被“UserPromptSubmit”挂钩拒绝时）失败的第一条消息，导致对话卡在未发送消息的初始化中......"
-        }
-      ],
-      "notes_excerpt": "- Added an opt-in `Terminal Title` setting in `/config` (`terminalTitle` in `settings.json`, `off` by default) to show `Agent status`, `Session name`, and `Project` (or the workspace folder name for the default project) in your terminal tab title without writing a script. Toggling options with `Space` previews the title live until you save with `Enter` or cancel with `Esc`, and custom title scripts still take precedence (including when paused with `/title off`).\n- Added a `Show Headless Sessions` setting in `/config` (`showHeadlessSessions` in `settings.json`, `on` by default) to control whether headless CLI runs (`-p` and `--input-format stream-json`) appear in `/resume` and Agent View before you resume them interactively, while keeping exact `/resume ` and `--continue` unfiltered. Unresumed headless runs are now also always excluded from `@conversation:` completions, `session/list` in `agy acp`, and conversation search, even when the setting is `on` (applies to runs started in 1.6.4 or later).\n- Added mouse click support for `ask_question` prompts in `full screen (altscreen)` rendering mode, so unmodified left clicks activate options, scroll overflow indicators, and actionable footer hints with hover highlighting. Clicking a single-select option advances or submits right away (matching number keys), clicking a multi-select option toggles it, and dragging still selects text; inline mode and the subagent detail view stay keyboard-only.\n- Changed `model.id` in the JSON passed to custom status line and terminal title scripts to report the model's ID instead of its display label (previously it matched the display label, which stays in `model.display_name`), falling back to the display label when no ID is available; scripts matching on `model.id` should switch to the model ID or read `model.display_name`. Both `model.id` and `model.effort` now also resolve when using the saved `model` from `settings.json`.\n- Changed the default maximum subagent nesting depth in local sessions from 10 to 5, so `invoke_subagent` calls from an agent already 5 levels deep now fail with a nesting-depth error instead of starting deeper subagents. `--remote-agent` sessions keep their existing limits.\n- Changed the `/plugin` hooks review step to require pressing `y` (or `Y`) to confirm installing or enabling a plugin, instead of also accepting `Enter` or submit shortcuts (such as…",
-      "recent_releases": [
-        {
-          "tag": "1.6.4",
-          "version": "v1.6.4",
-          "published_at": "2026-12-24T04:25:48Z",
-          "url": "https://github.com/google-antigravity/antigravity-cli/releases/tag/1.6.4",
-          "bump_type": "patch",
-          "highlight_count": 5
-        },
-        {
-          "tag": "1.6.3",
-          "version": "v1.6.3",
-          "published_at": "2026-12-23T04:03:42Z",
-          "url": "https://github.com/google-antigravity/antigravity-cli/releases/tag/1.6.3",
-          "bump_type": "patch",
-          "highlight_count": 3
-        },
-        {
-          "tag": "1.6.2",
-          "version": "v1.6.2",
-          "published_at": "2026-12-22T07:01:46Z",
-          "url": "https://github.com/google-antigravity/antigravity-cli/releases/tag/1.6.2",
-          "bump_type": "patch",
-          "highlight_count": 3
-        }
-      ],
-      "family": "antigravity",
-      "track": "cli"
-    },
-    {
       "id": "claude-code",
       "name": "Claude Code CLI",
       "category": "ai",
@@ -561,7 +716,7 @@
         "CLI",
         "Anthropic"
       ],
-      "stars": 160745,
+      "stars": 160851,
       "archived": false,
       "latest_version": "v2.1.358",
       "display_version": "v2.1.358",
@@ -702,7 +857,7 @@
         "OpenAI",
         "Rust"
       ],
-      "stars": 140352,
+      "stars": 140518,
       "archived": false,
       "latest_version": "rust-v0.180.0",
       "display_version": "v0.180.0",
@@ -710,8 +865,8 @@
       "bump_type": "minor",
       "published_at": "2026-12-23T01:47:07Z",
       "release_url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0",
-      "latest_prerelease": "v0.181.0-alpha.33",
-      "prerelease_url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.33",
+      "latest_prerelease": "v0.181.0-alpha.34",
+      "prerelease_url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.34",
       "freshness": "recent",
       "has_breaking": false,
       "highlights": [
@@ -772,95 +927,6 @@
       "track": "cli"
     },
     {
-      "id": "claude-desktop",
-      "name": "Claude Desktop",
-      "family": "claude",
-      "track": "app",
-      "category": "ai",
-      "category_name": "AI 编码与 Agent",
-      "source_type": "claude_desktop_changelog",
-      "repo": null,
-      "repo_url": null,
-      "docs_url": "https://claude.com/docs/cowork/changelog",
-      "upgrade_cmd": "Claude Desktop 应用内自动更新 / claude.com/download",
-      "summary": "Anthropic 官方桌面应用（内置 Claude Code 标签页与 Cowork），支持多会话并行、Diff 审阅与本地预览。",
-      "featured": true,
-      "tags": [
-        "Desktop App",
-        "Agent",
-        "Anthropic"
-      ],
-      "stars": null,
-      "archived": false,
-      "latest_version": "v19.56994.1",
-      "display_version": "v19.56994.1",
-      "prev_version": "v19.56994.0",
-      "bump_type": "patch",
-      "published_at": "2026-12-22T00:00:00Z",
-      "release_url": "https://claude.com/docs/cowork/changelog#v19-56994-1",
-      "latest_prerelease": null,
-      "prerelease_url": null,
-      "freshness": "recent",
-      "has_breaking": false,
-      "highlights": [
-        {
-          "kind": "fix",
-          "text": "Fixed a message getting lost when a task couldn’t start, for example after an expired sign-in, and you sent another message instead of trying again. Claude now gets both.",
-          "text_zh": "修复了任务无法启动时消息丢失的问题，例如登录过期后，您发送了另一条消息而不是重试。克劳德现在两者兼得。"
-        },
-        {
-          "kind": "fix",
-          "text": "Fixed a task’s newest files being lost on Linux when the app crashes, or when you log out or shut down with the app open.",
-          "text_zh": "修复了当应用程序崩溃或在应用程序打开的情况下注销或关闭时任务的最新文件在 Linux 上丢失的问题。"
-        },
-        {
-          "kind": "fix",
-          "text": "Fixed commands that Claude runs in the Claude tab on macOS sometimes losing the end of their output.",
-          "text_zh": "修复了 Claude 在 macOS 上的 Claude 选项卡中运行的命令有时会丢失输出结尾的问题。"
-        },
-        {
-          "kind": "fix",
-          "text": "Fixed local MCP servers being restarted, and losing what they held in memory, after they printed a JSON log line.",
-          "text_zh": "修复了本地 MCP 服务器在打印 JSON 日志行后重新启动并丢失内存中的内容的问题。"
-        },
-        {
-          "kind": "fix",
-          "text": "Fixed local MCP servers not starting on Windows when an installer or a setup guide adds them to Claude’s previous data folder. If one added before this update still doesn’t start, add it in Settings…",
-          "text_zh": "修复了当安装程序或设置指南将本地 MCP 服务器添加到 Claude 以前的数据文件夹时，本地 MCP 服务器无法在 Windows 上启动的问题。如果在此更新之前添加的一项仍然无法启动，请在“设置”中添加..."
-        }
-      ],
-      "notes_excerpt": "- Bundled Claude Code version: 2.1.355. For administrators of SSH hosts: SSH helper version b1ed95ffed62b0c8bc4407649cafdd5df48a5df8. SSH host launcher contracts: 1 (sessions), 2 (plugin commands). These notes also cover 19.56994.0, which some computers got first. It had Claude Code 2.1.354. General\n- Improved starting on Windows 10 computers that show a blue screen when Claude opens: after one, Claude starts in another way, which makes a repeat less likely. Started that way, the Code tab’s terminal and ! commands don’t work.\n- Fixed a message getting lost when a task couldn’t start, for example after an expired sign-in, and you sent another message instead of trying again. Claude now gets both.\n- Fixed a task’s newest files being lost on Linux when the app crashes, or when you log out or shut down with the app open.\n- Fixed commands that Claude runs in the Claude tab on macOS sometimes losing the end of their output.\n- Fixed local MCP servers being restarted, and losing what they held in memory, after they printed a JSON log line.\n- Fixed local MCP servers not starting on Windows when an installer or a setup guide adds them to Claude’s previous data folder. If one added before this update still doesn’t start, add it in Settings > Developer. This fix doesn’t apply to third-party deployments.\n- Fixed new network connections in the Claude tab’s tasks sometimes hanging for up to a minute, and slow downloads there on Windows.\n- Fixed shortcuts such as ⌘V, ⌘A and ⌘Z doing nothing on the first press right after typing with macOS’s Korean or Vietnamese keyboard.\n- Fixed sign-in and other Claude links doing nothing on Windows when other software adds a command-line option to the app.\n- Fixed tasks failing to start on Windows when the server of a mapped network drive doesn’t respond, for example while a VPN is off. Claude’s workspace now starts without that drive.\n- Fixed zip archives that the Claude tab’s tasks make on macOS containing empty copies of files that iCloud Drive, Google Drive or OneDrive had not downloaded. Claude now gets an error for those files, and the archive leaves them out. To include them, download them first.",
-      "recent_releases": [
-        {
-          "version": "v19.56994.1",
-          "tag": "v19.56994.1",
-          "published_at": "2026-12-22T00:00:00Z",
-          "url": "https://claude.com/docs/cowork/changelog#v19-56994-1",
-          "bump_type": "patch",
-          "has_breaking": false,
-          "highlight_count": 5
-        },
-        {
-          "version": "v19.56994.0",
-          "tag": "v19.56994.0",
-          "published_at": "2026-12-22T00:00:00Z",
-          "url": "https://claude.com/docs/cowork/changelog#v19-56994-0",
-          "bump_type": "minor",
-          "has_breaking": false,
-          "highlight_count": 1
-        },
-        {
-          "version": "v19.39161.7",
-          "tag": "v19.39161.7",
-          "published_at": "2026-12-21T00:00:00Z",
-          "url": "https://claude.com/docs/cowork/changelog#v19-39161-7",
-          "bump_type": "patch",
-          "has_breaking": false,
-          "highlight_count": 3
-        }
-      ]
-    },
-    {
       "id": "flutter",
       "name": "Flutter",
       "category": "mobile",
@@ -877,7 +943,7 @@
         "Dart",
         "Mobile"
       ],
-      "stars": 181895,
+      "stars": 181907,
       "archived": false,
       "latest_version": "3.50.4",
       "display_version": "v3.50.4",
@@ -937,92 +1003,6 @@
       "track": null
     },
     {
-      "id": "homebrew",
-      "name": "Homebrew",
-      "category": "infra",
-      "category_name": "系统与基建",
-      "source_type": "github_release",
-      "repo": "Homebrew/brew",
-      "repo_url": "https://github.com/Homebrew/brew",
-      "docs_url": null,
-      "upgrade_cmd": "brew update",
-      "summary": "macOS 与 Linux 开发者主力包管理器，管理本地 CLI 工具与开发环境依赖。",
-      "featured": false,
-      "tags": [
-        "macOS",
-        "CLI",
-        "Package Manager"
-      ],
-      "stars": 50653,
-      "archived": false,
-      "latest_version": "7.0.22",
-      "display_version": "v7.0.22",
-      "prev_version": "v7.0.21",
-      "bump_type": "patch",
-      "published_at": "2026-12-21T20:16:06Z",
-      "release_url": "https://github.com/Homebrew/brew/releases/tag/7.0.22",
-      "latest_prerelease": null,
-      "prerelease_url": null,
-      "freshness": "recent",
-      "has_breaking": false,
-      "highlights": [
-        {
-          "kind": "feat",
-          "text": "Add a Sigstore attestation canary (#25018)",
-          "text_zh": "添加 Sigstore 证明金丝雀 (#25018)"
-        },
-        {
-          "kind": "feat",
-          "text": "Add analytics reporting for the x86 version (#24054)",
-          "text_zh": "添加 x86 版本的分析报告 (#24054)"
-        },
-        {
-          "kind": "fix",
-          "text": "Fix order-dependent cask caveats spec (#25075)",
-          "text_zh": "修复与订单相关的木桶警告规范 (#25075)"
-        },
-        {
-          "kind": "fix",
-          "text": "Resolve qualified and renamed cask dependencies (#25087)",
-          "text_zh": "解决合格和重命名的 cask 依赖项 (#25087)"
-        },
-        {
-          "kind": "fix",
-          "text": "Resolve tap-qualified names to that tap's keg (#25086)",
-          "text_zh": "将 Tap 限定名称解析为该 Tap 的桶 (#25086)"
-        }
-      ],
-      "notes_excerpt": "## What's Changed\n- Restore the default positional parameter limit (#24975)\n- Restore the default RSpec helper limit (#24976)\n- formula_installer: don't require unpinning kept dependencies (#24979)\n- Retry reading a tag after pushing its index (#24983)\n- Refresh the Sigstore trusted root daily (#24978)\n- cask: keep the old version when rollback fails (#24984)\n- Detect Carafe by invocation, not presence (#24987)\n- Serialise docs.brew.sh deployments (#24988)\n- create: prompt for a valid formula name (#24992)\n- cask: restore command wrappers on rollback (#24993)\n- formula_auditor: require `compatibility_version` bumps only for runtime dependents (#24958)\n- Tighten complexity and RSpec example limits (#24996)\n- Distinguish same-named packages by tap (#24994)\n- Compare cask short versions before builds (#24998)\n- info: unify formula and cask title names (#25003)\n- typecheck: skip the `.github/scripts` spec in LSP mode (#25006)\n- Skip keychain cert deletion on cask upgrade (#25000)\n- install: keep dry runs from changing receipts (#25001)\n- Verify attestations published with bottles (#24980)\n- bump-formula-pr: redirect issue and PR links (#25007)\n- Record app versions in cask receipts (#24948)\n- livecheck: add strategy_matches for strategy blocks (#25005)\n- info: show conflicts for casks (#25008)\n- Tighten block length and RSpec limits (#25010)\n- Restore the default RSpec expectation limit (#25012)\n- Remove the `gh` attestation path (#24982)\n- Remove `brew mirror-attestations` (#24995)\n- Compress data from GitHub (#25020)\n- info: show the package type in titles and third-party cask taps (#25009)\n- Reduce the RSpec example length limit to 25 (#25013)\n- bundle: fix Krew plugin upgrades and cleanup (#25015)\n- download_queue: stop on Ctrl-C during parallel downloads (#25011)\n- Verify cached bottles offline (#25017)\n- Add a Sigstore attestation canary (#25018)\n- info: derive the package type in `package_summary` (#25021)\n- bundle: ignore dependency-only upgrades of uv tools (#25034)\n- bundle/cleanup: keep casks that other casks need (#25033)\n- bundle: fix uv `with:` requirements installed from a URL (#25035)\n- Reduce the RSpec example length limit to 15 (#25032)\n- Allow sending analytics to the dev InfluxDB host (#25031)\n- rubocop: allow long `version` lines (#25036)\n- Verify bottles without downloading them (#25022)\n- Add analytics reporting for the x86 version…",
-      "recent_releases": [
-        {
-          "tag": "7.0.22",
-          "version": "v7.0.22",
-          "published_at": "2026-12-21T20:16:06Z",
-          "url": "https://github.com/Homebrew/brew/releases/tag/7.0.22",
-          "bump_type": "patch",
-          "highlight_count": 5
-        },
-        {
-          "tag": "7.0.21",
-          "version": "v7.0.21",
-          "published_at": "2026-12-11T13:03:22Z",
-          "url": "https://github.com/Homebrew/brew/releases/tag/7.0.21",
-          "bump_type": "patch",
-          "highlight_count": 3
-        },
-        {
-          "tag": "7.0.20",
-          "version": "v7.0.20",
-          "published_at": "2026-12-07T16:45:58Z",
-          "url": "https://github.com/Homebrew/brew/releases/tag/7.0.20",
-          "bump_type": "patch",
-          "highlight_count": 3
-        }
-      ],
-      "family": null,
-      "track": null
-    },
-    {
       "id": "mcp-python-sdk",
       "name": "MCP Python SDK",
       "category": "ai",
@@ -1039,7 +1019,7 @@
         "SDK",
         "Python"
       ],
-      "stars": 25291,
+      "stars": 25315,
       "archived": false,
       "latest_version": "v2.4.1",
       "display_version": "v2.4.1",
@@ -1120,7 +1100,7 @@
         "Bundler",
         "Zig"
       ],
-      "stars": 97603,
+      "stars": 97638,
       "archived": false,
       "latest_version": "bun-v1.5.0",
       "display_version": "v1.5.0",
@@ -1196,7 +1176,7 @@
         "E2E",
         "Browser"
       ],
-      "stars": 103670,
+      "stars": 103779,
       "archived": false,
       "latest_version": "v1.66.1",
       "display_version": "v1.66.1",
@@ -1282,7 +1262,7 @@
         "Package Manager",
         "Rust"
       ],
-      "stars": 93966,
+      "stars": 94021,
       "archived": false,
       "latest_version": "0.14.0",
       "display_version": "v0.14.0",
@@ -1368,7 +1348,7 @@
         "Compiler",
         "Types"
       ],
-      "stars": 112245,
+      "stars": 112258,
       "archived": false,
       "latest_version": "v7.1.2",
       "display_version": "v7.1.2",
@@ -1434,7 +1414,7 @@
         "CLI",
         "Google"
       ],
-      "stars": 110330,
+      "stars": 110377,
       "archived": false,
       "latest_version": "v0.74.1",
       "display_version": "v0.74.1",
@@ -1500,7 +1480,7 @@
         "SDK",
         "TypeScript"
       ],
-      "stars": 14010,
+      "stars": 14021,
       "archived": false,
       "latest_version": "v2.6.0",
       "display_version": "v2.6.0",
@@ -1576,7 +1556,7 @@
         "JavaScript",
         "LTS"
       ],
-      "stars": 122758,
+      "stars": 122798,
       "archived": false,
       "latest_version": "v26.15.1",
       "display_version": "v26.15.1",
@@ -1662,7 +1642,7 @@
         "Fullstack",
         "Turbopack"
       ],
-      "stars": 144137,
+      "stars": 144175,
       "archived": false,
       "latest_version": "v16.5.3",
       "display_version": "v16.5.3",
@@ -1670,8 +1650,8 @@
       "bump_type": "patch",
       "published_at": "2026-12-17T14:03:24Z",
       "release_url": "https://github.com/vercel/next.js/releases/tag/v16.5.3",
-      "latest_prerelease": "v16.6.0-canary.38",
-      "prerelease_url": "https://github.com/vercel/next.js/releases/tag/v16.6.0-canary.38",
+      "latest_prerelease": "v16.6.0-canary.39",
+      "prerelease_url": "https://github.com/vercel/next.js/releases/tag/v16.6.0-canary.39",
       "freshness": "recent",
       "has_breaking": false,
       "highlights": [
@@ -1738,7 +1718,7 @@
         "iOS",
         "Language"
       ],
-      "stars": 70774,
+      "stars": 70776,
       "archived": false,
       "latest_version": "swift-6.4.4-RELEASE",
       "display_version": "v6.4.4",
@@ -1824,7 +1804,7 @@
         "Mobile",
         "React"
       ],
-      "stars": 127254,
+      "stars": 127263,
       "archived": false,
       "latest_version": "v0.89.1",
       "display_version": "v0.89.1",
@@ -2081,7 +2061,7 @@
         "Cloud",
         "Systems"
       ],
-      "stars": 138674,
+      "stars": 138719,
       "archived": false,
       "latest_version": "go1.27.5",
       "display_version": "go1.27.5",
@@ -2149,7 +2129,7 @@
         "KMP",
         "JVM"
       ],
-      "stars": 53713,
+      "stars": 53719,
       "archived": false,
       "latest_version": "v2.5.0",
       "display_version": "v2.5.0",
@@ -2235,7 +2215,7 @@
         "DevOps",
         "Docker"
       ],
-      "stars": 39593,
+      "stars": 39633,
       "archived": false,
       "latest_version": "v5.8.1",
       "display_version": "v5.8.1",
@@ -2321,7 +2301,7 @@
         "Design System",
         "UI"
       ],
-      "stars": 99297,
+      "stars": 99335,
       "archived": false,
       "latest_version": "v4.3.5",
       "display_version": "v4.3.5",
@@ -2407,7 +2387,7 @@
         "Frontend",
         "JavaScript"
       ],
-      "stars": 251675,
+      "stars": 251686,
       "archived": false,
       "latest_version": "v19.3.1",
       "display_version": "v19.3.1",
