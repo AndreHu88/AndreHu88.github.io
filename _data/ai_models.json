@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T04:47:23.389Z",
+  "updated_at": "2026-12-29T06:04:03.889Z",
   "source": "models.dev",
   "fx": {
-    "usd_cny": 6.6791,
-    "updated_at": "2026-12-24",
+    "usd_cny": 6.6831,
+    "updated_at": "2026-12-28",
     "source": "ECB via Frankfurter (fx_radar)"
   },
   "providers": [
@@ -55,7 +55,7 @@
       "name": "月之暗面 Kimi",
       "region": "cn",
       "tone": "moonshotai",
-      "count": 3
+      "count": 4
     },
     {
       "id": "minimax",
@@ -80,6 +80,43 @@
     }
   ],
   "models": [
+    {
+      "key": "moonshotai/kimi-k3.2-flash",
+      "anchor": "moonshotai-kimi-k3-2-flash",
+      "id": "kimi-k3.2-flash",
+      "provider": "moonshotai",
+      "provider_name": "月之暗面 Kimi",
+      "region": "cn",
+      "name": "Kimi K3.2 Flash",
+      "release_date": "2026-12-22",
+      "knowledge": "",
+      "context": 1048576,
+      "max_output": 1048576,
+      "cost": {
+        "input": 0.3,
+        "output": 1.2,
+        "cache_read": 0.006,
+        "cache_write": 0.3,
+        "tier_threshold": null,
+        "tier_input": null,
+        "tier_output": null
+      },
+      "capabilities": {
+        "reasoning": true,
+        "tool_call": true,
+        "vision": true,
+        "audio": false,
+        "video": true,
+        "pdf": false
+      },
+      "recommended_for": [
+        "coding",
+        "agent",
+        "long-context",
+        "budget",
+        "multimodal"
+      ]
+    },
     {
       "key": "anthropic/claude-opus-5-6",
       "anchor": "anthropic-claude-opus-5-6",
