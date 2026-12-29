@@ -10,7 +10,13 @@ permalink: /population/
   <!-- 1. 顶部工具栏：标题 + 自定义年份区间 + 复制速报 -->
   <header class="hs-topbar">
     <div class="hs-topbar__left">
-      <h1>城市人口</h1>
+      <div class="pp-title-row">
+        <h1>城市人口</h1>
+        <nav class="pp-view-switch" aria-label="人口统计维度切换">
+          <a class="pp-view-switch__link is-active" href="{{ site.baseurl }}/population/" aria-current="page">36 城人口</a>
+          <a class="pp-view-switch__link" href="{{ site.baseurl }}/population/provinces/">31 省人口与新生儿</a>
+        </nav>
+      </div>
       <span class="hs-topbar__meta">
         <i class="hs-live-dot" aria-hidden="true"></i>
         {{ cp.years | first }}–{{ cp.as_of }} · 36 个重点城市 · 统计公报常住人口口径（万人）

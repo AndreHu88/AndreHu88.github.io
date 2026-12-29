@@ -35,6 +35,9 @@ navigation:
     url: /population/
     group: 雷达
     pin: 4
+  - name: 各省人口与新生儿
+    url: /population/provinces/
+    group: 雷达
   - name: 工具动态
     url: /releases/
     group: 雷达

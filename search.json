@@ -42,6 +42,10 @@ layout: null
 {%- for pc in site.data.city_population.cities -%}
 {"title": {{ pc.city | append: " · 城市人口趋势" | jsonify }},"url": {{ "/population/?city=" | append: pc.city | prepend: site.baseurl | jsonify }},"date": {{ site.data.city_population.as_of | jsonify }},"tags": {{ pc.city | append: " 人口 常住人口 净流入 " | append: pc.region | jsonify }},"body": {{ pc.city | append: "最新常住人口 " | append: pc.latest_pop | append: " 万人，年增量 " | append: pc.delta_1y | append: " 万人，城镇化率 " | append: pc.urbanization_rate | append: "%。" | jsonify }},"source": "城市人口"},
 {%- endfor -%}
+{"title": "各省新生人口与总人口统计（31省近10年趋势与出生率排行）","url": {{ "/population/provinces/" | prepend: site.baseurl | jsonify }},"date": {{ site.data.province_population.as_of | jsonify }},"tags": "各省人口 新生人口 出生人口 出生率 自然增长率 常住总人口 31省 统计年鉴","body": "追踪中国内地 31 省 2016–2025 年年度新生人口、出生率、自然增长率与常住总人口变化趋势及多省同屏对比。","source": "各省人口"},
+{%- for pp_item in site.data.province_population.provinces -%}
+{"title": {{ pp_item.province | append: " · 新生人口与常住总人口" | jsonify }},"url": {{ "/population/provinces/?province=" | append: pp_item.province | prepend: site.baseurl | jsonify }},"date": {{ site.data.province_population.as_of | jsonify }},"tags": {{ pp_item.province | append: " " | append: pp_item.full_name | append: " 新生人口 出生人口 出生率 常住人口 " | append: pp_item.region | jsonify }},"body": {{ pp_item.province | append: "最新常住总人口 " | append: pp_item.latest_pop | append: " 万人，当年新生人口 " | append: pp_item.latest_births | append: " 万人（出生率 " | append: pp_item.latest_birth_rate | append: "‰，自然增长率 " | append: pp_item.latest_natural_rate | append: "‰）。" | jsonify }},"source": "各省人口"},
+{%- endfor -%}
 {"title": "掘金（Show HN & 全球独立开发新作）","url": {{ "/indie/" | prepend: site.baseurl | jsonify }},"date": {{ site.data.indie_radar.as_of | jsonify }},"tags": "掘金 独立开发者 Show HN GitHub Product Hunt 开源平替 一人公司 非AI","body": "每日自动扫描 Show HN、GitHub 个人新项目与 Product Hunt，自动过滤大厂发布，支持只看非 AI、随机逛逛与本地收藏。","source": "掘金"}
 {%- assign featured_indie = site.data.indie_radar.items | where: "is_bigtech", false | slice: 0, 15 -%}
 {%- for indie in featured_indie -%}

@@ -74,10 +74,10 @@ layout: default
         36 重点城正增长 <strong>{{ cp.summary.growing_count }}</strong> 城；{% if top_pop %}年度增量榜首 <strong>{{ top_pop.city | escape }}</strong>（{% if top_pop.delta_1y > 0 %}+{% endif %}{{ top_pop.delta_1y }}万）{% endif %}，含外来净流入与城镇化率。
       </p>
       <div class="home-chip-strip" data-home-pop-chips>
+        <a href="{{ site.baseurl }}/population/provinces/">31省新生儿</a>
         <a href="{{ site.baseurl }}/population/?city=深圳">深圳</a>
         <a href="{{ site.baseurl }}/population/?city=广州">广州</a>
         <a href="{{ site.baseurl }}/population/?city=杭州">杭州</a>
-        <a href="{{ site.baseurl }}/population/?city=成都">成都</a>
       </div>
     </article>
   </div>
