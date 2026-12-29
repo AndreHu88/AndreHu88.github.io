@@ -41,7 +41,8 @@ test('SEO metadata includes canonical URL, Open Graph image/type, and Twitter ca
 test('config enables compressed Sass, local favicon, RSS link, and excludes dev scripts', () => {
   const config = readFile('_config.yml');
   assert.match(config, /sass:\s*\n\s+style:\s*:compressed/);
-  assert.match(config, /^favicon:\s*\/images\/jack-avatar\.png/m);
+  assert.match(config, /^favicon:\s*\/images\/favicon\.svg/m);
+  assert.ok(fs.existsSync(path.join(ROOT, 'images', 'favicon.svg')), 'images/favicon.svg must exist');
   assert.match(config, /^\s+rss:\s*feed\.xml/m);
   assert.match(config, /- scripts/);
   assert.match(config, /- serve\.sh/);

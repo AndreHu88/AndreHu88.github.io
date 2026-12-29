@@ -1,17 +1,21 @@
-{% assign indie = site.data.indie_radar %}
-{% assign featured_product = indie.items | where: "id", indie.spotlights.top_rocket | first %}
 {% assign market = site.data.market_radar %}
 {% assign fx = site.data.fx_radar %}
-{% assign models = site.data.ai_models %}
+{% assign hr = site.data.housing_radar %}
+{% assign df = site.data.daily_brief_feed %}
 <section class="home-brief section-shell" data-home-brief aria-labelledby="home-brief-title">
   <div class="home-brief__cover">
     <div class="home-brief__masthead">
       <div class="home-brief__title-group">
         <div class="home-brief__kicker">
           <span class="home-brief__pulse" aria-hidden="true"></span>
+          <span class="home-brief__role">观察世界，造点有趣的东西。</span>
+          <span class="home-brief__sep" aria-hidden="true">·</span>
           <span class="home-brief__date" data-brief-date>市场 · 城市 · AI · 工具</span>
         </div>
-        <a class="home-brief__title-link" href="{{ site.baseurl }}/brief/"><h1 id="home-brief-title">最新早报</h1></a>
+        <div class="home-brief__headline-row">
+          <a class="home-brief__title-link" href="{{ site.baseurl }}/brief/"><h1 id="home-brief-title">最新早报</h1></a>
+          <span class="home-brief__sub">每日脉搏速览</span>
+        </div>
       </div>
       <div class="home-brief__links">
         <button type="button" class="home-search-pill js-search-open" aria-label="快捷搜索城市、工具或内容">
@@ -26,35 +30,35 @@
   <div class="home-brief__stories">
     <a class="home-brief__story home-brief__story--market" href="{{ site.baseurl }}/market/" data-signal="sig-market">
       <div class="home-brief__story-head">
-        <span class="home-brief__story-label"><i aria-hidden="true"></i>市场看板</span>
+        <span class="home-brief__story-label"><i aria-hidden="true"></i>市场行情</span>
         <time>{{ market.as_of | escape }}</time>
       </div>
       <h2>{% if market.temperature.score %}市场温度 {{ market.temperature.score | round: 1 }}° · {{ market.temperature.weather | escape }}{% else %}暂无数据{% endif %}</h2>
-      <p>{{ market.temperature.summary | escape }}</p>
+      <p>{% if market.series.SSEC and market.series.AU9999 %}沪指 {{ market.series.SSEC.latest | round: 0 }} · 国内金 {{ market.series.AU9999.latest | round: 1 }} 元/克{% else %}{{ market.temperature.summary | escape }}{% endif %}</p>
     </a>
-    <a class="home-brief__story home-brief__story--ai" href="{{ site.baseurl }}/models/" data-signal="sig-ai">
+    <a class="home-brief__story home-brief__story--ai" href="{{ site.baseurl }}/brief/" data-signal="sig-ai">
       <div class="home-brief__story-head">
-        <span class="home-brief__story-label"><i aria-hidden="true"></i>AI 动态</span>
-        <time>{{ models.updated_at | slice: 0, 10 | escape }}</time>
+        <span class="home-brief__story-label"><i aria-hidden="true"></i>今日要闻</span>
+        <time>{{ df.as_of | default: market.as_of | escape }}</time>
       </div>
-      <h2>{% if models.models.size > 0 %}追踪 {{ models.providers.size }} 家厂商的 {{ models.models.size }} 款模型{% else %}暂无数据{% endif %}</h2>
-      <p>查看模型定价、能力与上下文长度</p>
+      <h2>{{ df.finance_news[0].title | default: df.tech_ai_news[0].title | default: "暂无数据" | escape }}</h2>
+      <p>{{ df.tech_ai_news[0].title | default: "进入早报查看过去 24 小时财经与前沿要闻" | escape }}</p>
     </a>
     <a class="home-brief__story home-brief__story--fx" href="{{ site.baseurl }}/models/subscriptions/" data-signal="sig-fx">
       <div class="home-brief__story-head">
-        <span class="home-brief__story-label"><i aria-hidden="true"></i>外区汇率</span>
+        <span class="home-brief__story-label"><i aria-hidden="true"></i>全球汇率</span>
         <time>{{ fx.as_of | escape }}</time>
       </div>
       <h2>{% if fx.currencies.USD.display_rate %}1 美元兑换 {{ fx.currencies.USD.display_rate | escape }} 元人民币{% else %}暂无数据{% endif %}</h2>
-      <p>比较不同地区的 AI 订阅价格</p>
+      <p>追踪美元、欧元、日元、港币等六大货币换汇与跨境水位</p>
     </a>
-    <a class="home-brief__story home-brief__story--builders" href="{{ site.baseurl }}/indie/" data-signal="sig-builders">
+    <a class="home-brief__story home-brief__story--builders" href="{{ site.baseurl }}/housing/" data-signal="sig-housing">
       <div class="home-brief__story-head">
-        <span class="home-brief__story-label"><i aria-hidden="true"></i>独立开发</span>
-        <time>{{ indie.as_of | escape }}</time>
+        <span class="home-brief__story-label"><i aria-hidden="true"></i>城市房价</span>
+        <time>{{ hr.as_of | escape }}</time>
       </div>
-      <h2>{{ featured_product.name_zh | default: featured_product.name | default: "暂无数据" | escape }}</h2>
-      <p>{{ featured_product.tagline_zh | default: featured_product.tagline | escape }}</p>
+      <h2>二手房涨 {{ hr.summary.secondhand.mom_up }} / 跌 {{ hr.summary.secondhand.mom_down }} 城</h2>
+      <p>一线环比 {{ hr.summary.secondhand.tiers.tier1.avg_mom }}% · 查 70 城 15 年走势与 LPR</p>
     </a>
   </div>
 </section>

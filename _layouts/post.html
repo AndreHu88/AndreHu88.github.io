@@ -13,7 +13,7 @@ layout: default
     <h1>{{ page.title }}</h1>
     {% assign article_word_count = content | strip_html | strip_newlines | size %}
     <div class="article-byline">
-      <span>Jack Hu</span>
+      <span>{{ site.name }}</span>
       <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y-%m-%d" }}</time>
       <span>{{ article_word_count | divided_by: 350 | plus: 1 }} 分钟阅读</span>
       <span>约 {{ article_word_count }} 字</span>
@@ -30,7 +30,7 @@ layout: default
       <nav data-toc-list></nav>
     </aside>
   </div>
-  <div class="article-end"><span class="material-symbols-rounded">flare</span><p>保持好奇，继续思考。</p></div>
+  <div class="article-end"><span class="material-symbols-rounded">flare</span><p>保持好奇，继续观察与创造。</p></div>
   {% include disqus.html %}
 </article>
 

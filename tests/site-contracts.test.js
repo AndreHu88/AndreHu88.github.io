@@ -134,11 +134,17 @@ test('the shared header includes shortcuts and a grouped directory on every layo
 
   const home = readProjectFile('index.html');
   assert.match(home, /{% if paginator.page == 1 %}\s*{% include home-brief.html %}/);
-  assert.ok(home.indexOf('include home-brief.html') < home.indexOf('id="home-ai"'));
+  assert.ok(home.indexOf('include home-brief.html') < home.indexOf('id="home-featured"'));
+  assert.ok(home.indexOf('id="home-featured"') < home.indexOf('id="home-ai"'));
   assert.ok(home.indexOf('id="home-ai"') < home.indexOf('id="latest"'));
-  for (const url of ['/housing/', '/population/', '/models/', '/models/cost/', '/models/subscriptions/', '/models/jargon/', '/skills/']) {
+  for (const url of ['/housing/', '/population/', '/indie/', '/models/', '/models/cost/', '/models/subscriptions/', '/models/jargon/', '/skills/']) {
     assert.ok(home.includes('href="{{ site.baseurl }}' + url + '"'), url);
   }
+  const homeFeatured = flatYamlRecords('_data/home_featured.yml', 'id');
+  assert.ok(homeFeatured.length >= 4, 'expected at least 4 home featured showcase items');
+  homeFeatured.forEach((item) => {
+    assert.ok(item.title && item.url && item.tagline, `invalid home_featured item ${item.id}`);
+  });
   assert.match(home, /post\.excerpt/);
   assert.match(home, /paginator\.next_page_path/);
   assert.match(home, /top_hot_id/);

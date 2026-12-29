@@ -24,9 +24,10 @@
   <link rel="stylesheet" type="text/css" href="{{ site.baseurl }}/style.css?v={{ site.time | date: '%s' }}" />
   <link rel="alternate" type="application/rss+xml" title="{{ site.name }} - {{ site.description }}" href="{{ site.baseurl }}/feed.xml" />
   {% if page.local_only %}
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232563eb'/%3E%3Cpath d='M12 7v14q0 7-7 3m7-9h13M20 7v18' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'%3E%3Crect width='32' height='32' rx='8' fill='%232563EB'/%3E%3Cpath d='M24.2 12.6A8.8 8.8 0 1 1 19.4 7.8' stroke='white' stroke-opacity='.88' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M16 9.6L17.75 14.25L22.4 16L17.75 17.75L16 22.4L14.25 17.75L9.6 16L14.25 14.25Z' fill='white'/%3E%3Ccircle cx='23.4' cy='8.6' r='2.2' fill='%23FBBF24'/%3E%3C/svg%3E">
   {% else %}
-  <link rel="icon" href="{{ site.baseurl }}{{ site.favicon }}" type="image/png">
+  <link rel="icon" href="{{ site.baseurl }}{{ site.favicon }}" type="image/svg+xml">
+  <link rel="alternate icon" href="{{ site.baseurl }}/images/jack-avatar.png" type="image/png">
   {% endif %}
   <script defer src="{{ site.baseurl }}/assets/js/site.js?v={{ site.time | date: '%s' }}"></script>
   {% if page.math %}

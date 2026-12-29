@@ -96,6 +96,158 @@
   color: var(--bg);
 }
 
+/* 1.5 Market Temperature Overview Panel */
+.mk-temp-panel {
+  margin-bottom: 28px;
+}
+
+.mk-temp-card {
+  display: grid;
+  grid-template-columns: minmax(280px, 1.05fr) minmax(300px, 1.15fr);
+  gap: 20px 28px;
+  padding: 22px 24px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--studio-surface);
+  box-shadow: inset 0 1px 0 var(--studio-specular), var(--studio-elev-1);
+}
+
+.mk-temp-card--freezing,
+.mk-temp-card--cool {
+  border-left: 4px solid #0EA5E9;
+}
+
+.mk-temp-card--mild {
+  border-left: 4px solid var(--accent);
+}
+
+.mk-temp-card--warm,
+.mk-temp-card--hot {
+  border-left: 4px solid #F59E0B;
+}
+
+.mk-temp-main {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.mk-temp-kicker {
+  display: inline-block;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.mk-temp-score-row {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.mk-temp-score {
+  font-family: var(--mono);
+  font-size: clamp(34px, 3.6vw, 44px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.mk-temp-weather {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--surface-subtle);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.mk-temp-label {
+  margin: 6px 0 0;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.mk-temp-summary {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 13px;
+  line-height: 1.62;
+}
+
+.mk-temp-comps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px 16px;
+  align-content: center;
+}
+
+.mk-temp-comp {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.mk-temp-comp__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+.mk-temp-comp__row b {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.mk-temp-comp__row small {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.mk-temp-digest {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px 16px;
+  margin: 12px 0 0;
+  padding: 12px 16px;
+  list-style: none;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--surface-subtle) 55%, var(--surface));
+  color: var(--ink-soft);
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+.mk-temp-digest li {
+  position: relative;
+  padding-left: 12px;
+}
+
+.mk-temp-digest li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
 /* 2. Bold 3x2 Core Market Benchmarks Grid (Hero Focus) */
 .mk-core-grid {
   display: grid;
@@ -201,6 +353,30 @@
   display: block;
   cursor: crosshair;
   touch-action: pan-y;
+}
+
+.mk-au-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 10px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface-subtle);
+  color: var(--ink);
+  font-size: 11.5px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+
+  &:hover {
+    border-color: var(--border-strong);
+    background: var(--studio-surface-hover);
+  }
+
+  span { color: var(--muted); }
+  strong { font-family: var(--mono); font-weight: 700; }
+  em { font-style: normal; font-family: var(--mono); font-weight: 600; }
 }
 
 .mk-hero-card__foot {
@@ -328,6 +504,19 @@
   color: var(--ink-soft);
   font-size: 12.5px;
   line-height: 1.58;
+  flex: 1;
+}
+
+.mk-anchor-card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 11px;
 }
 
 .mk-footnote {
@@ -739,6 +928,14 @@
 
 /* Responsive */
 @media (max-width: 1040px) {
+  .mk-temp-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mk-temp-digest {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .mk-core-grid,
   .mk-anchor-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -750,6 +947,10 @@
 }
 
 @media (max-width: 640px) {
+  .mk-temp-comps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .mk-terminal {
     width: calc(100% - 32px);
     padding: 20px 0 64px;

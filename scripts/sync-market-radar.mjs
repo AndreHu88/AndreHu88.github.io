@@ -22,6 +22,7 @@ export const FRED_SERIES = [
     unit: '%',
     decimals: 2,
     change_mode: 'bp',
+    yahoo_symbol: '^TNX',
     plain_tip: '全球资产定价的“地心引力”。收益率越高，无风险回报越诱人，对高估值成长股压制越强。',
     kb_title: '政策周期与资产定价',
     kb_url: '/library/investing/macro/20260525-policy-cycle-asset-pricing/'
@@ -67,6 +68,7 @@ export const FRED_SERIES = [
     unit: '',
     decimals: 2,
     change_mode: 'abs',
+    yahoo_symbol: '^VIX',
     plain_tip: '美股“情绪心电图”：<15 偏松弛，15–25 正常波动，>25 说明恐慌升温、需控回撤。',
     kb_title: '组合回撤控制',
     kb_url: '/library/investing/risk/20260504-portfolio-drawdown-control/'
@@ -91,6 +93,7 @@ export const FRED_SERIES = [
     unit: '',
     decimals: 4,
     change_mode: 'pct',
+    yahoo_symbol: 'CNY=X',
     plain_tip: '衡量人民币兑美元汇率波动，直接反映跨境资金流向与外币资产计价。'
   },
   {
@@ -102,6 +105,7 @@ export const FRED_SERIES = [
     unit: ' USD',
     decimals: 2,
     change_mode: 'pct',
+    yahoo_symbol: 'CL=F',
     plain_tip: '全球大宗商品之母，直观反映工业需求景气度与通胀成本压力。'
   },
   {
@@ -113,6 +117,8 @@ export const FRED_SERIES = [
     unit: '',
     decimals: 2,
     change_mode: 'pct',
+    yahoo_symbol: '^GSPC',
+    stooq_symbol: '^spx',
     plain_tip: '美国 500 家核心上市公司晴雨表，全球权益资产的核心基准。',
     kb_title: '宏观配置手册',
     kb_url: '/library/investing/allocation/20260615-macro-allocation-playbook/'
@@ -126,6 +132,8 @@ export const FRED_SERIES = [
     unit: '',
     decimals: 2,
     change_mode: 'pct',
+    yahoo_symbol: '^IXIC',
+    stooq_symbol: '^ndq',
     plain_tip: '全球科技与成长股的风向标，对利率与 AI 资本开支周期尤为敏感。',
     kb_title: '宏观配置手册',
     kb_url: '/library/investing/allocation/20260615-macro-allocation-playbook/'
@@ -577,6 +585,27 @@ const VALUATION_TARGETS = [
   { code: 'SP500', name: '标普500', etf_code: '513500', market: '美股' }
 ];
 
+async function fetchChinaGoldAU9999(startDateStr) {
+  const url = 'https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=118.AU9999&fields1=f1,f2,f3&fields2=f51,f53&klt=101&fqt=0&lmt=800&end=20500101';
+  const raw = await fetchTextWithTimeout(url, { Accept: 'application/json' });
+  const payload = JSON.parse(raw);
+  const klines = (payload && payload.data && payload.data.klines) || [];
+  const points = [];
+  for (let i = 0; i < klines.length; i += 1) {
+    const [d, closeRaw] = String(klines[i]).split(',');
+    const v = Number(closeRaw);
+    if (/^\d{4}-\d{2}-\d{2}$/.test(d) && Number.isFinite(v) && v > 0) {
+      if (!startDateStr || d >= startDateStr) {
+        points.push([d, v]);
+      }
+    }
+  }
+  if (points.length < 20) {
+    throw new Error(`Eastmoney AU9999 too few points (${points.length})`);
+  }
+  return dedupeByDate(points);
+}
+
 async function fetchChina10YBond(startDateStr) {
   const url = 'https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPTA_WEB_TREASURYYIELD&columns=SOLAR_DATE,EMM00166466&sortColumns=SOLAR_DATE&sortTypes=-1&pageSize=800';
   const raw = await fetchTextWithTimeout(url, { Accept: 'application/json' });
@@ -638,7 +667,39 @@ function readExistingSnapshot() {
   }
 }
 
-export async function syncMarketRadar({ force = false } = {}) {
+export async function fetchSeriesWithFallback(meta, startDateStr) {
+  if (meta.yahoo_symbol || meta.stooq_symbol) {
+    try {
+      return await fetchExternalAsset(meta, startDateStr);
+    } catch (extErr) {
+      try {
+        const points = await fetchFredSeries(meta.id, startDateStr);
+        return { points, source: `FRED (${meta.id})` };
+      } catch (fredErr) {
+        throw new Error(`${extErr.message}; FRED fallback failed: ${fredErr.message}`);
+      }
+    }
+  }
+  const points = await fetchFredSeries(meta.id, startDateStr);
+  return { points, source: `FRED (${meta.id})` };
+}
+
+export function isSnapshotMateriallyEqual(existing, snapshot) {
+  if (!existing || !snapshot) return false;
+  const pick = (s) => ({
+    schema_version: s.schema_version,
+    as_of: s.as_of,
+    asset_order: s.asset_order,
+    macro_order: s.macro_order,
+    valuations: s.valuations,
+    temperature: s.temperature,
+    digest: s.digest,
+    series: s.series
+  });
+  return JSON.stringify(pick(existing)) === JSON.stringify(pick(snapshot));
+}
+
+export async function syncMarketRadar({ force = false, offline = false } = {}) {
   const now = new Date();
   const start = new Date(now.getTime() - WINDOW_YEARS * 366 * 86400000);
   const startDateStr = formatIsoDate(start);
@@ -648,70 +709,138 @@ export async function syncMarketRadar({ force = false } = {}) {
   const seriesMap = {};
   const warnings = [];
 
-  // 1. Fetch FRED series in parallel
-  await Promise.all(
-    FRED_SERIES.map(async (meta) => {
-      try {
-        const points = await fetchFredSeries(meta.id, startDateStr);
-        rawFred[meta.id] = points;
-        if (meta.group !== 'aux') {
-          seriesMap[meta.id] = summarizeSeries(meta, points, `FRED (${meta.id})`);
+  if (offline) {
+    if (!existing || !existing.series) {
+      throw new Error('Offline mode requires an existing _data/market_radar.json snapshot');
+    }
+    Object.assign(seriesMap, existing.series);
+  } else {
+    // 1. Fetch daily market-traded series (Yahoo primary + FRED fallback) & FRED macro series in parallel
+    await Promise.all(
+      FRED_SERIES.map(async (meta) => {
+        try {
+          const { points, source } = await fetchSeriesWithFallback(meta, startDateStr);
+          rawFred[meta.id] = points;
+          if (meta.group !== 'aux') {
+            seriesMap[meta.id] = summarizeSeries(meta, points, source);
+          }
+        } catch (err) {
+          warnings.push(`${meta.id}: ${err.message}`);
+          if (existing && existing.series && existing.series[meta.id]) {
+            seriesMap[meta.id] = existing.series[meta.id];
+          }
         }
-      } catch (err) {
-        warnings.push(`${meta.id}: ${err.message}`);
-        if (existing && existing.series && existing.series[meta.id]) {
-          seriesMap[meta.id] = existing.series[meta.id];
-        }
-      }
-    })
-  );
-
-  // 2. Derived 10Y - 2Y term spread
-  if (rawFred.DGS10 && rawFred.DGS2) {
-    seriesMap.TERM_SPREAD_10Y2Y = buildTermSpreadSeries(rawFred.DGS10, rawFred.DGS2);
-  } else if (existing && existing.series && existing.series.TERM_SPREAD_10Y2Y) {
-    seriesMap.TERM_SPREAD_10Y2Y = existing.series.TERM_SPREAD_10Y2Y;
-  }
-
-  // 3. Fetch external cross-market assets in parallel
-  await Promise.all(
-    EXTERNAL_ASSETS.map(async (asset) => {
-      try {
-        const { points, source } = await fetchExternalAsset(asset, startDateStr);
-        seriesMap[asset.id] = summarizeSeries(asset, points, source);
-      } catch (err) {
-        warnings.push(`${asset.id}: ${err.message}`);
-        if (existing && existing.series && existing.series[asset.id]) {
-          seriesMap[asset.id] = existing.series[asset.id];
-        }
-      }
-    })
-  );
-
-  // 3b. China 10Y Treasury Yield (Eastmoney) & Derived CN-US 10Y Spread
-  try {
-    const cn10yPts = await fetchChina10YBond(startDateStr);
-    seriesMap.CN10Y = summarizeSeries(
-      {
-        id: 'CN10Y',
-        group: 'macro',
-        name: '10Y 中国国债收益率',
-        short_name: '10Y 中债',
-        unit: '%',
-        decimals: 2,
-        change_mode: 'bp',
-        plain_tip: '国内无风险利率之锚，直接决定理财收益、房贷利率与 A 股估值底线。'
-      },
-      cn10yPts,
-      '中债收益率曲线'
+      })
     );
-  } catch (err) {
-    warnings.push(`CN10Y: ${err.message}`);
-    if (existing && existing.series && existing.series.CN10Y) {
-      seriesMap.CN10Y = existing.series.CN10Y;
+
+    // 2. Derived 10Y - 2Y term spread
+    if (rawFred.DGS10 && rawFred.DGS2) {
+      seriesMap.TERM_SPREAD_10Y2Y = buildTermSpreadSeries(rawFred.DGS10, rawFred.DGS2);
+    } else if (existing && existing.series && existing.series.TERM_SPREAD_10Y2Y) {
+      seriesMap.TERM_SPREAD_10Y2Y = existing.series.TERM_SPREAD_10Y2Y;
+    }
+
+    // 3. Fetch external cross-market assets in parallel
+    await Promise.all(
+      EXTERNAL_ASSETS.map(async (asset) => {
+        try {
+          const { points, source } = await fetchExternalAsset(asset, startDateStr);
+          seriesMap[asset.id] = summarizeSeries(asset, points, source);
+        } catch (err) {
+          warnings.push(`${asset.id}: ${err.message}`);
+          if (existing && existing.series && existing.series[asset.id]) {
+            seriesMap[asset.id] = existing.series[asset.id];
+          }
+        }
+      })
+    );
+
+    // 3b. China 10Y Treasury Yield (Eastmoney)
+    try {
+      const cn10yPts = await fetchChina10YBond(startDateStr);
+      seriesMap.CN10Y = summarizeSeries(
+        {
+          id: 'CN10Y',
+          group: 'macro',
+          name: '10Y 中国国债收益率',
+          short_name: '10Y 中债',
+          unit: '%',
+          decimals: 2,
+          change_mode: 'bp',
+          plain_tip: '国内无风险利率之锚，直接决定理财收益、房贷利率与 A 股估值底线。'
+        },
+        cn10yPts,
+        '中债收益率曲线'
+      );
+    } catch (err) {
+      warnings.push(`CN10Y: ${err.message}`);
+      if (existing && existing.series && existing.series.CN10Y) {
+        seriesMap.CN10Y = existing.series.CN10Y;
+      }
+    }
+
+    // 3b2. China Domestic Gold AU9999 (SGE, CNY/g)
+    try {
+      const auPts = await fetchChinaGoldAU9999(startDateStr);
+      seriesMap.AU9999 = summarizeSeries(
+        {
+          id: 'AU9999',
+          group: 'asset',
+          name: '国内黄金 AU9999',
+          short_name: '国内黄金',
+          market: '上海金',
+          unit: ' 元/克',
+          decimals: 2,
+          change_mode: 'pct',
+          plain_tip: '上海黄金交易所现货黄金价格（人民币/克），叠加汇率与国内溢价，最贴近国内买金与黄金 ETF 体感。'
+        },
+        auPts,
+        '上海黄金交易所 (AU9999)'
+      );
+    } catch (err) {
+      warnings.push(`AU9999: ${err.message}`);
+      if (existing && existing.series && existing.series.AU9999) {
+        seriesMap.AU9999 = existing.series.AU9999;
+      }
     }
   }
 
+  // Fallback derive AU9999 from international GOLD * USD/CNY / 31.1035 if still missing
+  if (!seriesMap.AU9999 && seriesMap.GOLD && seriesMap.DEXCHUS) {
+    const fxMap = new Map(seriesMap.DEXCHUS.history);
+    const fxPts = seriesMap.DEXCHUS.history;
+    const derivedAu = [];
+    seriesMap.GOLD.history.forEach(([d, gVal]) => {
+      let fxVal = fxMap.get(d);
+      if (fxVal == null) {
+        for (let i = fxPts.length - 1; i >= 0; i -= 1) {
+          if (fxPts[i][0] <= d) { fxVal = fxPts[i][1]; break; }
+        }
+      }
+      if (Number.isFinite(fxVal) && fxVal > 0) {
+        derivedAu.push([d, round((gVal * fxVal) / 31.1035, 2)]);
+      }
+    });
+    if (derivedAu.length >= 10) {
+      seriesMap.AU9999 = summarizeSeries(
+        {
+          id: 'AU9999',
+          group: 'asset',
+          name: '国内黄金 AU9999',
+          short_name: '国内黄金',
+          market: '上海金',
+          unit: ' 元/克',
+          decimals: 2,
+          change_mode: 'pct',
+          plain_tip: '上海黄金交易所现货黄金价格（人民币/克），叠加汇率与国内溢价，最贴近国内买金与黄金 ETF 体感。'
+        },
+        derivedAu,
+        'Derived (GOLD × USD/CNY ÷ 31.1035)'
+      );
+    }
+  }
+
+  // 3b-derived. CN-US 10Y Spread
   if (seriesMap.CN10Y && seriesMap.DGS10) {
     const usMap = new Map(seriesMap.DGS10.history);
     const usPts = seriesMap.DGS10.history;
@@ -781,13 +910,15 @@ export async function syncMarketRadar({ force = false } = {}) {
 
   // 3d. Core Index / ETF Valuations & Dividend Yields
   let valuations = (existing && Array.isArray(existing.valuations)) ? existing.valuations : [];
-  try {
-    valuations = await fetchIndexValuations();
-  } catch (err) {
-    warnings.push(`VALUATIONS: ${err.message}`);
+  if (!offline) {
+    try {
+      valuations = await fetchIndexValuations();
+    } catch (err) {
+      warnings.push(`VALUATIONS: ${err.message}`);
+    }
   }
 
-  const requiredIds = ['CN10Y', 'DGS10', 'CN_US_SPREAD_10Y', 'DEXCHUS', 'DCOILWTICO', 'SP500', 'NASDAQCOM'];
+  const requiredIds = ['CN10Y', 'DGS10', 'CN_US_SPREAD_10Y', 'DEXCHUS', 'VIXCLS', 'DCOILWTICO', 'SP500', 'NASDAQCOM'];
   const missing = requiredIds.filter((id) => !seriesMap[id]);
   if (missing.length) {
     throw new Error(`Missing required market series: ${missing.join(', ')}`);
@@ -805,21 +936,18 @@ export async function syncMarketRadar({ force = false } = {}) {
     as_of: latestAsOf,
     window_years: WINDOW_YEARS,
     asset_order: ['SSEC', 'HSI', 'SP500', 'NASDAQCOM', 'GOLD', 'DCOILWTICO'].filter((id) => Boolean(seriesMap[id])),
-    macro_order: ['CN10Y', 'DGS10', 'CN_US_SPREAD_10Y', 'DEXCHUS', 'GOLD', 'DCOILWTICO'].filter((id) => Boolean(seriesMap[id])),
+    macro_order: ['CN10Y', 'DGS10', 'CN_US_SPREAD_10Y', 'DEXCHUS', 'VIXCLS', 'BAMLH0A0HYM2'].filter((id) => Boolean(seriesMap[id])),
     valuations,
     temperature,
     digest,
+    warnings,
     series: seriesMap
   };
 
   // Avoid noisy commits if nothing material changed unless --force
-  if (!force && existing && existing.as_of === snapshot.as_of) {
-    const prevKey = JSON.stringify({ temperature: existing.temperature, series: existing.series });
-    const nextKey = JSON.stringify({ temperature: snapshot.temperature, series: snapshot.series });
-    if (prevKey === nextKey) {
-      console.log(`Market radar snapshot already up to date (${snapshot.as_of}).`);
-      return { changed: false, snapshot, warnings };
-    }
+  if (!force && isSnapshotMateriallyEqual(existing, snapshot)) {
+    console.log(`Market radar snapshot already up to date (${snapshot.as_of}).`);
+    return { changed: false, snapshot, warnings };
   }
 
   fs.mkdirSync(path.dirname(OUTPUT_PATH), { recursive: true });
@@ -834,7 +962,8 @@ export async function syncMarketRadar({ force = false } = {}) {
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === __filename;
 if (isMain) {
   const force = process.argv.includes('--force');
-  syncMarketRadar({ force }).catch((err) => {
+  const offline = process.argv.includes('--offline');
+  syncMarketRadar({ force, offline }).catch((err) => {
     console.error(err);
     process.exit(1);
   });

@@ -1,4 +1,9 @@
 {% assign mr = site.data.market_radar %}
+{% assign df = site.data.daily_brief_feed %}
+{% assign cm = site.data.cn_macro %}
+{% assign lpr = site.data.lpr_radar %}
+{% assign pp = site.data.province_population %}
+{% assign cp = site.data.city_population %}
 {% assign fx = site.data.fx_radar %}
 {% assign am = site.data.ai_models %}
 {% assign jr = site.data.ai_jargon_radar %}
@@ -7,8 +12,8 @@
 {% assign rr = site.data.release_radar %}
 {% assign hr = site.data.housing_radar %}
 
-{% comment %}构建期按需裁剪紧凑 JSON（约 35KB 压缩态），避免内联 600KB+ 原始快照{% endcomment %}
-{% assign market_keys = "SSEC,HSI,SP500,NASDAQCOM,GOLD,DCOILWTICO,CN10Y,DGS10,CN_US_SPREAD_10Y,DEXCHUS" | split: "," %}
+{% comment %}构建期按需裁剪紧凑 JSON（约 36KB 压缩态），避免内联 600KB+ 原始快照{% endcomment %}
+{% assign market_keys = "SSEC,HSI,AU9999,SP500,NASDAQCOM,GOLD,DCOILWTICO,CN10Y,DGS10,CN_US_SPREAD_10Y,DEXCHUS" | split: "," %}
 {% assign fx_keys = "USD,TRY,JPY,IDR" | split: "," %}
 {% assign fx_t20 = site.data.fx_subscriptions | where: "tier", "t20" %}
 {% assign empty_list = "" | split: "," %}
@@ -40,7 +45,12 @@
     "digest": {{ mr.digest | jsonify }},
     "valuations": {{ mr.valuations | jsonify }},
     {% if include.summary %}
-    "series": { "CN10Y": { "latest": {{ mr.series.CN10Y.latest | jsonify }} } }
+    "series": {
+      "CN10Y": { "latest": {{ mr.series.CN10Y.latest | jsonify }} },
+      "SSEC": { "latest": {{ mr.series.SSEC.latest | jsonify }}, "change_1d_pct": {{ mr.series.SSEC.change_1d_pct | jsonify }} },
+      "AU9999": { "latest": {{ mr.series.AU9999.latest | jsonify }}, "change_1d_pct": {{ mr.series.AU9999.change_1d_pct | jsonify }} },
+      "DEXCHUS": { "latest": {{ mr.series.DEXCHUS.latest | jsonify }} }
+    }
     {% else %}
     "series": {
       {% assign has_mk = false %}
@@ -286,7 +296,43 @@
       "avg_mom": {{ hr.summary.new_home.avg_mom | jsonify }},
       "avg_yoy": {{ hr.summary.new_home.avg_yoy | jsonify }}
     }
-  }
+  },
+  "macro_base": {
+    "cn_macro": {
+      "as_of": {{ cm.as_of | jsonify }},
+      "m1_yoy": {{ cm.latest.m1_yoy | jsonify }},
+      "m2_yoy": {{ cm.latest.m2_yoy | jsonify }},
+      "m1_m2_spread": {{ cm.latest.m1_m2_spread | jsonify }},
+      "cpi_yoy": {{ cm.latest.cpi_yoy | jsonify }},
+      "ppi_yoy": {{ cm.latest.ppi_yoy | jsonify }},
+      "cpi_ppi_spread": {{ cm.latest.cpi_ppi_spread | jsonify }}
+    },
+    "lpr": {
+      "as_of": {{ lpr.as_of | jsonify }},
+      "lpr_1y": {{ lpr.latest.lpr_1y | jsonify }},
+      "lpr_5y": {{ lpr.latest.lpr_5y | jsonify }}
+    },
+    "population": {
+      "as_of": {{ pp.as_of | jsonify }},
+      "latest_births": {{ pp.national.latest_births | jsonify }},
+      "latest_marriages": {{ pp.national.latest_marriages | jsonify }},
+      "dual_growth_provinces": {{ pp.summary.quadrant_counts.dual_growth | jsonify }},
+      "growing_cities": {{ cp.summary.growing_count | jsonify }}
+    }
+  }{% if include.summary %},
+  "feed": {
+    "as_of": {{ df.as_of | jsonify }},
+    "headline": {{ df.finance_news[0].title | default: df.tech_ai_news[0].title | jsonify }},
+    "tech_headline": {{ df.tech_ai_news[0].title | jsonify }}
+  }{% else %},
+  "feed": {
+    "as_of": {{ df.as_of | jsonify }},
+    "updated_at": {{ df.updated_at | jsonify }},
+    "finance_news": {{ df.finance_news | jsonify }},
+    "tech_ai_news": {{ df.tech_ai_news | jsonify }},
+    "github_hot": {{ df.github_hot | jsonify }},
+    "fx_board": {{ df.fx_board | jsonify }}
+  }{% endif %}
 }
 {% endcapture %}
 <script id="daily-brief-data" type="application/json">{{ brief_json | strip_newlines | replace: '<', '\u003c' }}</script>

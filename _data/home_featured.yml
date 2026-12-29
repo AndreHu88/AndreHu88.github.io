@@ -1,0 +1,41 @@
+# 首页「快捷展示 · 王牌看板」数据配置
+# 以后每次上线有意思的新看板或互动工具，只需在这里增删/调整顺序即可自动呈现。
+- id: daily-brief
+  title: 今日早报
+  badge: 每日双更
+  tag: 行情 · 要闻
+  tagline: 2 分钟扫完国内优先 5×2 行情、过去 24 小时财经与 AI 要闻、六大货币汇率与投资机会。
+  url: /brief/
+  icon: wb_sunny
+  tone: coral
+  metric_key: brief_news
+
+- id: market-radar
+  title: 全球市场温度计
+  badge: 实时行情
+  tag: 投资 · 宏观
+  tagline: 综合中美 10Y 国债、国际与国内黄金、全球核心资产与宽基 ETF 估值分红。
+  url: /market/
+  icon: monitoring
+  tone: indigo
+  metric_key: market_temp
+
+- id: housing-cycle
+  title: 70城房价 & LPR
+  badge: 互动对比
+  tag: 城市 · 地产
+  tagline: 一手/二手切换、自选城市 15 年全周期走势对比、房贷体感换算与 5 年期 LPR 追踪。
+  url: /housing/
+  icon: location_city
+  tone: amber
+  metric_key: housing_mom
+
+- id: population-hub
+  title: 人口与新生儿看板
+  badge: 长期周期
+  tag: 人口 · 城市
+  tagline: 追踪全国新生儿与结婚对数、31 省人口结构与 36 座重点城市净流入趋势。
+  url: /population/
+  icon: groups
+  tone: emerald
+  metric_key: pop_births

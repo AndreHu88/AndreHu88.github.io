@@ -212,6 +212,7 @@
       valSort: 'default'
     };
 
+    var tempEl = rootEl.querySelector('[data-mk-temperature]');
     var coreGridEl = rootEl.querySelector('[data-mk-core-grid]');
     var macroEl = rootEl.querySelector('[data-mk-macro]');
     var cnMacroEl = rootEl.querySelector('[data-mk-cn-macro]');
@@ -320,7 +321,7 @@
 
       var w = 720;
       var h = 240;
-      var padL = 56;
+      var padL = 68;
       var padR = 14;
       var padT = 16;
       var padB = 26;
@@ -404,6 +405,49 @@
       if (typeof modalEl.showModal === 'function') modalEl.showModal();
     }
 
+    function renderTemperature() {
+      if (!tempEl || !snapshot.temperature) return;
+      var t = snapshot.temperature;
+      var score = Number(t.score);
+      var bandKey = escapeHtml(t.band_key || 'mild');
+      var comps = Array.isArray(t.components) ? t.components : [];
+      var digest = Array.isArray(snapshot.digest) ? snapshot.digest : [];
+      var compHtml = comps.map(function (c) {
+        var cs = clamp(Number(c.score) || 0, 0, 100);
+        var tone = cs <= 35 ? 'low' : cs >= 70 ? 'high' : 'mid';
+        return '<div class="mk-temp-comp">' +
+          '<div class="mk-temp-comp__row">' +
+            '<span>' + escapeHtml(c.label) + '</span>' +
+            '<b>' + cs.toFixed(0) + '° <small>(' + escapeHtml(c.weight) + '%)</small></b>' +
+          '</div>' +
+          '<div class="mk-bar-track"><i class="mk-bar-fill mk-bar-fill--' + tone + '" style="width:' + clamp(cs, 3, 100) + '%"></i></div>' +
+        '</div>';
+      }).join('');
+
+      var digestHtml = digest.length
+        ? '<ul class="mk-temp-digest">' + digest.map(function (line) {
+            return '<li>' + escapeHtml(line) + '</li>';
+          }).join('') + '</ul>'
+        : '';
+
+      tempEl.innerHTML =
+        '<div class="mk-temp-card mk-temp-card--' + bandKey + '">' +
+          '<div class="mk-temp-main">' +
+            '<div class="mk-temp-gauge">' +
+              '<span class="mk-temp-kicker">全市场综合温度</span>' +
+              '<div class="mk-temp-score-row">' +
+                '<strong class="mk-temp-score">' + (Number.isFinite(score) ? score.toFixed(1) : '—') + '°</strong>' +
+                '<span class="mk-temp-weather">' + escapeHtml(t.weather || '') + '</span>' +
+              '</div>' +
+              '<p class="mk-temp-label">' + escapeHtml(t.label || '') + '</p>' +
+            '</div>' +
+            '<p class="mk-temp-summary">' + escapeHtml(t.summary || '') + '</p>' +
+          '</div>' +
+          '<div class="mk-temp-comps">' + compHtml + '</div>' +
+        '</div>' +
+        digestHtml;
+    }
+
     function renderCoreGrid() {
       if (!coreGridEl) return;
       coreGridEl.innerHTML = assetOrder.map(function (id) {
@@ -418,6 +462,15 @@
         var med3y = medianValue(item.history.map(function (p) { return p[1]; }));
         var svg = buildInteractiveCardSvg(sliced, stroke, id + '-' + state.windowDays, med3y, 78);
         var windowLabel = state.windowDays === 90 ? '90D' : state.windowDays === 1095 ? '3Y' : '1Y';
+        var cnGoldChip = '';
+        if (id === 'GOLD' && snapshot.series.AU9999) {
+          var au = snapshot.series.AU9999;
+          cnGoldChip = '<button class="mk-au-chip" type="button" data-open-modal="AU9999" title="查看上海金 AU9999 3年走势">' +
+            '<span>国内金 AU9999</span>' +
+            '<strong>¥' + formatNumber(au.latest, 2) + '/克</strong>' +
+            '<em class="' + dirClass(au.change_1d_pct) + '">' + (au.change_1d_pct > 0 ? '+' : '') + au.change_1d_pct.toFixed(2) + '%</em>' +
+          '</button>';
+        }
 
         return '<article class="mk-hero-card" data-spotlight data-card-id="' + escapeHtml(id) + '">' +
           '<div class="mk-hero-card__top">' +
@@ -434,6 +487,7 @@
             '</strong>' +
             '<span class="mk-hero-card__hover" data-card-hover>1日 <b class="' + dirClass(item.change_1d_pct) + '">' + (item.change_1d_pct > 0 ? '+' : '') + item.change_1d_pct.toFixed(2) + '%</b></span>' +
           '</div>' +
+          cnGoldChip +
           svg +
           '<div class="mk-level-wrap">' +
             '<div class="mk-level-row"><span>3年 ' + formatNumber(item.min_3y, item.decimals) + ' – ' + formatNumber(item.max_3y, item.decimals) + '</span><span>' + zone.label + ' ' + Math.round(item.percentile_3y) + '%</span></div>' +
@@ -484,6 +538,7 @@
             '<div class="mk-bar-track"><i class="mk-bar-fill mk-bar-fill--' + zone.tone + '" style="width:' + clamp(item.percentile_3y, 3, 100) + '%"></i></div>' +
           '</div>' +
           '<p class="mk-anchor-card__tip">' + escapeHtml(item.plain_tip) + '</p>' +
+          '<div class="mk-anchor-card__foot"><span>' + escapeHtml(item.source || '') + '</span><time>' + escapeHtml(item.as_of || '') + '</time></div>' +
         '</article>';
       }).join('');
 
@@ -721,6 +776,7 @@
       });
     }
 
+    renderTemperature();
     renderCoreGrid();
     renderMacroAnchors();
     renderCnMacro();

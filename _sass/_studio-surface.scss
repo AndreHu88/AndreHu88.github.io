@@ -118,29 +118,51 @@
     align-items: center;
     gap: 10px;
     font-family: var(--serif);
-    font-size: 23px;
+    font-size: 22px;
     font-weight: 700;
     letter-spacing: -0.025em;
     transition: opacity 0.18s ease;
   }
 
   .brand:hover {
-    opacity: 0.86;
+    opacity: 0.88;
+  }
+
+  .brand--footer {
+    gap: 8px;
+    font-size: 19px;
   }
 
   .brand__mark {
-    display: inline-grid;
-    place-items: center;
-    width: 28px;
-    height: 28px;
-    border-radius: 8px;
-    background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 68%, #0EA5E9));
-    color: #FFFFFF;
-    font-family: var(--mono);
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 4px 12px -4px color-mix(in srgb, var(--accent) 60%, transparent);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #1E40AF 0%, var(--accent) 55%, #0284C7 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 4px 12px -4px color-mix(in srgb, var(--accent) 58%, transparent);
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .brand--footer .brand__mark {
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+  }
+
+  .brand:hover .brand__mark {
+    transform: translateY(-1px) scale(1.03);
+  }
+
+  .brand__mark .brand__svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    fill: none;
+    stroke: none;
   }
 
   /* --------------------------------------------------------------------------
@@ -500,12 +522,62 @@
   .about-intro,
   .about-principles article,
   .about-focus__grid article,
-  .about-stats > div,
   .about-guide nav a {
     border-radius: 15px;
     background: var(--studio-surface);
     box-shadow: inset 0 1px 0 var(--studio-specular), var(--studio-elev-1);
     transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .about-intro {
+    max-width: none;
+    grid-template-columns: 124px minmax(0, 1fr);
+    gap: 28px 34px;
+    margin: 0 0 28px;
+    padding: 30px 34px;
+    border: 1px solid var(--border);
+  }
+
+  .about-avatar {
+    width: 124px;
+    height: 124px;
+    box-shadow: 0 0 0 3px var(--surface), 0 0 0 5px var(--border-strong), var(--studio-elev-1);
+  }
+
+  .about-eyebrow {
+    display: inline-block;
+    margin-bottom: 6px;
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  .about-lead {
+    margin: 10px 0 0 !important;
+    color: var(--ink-soft);
+    font-size: 14.5px;
+    line-height: 1.72;
+  }
+
+  .about-intro__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 18px;
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+
+  .about-intro__foot .about-topics {
+    margin-top: 0;
+  }
+
+  .about-intro__foot .about-contact {
+    grid-column: auto;
   }
 
   .about-guide nav a:hover,
@@ -517,23 +589,137 @@
   }
 
   .about-stats {
+    display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0 0 48px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    overflow: visible;
+  }
+
+  .about-stats > div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 18px 12px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--studio-surface);
+    box-shadow: inset 0 1px 0 var(--studio-specular), var(--studio-elev-1);
+  }
+
+  .about-stats > div:first-child {
+    border-left: 1px solid var(--border);
+  }
+
+  .about-stats strong {
+    color: var(--ink);
+    font-family: var(--mono);
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .about-stats span {
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  .about-guide {
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+    padding: 32px 34px;
+    margin-bottom: 48px;
+  }
+
+  .about-guide__intro {
+    max-width: 720px;
+  }
+
+  .about-map-groups {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .about-map-group h3 {
+    margin: 0 0 12px;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .about-map-group nav {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .about-map-group:nth-child(1) nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .about-map-group:nth-child(2) nav {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .about-map-group:nth-child(2) nav a:first-child {
+    grid-column: span 2;
   }
 
   @media (max-width: 960px) {
     .about-stats {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
-  }
 
-  @media (max-width: 640px) {
-    .about-stats {
+    .about-map-group nav,
+    .about-map-group:nth-child(1) nav,
+    .about-map-group:nth-child(2) nav {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .about-map-group:nth-child(2) nav a:first-child {
+      grid-column: span 2;
     }
   }
 
-  .about-avatar {
-    box-shadow: 0 0 0 3px var(--surface), 0 0 0 5px var(--border-strong), var(--studio-elev-1);
+  @media (max-width: 640px) {
+    .about-intro {
+      grid-template-columns: 1fr;
+      padding: 24px 20px;
+      text-align: center;
+    }
+
+    .about-intro__foot {
+      justify-content: center;
+    }
+
+    .about-stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .about-guide {
+      padding: 24px 18px;
+    }
+
+    .about-map-group nav,
+    .about-map-group:nth-child(1) nav,
+    .about-map-group:nth-child(2) nav {
+      grid-template-columns: 1fr;
+    }
+
+    .about-map-group:nth-child(2) nav a:first-child {
+      grid-column: span 1;
+    }
   }
 
   /* --------------------------------------------------------------------------

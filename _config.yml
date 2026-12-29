@@ -2,9 +2,9 @@
 # 这个文档包含了本博客的设定信息，你可以编辑它来个性化自己的博客，
 #
 # 井号后面的文字是说明文档，不会被程序读取。
-name: Jack Hu
+name: Jack Lab
 # 描述/签名
-description: 长期写作，持续思考，让知识系统化
+description: 观察世界，造点有趣的东西。
 
 #
 # 下面的设定都是可选的
@@ -14,7 +14,7 @@ description: 长期写作，持续思考，让知识系统化
 avatar: https://avatars.githubusercontent.com/u/18731383?v=4
 
 # 你的favicon（出现在浏览器tab上）图片URL，建议使用较小(64px × 64px)的图片
-favicon: /images/jack-avatar.png
+favicon: /images/favicon.svg
 
 
 # 全部栏目按 group 分组，按配置顺序展示。设置唯一的正整数 pin 后，按从小到大的顺序常驻顶部。
@@ -99,7 +99,7 @@ footer-links:
   youtube: # channel/<your_long_string> or user/<user-name>
 
 # 站点页脚的文字
-footer-text: 保持好奇，长期写作，让思考留下痕迹。
+footer-text: 观察世界，造点有趣的东西。
 
 # 输入Disqus shortname，即可添加评论区，细节可阅读文档。
 disqus: Jack  #shortname

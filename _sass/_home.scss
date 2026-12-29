@@ -91,8 +91,32 @@
 
 .home-brief__kicker {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
+}
+
+.home-brief__role {
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.home-brief__sep {
+  color: var(--muted);
+}
+
+.home-brief__headline-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.home-brief__sub {
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 500;
 }
 
 .home-brief__pulse {
@@ -247,6 +271,119 @@
 [data-theme="dark"] .home-brief__story--builders .home-brief__story-label i { background: #A78BFA; }
 
 // =========================================================
+// 1.5 快捷展示区：精选造物与有趣实验
+// =========================================================
+.home-featured-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.home-featured-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 18px 18px 16px;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background: var(--surface);
+  transition: border-color .18s ease, transform .18s ease, box-shadow .18s ease;
+
+  &:hover {
+    border-color: var(--border-strong);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px -22px rgba(15, 23, 42, .22);
+
+    h3 { color: var(--accent); }
+  }
+
+  h3 {
+    margin: 2px 0 0;
+    font-family: var(--serif);
+    font-size: 16.5px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--ink);
+    transition: color .15s ease;
+  }
+
+  p {
+    margin: 0;
+    flex: 1;
+    color: var(--ink-soft);
+    font-size: 12.5px;
+    line-height: 1.58;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+.home-featured-card__top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.home-featured-card__icon.material-symbols-rounded {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 18px;
+}
+
+.home-featured-card--coral .home-featured-card__icon { background: rgba(225, 29, 72, .10); color: #E11D48; }
+.home-featured-card--amber .home-featured-card__icon { background: var(--warning-soft); color: var(--warning); }
+.home-featured-card--indigo .home-featured-card__icon { background: rgba(79, 70, 229, .10); color: #4F46E5; }
+.home-featured-card--emerald .home-featured-card__icon { background: var(--success-soft); color: var(--success); }
+[data-theme="dark"] .home-featured-card--coral .home-featured-card__icon { background: rgba(251, 113, 133, .14); color: #FB7185; }
+[data-theme="dark"] .home-featured-card--indigo .home-featured-card__icon { background: rgba(129, 140, 248, .15); color: #818CF8; }
+
+.home-featured-card__badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-subtle);
+  color: var(--ink-soft);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.home-featured-card__arrow {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.home-featured-card__foot {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.home-featured-card__tag {
+  color: var(--muted);
+  font-size: 11.5px;
+}
+
+.home-featured-card__metric {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+// =========================================================
 // 2. 工作台区块：宏观与城市（3 列 Bento 核心卡）
 // =========================================================
 .home-workbench {
@@ -379,6 +516,14 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
+}
+
+.home-ai-grid--7 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.home-ai-tile--lead {
+  grid-column: span 2;
 }
 
 .home-ai-tile {
@@ -603,8 +748,10 @@
 // =========================================================
 @media (max-width: 1024px) {
   .home-brief__stories { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-featured-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .home-macro-grid { grid-template-columns: 1fr; }
-  .home-ai-grid, .home-tools__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-ai-grid, .home-ai-grid--7, .home-tools__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-ai-tile--lead { grid-column: span 2; }
   .home-quiet-reading { grid-template-columns: 1fr; gap: 24px; }
 }
 
@@ -615,6 +762,8 @@
   .home-search-pill { flex: 1; kbd { display: none; } }
   .home-brief__stories { grid-template-columns: 1fr; }
   .home-brief__story { padding: 13px 18px; p { -webkit-line-clamp: 1; } }
-  .home-ai-grid, .home-tools__grid { grid-template-columns: 1fr; }
+  .home-featured-grid { grid-template-columns: 1fr; }
+  .home-ai-grid, .home-ai-grid--7, .home-tools__grid { grid-template-columns: 1fr; }
+  .home-ai-tile--lead { grid-column: span 1; }
   .home-quiet-reading { padding: 20px 0 44px; }
 }

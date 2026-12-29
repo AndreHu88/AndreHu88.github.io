@@ -1,18 +1,18 @@
 ---
 layout: default
 title: 今日早报
-description: 一屏聚合市场看板、外区汇率与 AI 订阅、三大主力 AI 工具版本、一线大模型动态、AI 热词周报、掘金独立产品与 Skills 活跃榜，支持一键复制 Markdown 早报与每日晨读打卡。
+description: 每日晨间情报：国内优先 5×2 行情速览（含国际与国内黄金、美元人民币、10Y 中债）、精简 24h 财经与 AI 要闻、掘金中文新作与 GitHub 爆火项目、汇率与估值机会。
 permalink: /brief/
 ---
 <section class="bf-terminal" data-brief-hub>
-  <!-- 1. 报刊式早报头版：日期、一句话总评、克制操作与极简筛选栏 -->
+  <!-- 1. 晨间情报头版 -->
   <header class="bf-masthead">
     <div class="bf-masthead__top">
       <div class="bf-masthead__title-block">
         <div class="bf-masthead__kicker">
           <span class="bf-masthead__date" data-bf-date-meta>
             <i class="bf-live-dot" aria-hidden="true"></i>
-            <span>正在汇总 8 路雷达快照…</span>
+            <span>正在加载今日晨间情报…</span>
           </span>
           <button class="bf-freshness-toggle" type="button" data-bf-freshness-toggle aria-expanded="false" aria-controls="bf-freshness-drawer">
             <span>数据源</span>
@@ -20,7 +20,7 @@ permalink: /brief/
           </button>
         </div>
         <h1>最新早报</h1>
-        <p class="bf-masthead__lead" data-bf-lead>两分钟看完市场水温、外区汇率、三大 AI 工具发版与独立开发热点。</p>
+        <p class="bf-masthead__lead" data-bf-lead>两分钟扫完国内与全球核心行情、24 小时高价值要闻、新鲜项目与汇率机会。</p>
       </div>
 
       <div class="bf-masthead__actions">
@@ -37,84 +37,106 @@ permalink: /brief/
 
     <div class="bf-masthead__bar">
       <div class="bf-tabs" role="group" aria-label="板块聚焦筛选">
-        <button class="bf-tab is-active" type="button" data-bf-filter="all" aria-pressed="true">全部</button>
-        <button class="bf-tab" type="button" data-bf-filter="markets" aria-pressed="false">市场与汇率</button>
-        <button class="bf-tab" type="button" data-bf-filter="ai" aria-pressed="false">AI 与版本</button>
-        <button class="bf-tab" type="button" data-bf-filter="builders" aria-pressed="false">独立与开源</button>
+        <button class="bf-tab is-active" type="button" data-bf-filter="all" aria-pressed="true">全部视角</button>
+        <button class="bf-tab" type="button" data-bf-filter="markets" aria-pressed="false">财经与投资</button>
+        <button class="bf-tab" type="button" data-bf-filter="ai" aria-pressed="false">AI 与科技</button>
+        <button class="bf-tab" type="button" data-bf-filter="builders" aria-pressed="false">新鲜项目</button>
       </div>
-
-      <div class="bf-progress-wrap">
-        <span class="bf-read-badge" data-bf-progress aria-live="polite">0 / 7 已阅</span>
-        <button class="bf-text-btn" type="button" data-bf-reset-read hidden>重置</button>
-      </div>
+      <span class="bf-update-hint" data-bf-feed-time>早晚自动刷新</span>
     </div>
   </header>
 
-  <!-- 折叠面板：8 路数据源同步新鲜度 -->
-  <section class="bf-freshness-drawer" id="bf-freshness-drawer" data-bf-freshness-drawer hidden aria-label="8 路数据源同步状态">
+  <!-- 折叠面板：全站数据源新鲜度 -->
+  <section class="bf-freshness-drawer" id="bf-freshness-drawer" data-bf-freshness-drawer hidden aria-label="数据源同步状态">
     <div class="bf-freshness-grid" data-bf-freshness-grid></div>
   </section>
 
-  <!-- 2. 今日 4 条关键结论 -->
-  <section class="bf-block bf-block--first" aria-labelledby="bf-signals-title">
-    <div class="bf-block__head">
-      <h2 id="bf-signals-title">本期关键结论</h2>
+  <!-- 2. 昨夜今晨行情（5×2 国内优先网格，市场温度收作标题旁胶囊） -->
+  <section class="bf-block bf-block--first" data-bf-section="markets" aria-labelledby="bf-ticker-title">
+    <div class="bf-block__head bf-block__head--row">
+      <div class="bf-head-with-pill">
+        <h2 id="bf-ticker-title">昨夜今晨行情</h2>
+        <a class="bf-temp-pill" href="{{ site.baseurl }}/market/" data-bf-temp-pill></a>
+      </div>
+      <a class="bf-section-link" href="{{ site.baseurl }}/market/">完整市场看板 →</a>
     </div>
-    <div class="bf-signals-grid" data-bf-signals></div>
+    <div class="bf-ticker-strip bf-ticker-strip--5x2" data-bf-ticker></div>
   </section>
 
-  <!-- 3. 三大主力 AI 工具双轨版本条（Codex · Claude Code · Antigravity） -->
-  <section class="bf-block" data-bf-apps-section aria-labelledby="bf-apps-title">
+  <!-- 3. 过去 24 小时要闻（每栏 1 条头条卡 + 4 条极简单行标题，30 秒扫完） -->
+  <section class="bf-block" data-bf-section="news" aria-labelledby="bf-news-title">
     <div class="bf-block__head bf-block__head--row">
       <div>
-        <h2 id="bf-apps-title">三大主力 AI 工具版本</h2>
-        <p>桌面端 App 与终端 CLI 双轨追踪，点击直达工具动态看完整更新亮点。</p>
+        <h2 id="bf-news-title">过去 24 小时要闻</h2>
+        <p>每栏精选 1 条头条 + 4 条速览，剔除水文与重复，30 秒看清今天发生了什么。</p>
+      </div>
+    </div>
+    <div class="bf-news-grid">
+      <article class="bf-feed-card" data-bf-feed="finance" data-bf-group="markets"></article>
+      <article class="bf-feed-card" data-bf-feed="tech" data-bf-group="ai"></article>
+    </div>
+  </section>
+
+  <!-- 4. 新鲜项目与趋势（掘金中文精选 + GitHub 爆火新项目 Top 5） -->
+  <section class="bf-block" data-bf-section="builders" aria-labelledby="bf-discover-title">
+    <div class="bf-block__head bf-block__head--row">
+      <div>
+        <h2 id="bf-discover-title">新鲜项目与趋势</h2>
+        <p>全中文解读的全球有趣新产品，搭配 GitHub 近 7 天星标飙升的热门项目。</p>
+      </div>
+      <a class="bf-section-link" href="{{ site.baseurl }}/indie/">全部掘金新作 →</a>
+    </div>
+    <div class="bf-news-grid">
+      <article class="bf-feed-card" data-bf-feed="indie" data-bf-group="builders"></article>
+      <article class="bf-feed-card" data-bf-feed="github" data-bf-group="builders"></article>
+    </div>
+  </section>
+
+  <!-- 5. 汇率与投资机会扫描 -->
+  <section class="bf-block" data-bf-section="markets" aria-labelledby="bf-invest-title">
+    <div class="bf-block__head bf-block__head--row">
+      <div>
+        <h2 id="bf-invest-title">汇率与投资机会</h2>
+        <p>六大常用货币兑人民币参考汇率与跨境换汇水位，叠加宽基低估分位与高股息超中债扫描。</p>
+      </div>
+      <a class="bf-section-link" href="{{ site.baseurl }}/models/subscriptions/">完整汇率走势 →</a>
+    </div>
+    <div class="bf-news-grid">
+      <article class="bf-feed-card" data-bf-panel="fx-invest" data-bf-group="markets"></article>
+      <article class="bf-feed-card" data-bf-panel="val-opps" data-bf-group="markets"></article>
+    </div>
+  </section>
+
+  <!-- 6. 主力 AI 工具发版 -->
+  <section class="bf-block" data-bf-section="ai" data-bf-apps-section aria-labelledby="bf-apps-title">
+    <div class="bf-block__head bf-block__head--row">
+      <div>
+        <h2 id="bf-apps-title">主力 AI 工具发版</h2>
+        <p>Claude Code、Codex、Antigravity 桌面与 CLI 最新版本及更新亮点。</p>
       </div>
       <a class="bf-section-link" href="{{ site.baseurl }}/releases/">全部 {{ site.data.release_radar.summary.total_tools | default: 30 }} 款工具链 →</a>
     </div>
     <div class="bf-apps-grid" data-bf-apps></div>
   </section>
 
-  <!-- 4. 主控制台：6 源舒展 Bento 卡片 -->
-  <section class="bf-block" aria-labelledby="bf-bento-title">
-    <div class="bf-block__head">
-      <h2 id="bf-bento-title">分板块速览</h2>
-    </div>
-
-    <div class="bf-bento" data-bf-bento>
-      <article class="bf-card bf-card--market" data-bf-card="market" data-bf-group="markets" data-spotlight></article>
-      <article class="bf-card bf-card--fx" data-bf-card="fx" data-bf-group="markets" data-spotlight></article>
-      <article class="bf-card bf-card--housing" data-bf-card="housing" data-bf-group="markets" data-spotlight></article>
-      <article class="bf-card bf-card--indie" data-bf-card="indie" data-bf-group="builders" data-spotlight></article>
-      <article class="bf-card bf-card--models" data-bf-card="models" data-bf-group="ai" data-spotlight></article>
-      <article class="bf-card bf-card--jargon" data-bf-card="jargon" data-bf-group="ai" data-spotlight></article>
-      <article class="bf-card bf-card--skills" data-bf-card="skills" data-bf-group="builders" data-spotlight></article>
-    </div>
-  </section>
-
-  <!-- 5. 底部轻量工作台：最新文章 + 高频工具 -->
-  <section class="bf-block" aria-labelledby="bf-quick-title">
-    <div class="bf-quickbar" data-bf-quickbar>
-      <div class="bf-quickbar__post">
-        <span class="bf-quickbar__eyebrow" id="bf-quick-title">最近更新的文章</span>
-        {% assign latest_post = site.posts | first %}
-        {% if latest_post %}
-        <a class="bf-quickbar__post-link" href="{{ site.baseurl }}{{ latest_post.url }}">
-          <strong>{{ latest_post.title }}</strong>
-          <small>{{ latest_post.date | date: "%Y-%m-%d" }}{% if latest_post.tags.size > 0 %} · {{ latest_post.tags | first }}{% endif %}</small>
-        </a>
-        {% endif %}
-      </div>
-      <div class="bf-quickbar__tools" aria-label="晨间常用工具">
-        <span class="bf-quickbar__eyebrow">常用工作台</span>
-        <div class="bf-quickbar__links">
-          <a href="{{ site.baseurl }}/tools/exchange-rate/"><span class="material-symbols-rounded" aria-hidden="true">currency_exchange</span>汇率换算</a>
-          <a href="{{ site.baseurl }}/tools/portfolio-rebalance/"><span class="material-symbols-rounded" aria-hidden="true">balance</span>组合再平衡</a>
-          <a href="{{ site.baseurl }}/tools/pomodoro-timer/"><span class="material-symbols-rounded" aria-hidden="true">timer</span>番茄时钟</a>
-          <a href="{{ site.baseurl }}/models/cost/"><span class="material-symbols-rounded" aria-hidden="true">calculate</span>AI 成本罗盘</a>
+  <!-- 7. 周期慢变量底盘（默认折叠） -->
+  <section class="bf-block" data-bf-tier="macro-base" data-bf-section="markets" aria-label="宏观慢变量底盘">
+    <details class="bf-slow-drawer">
+      <summary class="bf-slow-drawer__summary">
+        <div class="bf-slow-drawer__left">
+          <span class="bf-tier-pill bf-tier-pill--slow">月度 / 年度底盘</span>
+          <strong>房价、流动性、LPR 与人口慢变量</strong>
+          <span class="bf-slow-drawer__preview" data-bf-slow-preview>点击展开查看 70 城房价、M1/M2、5Y LPR 与人口速览</span>
+        </div>
+        <span class="material-symbols-rounded bf-slow-drawer__caret" aria-hidden="true">expand_more</span>
+      </summary>
+      <div class="bf-slow-drawer__body">
+        <div class="bf-bento bf-bento--2">
+          <article class="bf-card bf-card--housing" data-bf-card="housing" data-bf-group="markets"></article>
+          <article class="bf-card bf-card--macro-base" data-bf-card="macro_base" data-bf-group="markets"></article>
         </div>
       </div>
-    </div>
+    </details>
   </section>
 </section>
 

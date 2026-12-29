@@ -16,7 +16,7 @@
 {%- endfor -%}
 <header class="site-header" data-site-header>
   <div class="site-header__inner">
-    <a class="brand" href="{{ site.baseurl }}/" aria-label="返回首页"><span class="brand__mark">JH</span><span class="brand__name">Jack Hu</span></a>
+    <a class="brand" href="{{ site.baseurl }}/" aria-label="返回首页">{% include brand-logo.html %}<span class="brand__name">{{ site.name }}</span></a>
     {% include cockpit-bar.html %}
 
     <div class="header-actions">

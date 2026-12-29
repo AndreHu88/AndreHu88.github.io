@@ -9,7 +9,7 @@
 
   var STORAGE_READ_KEY = 'sohod.brief.read.v1';
   var INDIE_VAULT_KEY = 'sohod.indie.vault.v1';
-  var CARD_IDS = ['market', 'fx', 'housing', 'indie', 'models', 'jargon', 'skills'];
+  var CARD_IDS = ['market', 'fx', 'models', 'indie', 'jargon', 'skills', 'housing', 'macro_base'];
 
   function escapeHtml(value) {
     return String(value == null ? '' : value).replace(/[&<>'"]/g, function (ch) {
@@ -484,14 +484,27 @@
     lines.push('');
     lines.push(isMd ? '## 二、市场与宽基估值（' + (market.as_of || '—') + '）' : '—— 市场与估值（' + (market.as_of || '—') + '）——');
     var assetKeys = Array.isArray(market.asset_order) && market.asset_order.length
-      ? market.asset_order
+      ? market.asset_order.slice()
       : ['SSEC', 'HSI', 'SP500', 'NASDAQCOM', 'GOLD', 'DCOILWTICO'];
+    if (series.AU9999 && assetKeys.indexOf('AU9999') === -1) assetKeys.splice(2, 0, 'AU9999');
     assetKeys.forEach(function (key) {
       var s = series[key];
       if (!s) return;
       var valStr = formatSeriesValue(s.latest, s.decimals, s.unit);
       lines.push((isMd ? '- ' : '• ') + (s.short_name || s.name) + '：' + valStr + '（日 ' + formatSignedPct(s.change_1d_pct, 2) + '，3年 ' + Math.round(safeNumber(s.percentile_3y)) + '%分位）');
     });
+
+    var feed = payload && payload.feed;
+    if (feed && ((Array.isArray(feed.finance_news) && feed.finance_news.length) || (Array.isArray(feed.tech_ai_news) && feed.tech_ai_news.length))) {
+      lines.push('');
+      lines.push(isMd ? '## 今日 24h 精选要闻' : '—— 今日 24h 精选要闻 ——');
+      (feed.finance_news || []).slice(0, 3).forEach(function (n) {
+        lines.push((isMd ? '- [财经] ' : '• [财经] ') + n.title);
+      });
+      (feed.tech_ai_news || []).slice(0, 3).forEach(function (n) {
+        lines.push((isMd ? '- [AI/科技] ' : '• [AI/科技] ') + n.title);
+      });
+    }
 
     var cheapVals = (Array.isArray(market.valuations) ? market.valuations : [])
       .filter(function (v) { return Number(v.pe_percentile) <= 25; })
@@ -635,123 +648,6 @@
     '</div>';
   }
 
-  function renderMarketCard(payload, baseurl, isRead) {
-    var market = payload.market || {};
-    var series = market.series || {};
-    var temp = market.temperature || {};
-    var assetKeys = Array.isArray(market.asset_order) && market.asset_order.length
-      ? market.asset_order
-      : ['SSEC', 'HSI', 'SP500', 'NASDAQCOM', 'GOLD', 'DCOILWTICO'];
-
-    var assetTiles = assetKeys.map(function (key) {
-      var s = series[key];
-      if (!s) return '';
-      var hasPct = s.change_1d_pct !== null && s.change_1d_pct !== undefined && s.change_1d_pct !== '' && Number.isFinite(Number(s.change_1d_pct));
-      var pct = hasPct ? Number(s.change_1d_pct) : NaN;
-      var isUp = hasPct ? pct >= 0 : null;
-      var trendCls = isUp === true ? 'is-up' : (isUp === false ? 'is-down' : '');
-      var valStr = formatSeriesValue(s.latest, s.decimals, '');
-      var pct3y = Math.round(safeNumber(s.percentile_3y));
-      return '<div class="bf-asset-tile">' +
-        '<div class="bf-asset-tile__top">' +
-          '<span class="bf-asset-tile__name">' + escapeHtml(s.short_name || s.name) + '</span>' +
-          '<span class="bf-asset-tile__chg ' + trendCls + '">' + escapeHtml(formatSignedPct(s.change_1d_pct, 2)) + '</span>' +
-        '</div>' +
-        '<div class="bf-asset-tile__mid">' +
-          '<strong>' + escapeHtml(valStr) + '</strong>' +
-          buildSparklineSvg(s.recent, isUp) +
-        '</div>' +
-        '<div class="bf-asset-tile__bar" title="近 3 年分位 ' + pct3y + '%">' +
-          '<span style="width:' + Math.min(100, Math.max(0, pct3y)) + '%"></span>' +
-        '</div>' +
-        '<div class="bf-asset-tile__foot">3Y 分位 ' + pct3y + '%</div>' +
-      '</div>';
-    }).join('');
-
-    var cn10y = safeNumber(series.CN10Y && series.CN10Y.latest, 0);
-    var valuations = Array.isArray(market.valuations) ? market.valuations : [];
-    var cheap = valuations.filter(function (v) { return Number(v.pe_percentile) <= 25; })
-      .sort(function (a, b) { return Number(a.pe_percentile) - Number(b.pe_percentile); })
-      .slice(0, 3);
-    var highDiv = valuations.filter(function (v) { return cn10y > 0 && Number(v.dividend_yield) > cn10y; })
-      .sort(function (a, b) { return Number(b.dividend_yield) - Number(a.dividend_yield); })
-      .slice(0, 2);
-
-    var valChips = cheap.map(function (v) {
-      return '<span class="bf-chip bf-chip--good">低估 · ' + escapeHtml(v.name) + ' ' + escapeHtml(v.pe_percentile) + '%分位</span>';
-    }).concat(highDiv.map(function (v) {
-      return '<span class="bf-chip bf-chip--amber">高息 · ' + escapeHtml(v.name) + ' ' + escapeHtml(v.dividend_yield) + '%</span>';
-    })).join('');
-
-    var macroLine = ['CN10Y', 'DGS10', 'DEXCHUS'].map(function (k) {
-      var s = series[k];
-      if (!s) return '';
-      return '<span>' + escapeHtml(s.short_name || s.name) + ' <strong>' + escapeHtml(formatSeriesValue(s.latest, s.decimals, s.unit)) + '</strong></span>';
-    }).filter(Boolean).join('');
-
-    return renderCardHeader({
-      id: 'market',
-      icon: 'thermostat',
-      title: '市场快览',
-      meta: '截至 ' + (market.as_of || '—') + (temp.score != null ? ' · 温度 ' + Number(temp.score).toFixed(1) + '°（' + (temp.weather || '') + '）' : ''),
-      href: baseurl + '/market/',
-      linkLabel: '完整市场'
-    }, isRead) +
-    '<div class="bf-card__body">' +
-      '<div class="bf-asset-grid">' + assetTiles + '</div>' +
-      (macroLine ? '<div class="bf-macro-strip">' + macroLine + '</div>' : '') +
-      (valChips ? '<div class="bf-chip-row">' + valChips + '</div>' : '') +
-    '</div>';
-  }
-
-  function renderFxCard(payload, baseurl, isRead) {
-    var fx = payload.fx || {};
-    var currencies = fx.currencies || {};
-    var codes = ['USD', 'TRY', 'JPY', 'IDR'];
-
-    var fxRows = codes.map(function (code) {
-      var c = currencies[code];
-      if (!c) return '';
-      var pct = Math.min(100, Math.max(0, safeNumber(c.percentile, 50)));
-      var isLow = c.signal_level === 'low' || pct <= 25;
-      var isHigh = c.signal_level === 'high' || pct >= 75;
-      var badgeCls = isLow ? 'is-low' : (isHigh ? 'is-high' : 'is-mid');
-      var badgeText = isLow ? '半年低位' : (isHigh ? '半年偏高' : '常态区间');
-      return '<div class="bf-fx-tile">' +
-        '<div class="bf-fx-tile__top">' +
-          '<span class="bf-fx-tile__region">' + escapeHtml(c.region) + ' <small>' + escapeHtml(c.code) + '</small></span>' +
-          '<span class="bf-fx-badge ' + badgeCls + '">' + badgeText + '</span>' +
-        '</div>' +
-        '<div class="bf-fx-tile__rate"><strong>¥' + escapeHtml(c.display_rate) + '</strong><span>/ ' + escapeHtml(c.unit_label) + '</span></div>' +
-        '<div class="bf-fx-tile__meter"><span style="left:' + pct + '%"></span></div>' +
-        '<div class="bf-fx-tile__foot"><span>180D 分位 ' + pct + '%</span><span>日 ' + escapeHtml(formatSignedPct(c.change_1d_pct, 2)) + '</span></div>' +
-      '</div>';
-    }).join('');
-
-    var deals = computeBestT20Deals(fx).slice(0, 3);
-    var dealRows = deals.map(function (d) {
-      return '<div class="bf-deal-row">' +
-        '<span>' + escapeHtml(d.label) + ' <small>$20 档最优</small></span>' +
-        '<strong>' + escapeHtml(d.best.region) + ' ¥' + d.best.cny.toFixed(0) + '/月' +
-          (d.saveCny >= 2 ? ' <em>比美区省 ¥' + d.saveCny.toFixed(0) + '</em>' : '') +
-        '</strong>' +
-      '</div>';
-    }).join('');
-
-    return renderCardHeader({
-      id: 'fx',
-      icon: 'currency_exchange',
-      title: '外区汇率与订阅',
-      meta: '截至 ' + (fx.as_of || '—') + ' · 180 天高低位窗口',
-      href: baseurl + '/models/subscriptions/',
-      linkLabel: '订阅比价'
-    }, isRead) +
-    '<div class="bf-card__body">' +
-      '<div class="bf-fx-grid">' + fxRows + '</div>' +
-      (dealRows ? '<div class="bf-deal-list">' + dealRows + '</div>' : '') +
-    '</div>';
-  }
-
   function renderHousingCard(payload, baseurl, isRead) {
     var housing = (payload && payload.housing) || {};
     var sec = housing.secondhand || {};
@@ -800,196 +696,62 @@
     '</div>';
   }
 
-  function renderIndieCard(payload, baseurl, isRead) {
-    var indie = payload.indie || {};
-    var summary = indie.summary || {};
-    var spotlights = pickIndieSpotlights(indie);
-    var vaultCount = getIndieVaultCount();
+  function renderMacroBaseCard(payload, baseurl, isRead) {
+    var mb = (payload && payload.macro_base) || {};
+    var cm = mb.cn_macro || {};
+    var lpr = mb.lpr || {};
+    var pop = mb.population || {};
 
-    var listHtml = spotlights.map(function (sp) {
-      var it = sp.item;
-      var title = it.name_zh || it.name;
-      var sub = it.tagline_zh || it.zh_digest || it.tagline || '';
-      var stats = [];
-      if (safeNumber(it.github_stars) > 0) stats.push('★ ' + formatCompactNumber(it.github_stars));
-      if (safeNumber(it.hn_points) > 0) stats.push('HN ' + it.hn_points);
-      if (safeNumber(it.hn_comments) > 0) stats.push(it.hn_comments + ' 评');
-      if (!it.is_ai) stats.push('非 AI');
-      return '<a class="bf-list-item" href="' + escapeHtml(baseurl + '/indie/#' + encodeURIComponent(it.id)) + '">' +
-        '<div class="bf-list-item__top">' +
-          '<span class="bf-pill bf-pill--' + escapeHtml(sp.tone) + '">' + escapeHtml(sp.badge) + '</span>' +
-          '<strong>' + escapeHtml(title) + '</strong>' +
-          (it.name_zh && it.name && it.name_zh !== it.name ? '<small class="bf-list-item__en">' + escapeHtml(it.name) + '</small>' : '') +
-        '</div>' +
-        '<p>' + escapeHtml(sub) + '</p>' +
-        (stats.length ? '<div class="bf-list-item__meta">' + stats.map(escapeHtml).join(' · ') + '</div>' : '') +
-      '</a>';
-    }).join('');
+    var tiles = [
+      {
+        label: 'M1 / M2 剪刀差',
+        value: cm.m1_m2_spread != null ? formatSignedPct(cm.m1_m2_spread, 1) : '—',
+        sub: 'M1 ' + formatSignedPct(cm.m1_yoy, 1) + ' · M2 ' + formatSignedPct(cm.m2_yoy, 1),
+        meta: cm.as_of || '月度',
+        href: baseurl + '/market/#mk-cn-macro'
+      },
+      {
+        label: 'CPI / PPI 价格',
+        value: cm.cpi_yoy != null ? formatSignedPct(cm.cpi_yoy, 1) : '—',
+        sub: 'PPI ' + formatSignedPct(cm.ppi_yoy, 1) + ' · 差 ' + formatSignedPct(cm.cpi_ppi_spread, 1),
+        meta: cm.as_of || '月度',
+        href: baseurl + '/market/#mk-cn-macro'
+      },
+      {
+        label: '5 年期 LPR',
+        value: lpr.lpr_5y != null ? (Number(lpr.lpr_5y).toFixed(2) + '%') : '—',
+        sub: '1 年期 LPR ' + (lpr.lpr_1y != null ? (Number(lpr.lpr_1y).toFixed(2) + '%') : '—'),
+        meta: lpr.as_of || '月度',
+        href: baseurl + '/housing/?tab=lpr'
+      },
+      {
+        label: '全国新生儿',
+        value: pop.latest_births != null ? (pop.latest_births + ' 万') : '—',
+        sub: '双轮扩容 ' + safeNumber(pop.dual_growth_provinces) + ' 省 · 36城正增长 ' + safeNumber(pop.growing_cities) + ' 城',
+        meta: pop.as_of || '年度',
+        href: baseurl + '/population/'
+      }
+    ];
 
-    var foot = '<div class="bf-inline-note">' +
-      '<span>近窗收录 <strong>' + safeNumber(summary.wild_count) + '</strong> 款独立新作（AI 占比 ' + safeNumber(summary.ai_ratio_pct) + '%）</span>' +
-      (vaultCount > 0 ? '<a href="' + escapeHtml(baseurl + '/indie/') + '">已收藏 ' + vaultCount + ' 项 →</a>' : '') +
-    '</div>';
-
-    return renderCardHeader({
-      id: 'indie',
-      icon: 'radar',
-      title: '掘金精选',
-      meta: '截至 ' + (indie.as_of || '—') + ' · Show HN / GitHub / PH',
-      href: baseurl + '/indie/',
-      linkLabel: '全部掘金'
-    }, isRead) +
-    '<div class="bf-card__body">' +
-      '<div class="bf-list">' + (listHtml || '<p class="bf-empty">暂无精选条目。</p>') + '</div>' +
-      foot +
-    '</div>';
-  }
-
-  function renderModelsCard(payload, baseurl, isRead) {
-    var models = payload.models || {};
-    var changes = recentPriceChanges(payload);
-    var recent = Array.isArray(models.recent) ? models.recent.slice(0, 4) : [];
-
-    var changeHtml = '';
-    if (changes.length > 0) {
-      changeHtml = '<div class="bf-alert-strip">' +
-        '<span class="material-symbols-rounded" aria-hidden="true">bolt</span>' +
-        '<div><strong>近期价格变动：</strong>' +
-        changes.slice(0, 2).map(function (c) {
-          return escapeHtml(c.date) + ' ' + escapeHtml(c.name) + ' ' + escapeHtml(formatSignedPct(c.change_pct, 1));
-        }).join(' · ') +
-        '</div></div>';
-    }
-
-    var rowsHtml = recent.map(function (m) {
-      var href = baseurl + '/models/#' + encodeURIComponent(m.anchor || m.id || '');
-      return '<a class="bf-model-row" href="' + escapeHtml(href) + '">' +
-        '<div class="bf-model-row__main">' +
-          '<strong>' + escapeHtml(m.name) + '</strong>' +
-          '<span>' + escapeHtml(m.provider_name) + ' · ' + escapeHtml(m.release_date || '—') + ' · ' + escapeHtml(formatContextWindow(m.context)) + ' 上下文</span>' +
-        '</div>' +
-        '<div class="bf-model-row__price">' +
-          '<span>入 ' + escapeHtml(formatPrice(m.cost && m.cost.input)) + '</span>' +
-          '<span>出 ' + escapeHtml(formatPrice(m.cost && m.cost.output)) + '</span>' +
-        '</div>' +
+    var gridHtml = tiles.map(function (t) {
+      return '<a class="bf-macro-tile" href="' + escapeHtml(t.href) + '">' +
+        '<div class="bf-macro-tile__top"><span>' + escapeHtml(t.label) + '</span><time>' + escapeHtml(t.meta) + '</time></div>' +
+        '<strong>' + escapeHtml(t.value) + '</strong>' +
+        '<small>' + escapeHtml(t.sub) + '</small>' +
       '</a>';
     }).join('');
 
     return renderCardHeader({
-      id: 'models',
-      icon: 'deployed_code',
-      title: 'AI 模型动态',
-      meta: '同步于 ' + (extractDateStr(models.updated_at) || '—') + ' · 在库 ' + safeNumber(models.total_models) + ' 款',
-      href: baseurl + '/models/',
-      linkLabel: '模型图谱'
+      id: 'macro_base',
+      icon: 'account_balance',
+      title: '流动性、LPR 与人口底盘',
+      meta: '央行 · 统计局月度/年度慢变量汇总',
+      href: baseurl + '/population/',
+      linkLabel: '人口看板'
     }, isRead) +
     '<div class="bf-card__body">' +
-      changeHtml +
-      '<div class="bf-model-list">' + (rowsHtml || '<p class="bf-empty">暂无近期模型数据。</p>') + '</div>' +
-      '<div class="bf-inline-note"><span>单位：美元 / 百万 Token（原厂 API 价）</span><a href="' + escapeHtml(baseurl + '/models/cost/') + '">去成本罗盘精算 →</a></div>' +
+      '<div class="bf-macro-base-grid">' + gridHtml + '</div>' +
     '</div>';
-  }
-
-  function renderJargonCard(payload, baseurl, isRead) {
-    var jargon = payload.jargon || {};
-    var info = pickTopJargon(jargon);
-    var emerging = Array.isArray(jargon.emerging) ? jargon.emerging.slice(0, 5) : [];
-
-    var leadHtml = '';
-    if (info.lead) {
-      leadHtml = '<a class="bf-jargon-lead" href="' + escapeHtml(baseurl + '/models/jargon/#' + encodeURIComponent(info.lead.id)) + '">' +
-        '<div class="bf-jargon-lead__top">' +
-          '<span class="bf-pill bf-pill--indigo">本周头号热词</span>' +
-          '<span class="bf-jargon-lead__count">7日提及 ' + safeNumber(info.lead.mentions_7d) + ' 次</span>' +
-        '</div>' +
-        '<h4>' + escapeHtml(info.lead.term) + ' <small>' + escapeHtml(info.lead.zh || '') + '</small></h4>' +
-        '<p><strong>说人话：</strong>' + escapeHtml(info.lead.human) + '</p>' +
-      '</a>';
-    }
-
-    var otherHot = info.topList.filter(function (t) { return !info.lead || t.id !== info.lead.id; }).slice(0, 3);
-    var hotRows = otherHot.map(function (t) {
-      return '<a class="bf-jargon-mini" href="' + escapeHtml(baseurl + '/models/jargon/#' + encodeURIComponent(t.id)) + '">' +
-        '<strong>' + escapeHtml(t.term) + '</strong>' +
-        '<span>' + safeNumber(t.mentions_7d) + ' 次</span>' +
-      '</a>';
-    }).join('');
-
-    var emChips = emerging.map(function (em) {
-      return '<span class="bf-chip">' + escapeHtml(em.phrase) + ' <em>×' + safeNumber(em.count) + '</em></span>';
-    }).join('');
-
-    return renderCardHeader({
-      id: 'jargon',
-      icon: 'translate',
-      title: 'AI 黑话周报',
-      meta: (jargon.week_id || extractDateStr(jargon.snapshot_date) || '—') + ' · 扫描 ' + safeNumber(jargon.summary && jargon.summary.scanned_docs) + ' 篇社区样本',
-      href: baseurl + '/models/jargon/',
-      linkLabel: '黑话辞典'
-    }, isRead) +
-    '<div class="bf-card__body">' +
-      (leadHtml || '<p class="bf-empty">本周热词数据正在准备中。</p>') +
-      (hotRows ? '<div class="bf-jargon-row">' + hotRows + '</div>' : '') +
-      (emChips ? '<div class="bf-subblock"><span class="bf-subblock__label">新冒头热词（Emerging）</span><div class="bf-chip-row">' + emChips + '</div></div>' : '') +
-    '</div>';
-  }
-
-  function renderSkillsCard(payload, baseurl, isRead) {
-    var skills = payload.skills || {};
-    var summary = skills.summary || {};
-    var info = pickTopSkills(skills);
-
-    var risingHtml = info.rising.map(function (sk, idx) {
-      var href = baseurl + '/skills/#' + encodeURIComponent(sk.id);
-      return '<a class="bf-skill-row" href="' + escapeHtml(href) + '">' +
-        '<span class="bf-rank">' + (idx + 1) + '</span>' +
-        '<div class="bf-skill-row__main">' +
-          '<strong>' + escapeHtml(sk.title) + '</strong>' +
-          '<span>' + escapeHtml(sk.repo) + ' · 总星标 ' + escapeHtml(formatCompactNumber(sk.stars)) + '</span>' +
-        '</div>' +
-        '<span class="bf-skill-delta">+' + escapeHtml(formatCompactNumber(sk.stars_7d_delta)) + '★</span>' +
-      '</a>';
-    }).join('');
-
-    var relHtml = info.releases.map(function (sk) {
-      var relUrl = safeUrl(sk.release_url) || safeUrl(sk.github_url) || (baseurl + '/skills/#' + encodeURIComponent(sk.id));
-      var external = /^https?:\/\//i.test(relUrl);
-      return '<a class="bf-chip bf-chip--link" href="' + escapeHtml(relUrl) + '"' + (external ? ' target="_blank" rel="noopener noreferrer"' : '') + '>' +
-        '<span>' + escapeHtml(sk.title) + '</span>' +
-        '<em>' + escapeHtml(sk.latest_release) + '</em>' +
-      '</a>';
-    }).join('');
-
-    return renderCardHeader({
-      id: 'skills',
-      icon: 'extension',
-      title: 'Skills 活跃雷达',
-      meta: '截至 ' + (skills.snapshot_date || '—') + ' · 活跃 ' + safeNumber(summary.active_7d_count) + '/' + safeNumber(summary.total_repos),
-      href: baseurl + '/skills/',
-      linkLabel: 'Skill 广场'
-    }, isRead) +
-    '<div class="bf-card__body">' +
-      '<div class="bf-subblock"><span class="bf-subblock__label">7 日涨星最快 Top 3</span><div class="bf-skill-list">' + (risingHtml || '<p class="bf-empty">暂无活跃数据。</p>') + '</div></div>' +
-      (relHtml ? '<div class="bf-subblock"><span class="bf-subblock__label">近期新发版本（New Releases）</span><div class="bf-chip-row">' + relHtml + '</div></div>' : '') +
-    '</div>';
-  }
-
-  function renderSignals(container, signals, baseurl, activeFilter) {
-    if (!container) return;
-    var visible = activeFilter === 'all'
-      ? signals
-      : signals.filter(function (s) { return s.group === activeFilter; });
-
-    container.innerHTML = visible.map(function (sig) {
-      return '<a class="bf-signal bf-signal--' + escapeHtml(sig.tone) + '" href="' + escapeHtml(baseurl + sig.href) + '" data-spotlight>' +
-        '<div class="bf-signal__head">' +
-          '<span class="bf-signal__kicker"><span class="material-symbols-rounded" aria-hidden="true">' + escapeHtml(sig.icon) + '</span>' + escapeHtml(sig.kicker) + '</span>' +
-          '<span class="bf-signal__cta">' + escapeHtml(sig.cta) + ' →</span>' +
-        '</div>' +
-        '<strong>' + escapeHtml(sig.headline) + '</strong>' +
-        '<p>' + escapeHtml(sig.detail) + '</p>' +
-      '</a>';
-    }).join('');
   }
 
   function renderFreshness(container, freshness, baseurl) {
@@ -1070,8 +832,11 @@
     root.querySelector('h1').textContent = edition.title;
 
     var bySignal = { 'sig-market': sources.market, 'sig-fx': sources.fx, 'sig-ai': sources.models, 'sig-builders': sources.indie };
+    var marketSeries = (payload && payload.market && payload.market.series) || {};
+    var feed = (payload && payload.feed) || {};
     deriveSignals(payload).forEach(function (signal) {
       var story = root.querySelector('[data-signal="' + signal.id + '"]');
+      if (!story) return;
       var source = bySignal[signal.id];
       var time = story.querySelector('time');
       var date = signal.changeDate || extractDateStr(source.date);
@@ -1082,9 +847,219 @@
         time.textContent = date.slice(0, 4) === freshness.latestDate.slice(0, 4)
           ? date.slice(5).replace('-', '.') : date;
       }
-      story.querySelector('h2').textContent = signal.headline;
-      story.querySelector('p').textContent = signal.detail;
+      var headline = signal.headline;
+      var detail = signal.detail;
+      if (signal.id === 'sig-market' && marketSeries.SSEC && marketSeries.AU9999 && Number.isFinite(Number(marketSeries.AU9999.latest))) {
+        detail = '沪指 ' + Number(marketSeries.SSEC.latest).toFixed(0) + '（' + formatSignedPct(marketSeries.SSEC.change_1d_pct, 2) + '）· 国内金 ' + Number(marketSeries.AU9999.latest).toFixed(1) + ' 元/克';
+      } else if (signal.id === 'sig-ai' && feed.headline && !signal.changeDate && headline.indexOf('暂无数据') === -1) {
+        detail = '今日热点：' + feed.headline;
+      } else if (signal.id === 'sig-fx' && marketSeries.DEXCHUS && Number.isFinite(Number(marketSeries.DEXCHUS.latest))) {
+        detail = '美元/人民币 ' + Number(marketSeries.DEXCHUS.latest).toFixed(4) + ' · 查看六大货币换汇与跨境水位';
+      }
+      story.querySelector('h2').textContent = headline;
+      story.querySelector('p').textContent = detail;
     });
+  }
+
+  function renderTickerStrip(container, tempPillEl, payload, baseurl) {
+    if (!container) return;
+    var market = (payload && payload.market) || {};
+    var series = market.series || {};
+    var temp = market.temperature || {};
+    // 第 1 行国内核心优先，第 2 行海外大盘与大宗锚（共 10 格 5×2，不含 VIX）
+    var specs = [
+      { id: 'SSEC', label: '上证指数', suffix: '' },
+      { id: 'HSI', label: '恒生指数', suffix: '' },
+      { id: 'AU9999', label: '国内黄金', suffix: '元/克' },
+      { id: 'DEXCHUS', label: '美元/人民币', suffix: '' },
+      { id: 'CN10Y', label: '10Y 中债', suffix: '%' },
+      { id: 'SP500', label: '标普 500', suffix: '' },
+      { id: 'NASDAQCOM', label: '纳斯达克', suffix: '' },
+      { id: 'GOLD', label: '国际黄金', suffix: '$/oz' },
+      { id: 'DCOILWTICO', label: 'WTI 原油', suffix: '$' },
+      { id: 'DGS10', label: '10Y 美债', suffix: '%' }
+    ];
+
+    if (tempPillEl) {
+      if (temp && Number.isFinite(Number(temp.score))) {
+        tempPillEl.innerHTML = '<span>市场温度</span><strong>' + Number(temp.score).toFixed(1) + '°</strong><em>' + escapeHtml(temp.weather || '') + '</em>';
+        tempPillEl.hidden = false;
+      } else {
+        tempPillEl.hidden = true;
+      }
+    }
+
+    container.innerHTML = specs.map(function (sp) {
+      var s = series[sp.id];
+      if (!s) return '';
+      var chgVal = s.change_mode === 'bp' ? s.change_1d : s.change_1d_pct;
+      var chgText = s.change_mode === 'bp'
+        ? ((s.change_1d >= 0 ? '+' : '') + Math.round(Number(s.change_1d || 0) * 100) + 'bp')
+        : formatSignedPct(s.change_1d_pct, 2);
+      var cls = Number(chgVal) > 0 ? 'is-up' : (Number(chgVal) < 0 ? 'is-down' : '');
+      var dec = sp.id === 'DEXCHUS' ? 4 : (s.decimals > 2 ? 2 : s.decimals);
+      var valText = formatSeriesValue(s.latest, dec, '');
+      return '<a class="bf-ticker-item" href="' + escapeHtml(baseurl + '/market/') + '">' +
+        '<div class="bf-ticker-item__top"><span>' + escapeHtml(sp.label) + '</span><time>' + escapeHtml(String(s.as_of || '').slice(5)) + '</time></div>' +
+        '<div class="bf-ticker-item__val"><strong>' + escapeHtml(valText) + '</strong>' + (sp.suffix ? '<small>' + escapeHtml(sp.suffix) + '</small>' : '') + '</div>' +
+        '<em class="' + cls + '">' + escapeHtml(chgText) + '</em>' +
+      '</a>';
+    }).filter(Boolean).join('');
+  }
+
+  function renderNewsFeedCard(container, opts) {
+    if (!container) return;
+    var items = (Array.isArray(opts.items) ? opts.items : []).slice(0, 5);
+    var lead = items[0];
+    var rest = items.slice(1);
+
+    var leadHtml = '';
+    if (lead) {
+      var leadHref = safeUrl(lead.url) || '#';
+      var leadMeta = [lead.time, lead.source].filter(Boolean).join(' · ');
+      leadHtml = '<a class="bf-news-lead" href="' + escapeHtml(leadHref) + '" target="_blank" rel="noopener noreferrer">' +
+        '<div class="bf-news-lead__top"><span class="bf-lead-tag">头条</span>' + (leadMeta ? '<time>' + escapeHtml(leadMeta) + '</time>' : '') + '</div>' +
+        '<strong>' + escapeHtml(lead.title) + '</strong>' +
+        (lead.summary ? '<p>' + escapeHtml(lead.summary) + '</p>' : '') +
+      '</a>';
+    }
+
+    var restHtml = rest.map(function (it, idx) {
+      var href = safeUrl(it.url) || '#';
+      return '<a class="bf-news-compact" href="' + escapeHtml(href) + '" target="_blank" rel="noopener noreferrer">' +
+        '<span class="bf-news-num">0' + (idx + 2) + '</span>' +
+        '<strong title="' + escapeHtml(it.title) + '">' + escapeHtml(it.title) + '</strong>' +
+        '<time>' + escapeHtml(it.time || it.source || '') + '</time>' +
+      '</a>';
+    }).join('');
+
+    container.innerHTML =
+      '<div class="bf-feed-card__head">' +
+        '<div><h3>' + escapeHtml(opts.title) + '</h3><span>' + escapeHtml(opts.subtitle) + '</span></div>' +
+        (opts.badge ? '<em class="bf-feed-badge">' + escapeHtml(opts.badge) + '</em>' : '') +
+      '</div>' +
+      (leadHtml ? leadHtml + '<div class="bf-news-compact-list">' + restHtml + '</div>' : '<p class="bf-empty">暂无最新条目，下次自动同步后更新。</p>');
+  }
+
+  function renderIndieFeedCard(container, indiePayload, baseurl) {
+    if (!container) return;
+    var items = Array.isArray(indiePayload && indiePayload.items) ? indiePayload.items.slice(0, 5) : [];
+    var rows = items.map(function (it, idx) {
+      var title = it.name_zh || it.name;
+      var desc = it.tagline_zh || it.zh_digest || it.tagline || '';
+      var metric = safeNumber(it.github_stars) > 0
+        ? ('★ ' + formatCompactNumber(it.github_stars))
+        : (safeNumber(it.hn_points) > 0 ? ('▲ ' + it.hn_points) : '精选');
+      return '<a class="bf-repo-row" href="' + escapeHtml(baseurl + '/indie/#' + encodeURIComponent(it.id)) + '">' +
+        '<div class="bf-repo-row__top">' +
+          '<strong><span class="bf-news-num">0' + (idx + 1) + '</span>' + escapeHtml(title) + '</strong>' +
+          '<span class="bf-repo-stars">' + escapeHtml(metric) + '</span>' +
+        '</div>' +
+        (desc ? '<p>' + escapeHtml(desc) + '</p>' : '') +
+      '</a>';
+    }).join('');
+
+    container.innerHTML =
+      '<div class="bf-feed-card__head">' +
+        '<div><h3>掘金 · 独立新作精选</h3><span>全中文解读，发掘真正在增长的野生好产品</span></div>' +
+        '<a class="bf-section-link" href="' + escapeHtml(baseurl + '/indie/') + '">全部 →</a>' +
+      '</div>' +
+      '<div class="bf-news-list">' + (rows || '<p class="bf-empty">暂无掘金数据。</p>') + '</div>';
+  }
+
+  function renderGithubFeedCard(container, ghItems, baseurl) {
+    if (!container) return;
+    var repos = (Array.isArray(ghItems) ? ghItems : []).slice(0, 5);
+    var repoRows = repos.map(function (r) {
+      var href = safeUrl(r.url) || '#';
+      return '<a class="bf-repo-row" href="' + escapeHtml(href) + '" target="_blank" rel="noopener noreferrer">' +
+        '<div class="bf-repo-row__top">' +
+          '<strong>' + escapeHtml(r.name) + '</strong>' +
+          '<span class="bf-repo-stars">★ ' + escapeHtml(formatCompactNumber(r.stars)) + '</span>' +
+        '</div>' +
+        (r.description ? '<p>' + escapeHtml(r.description) + '</p>' : '') +
+        '<div class="bf-repo-row__meta"><span>' + escapeHtml(r.language || 'Repo') + '</span><span>' + escapeHtml(r.created_at || '') + '</span></div>' +
+      '</a>';
+    }).join('');
+
+    container.innerHTML =
+      '<div class="bf-feed-card__head">' +
+        '<div><h3>GitHub 本周爆火新项目</h3><span>近 7 天新创建且星标飙升的开源好物</span></div>' +
+        '<a class="bf-section-link" href="' + escapeHtml(baseurl + '/skills/') + '">Skills 榜 →</a>' +
+      '</div>' +
+      '<div class="bf-news-list">' + (repoRows || '<p class="bf-empty">暂无 GitHub 趋势数据。</p>') + '</div>';
+  }
+
+  function renderFxInvestPanel(container, payload, baseurl) {
+    if (!container) return;
+    var feedFx = (payload && payload.feed && payload.feed.fx_board) || {};
+    var fxRadar = (payload && payload.fx) || {};
+    var radarCurs = fxRadar.currencies || {};
+    var items = Array.isArray(feedFx.items) && feedFx.items.length
+      ? feedFx.items
+      : Object.keys(radarCurs).map(function (k) {
+          var c = radarCurs[k];
+          return { code: c.code, name: c.name, unit_label: c.unit_label || ('1 ' + c.code), display_rate: c.display_rate };
+        });
+
+    var grid = items.map(function (it) {
+      var extra = radarCurs[it.code];
+      var pctTag = extra && extra.percentile != null
+        ? '<small class="bf-fx-pct ' + (Number(extra.percentile) <= 25 ? 'is-low' : (Number(extra.percentile) >= 75 ? 'is-high' : '')) + '">180日 ' + Math.round(extra.percentile) + '%分位</small>'
+        : '<small class="bf-fx-pct">ECB 参考</small>';
+      return '<div class="bf-fx-tile">' +
+        '<div class="bf-fx-tile__head"><span>' + escapeHtml(it.name) + '</span><b>' + escapeHtml(it.unit_label) + '</b></div>' +
+        '<strong>¥' + escapeHtml(it.display_rate) + '</strong>' +
+        pctTag +
+      '</div>';
+    }).join('');
+
+    var deals = computeBestT20Deals(fxRadar).slice(0, 3);
+    var dealNote = deals.length
+      ? '<div class="bf-inline-note"><span>附 · 外区订阅参考：' + deals.map(function (d) {
+          return escapeHtml(d.label) + ' ' + escapeHtml(d.best.region) + ' ¥' + Math.round(d.best.cny);
+        }).join(' · ') + '</span><a href="' + escapeHtml(baseurl + '/models/subscriptions/') + '">详情 →</a></div>'
+      : '';
+
+    container.innerHTML =
+      '<div class="bf-feed-card__head">' +
+        '<div><h3>全球主要汇率水位</h3><span>美元、欧元、英镑、港币、日元、里拉兑人民币（截至 ' + escapeHtml(feedFx.as_of || fxRadar.as_of || '—') + '）</span></div>' +
+        '<a class="bf-section-link" href="' + escapeHtml(baseurl + '/tools/exchange-rate/') + '">换算器 →</a>' +
+      '</div>' +
+      '<div class="bf-fx-board">' + grid + '</div>' +
+      dealNote;
+  }
+
+  function renderValOppsPanel(container, payload, baseurl) {
+    if (!container) return;
+    var market = (payload && payload.market) || {};
+    var valuations = Array.isArray(market.valuations) ? market.valuations : [];
+    var cn10y = safeNumber(market.series && market.series.CN10Y && market.series.CN10Y.latest, 1.55);
+
+    var sorted = valuations.slice().sort(function (a, b) {
+      return (Number(a.pe_percentile) || 100) - (Number(b.pe_percentile) || 100);
+    }).slice(0, 6);
+
+    var rows = sorted.map(function (v) {
+      var beat = Number(v.dividend_yield) > cn10y;
+      var spread = (Number(v.dividend_yield) - cn10y).toFixed(2);
+      var evaCls = v.eva_type === 'low' ? 'is-low' : (v.eva_type === 'high' ? 'is-high' : 'is-mid');
+      var evaLabel = v.eva_type === 'low' ? '低估' : (v.eva_type === 'high' ? '偏高' : '适中');
+      return '<a class="bf-val-mini" href="' + escapeHtml(baseurl + '/market/#mk-val-title') + '">' +
+        '<div class="bf-val-mini__name"><strong>' + escapeHtml(v.name) + '</strong><small>' + escapeHtml(v.etf_code) + '</small></div>' +
+        '<span class="bf-val-tag ' + evaCls + '">' + evaLabel + ' · ' + Math.round(v.pe_percentile) + '%分位</span>' +
+        '<div class="bf-val-mini__div"><b>股息 ' + Number(v.dividend_yield).toFixed(2) + '%</b>' +
+          (beat ? '<small class="is-beat">超中债 +' + spread + '%</small>' : '<small>PE ' + Number(v.pe).toFixed(1) + '</small>') +
+        '</div>' +
+      '</a>';
+    }).join('');
+
+    container.innerHTML =
+      '<div class="bf-feed-card__head">' +
+        '<div><h3>宽基估值与高股息机会</h3><span>按 PE 历史分位从低到高排序 · 对比 10Y 中债 ' + cn10y.toFixed(2) + '%</span></div>' +
+        '<a class="bf-section-link" href="' + escapeHtml(baseurl + '/market/#mk-val-title') + '">全部 9 只 →</a>' +
+      '</div>' +
+      '<div class="bf-val-mini-list">' + (rows || '<p class="bf-empty">暂无估值数据。</p>') + '</div>';
   }
 
   function initDailyBrief() {
@@ -1112,9 +1087,16 @@
 
     var dateMetaEl = rootEl.querySelector('[data-bf-date-meta]');
     var leadEl = rootEl.querySelector('[data-bf-lead]');
-    var progressEl = rootEl.querySelector('[data-bf-progress]');
-    var resetReadBtn = rootEl.querySelector('[data-bf-reset-read]');
-    var signalsEl = rootEl.querySelector('[data-bf-signals]');
+    var feedTimeEl = rootEl.querySelector('[data-bf-feed-time]');
+    var tickerEl = rootEl.querySelector('[data-bf-ticker]');
+    var tempPillEl = rootEl.querySelector('[data-bf-temp-pill]');
+    var financeFeedEl = rootEl.querySelector('[data-bf-feed="finance"]');
+    var techFeedEl = rootEl.querySelector('[data-bf-feed="tech"]');
+    var indieFeedEl = rootEl.querySelector('[data-bf-feed="indie"]');
+    var githubFeedEl = rootEl.querySelector('[data-bf-feed="github"]');
+    var fxPanelEl = rootEl.querySelector('[data-bf-panel="fx-invest"]');
+    var valPanelEl = rootEl.querySelector('[data-bf-panel="val-opps"]');
+    var slowPreviewEl = rootEl.querySelector('[data-bf-slow-preview]');
     var appsSectionEl = rootEl.querySelector('[data-bf-apps-section]');
     var appsEl = rootEl.querySelector('[data-bf-apps]');
     var freshnessDrawer = rootEl.querySelector('[data-bf-freshness-drawer]');
@@ -1123,90 +1105,82 @@
     var filterBtns = Array.from(rootEl.querySelectorAll('[data-bf-filter]'));
     var copyBtns = Array.from(rootEl.querySelectorAll('[data-bf-copy]'));
     var cardEls = {
-      market: rootEl.querySelector('[data-bf-card="market"]'),
-      fx: rootEl.querySelector('[data-bf-card="fx"]'),
       housing: rootEl.querySelector('[data-bf-card="housing"]'),
-      indie: rootEl.querySelector('[data-bf-card="indie"]'),
-      models: rootEl.querySelector('[data-bf-card="models"]'),
-      jargon: rootEl.querySelector('[data-bf-card="jargon"]'),
-      skills: rootEl.querySelector('[data-bf-card="skills"]')
+      macro_base: rootEl.querySelector('[data-bf-card="macro_base"]')
     };
+    var sections = Array.from(rootEl.querySelectorAll('[data-bf-section]'));
+    var feed = payload.feed || {};
 
     var edition = briefEdition(freshness);
     rootEl.querySelector('h1').textContent = edition.title;
     if (dateMetaEl) {
       var dotCls = freshness.staleCount > 0 ? 'bf-live-dot bf-live-dot--warn' : 'bf-live-dot';
-      var statusSuffix = freshness.freshCount < freshness.total
-        ? (' · ' + freshness.freshCount + '/' + freshness.total + ' 源就绪')
-        : (' · ' + freshness.total + ' 源已同步');
-      dateMetaEl.innerHTML = '<i class="' + dotCls + '" aria-hidden="true"></i><span>' + escapeHtml(edition.label + statusSuffix) + '</span>';
+      dateMetaEl.innerHTML = '<i class="' + dotCls + '" aria-hidden="true"></i><span>' + escapeHtml(edition.label + ' · 每日实时情报') + '</span>';
     }
 
-    if (leadEl && signals.length >= 2) {
-      var r7 = safeNumber(payload.releases && payload.releases.summary && payload.releases.summary.released_7d_count, 0);
-      leadEl.textContent = '本期概览：' + signals[0].headline + '，' + signals[1].headline + (r7 > 0 ? '，近 7 日有 ' + r7 + ' 款主力工具链发版更新。' : '。');
+    if (feedTimeEl && feed.updated_at) {
+      feedTimeEl.textContent = '情报同步于 ' + String(feed.as_of || edition.date);
+    }
+
+    if (leadEl) {
+      var fCount = Math.min(5, (feed.finance_news || []).length);
+      var tCount = Math.min(5, (feed.tech_ai_news || []).length);
+      var gCount = Math.min(5, (feed.github_hot || []).length);
+      leadEl.textContent = '国内核心行情优先，精选 ' + fCount + ' 条财经要闻、' + tCount + ' 条 AI 与科技动态、掘金中文新作与 ' + gCount + ' 个爆火开源项目。';
+    }
+
+    if (slowPreviewEl && payload.macro_base) {
+      var cm = payload.macro_base.cn_macro || {};
+      var lpr = payload.macro_base.lpr || {};
+      var hrSec = (payload.housing && payload.housing.secondhand) || {};
+      slowPreviewEl.textContent = '二手房涨 ' + safeNumber(hrSec.mom_up) + '/跌 ' + safeNumber(hrSec.mom_down) + ' 城 · M1−M2 ' + formatSignedPct(cm.m1_m2_spread, 1) + ' · 5Y LPR ' + (lpr.lpr_5y != null ? Number(lpr.lpr_5y).toFixed(2) + '%' : '—');
     }
 
     renderFreshness(freshnessGrid, freshness, baseurl);
+    renderTickerStrip(tickerEl, tempPillEl, payload, baseurl);
+    renderNewsFeedCard(financeFeedEl, {
+      title: '财经与市场要闻',
+      subtitle: '华尔街见闻头条 · 7×24 全球快讯',
+      badge: '精选 ' + Math.min(5, (feed.finance_news || []).length) + ' 条',
+      items: feed.finance_news || []
+    });
+    renderNewsFeedCard(techFeedEl, {
+      title: 'AI 与科技热点',
+      subtitle: '大模型、芯片算力与硬核科技动态',
+      badge: '精选 ' + Math.min(5, (feed.tech_ai_news || []).length) + ' 条',
+      items: feed.tech_ai_news || []
+    });
+    renderIndieFeedCard(indieFeedEl, payload.indie, baseurl);
+    renderGithubFeedCard(githubFeedEl, feed.github_hot || [], baseurl);
+    renderFxInvestPanel(fxPanelEl, payload, baseurl);
+    renderValOppsPanel(valPanelEl, payload, baseurl);
     renderFlagshipApps(appsEl, payload, baseurl);
 
-    function renderAllCards() {
-      var renderers = {
-        market: renderMarketCard,
-        fx: renderFxCard,
-        housing: renderHousingCard,
-        indie: renderIndieCard,
-        models: renderModelsCard,
-        jargon: renderJargonCard,
-        skills: renderSkillsCard
-      };
-      var readCount = 0;
-      CARD_IDS.forEach(function (id) {
-        var el = cardEls[id];
-        if (!el) return;
-        var isRead = Boolean(readMap[id]);
-        if (isRead) readCount += 1;
-        el.classList.toggle('is-read', isRead);
-        el.innerHTML = renderers[id](payload, baseurl, isRead);
-        var group = el.getAttribute('data-bf-group');
-        el.hidden = activeFilter !== 'all' && group !== activeFilter;
+    function applyFilter() {
+      if (cardEls.housing) cardEls.housing.innerHTML = renderHousingCard(payload, baseurl, false);
+      if (cardEls.macro_base) cardEls.macro_base.innerHTML = renderMacroBaseCard(payload, baseurl, false);
+
+      rootEl.querySelectorAll('[data-bf-group]').forEach(function (el) {
+        var grp = el.getAttribute('data-bf-group');
+        el.hidden = activeFilter !== 'all' && grp !== activeFilter;
       });
 
-      if (appsSectionEl) {
-        appsSectionEl.hidden = activeFilter !== 'all' && activeFilter !== 'ai';
-      }
-      if (progressEl) {
-        progressEl.textContent = readCount + ' / ' + CARD_IDS.length + ' 已阅';
-        progressEl.classList.toggle('is-complete', readCount === CARD_IDS.length);
-      }
-      if (resetReadBtn) {
-        resetReadBtn.hidden = readCount === 0;
-      }
-      renderSignals(signalsEl, signals, baseurl, activeFilter);
-    }
-
-    renderAllCards();
-
-    rootEl.addEventListener('click', function (event) {
-      var toggleBtn = event.target.closest('[data-bf-toggle-read]');
-      if (toggleBtn) {
-        var id = toggleBtn.getAttribute('data-bf-toggle-read');
-        if (id) {
-          readMap[id] = !readMap[id];
-          if (!readMap[id]) delete readMap[id];
-          saveReadState(todayKey, readMap);
-          renderAllCards();
+      sections.forEach(function (sec) {
+        var secKey = sec.getAttribute('data-bf-section');
+        if (activeFilter === 'all') {
+          sec.hidden = false;
+          return;
         }
-      }
-    });
-
-    if (resetReadBtn) {
-      resetReadBtn.addEventListener('click', function () {
-        readMap = {};
-        saveReadState(todayKey, readMap);
-        renderAllCards();
+        var groupedChildren = Array.from(sec.querySelectorAll('[data-bf-group]'));
+        if (groupedChildren.length > 0) {
+          sec.hidden = !groupedChildren.some(function (c) { return !c.hidden; });
+        } else {
+          sec.hidden = secKey !== activeFilter;
+        }
       });
     }
+
+    applyFilter();
 
     if (freshnessToggle && freshnessDrawer) {
       freshnessToggle.addEventListener('click', function () {
@@ -1225,7 +1199,7 @@
           other.classList.toggle('is-active', active);
           other.setAttribute('aria-pressed', String(active));
         });
-        renderAllCards();
+        applyFilter();
       });
     });
 

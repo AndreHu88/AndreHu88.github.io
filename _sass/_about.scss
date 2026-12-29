@@ -1,0 +1,332 @@
+/* ==========================================================================
+   /about/ Editorial About Page — Zero Banner Clutter, Typographic Rhythm
+   ========================================================================== */
+
+.ab-page {
+  width: min(1040px, calc(100% - 56px));
+  margin: 0 auto;
+  padding: 44px 0 92px;
+}
+
+/* 1. Editorial Hero */
+.ab-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 32px 48px;
+  padding-bottom: 42px;
+  border-bottom: 1px solid var(--border);
+}
+
+.ab-eyebrow {
+  margin: 0 0 12px;
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.ab-hero h1 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(30px, 3.8vw, 44px);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.ab-lead {
+  max-width: 620px;
+  margin: 16px 0 0;
+  color: var(--ink-soft);
+  font-size: 15.5px;
+  line-height: 1.78;
+}
+
+.ab-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.ab-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 0 16px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease, transform 0.16s ease;
+
+  svg {
+    width: 15px;
+    height: 15px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  &:hover {
+    border-color: var(--border-strong);
+    background: var(--surface-subtle);
+    transform: translateY(-1px);
+  }
+}
+
+.ab-pill--primary {
+  border-color: transparent;
+  background: var(--cta-bg);
+  color: var(--cta-ink);
+
+  &:hover {
+    background: var(--cta-hover);
+    color: var(--cta-ink);
+  }
+}
+
+.ab-avatar {
+  display: block;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 12px 32px -18px rgba(15, 23, 42, 0.25);
+}
+
+/* Section Heading */
+.ab-sec-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+
+  h2 {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+  }
+
+  span {
+    color: var(--muted);
+    font-size: 12.5px;
+  }
+}
+
+/* 2. Four Typographic Pillars */
+.ab-pillars {
+  padding: 44px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.ab-pillars__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.ab-pillar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 16px;
+  border-top: 2px solid var(--border-strong);
+  transition: border-color 0.18s ease;
+
+  &:hover {
+    border-top-color: var(--accent);
+  }
+
+  h3 {
+    margin: 2px 0 0;
+    font-family: var(--serif);
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  p {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 13.5px;
+    line-height: 1.68;
+  }
+}
+
+.ab-pillar__num {
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+/* 3. Three-Column Editorial Directory Index */
+.ab-index {
+  padding: 44px 0;
+}
+
+.ab-index__cols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px 36px;
+}
+
+.ab-index__col {
+  min-width: 0;
+
+  h3 {
+    margin: 0 0 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  nav {
+    display: flex;
+    flex-direction: column;
+  }
+
+  nav a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 11px 10px;
+    margin-inline: -10px;
+    border-radius: 10px;
+    text-decoration: none;
+    transition: background 0.15s ease;
+
+    strong {
+      display: block;
+      color: var(--ink);
+      font-size: 14.5px;
+      font-weight: 600;
+      line-height: 1.35;
+      transition: color 0.15s ease;
+    }
+
+    small {
+      display: block;
+      margin-top: 2px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    > span {
+      flex: none;
+      color: var(--muted);
+      font-size: 14px;
+      transition: transform 0.15s ease, color 0.15s ease;
+    }
+
+    &:hover {
+      background: var(--surface-subtle);
+
+      strong {
+        color: var(--accent);
+      }
+
+      > span {
+        color: var(--accent);
+        transform: translateX(3px);
+      }
+    }
+  }
+}
+
+/* 4. Quiet Footer CTA Bar */
+.ab-foot-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px 24px;
+  padding: 24px 28px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+
+  strong {
+    display: block;
+    font-family: var(--serif);
+    font-size: 18px;
+    color: var(--ink);
+  }
+
+  p {
+    margin: 4px 0 0;
+    color: var(--ink-soft);
+    font-size: 13.5px;
+  }
+}
+
+.ab-foot-cta__btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .ab-pillars__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ab-index__cols {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+}
+
+@media (max-width: 640px) {
+  .ab-page {
+    width: calc(100% - 32px);
+    padding: 28px 0 68px;
+  }
+
+  .ab-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+
+  .ab-hero__media {
+    order: -1;
+  }
+
+  .ab-avatar {
+    width: 84px;
+    height: 84px;
+  }
+
+  .ab-pillars__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ab-foot-cta {
+    padding: 20px;
+  }
+}

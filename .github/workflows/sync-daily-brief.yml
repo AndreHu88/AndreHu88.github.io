@@ -1,0 +1,80 @@
+name: Sync daily morning brief feed
+
+on:
+  schedule:
+    # 07:30 Asia/Shanghai (23:30 UTC) — morning edition before work
+    - cron: '30 23 * * *'
+    # 18:30 Asia/Shanghai (10:30 UTC) — evening refresh after A/HK close
+    - cron: '30 10 * * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Force refresh daily brief feed'
+        required: false
+        default: 'false'
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: sync-daily-brief
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+
+      - name: Sync daily news, HN, GitHub trending & FX snapshot
+        env:
+          FORCE_SYNC: ${{ inputs.force }}
+        run: |
+          if [ "$FORCE_SYNC" = "true" ]; then
+            node scripts/sync-daily-brief.mjs --force
+          else
+            node scripts/sync-daily-brief.mjs
+          fi
+
+      - name: Run automated tests
+        run: node --test tests/*.test.js
+
+      - name: Commit updated daily brief feed if changed
+        id: commit
+        run: |
+          if git diff --quiet -- _data/daily_brief_feed.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No material changes in daily brief feed"
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add _data/daily_brief_feed.json
+          git commit -m "chore(brief): refresh daily news, HN, GitHub & FX feed"
+          git pull --rebase origin master
+          git push origin master
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    needs: sync
+    if: needs.sync.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+    uses: ./.github/workflows/pages.yml
+    with:
+      ref: master
+    permissions:
+      contents: read
+      pages: write
+      id-token: write

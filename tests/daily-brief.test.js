@@ -246,10 +246,33 @@ test('daily brief page, styles, navigation, homepage digest, about, and search a
   assert.match(briefPage, /permalink: \/brief\//);
   assert.match(briefPage, /data-brief-hub/);
   assert.match(briefPage, /data-bf-apps/);
+  assert.match(briefPage, /data-bf-ticker/);
+  assert.match(briefPage, /data-bf-temp-pill/);
+  assert.match(briefPage, /data-bf-feed="finance"/);
+  assert.match(briefPage, /data-bf-feed="indie"/);
+  assert.match(briefPage, /data-bf-feed="github"/);
+  assert.match(briefPage, /data-bf-panel="fx-invest"/);
+  assert.match(briefPage, /data-bf-tier="macro-base"/);
+  assert.match(briefPage, /data-bf-card="macro_base"/);
   assert.match(briefPage, /include brief-data.html/);
   const data = readFile('_includes/brief-data.html');
   assert.match(data, /id="daily-brief-data"/);
+  assert.match(data, /"macro_base"/);
+  assert.match(data, /"feed"/);
+  assert.match(data, /AU9999/);
   assert.match(data, /assets\/js\/daily-brief\.js/);
+
+  const feedSnapshot = JSON.parse(readFile('_data/daily_brief_feed.json'));
+  assert.equal(feedSnapshot.schema_version, 1);
+  assert.match(feedSnapshot.as_of, /^\d{4}-\d{2}-\d{2}$/);
+  assert.ok(Array.isArray(feedSnapshot.finance_news) && feedSnapshot.finance_news.length > 0);
+  assert.ok(Array.isArray(feedSnapshot.tech_ai_news) && feedSnapshot.tech_ai_news.length > 0);
+  const finTitles = new Set(feedSnapshot.finance_news.map((x) => x.title));
+  assert.ok(feedSnapshot.tech_ai_news.every((x) => !finTitles.has(x.title)), 'finance and tech news must be deduplicated');
+  assert.ok(feedSnapshot.tech_ai_news.every((x) => !/<[a-z]/i.test(x.summary || '')), 'tech news summary must not contain HTML tags');
+  assert.ok(Array.isArray(feedSnapshot.github_hot) && feedSnapshot.github_hot.length > 0);
+  assert.ok(feedSnapshot.fx_board && Array.isArray(feedSnapshot.fx_board.items) && feedSnapshot.fx_board.items.length >= 4);
+  assert.match(readFile('.github/workflows/sync-daily-brief.yml'), /node scripts\/sync-daily-brief\.mjs/);
 
   assert.ok(readNavigation().some(item => item.name === '早报' && item.url === '/brief/'));
 
@@ -267,12 +290,12 @@ test('daily brief page, styles, navigation, homepage digest, about, and search a
   assert.match(home, /include brief-data.html summary=true/);
   assert.doesNotMatch(home, /home-brief__versions|claude-desktop,codex-app,antigravity-app/);
   assert.match(home, /js-search-open/);
-  for (const signal of brief.deriveSignals({})) {
-    assert.ok(home.includes('data-signal="' + signal.id + '"'));
+  for (const id of ['sig-market', 'sig-ai', 'sig-fx', 'sig-housing']) {
+    assert.ok(home.includes('data-signal="' + id + '"'), 'missing home pulse ' + id);
   }
   assert.match(home, /href="\{\{ site\.baseurl \}\}\/brief\/"/);
   assert.match(home, /href="\{\{ site\.baseurl \}\}\/market\/"/);
-  assert.match(home, /href="\{\{ site\.baseurl \}\}\/indie\/"/);
+  assert.match(home, /href="\{\{ site\.baseurl \}\}\/housing\/"/);
 
   const styles = readFile('style.scss');
   assert.match(styles, /@use "daily-brief";/);

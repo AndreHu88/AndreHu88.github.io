@@ -12,7 +12,7 @@ permalink: /market/
       <h1>市场</h1>
       <span class="mk-topbar__meta">
         <i class="mk-live-dot" aria-hidden="true"></i>
-        截至 {{ mr.as_of }} · 红涨绿跌 · 工作日自动同步
+        截至 {{ mr.as_of }} · 红涨绿跌 · 工作日早晚自动同步
       </span>
     </div>
     <div class="mk-topbar__right">
@@ -28,12 +28,15 @@ permalink: /market/
     </div>
   </header>
 
-  <!-- 2. 首屏顶部：6 格宏观晴雨表（先看资金与情绪水位） -->
+  <!-- 1.5 首屏市场温度计与宏观速读 -->
+  <section class="mk-temp-panel" data-mk-temperature aria-label="市场温度计总览"></section>
+
+  <!-- 2. 首屏顶部：6 格宏观与风险晴雨表（先看资金、汇率与情绪水位，不与大类资产重复） -->
   <section class="mk-block mk-block--first" aria-labelledby="mk-macro-title">
     <div class="mk-block__head">
       <div>
-        <h2 id="mk-macro-title">宏观晴雨表</h2>
-        <p>中国 10Y 国债、美国 10Y 国债、中美利差、美元/人民币汇率、黄金与原油，先看清全球资金、汇率与大宗水位。</p>
+        <h2 id="mk-macro-title">宏观与风险晴雨表</h2>
+        <p>中国 10Y 国债、美国 10Y 国债、中美利差、美元/人民币、VIX 恐慌指数与高收益债信用利差，先看清全球资金成本与风险情绪。</p>
       </div>
     </div>
     <div class="mk-anchor-grid" data-mk-macro></div>

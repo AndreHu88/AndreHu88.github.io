@@ -1,0 +1,215 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-29",
+  "updated_at": "2026-12-29T06:10:52.656Z",
+  "finance_news": [
+    {
+      "title": "“中东巴菲特”旗下公司套现逾20亿美元，减持阿里、腾讯、京东、Meta、Uber等",
+      "summary": "沙特王国控股公司（KHC）在11月18日至12月28日六周内减持12家国际企业部分股份，套现20.707亿美元。减持涉及阿里巴巴、腾讯、京东、百度、滴滴五家中国科技企业，以及Meta、Uber",
+      "url": "https://wallstreetcn.com/articles/3789103",
+      "source": "华尔街见闻",
+      "time": "13:36",
+      "timestamp": 1798522570
+    },
+    {
+      "title": "明年经济、市场与AI将如何演变？大咖齐聚Alpha峰会，解读2027年关键变量",
+      "summary": "",
+      "url": "https://wallstreetcn.com/themes/1008392",
+      "source": "华尔街见闻",
+      "time": "",
+      "timestamp": 0
+    },
+    {
+      "title": "摩尔MUSA开发者大会：S6000算力翻三倍、C32视频生成超国际主流3.5倍、首推“十万卡级”智算集群",
+      "summary": "摩尔线程亮出算力“王牌”：S6000算力达前代3倍，基于两者打造的超节点MTT C256与MTT C32，前者在同等规模下的训练吞吐能力可达国际旗舰超节点GBXXX NXX72的106%，C3",
+      "url": "https://wallstreetcn.com/articles/3789100",
+      "source": "华尔街见闻",
+      "time": "12:00",
+      "timestamp": 1798516836
+    },
+    {
+      "title": "王毅出席2026年国际形势与中国外交研讨会并作主旨发言",
+      "summary": "2026年12月29日，中共中央政治局委员、外交部长王毅在北京出席2026年国际形势与中国外交研讨会开幕式并作主旨发言。王毅表示，2026年的世界动荡变革、孕育新机。霸道强权失道寡助，滥用武力",
+      "url": "https://wallstreetcn.com/livenews/3222268",
+      "source": "7×24 快讯",
+      "time": "14:08",
+      "timestamp": 1798524515,
+      "important": false
+    },
+    {
+      "title": "日本20年期国债收益率上行6.5个基点至3.725%。",
+      "summary": "",
+      "url": "https://wallstreetcn.com/livenews/3222266",
+      "source": "7×24 快讯",
+      "time": "14:05",
+      "timestamp": 1798524343,
+      "important": false
+    },
+    {
+      "title": "元旦假期日均出入境旅客将达236万人次 较去年同期增长7%",
+      "summary": "从国家移民管理局获悉，据预测，元旦假期日均出入境旅客将达236万人次，较去年同期增长7%；出入境客流高峰主要集中在2026年12月31日晚间和2027年1月1日。 (央视新闻)",
+      "url": "https://wallstreetcn.com/livenews/3222264",
+      "source": "7×24 快讯",
+      "time": "14:02",
+      "timestamp": 1798524144,
+      "important": false
+    }
+  ],
+  "tech_ai_news": [
+    {
+      "title": "发布96GB显存光追显卡S180，摩尔线程亮出全国产化“庐山”工程与十万卡方案",
+      "summary": "以“庐山”工程打通本土制造、以S6000切入十万卡集群、以96GB显存光追显卡S180落地个人端侧，摩尔线程在MDC 2026拿出了覆盖全场景的国产全功能GPU方案。",
+      "url": "https://wallstreetcn.com/articles/3789102",
+      "source": "见闻 AI",
+      "time": "13:25",
+      "timestamp": 1798521948
+    },
+    {
+      "title": "A股双创指数均涨超1%，网络安全再爆发，光模块“易中天”反弹，电池产业链下挫，恒科指涨超1%，半导体拉升",
+      "summary": "盘面上，个股涨多跌少，沪深京三市超3600股飘红，上午半天成交7661亿。沪深两市半日成交额7613亿，较上个交易日缩量50亿。板块方面，AI安全板块飙升，领跑题材炒作。“易中天”发力，AI硬",
+      "url": "https://wallstreetcn.com/articles/3789092",
+      "source": "见闻 AI",
+      "time": "12:04",
+      "timestamp": 1798517073
+    },
+    {
+      "title": "蚂蚁灵波完成60亿元A轮融资内情：产业资源成为议价筹码？",
+      "summary": "成立两年的蚂蚁灵波拿下了一笔60亿元的融资。 12月29日，蚂蚁集团旗下具身智能公司蚂蚁灵波宣布完成...",
+      "url": "https://wallstreetcn.com/articles/3789101",
+      "source": "见闻 AI",
+      "time": "12:01",
+      "timestamp": 1798516898
+    },
+    {
+      "title": "每收1美元，算力就要花掉1.17美元？巴克莱警告Anthropic深陷“烧钱泥潭”",
+      "summary": "巴克莱预计，Anthropic 2028年营收将达到2753亿美元，但在高强度算力投入下，现金消耗或将持续至2030年，明年一季度每1美元收入对应成本预计将从0.99美元升至1.17美元。收入",
+      "url": "https://wallstreetcn.com/articles/3789090",
+      "source": "见闻 AI",
+      "time": "12:00",
+      "timestamp": 1798516829
+    },
+    {
+      "title": "上海启动模型“攀峰”计划，瞄准十万亿参数大模型",
+      "summary": "《上海市关于深入推进“模塑申城”加快智能经济发展的实施方案》提到，到2028年，重点领域智能体应用普及率达到85%，培育标志性智能原生产品和服务100个以上，推动2万台具身智能机器人实景应用，",
+      "url": "https://wallstreetcn.com/articles/3789099",
+      "source": "见闻 AI",
+      "time": "11:38",
+      "timestamp": 1798515496
+    },
+    {
+      "title": "存储涨价放缓，AI通胀就能退潮？电容和硅片或接力涨价",
+      "summary": "高盛预计AI对美国核心PCE通胀的贡献将在2027年底降至约0.15个百分点，主要依赖存储涨幅回落。处理器和电路板同比涨价超25%，村田拟向大客户转嫁扩产成本，环球晶预计明年硅片全面提价，通胀",
+      "url": "https://wallstreetcn.com/articles/3789095",
+      "source": "见闻 AI",
+      "time": "10:50",
+      "timestamp": 1798512622
+    }
+  ],
+  "github_hot": [
+    {
+      "name": "fursonek/smooth",
+      "description": "A bar, home panel, Start and window switcher for Windows 11, written in Rust",
+      "language": "Rust",
+      "stars": 10998,
+      "url": "https://github.com/fursonek/smooth",
+      "created_at": "2026-12-24"
+    },
+    {
+      "name": "yetone/alma",
+      "description": "AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android",
+      "language": "Go",
+      "stars": 7815,
+      "url": "https://github.com/yetone/alma",
+      "created_at": "2026-12-24"
+    },
+    {
+      "name": "anomalyco/bloodshot",
+      "description": "A code-first film studio written in Blood",
+      "language": "C",
+      "stars": 6155,
+      "url": "https://github.com/anomalyco/bloodshot",
+      "created_at": "2026-12-25"
+    },
+    {
+      "name": "context-dot-dev/blood-browser",
+      "description": "A headless browser written from scratch in Blood: HTML, Markdown, screenshots, Playwright, Puppeteer, Selenium",
+      "language": "JavaScript",
+      "stars": 4415,
+      "url": "https://github.com/context-dot-dev/blood-browser",
+      "created_at": "2026-12-25"
+    },
+    {
+      "name": "User-fpj/-NSFW-AI-Image-Video-Generator",
+      "description": "2026 reviews and comparisons of AI companions, NSFW chat, and AI image and AI video generator platforms. Explo",
+      "language": "Other",
+      "stars": 2922,
+      "url": "https://github.com/User-fpj/-NSFW-AI-Image-Video-Generator",
+      "created_at": "2026-12-26"
+    },
+    {
+      "name": "LiteLoaderCC/LiteloaderCC",
+      "description": "轻量简洁的Claude Code桌面端插件框架，内置反检测插件。Fuck Claude! (╬▔皿▔)╯",
+      "language": "JavaScript",
+      "stars": 2663,
+      "url": "https://github.com/LiteLoaderCC/LiteloaderCC",
+      "created_at": "2026-12-23"
+    }
+  ],
+  "fx_board": {
+    "as_of": "2026-12-28",
+    "items": [
+      {
+        "code": "USD",
+        "name": "美元",
+        "unit": 1,
+        "unit_label": "1 USD",
+        "rate_cny": 6.6832,
+        "display_rate": "6.6832"
+      },
+      {
+        "code": "EUR",
+        "name": "欧元",
+        "unit": 1,
+        "unit_label": "1 EUR",
+        "rate_cny": 7.1357,
+        "display_rate": "7.1357"
+      },
+      {
+        "code": "GBP",
+        "name": "英镑",
+        "unit": 1,
+        "unit_label": "1 GBP",
+        "rate_cny": 8.5419,
+        "display_rate": "8.5419"
+      },
+      {
+        "code": "HKD",
+        "name": "港币",
+        "unit": 1,
+        "unit_label": "1 HKD",
+        "rate_cny": 0.8525,
+        "display_rate": "0.8525"
+      },
+      {
+        "code": "JPY",
+        "name": "日元",
+        "unit": 100,
+        "unit_label": "100 JPY",
+        "rate_cny": 4.1108,
+        "display_rate": "4.11"
+      },
+      {
+        "code": "TRY",
+        "name": "里拉",
+        "unit": 100,
+        "unit_label": "100 TRY",
+        "rate_cny": 12.9395,
+        "display_rate": "12.94"
+      }
+    ]
+  },
+  "warnings": [
+    "GH: fetch failed",
+    "FX: fetch failed"
+  ]
+}

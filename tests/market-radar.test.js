@@ -11,14 +11,18 @@ function readFile(relPath) {
   return fs.readFileSync(path.join(ROOT, relPath), 'utf8');
 }
 
-test('market_radar.json covers 6 core assets, 6 macro anchors (with separate gold and oil, no VIX), and 9 ETF valuations', () => {
+test('market_radar.json covers 6 core assets, 6 non-duplicated macro anchors (including VIX & credit spread), temperature, and 9 ETF valuations', () => {
   const snapshot = JSON.parse(readFile('_data/market_radar.json'));
   assert.equal(snapshot.schema_version, 1);
   assert.match(snapshot.as_of, /^\d{4}-\d{2}-\d{2}$/);
 
   assert.deepEqual(snapshot.asset_order, ['SSEC', 'HSI', 'SP500', 'NASDAQCOM', 'GOLD', 'DCOILWTICO']);
-  assert.deepEqual(snapshot.macro_order, ['CN10Y', 'DGS10', 'CN_US_SPREAD_10Y', 'DEXCHUS', 'GOLD', 'DCOILWTICO']);
-  assert.ok(!snapshot.macro_order.includes('VIXCLS'));
+  assert.deepEqual(snapshot.macro_order, ['CN10Y', 'DGS10', 'CN_US_SPREAD_10Y', 'DEXCHUS', 'VIXCLS', 'BAMLH0A0HYM2']);
+  assert.ok(!snapshot.macro_order.includes('GOLD'));
+  assert.ok(!snapshot.macro_order.includes('DCOILWTICO'));
+  assert.ok(snapshot.series.AU9999 && typeof snapshot.series.AU9999.latest === 'number', 'missing AU9999 domestic gold series');
+  assert.ok(snapshot.temperature && typeof snapshot.temperature.score === 'number');
+  assert.ok(Array.isArray(snapshot.warnings));
 
   const allIds = snapshot.asset_order.concat(snapshot.macro_order);
   allIds.forEach((id) => {
@@ -35,6 +39,22 @@ test('market_radar.json covers 6 core assets, 6 macro anchors (with separate gol
     assert.ok(v.pe > 0 && v.pb > 0, `${v.name} invalid PE/PB`);
     assert.ok(v.dividend_yield >= 0 && v.roe >= 0, `${v.name} invalid dividend/ROE`);
   });
+});
+
+test('sync-market-radar detects valuation changes and supports offline mode', async () => {
+  const syncMod = await import('../scripts/sync-market-radar.mjs');
+  const base = {
+    schema_version: 1,
+    as_of: '2026-12-29',
+    asset_order: ['SSEC'],
+    macro_order: ['CN10Y'],
+    valuations: [{ code: 'SH000300', pe: 13.1 }],
+    temperature: { score: 60 },
+    digest: ['a'],
+    series: { SSEC: { latest: 3500 } }
+  };
+  assert.equal(syncMod.isSnapshotMateriallyEqual(base, { ...base, updated_at: '2099-01-01' }), true);
+  assert.equal(syncMod.isSnapshotMateriallyEqual(base, { ...base, valuations: [{ code: 'SH000300', pe: 13.5 }] }), false);
 });
 
 test('valuation sorting and daily market brief formatting work accurately', () => {
@@ -56,5 +76,9 @@ test('market route, Cockpit Bar, header nav, footer, search index, and daily wor
   assert.match(readFile('_includes/footer.html'), /\/market\/">市场</);
   assert.match(readFile('search.json'), /"url": \{\{ "\/market\/"/);
   assert.match(readFile('market/index.html'), /permalink: \/market\//);
-  assert.match(readFile('.github/workflows/sync-market-radar.yml'), /node scripts\/sync-market-radar\.mjs/);
+  assert.match(readFile('market/index.html'), /data-mk-temperature/);
+  const workflow = readFile('.github/workflows/sync-market-radar.yml');
+  assert.match(workflow, /node scripts\/sync-market-radar\.mjs/);
+  assert.match(workflow, /30 22 \* \* 1-5/);
+  assert.match(workflow, /30 8 \* \* 1-5/);
 });
