@@ -170,6 +170,7 @@ exclude:
   - Gemfile.lock
   - LICENSE
   - README.md
+  - AGENTS.md
   - CNAME
   - design-qa.md
   - .design-qa
