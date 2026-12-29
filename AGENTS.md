@@ -1,6 +1,6 @@
 # AGENTS.md
 
-本文件为本仓库（`AndreHu88/AndreHu88.github.io`，站点 `https://www.sohod.cn`）的工程协作与 AI Agent 开发规范。所有修改均应遵守以下架构约定与质量门禁。
+本文件为本仓库的工程协作与 AI Agent 开发规范。所有修改均应遵守以下架构约定与质量门禁。
 
 ## 1. 项目概览与技术栈
 
