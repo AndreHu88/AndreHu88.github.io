@@ -52,7 +52,7 @@ layout: null
 {%- assign indie_cat_obj = site.data.indie_radar.categories | where: "id", indie.category | first -%},
 {"title": {{ indie.name_zh | default: indie.name | jsonify }},"url": {{ "/indie/#" | append: indie.id | prepend: site.baseurl | jsonify }},"date": {{ indie.created_at | slice: 0, 10 | jsonify }},"tags": {{ indie.name | append: " " | append: indie.category | append: " " | append: indie_cat_obj.name | append: " " | append: indie.language | append: " " | append: indie.alternative_to | jsonify }},"body": {% if indie_desc and indie_desc != "" %}{{ indie_desc | append: " · " | append: indie.zh_digest | truncate: 180 | jsonify }}{% else %}{{ indie.zh_digest | truncate: 180 | jsonify }}{% endif %},"source": "掘金"}
 {%- endfor -%},
-{"title": "工具动态（核心 AI 与开发工具链更新追踪）","url": {{ "/releases/" | prepend: site.baseurl | jsonify }},"date": {{ site.data.release_radar.as_of | jsonify }},"tags": "工具动态 版本雷达 Release Radar Claude Code Codex CLI Gemini CLI MCP SDK Ollama Next.js Vite Xcode Swift Flutter Rust Go uv","body": "每日自动监控高频开源工具链与 SDK 的最新稳定版本、发布时间与中英双语更新亮点。","source": "工具动态"}
+{"title": "AI 工具发版动态（主力 AI 编程 Agent 与 GitHub 热门 AI 应用风向标）","url": {{ "/releases/" | prepend: site.baseurl | jsonify }},"date": {{ site.data.release_radar.as_of | jsonify }},"tags": "工具动态 AI 工具发版动态 Release Radar Claude Code Codex Antigravity Gemini CLI OpenCode Cline Cherry Studio Open WebUI LobeChat Jan OpenClaw n8n Dify Browser Use ComfyUI T3 Code","body": "每日自动追踪主力 AI 编程 Agent 与 GitHub 热门开源 AI 应用的最新稳定版本、中英更新亮点与近期爆火 AI 新秀。","source": "工具动态"}
 {%- for rr_tool in site.data.release_radar.tools -%}
 {%- assign rr_top = rr_tool.highlights | first -%}
 {%- assign rr_hl_text = rr_top.text_zh | default: rr_top.text | default: "" -%}

@@ -202,41 +202,37 @@
 }
 
 .fx-card {
-  --card-accent: var(--fx-usd);
-  --card-soft: var(--fx-usd-soft);
+  --card-accent: var(--accent);
+  --card-soft: var(--accent-soft);
   position: relative;
   overflow: hidden;
   display: flex;
   flex-direction: column;
   gap: 9px;
-  padding: 13px 15px 11px;
+  padding: 14px 16px 12px;
   border: 1px solid var(--border);
-  border-radius: 14px;
-  background:
-    radial-gradient(180px 90px at 100% 0%, var(--card-soft), transparent 72%),
-    var(--surface);
+  border-radius: 15px;
+  background: var(--studio-surface);
+  box-shadow: inset 0 1px 0 var(--studio-specular), var(--studio-elev-1);
   text-align: left;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
 }
 
 .fx-card::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 3px;
-  background: linear-gradient(90deg, var(--card-accent), transparent 85%);
-  opacity: 0.55;
-  transition: opacity 0.2s ease;
+  display: none;
 }
 
-.fx-card[data-fx-card="USD"] { --card-accent: var(--fx-usd); --card-soft: var(--fx-usd-soft); }
-.fx-card[data-fx-card="TRY"] { --card-accent: var(--fx-try); --card-soft: var(--fx-try-soft); }
-.fx-card[data-fx-card="JPY"] { --card-accent: var(--fx-jpy); --card-soft: var(--fx-jpy-soft); }
-.fx-card[data-fx-card="IDR"] { --card-accent: var(--fx-idr); --card-soft: var(--fx-idr-soft); }
+.fx-card[data-fx-card="USD"],
+.fx-card[data-fx-card="TRY"],
+.fx-card[data-fx-card="JPY"],
+.fx-card[data-fx-card="IDR"] {
+  --card-accent: var(--accent);
+  --card-soft: var(--accent-soft);
+}
 
 .fx-card:hover {
-  border-color: color-mix(in srgb, var(--card-accent) 55%, var(--border));
-  box-shadow: 0 14px 32px -18px color-mix(in srgb, var(--card-accent) 42%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 42%, var(--border));
+  box-shadow: var(--studio-elev-hover);
   transform: translateY(-2px);
 }
 

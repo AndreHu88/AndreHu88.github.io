@@ -284,19 +284,35 @@
     }
     var allTools = Array.isArray(snapshot.tools) ? snapshot.tools : [];
     var categories = Array.isArray(snapshot.categories) ? snapshot.categories : [];
+    var trendingRepos = Array.isArray(snapshot.trending_repos) ? snapshot.trending_repos : [];
     var toolById = new Map(allTools.map(function (t) { return [t.id, t]; }));
+
+    var FLAGSHIP_FAMILIES = [
+      { key: 'claude', title: 'Claude Code', vendor: 'Anthropic', appId: 'claude-desktop', cliId: 'claude-code', tone: 'claude', icon: 'auto_awesome' },
+      { key: 'codex', title: 'Codex', vendor: 'OpenAI', appId: 'codex-app', cliId: 'codex-cli', tone: 'codex', icon: 'terminal' },
+      { key: 'antigravity', title: 'Antigravity', vendor: 'Google', appId: 'antigravity-app', cliId: 'antigravity-cli', tone: 'antigravity', icon: 'rocket_launch' },
+      { key: 'gemini', title: 'Gemini CLI', vendor: 'Google', appId: null, cliId: 'gemini-cli', tone: 'gemini', icon: 'bolt' },
+      { key: 'opencode', title: 'OpenCode', vendor: 'Open Source', appId: null, cliId: 'opencode', tone: 'opencode', icon: 'code' },
+      { key: 'cline', title: 'Cline', vendor: 'VS Code Agent', appId: null, cliId: 'cline', tone: 'cline', icon: 'smart_toy' }
+    ];
+    var FLAGSHIP_ID_SET = new Set();
+    FLAGSHIP_FAMILIES.forEach(function (f) {
+      if (f.appId) FLAGSHIP_ID_SET.add(f.appId);
+      if (f.cliId) FLAGSHIP_ID_SET.add(f.cliId);
+    });
+    var ecoTools = allTools.filter(function (t) { return !FLAGSHIP_ID_SET.has(t.id); });
 
     var watchedArr = loadJsonStorage(STORAGE_WATCHED, []);
     var watchedSet = new Set(Array.isArray(watchedArr) ? watchedArr : []);
     var seenMap = loadJsonStorage(STORAGE_SEEN, {});
     if (!seenMap || typeof seenMap !== 'object' || Array.isArray(seenMap)) seenMap = {};
 
-    var savedLang = loadJsonStorage(STORAGE_LANG, 'bilingual');
-    if (savedLang !== 'bilingual' && savedLang !== 'zh' && savedLang !== 'en') savedLang = 'bilingual';
-    var savedView = loadJsonStorage(STORAGE_VIEW, 'cards');
-    if (savedView !== 'cards' && savedView !== 'table') savedView = 'cards';
+    var savedLang = loadJsonStorage(STORAGE_LANG, 'zh');
+    if (savedLang !== 'zh' && savedLang !== 'bilingual') savedLang = 'zh';
+    var savedView = 'cards';
 
     var state = {
+      activeFlagship: 'claude',
       category: 'all',
       window: 'all',
       sort: 'recent',
@@ -317,6 +333,8 @@
     var emptyEl = root.querySelector('[data-rr-empty]');
     var statusEl = root.querySelector('[data-rr-status]');
     var modeBannerEl = root.querySelector('[data-rr-mode-banner]');
+    var trendingSectionEl = root.querySelector('[data-rr-trending-section]');
+    var trendingEl = root.querySelector('[data-rr-trending]');
     var searchInput = root.querySelector('[data-rr-search]');
     var searchClearBtn = root.querySelector('[data-rr-search-clear]');
     var watchToggleBtn = root.querySelector('[data-rr-watch-toggle]');
@@ -512,16 +530,17 @@
     function renderCategories() {
       if (!catsEl) return;
       var counts = {};
-      allTools.forEach(function (t) {
+      ecoTools.forEach(function (t) {
         counts[t.category] = (counts[t.category] || 0) + 1;
       });
       var html =
         '<button type="button" class="rr-cat-chip' + (state.category === 'all' ? ' is-active' : '') + '" data-rr-cat="all" aria-pressed="' + String(state.category === 'all') + '">' +
-          '<span>全部工具链</span><em>' + allTools.length + '</em>' +
+          '<span>全部热门应用</span><em>' + ecoTools.length + '</em>' +
         '</button>';
 
       categories.forEach(function (cat) {
         var count = counts[cat.id] || 0;
+        if (count === 0) return;
         var active = state.category === cat.id;
         html +=
           '<button type="button" class="rr-cat-chip' + (active ? ' is-active' : '') + '" data-rr-cat="' + escapeHtml(cat.id) + '" data-tone="' + escapeHtml(cat.tone || cat.id) + '" aria-pressed="' + String(active) + '">' +
@@ -558,8 +577,6 @@
     }
 
     function renderCard(tool, nowMs) {
-      var unread = isToolUnread(tool, seenMap);
-      var watched = watchedSet.has(tool.id);
       var relTime = formatRelativeReleaseTime(tool.published_at, nowMs);
       var dateStr = formatShortDate(tool.published_at);
       var starStr = formatCompactStars(tool.stars);
@@ -567,11 +584,10 @@
       var extraCount = Math.max(0, (tool.highlights ? tool.highlights.length : 0) - highlights.length);
 
       return (
-        '<article id="' + escapeHtml(tool.id) + '" class="rr-card' + (unread ? ' is-unread' : '') + (watched ? ' is-watched' : '') + '" data-tone="' + escapeHtml(tool.category) + '" data-rr-card="' + escapeHtml(tool.id) + '">' +
+        '<article id="' + escapeHtml(tool.id) + '" class="rr-card" data-tone="' + escapeHtml(tool.category) + '" data-rr-card="' + escapeHtml(tool.id) + '">' +
           '<div class="rr-card__head">' +
             '<div class="rr-card__identity">' +
               '<div class="rr-card__title-row">' +
-                (unread ? '<span class="rr-unread-dot" title="新版本未读" aria-label="未读新版本"></span>' : '') +
                 '<button type="button" class="rr-card__title" data-open-tool="' + escapeHtml(tool.id) + '">' + escapeHtml(tool.name) + '</button>' +
                 '<span class="rr-cat-pill" data-tone="' + escapeHtml(tool.category) + '">' + escapeHtml(tool.category_name) + '</span>' +
               '</div>' +
@@ -593,14 +609,6 @@
 
           '<p class="rr-card__summary">' + escapeHtml(tool.summary) + '</p>' +
 
-          (tool.latest_prerelease
-            ? '<div class="rr-card__pre">' +
-                '<span class="material-symbols-rounded" aria-hidden="true">science</span>' +
-                '<span>最新预发布：</span>' +
-                '<a href="' + safeHref(tool.prerelease_url || tool.release_url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(tool.latest_prerelease) + '</a>' +
-              '</div>'
-            : '') +
-
           '<ul class="rr-hl-list">' +
             (highlights.length > 0
               ? highlights.map(renderHighlightItem).join('')
@@ -617,11 +625,8 @@
                 : '') +
             '</div>' +
             '<div class="rr-card__foot-right">' +
-              '<button type="button" class="rr-card-btn rr-card-btn--pin' + (watched ? ' is-active' : '') + '" data-toggle-watch="' + escapeHtml(tool.id) + '" aria-pressed="' + String(watched) + '" aria-label="' + (watched ? '取消关注 ' : '钉选关注 ') + escapeHtml(tool.name) + '" title="' + (watched ? '取消关注' : '钉选到我的关注') + '">' +
-                '<span class="material-symbols-rounded" aria-hidden="true">push_pin</span>' +
-              '</button>' +
               '<button type="button" class="rr-card-btn" data-open-tool="' + escapeHtml(tool.id) + '">' +
-                '<span>' + (extraCount > 0 ? '全部亮点 (+' + extraCount + ')' : '版本详情') + '</span>' +
+                '<span>' + (extraCount > 0 ? '全部亮点 (+' + extraCount + ')' : '近 3 版详情') + '</span>' +
               '</button>' +
               '<a class="rr-card-btn rr-card-btn--link" href="' + safeHref(tool.release_url) + '" target="_blank" rel="noopener noreferrer" title="打开官方 Release Notes" aria-label="打开 ' + escapeHtml(tool.name) + ' 官方 Release Notes">' +
                 '<span class="material-symbols-rounded" aria-hidden="true">open_in_new</span>' +
@@ -721,43 +726,154 @@
 
     function renderFlagship(nowMs) {
       if (!flagshipEl) return;
-      var families = [
-        { key: 'claude', title: 'Claude Code', vendor: 'Anthropic', appId: 'claude-desktop', cliId: 'claude-code', tone: 'claude', icon: 'auto_awesome' },
-        { key: 'codex', title: 'Codex', vendor: 'OpenAI', appId: 'codex-app', cliId: 'codex-cli', tone: 'codex', icon: 'terminal' },
-        { key: 'antigravity', title: 'Antigravity', vendor: 'Google', appId: 'antigravity-app', cliId: 'antigravity-cli', tone: 'antigravity', icon: 'rocket_launch' }
-      ];
 
-      flagshipEl.innerHTML = families.map(function (fam) {
-        var appTool = toolById.get(fam.appId);
-        var cliTool = toolById.get(fam.cliId);
-        var leadTool = appTool || cliTool;
-        var hl = leadTool && Array.isArray(leadTool.highlights) && leadTool.highlights[0];
-        var hlText = hl ? (state.lang === 'en' ? (hl.text || hl.text_zh) : (hl.text_zh || hl.text)) : '';
+      var stripHtml = '<div class="rr-flag-strip" role="group" aria-label="主力 AI 编程 Agent 切换">' +
+        FLAGSHIP_FAMILIES.map(function (fam) {
+          var appTool = fam.appId ? toolById.get(fam.appId) : null;
+          var cliTool = fam.cliId ? toolById.get(fam.cliId) : null;
+          var isActive = fam.key === state.activeFlagship;
+          var latestTs = Math.max(
+            appTool && appTool.published_at ? Date.parse(appTool.published_at) || 0 : 0,
+            cliTool && cliTool.published_at ? Date.parse(cliTool.published_at) || 0 : 0
+          );
+          var relStr = latestTs > 0 ? formatRelativeReleaseTime(new Date(latestTs).toISOString(), nowMs) : '—';
+          var verHtml = appTool && cliTool
+            ? '<span>App <b>' + escapeHtml(appTool.display_version || '—') + '</b></span>' +
+              '<span>CLI <b>' + escapeHtml(cliTool.display_version || '—') + '</b></span>'
+            : '<span><b>' + escapeHtml((cliTool && cliTool.display_version) || '—') + '</b></span>' +
+              '<span class="rr-flag-tab__rel">' + escapeHtml(relStr) + '</span>';
 
-        function renderTrackRow(label, iconName, tool) {
-          if (!tool) {
-            return '<div class="rr-flag-track rr-flag-track--empty"><span class="rr-flag-track__tag">' + escapeHtml(label) + '</span><span>待同步</span></div>';
-          }
-          var unread = isToolUnread(tool, seenMap);
-          return '<button type="button" class="rr-flag-track" data-open-tool="' + escapeHtml(tool.id) + '">' +
-            '<span class="rr-flag-track__tag"><span class="material-symbols-rounded" aria-hidden="true">' + iconName + '</span>' + escapeHtml(label) + '</span>' +
-            '<strong class="rr-flag-track__ver">' + escapeHtml(tool.display_version || '—') + (unread ? '<i class="rr-unread-dot" aria-hidden="true"></i>' : '') + '</strong>' +
-            '<span class="rr-flag-track__date">' + escapeHtml(formatShortDate(tool.published_at)) + '</span>' +
+          return '<button type="button" class="rr-flag-tab' + (isActive ? ' is-active' : '') + '" data-rr-flag-select="' + fam.key + '" aria-pressed="' + isActive + '">' +
+            '<div class="rr-flag-tab__top">' +
+              '<span class="rr-flag-card__icon material-symbols-rounded" aria-hidden="true">' + fam.icon + '</span>' +
+              '<div><strong>' + escapeHtml(fam.title) + '</strong><small>' + escapeHtml(fam.vendor) + '</small></div>' +
+              (appTool && cliTool ? '<span class="rr-flag-tab__rel rr-flag-tab__rel--top">' + escapeHtml(relStr) + '</span>' : '') +
+            '</div>' +
+            '<div class="rr-flag-tab__vers">' + verHtml + '</div>' +
           '</button>';
-        }
+        }).join('') +
+      '</div>';
 
-        return '<article class="rr-flag-card rr-flag-card--' + fam.tone + '" data-spotlight>' +
-          '<div class="rr-flag-card__head">' +
-            '<span class="rr-flag-card__icon material-symbols-rounded" aria-hidden="true">' + fam.icon + '</span>' +
-            '<div><h3>' + escapeHtml(fam.title) + '</h3><small>' + escapeHtml(fam.vendor) + '</small></div>' +
-            (leadTool && leadTool.docs_url ? '<a class="rr-flag-card__ext" href="' + escapeHtml(leadTool.docs_url) + '" target="_blank" rel="noopener noreferrer" aria-label="打开 ' + escapeHtml(fam.title) + ' 官方更新日志">官方日志 ↗</a>' : '') +
+      var activeFam = FLAGSHIP_FAMILIES.find(function (f) { return f.key === state.activeFlagship; }) || FLAGSHIP_FAMILIES[0];
+      var appTool = activeFam.appId ? toolById.get(activeFam.appId) : null;
+      var cliTool = activeFam.cliId ? toolById.get(activeFam.cliId) : null;
+
+      function renderTrackPanel(label, iconName, tool) {
+        if (!tool) {
+          return '<div class="rr-flag-focus__track rr-flag-focus__track--empty"><strong>' + escapeHtml(label) + '</strong><p>暂无最新版本记录</p></div>';
+        }
+        var list = Array.isArray(tool.highlights) ? tool.highlights.slice(0, 4) : [];
+        var listHtml = list.length
+          ? '<ul class="rr-flag-focus__list">' + list.map(function (h) {
+              var disp = getHighlightDisplay(h, state.lang);
+              return '<li>' + formatInlineCode(disp.primary) + (disp.secondary ? '<span class="rr-flag-focus__en">' + formatInlineCode(disp.secondary) + '</span>' : '') + '</li>';
+            }).join('') + '</ul>'
+          : '<p class="rr-flag-focus__empty">暂无详细更新亮点，点击查看完整历史版本。</p>';
+
+        var cmdHtml = tool.upgrade_cmd
+          ? '<div class="rr-flag-cmd">' +
+              '<button type="button" class="rr-copy-cmd" data-copy-cmd="' + escapeHtml(tool.upgrade_cmd) + '" title="点击复制升级命令">' +
+                '<span class="material-symbols-rounded" aria-hidden="true">terminal</span>' +
+                '<code>' + escapeHtml(tool.upgrade_cmd) + '</code>' +
+                '<span class="rr-copy-cmd__tag">复制</span>' +
+              '</button>' +
+            '</div>'
+          : '';
+
+        return '<div class="rr-flag-focus__track">' +
+          '<div class="rr-flag-focus__track-head">' +
+            '<span class="rr-flag-track__tag"><span class="material-symbols-rounded" aria-hidden="true">' + iconName + '</span>' + escapeHtml(label) + '</span>' +
+            '<strong class="rr-flag-track__ver">' + escapeHtml(tool.display_version || '—') + '</strong>' +
+            '<span class="rr-flag-track__date">' + escapeHtml(formatShortDate(tool.published_at)) + '</span>' +
+            '<button type="button" class="rr-flag-focus__more" data-open-tool="' + escapeHtml(tool.id) + '">历史版本 ↗</button>' +
           '</div>' +
-          '<div class="rr-flag-tracks">' +
-            renderTrackRow('Desktop App', 'desktop_mac', appTool) +
-            renderTrackRow('CLI', 'terminal', cliTool) +
+          listHtml +
+          cmdHtml +
+        '</div>';
+      }
+
+      function renderRecentTimelinePanel(tool) {
+        var recents = tool && Array.isArray(tool.recent_releases) ? tool.recent_releases.slice(0, 3) : [];
+        if (!recents.length) {
+          return '<div class="rr-flag-focus__track rr-flag-focus__track--empty"><strong>近期版本轨迹</strong><p>暂无更多历史版本</p></div>';
+        }
+        return '<div class="rr-flag-focus__track">' +
+          '<div class="rr-flag-focus__track-head">' +
+            '<span class="rr-flag-track__tag"><span class="material-symbols-rounded" aria-hidden="true">history</span>近期版本轨迹</span>' +
+            (tool.stars > 0 ? '<span class="rr-flag-track__date">GitHub ★ ' + escapeHtml(formatCompactStars(tool.stars)) + '</span>' : '') +
           '</div>' +
-          (hlText ? '<p class="rr-flag-card__hl">' + escapeHtml(hlText) + '</p>' : '') +
-        '</article>';
+          '<ol class="rr-flag-history">' +
+            recents.map(function (r, idx) {
+              var bMeta = BUMP_META[r.bump_type] || BUMP_META.other;
+              return '<li>' +
+                '<a href="' + safeHref(r.url) + '" target="_blank" rel="noopener noreferrer">' +
+                  '<strong class="rr-flag-history__ver">' + escapeHtml(r.version || r.tag) + (idx === 0 ? '<em>最新</em>' : '') + '</strong>' +
+                  '<span class="rr-badge rr-badge--' + escapeHtml(r.bump_type || 'other') + '">' + escapeHtml(bMeta.label) + '</span>' +
+                  '<time>' + escapeHtml(formatShortDate(r.published_at) || '—') + '</time>' +
+                '</a>' +
+              '</li>';
+            }).join('') +
+          '</ol>' +
+          (tool.summary ? '<p class="rr-flag-focus__summary">' + escapeHtml(tool.summary) + '</p>' : '') +
+        '</div>';
+      }
+
+      var isDualTrack = Boolean(activeFam.appId && activeFam.cliId);
+      var leadTool = appTool || cliTool;
+      var extUrl = (leadTool && (leadTool.docs_url || leadTool.release_url || leadTool.repo_url)) || null;
+      var colsHtml = isDualTrack
+        ? renderTrackPanel('Desktop App', 'desktop_mac', appTool) + renderTrackPanel('CLI', 'terminal', cliTool)
+        : renderTrackPanel('最新版本亮点', 'new_releases', cliTool) + renderRecentTimelinePanel(cliTool);
+
+      var focusHtml = '<article class="rr-flag-card rr-flag-focus rr-flag-card--' + activeFam.tone + '">' +
+        '<div class="rr-flag-card__head">' +
+          '<span class="rr-flag-card__icon material-symbols-rounded" aria-hidden="true">' + activeFam.icon + '</span>' +
+          '<div><h3>' + escapeHtml(activeFam.title) + (isDualTrack ? ' · 双轨最新动态' : ' · 最新发版动态') + '</h3><small>' + escapeHtml(activeFam.vendor) + (isDualTrack ? ' · Desktop App &amp; CLI' : ' · ' + escapeHtml((cliTool && cliTool.repo) || 'Official Release')) + '</small></div>' +
+          (extUrl ? '<a class="rr-flag-card__ext" href="' + safeHref(extUrl) + '" target="_blank" rel="noopener noreferrer">官方更新日志 ↗</a>' : '') +
+        '</div>' +
+        '<div class="rr-flag-focus__cols">' + colsHtml + '</div>' +
+      '</article>';
+
+      flagshipEl.innerHTML = stripHtml + focusHtml;
+
+      flagshipEl.querySelectorAll('[data-rr-flag-select]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var key = btn.getAttribute('data-rr-flag-select');
+          if (!key || key === state.activeFlagship) return;
+          state.activeFlagship = key;
+          renderFlagship(Date.now());
+        });
+      });
+    }
+
+    function renderTrending() {
+      if (!trendingSectionEl || !trendingEl) return;
+      if (!Array.isArray(trendingRepos) || trendingRepos.length === 0) {
+        trendingSectionEl.hidden = true;
+        return;
+      }
+      trendingSectionEl.hidden = false;
+      trendingEl.innerHTML = trendingRepos.map(function (repo) {
+        var starStr = formatCompactStars(repo.stars);
+        var desc = (state.lang === 'zh' && repo.description_zh) ? repo.description_zh : repo.description;
+        return (
+          '<a class="rr-trend-card" href="' + safeHref(repo.url) + '" target="_blank" rel="noopener noreferrer">' +
+            '<div class="rr-trend-card__head">' +
+              '<div class="rr-trend-card__title">' +
+                '<strong>' + escapeHtml(repo.name) + '</strong>' +
+                '<span>' + escapeHtml(repo.repo) + '</span>' +
+              '</div>' +
+              '<span class="rr-trend-card__stars"><span class="material-symbols-rounded" aria-hidden="true">star</span>' + escapeHtml(starStr || String(repo.stars)) + '</span>' +
+            '</div>' +
+            '<p class="rr-trend-card__desc">' + escapeHtml(desc || '') + '</p>' +
+            '<div class="rr-trend-card__meta">' +
+              (repo.language ? '<span class="rr-trend-pill">' + escapeHtml(repo.language) + '</span>' : '') +
+              (repo.created_at ? '<span>创建于 ' + escapeHtml(repo.created_at) + '</span>' : '') +
+              (repo.pushed_at ? '<span>活跃 ' + escapeHtml(repo.pushed_at) + '</span>' : '') +
+              '<span class="rr-trend-card__arrow">GitHub ↗</span>' +
+            '</div>' +
+          '</a>'
+        );
       }).join('');
     }
 
@@ -768,12 +884,14 @@
       renderFlagship(nowMs);
       renderPulse();
       renderCategories();
+      renderTrending();
 
-      var filtered = filterAndSortTools(allTools, state, { nowMs: nowMs, watchedSet: watchedSet, seenMap: seenMap });
+      var feedPool = state.query && state.query.trim() ? allTools : ecoTools;
+      var filtered = filterAndSortTools(feedPool, state, { nowMs: nowMs, watchedSet: watchedSet, seenMap: seenMap });
       renderModeBanner(filtered.length);
 
       if (statusEl) {
-        statusEl.textContent = '共显示 ' + filtered.length + ' / ' + allTools.length + ' 个核心工具链 · 点击卡片查看完整更新亮点与近 3 版本轨迹';
+        statusEl.textContent = '共展示 ' + filtered.length + ' / ' + feedPool.length + ' 款热门 AI 开源应用 · 点击卡片查看完整亮点与近 3 版轨迹';
       }
 
       if (filtered.length === 0) {
@@ -783,27 +901,18 @@
       }
       if (emptyEl) emptyEl.hidden = true;
 
-      if (state.view === 'table') {
-        feedEl.innerHTML = renderTable(filtered, nowMs);
-        return;
-      }
-
-      if (state.sort === 'recent') {
-        var groups = groupToolsByFreshness(filtered, nowMs);
-        feedEl.innerHTML = groups.map(function (grp) {
-          return (
-            '<div class="rr-group">' +
-              '<div class="rr-group__head">' +
-                '<h3>' + escapeHtml(grp.title) + '</h3>' +
-                '<span>' + grp.items.length + ' 个</span>' +
-              '</div>' +
-              '<div class="rr-grid">' + grp.items.map(function (t) { return renderCard(t, nowMs); }).join('') + '</div>' +
-            '</div>'
-          );
-        }).join('');
-      } else {
-        feedEl.innerHTML = '<div class="rr-grid">' + filtered.map(function (t) { return renderCard(t, nowMs); }).join('') + '</div>';
-      }
+      var groups = groupToolsByFreshness(filtered, nowMs);
+      feedEl.innerHTML = groups.map(function (grp) {
+        return (
+          '<div class="rr-group">' +
+            '<div class="rr-group__head">' +
+              '<h3>' + escapeHtml(grp.title) + '</h3>' +
+              '<span>' + grp.items.length + ' 款</span>' +
+            '</div>' +
+            '<div class="rr-grid">' + grp.items.map(function (t) { return renderCard(t, nowMs); }).join('') + '</div>' +
+          '</div>'
+        );
+      }).join('');
     }
 
     function clearUnreadIndicatorInPlace(toolId) {

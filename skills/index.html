@@ -27,6 +27,7 @@ permalink: /skills/
 {% assign top_starred_meta = meta_repos[meta_summary.top_starred_id] %}
 
 <section class="skills-hub skills-radar" data-skills-hub>
+  {% include ai-subnav.html %}
   <header class="skills-hero">
     <div class="skills-hero__text">
       <div class="skills-radar-eyebrow">
@@ -41,7 +42,7 @@ permalink: /skills/
           </span>
         {% endif %}
       </div>
-      <h1>Skill 广场</h1>
+      <h1>AI Skill 精选</h1>
       <p>实时追踪 {{ skill_count }} 个开源 Agent Skills 的版本演进、Star 热度与仓库活性，覆盖 {{ category_count }} 个核心领域，一键复制安装命令。</p>
     </div>
     <label class="skills-search">

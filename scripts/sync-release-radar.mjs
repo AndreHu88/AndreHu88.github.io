@@ -1433,7 +1433,7 @@ async function fetchWebChangelogTool(tool, categoryMap, now, fetchImpl, url, par
   const extracted = extractReleaseHighlights(latest.body, { maxHighlights: MAX_HIGHLIGHTS });
   const highlights = extracted.highlights.length
     ? extracted.highlights
-    : [{ type: 'other', text: `${tool.name} ${latest.version} updated`, text_zh: `${tool.name} ${latest.version} 已发布更新` }];
+    : [{ kind: 'other', text: `${tool.name} ${latest.version} updated`, text_zh: `${tool.name} ${latest.version} 已发布更新` }];
 
   const recentReleases = entries.slice(0, MAX_RECENT_RELEASES).map((entry, idx) => {
     const info = idx === 0 ? extracted : extractReleaseHighlights(entry.body, { maxHighlights: 3 });
@@ -1570,13 +1570,90 @@ async function runPool(items, concurrency, worker) {
   return results;
 }
 
+export const TRENDING_WINDOW_DAYS = 120;
+export const TRENDING_MIN_STARS = 500;
+export const TRENDING_MAX_ITEMS = 6;
+const TRENDING_NOISE_RE =
+  /(?:^|[\s/_-])(awesome|free[-_\s]?model|free[-_\s]?api|unlimited[-_\s]?free|papers|paper[-_\s]?list|roadmap|interview|tutorial|course|cheatsheet|handbook|curated[-_\s]?list|collection[-_\s]?of|免费使用|完全免费|不限量|白嫖)(?:$|[\s/_-])/i;
+
+export function filterTrendingRepos(items, excludeRepos = new Set(), limit = TRENDING_MAX_ITEMS) {
+  const excluded = new Set(Array.from(excludeRepos || []).map((r) => String(r || '').toLowerCase()));
+  const seen = new Set();
+  const out = [];
+
+  for (const item of Array.isArray(items) ? items : []) {
+    if (!item || typeof item !== 'object') continue;
+    if (item.fork || item.archived) continue;
+    const fullName = String(item.full_name || item.repo || '').trim();
+    if (!fullName || !fullName.includes('/')) continue;
+    const key = fullName.toLowerCase();
+    if (excluded.has(key) || seen.has(key)) continue;
+
+    const stars = Number(item.stargazers_count ?? item.stars ?? 0);
+    if (!Number.isFinite(stars) || stars < TRENDING_MIN_STARS) continue;
+
+    const desc = String(item.description || '').replace(/\s+/g, ' ').trim();
+    if (desc.length < 10) continue;
+    if (TRENDING_NOISE_RE.test(fullName) || TRENDING_NOISE_RE.test(desc)) continue;
+
+    const url = sanitizeHttpUrl(item.html_url || item.url || `https://github.com/${fullName}`);
+    if (!url) continue;
+
+    seen.add(key);
+    out.push({
+      repo: fullName,
+      name: String(item.name || fullName.split('/')[1] || fullName).trim(),
+      description: desc.slice(0, 220),
+      description_zh: '',
+      stars: Math.round(stars),
+      language: item.language ? String(item.language).trim() : null,
+      created_at: item.created_at ? String(item.created_at).slice(0, 10) : null,
+      pushed_at: item.pushed_at ? String(item.pushed_at).slice(0, 10) : null,
+      url,
+      topics: Array.isArray(item.topics) ? item.topics.slice(0, 4).map((t) => String(t).trim()).filter(Boolean) : []
+    });
+
+    if (out.length >= limit) break;
+  }
+
+  return out;
+}
+
+export async function fetchTrendingAiRepos({ token, now, fetchImpl, excludeRepos, prevTrending = [] }) {
+  const refMs = now instanceof Date ? now.getTime() : Date.now();
+  const sinceStr = formatDateUTC(new Date(refMs - TRENDING_WINDOW_DAYS * DAY_MS));
+  const query = `ai agent created:>=${sinceStr} stars:>=${TRENDING_MIN_STARS} fork:false archived:false`;
+  const url = `${GITHUB_API_BASE}/search/repositories?q=${encodeURIComponent(query)}&sort=stars&order=desc&per_page=25`;
+
+  const headers = buildGitHubHeaders(token);
+
+  const res = await fetchJsonWithRetry(url, { headers, fetchImpl });
+  const payload = res && res.data ? res.data : res;
+  const filtered = filterTrendingRepos(payload && payload.items, excludeRepos, TRENDING_MAX_ITEMS);
+  if (filtered.length === 0) {
+    return Array.isArray(prevTrending) ? prevTrending : [];
+  }
+
+  const prevMap = new Map(
+    (Array.isArray(prevTrending) ? prevTrending : []).map((r) => [String(r.repo || '').toLowerCase(), r])
+  );
+  return filtered.map((repo) => {
+    const prev = prevMap.get(repo.repo.toLowerCase());
+    if (prev && prev.description === repo.description && prev.description_zh) {
+      return { ...repo, description_zh: prev.description_zh };
+    }
+    return repo;
+  });
+}
+
 export function stripVolatileFields(snapshot) {
   if (!snapshot || typeof snapshot !== 'object') return null;
   return {
     schema_version: snapshot.schema_version,
     summary: snapshot.summary,
     categories: snapshot.categories,
-    tools: snapshot.tools
+    tools: snapshot.tools,
+    trending_repos: Array.isArray(snapshot.trending_repos) ? snapshot.trending_repos : []
   };
 }
 
@@ -1585,7 +1662,8 @@ export async function syncReleaseRadar(options = {}) {
   const categoriesPath = options.categoriesPath || DEFAULT_CATEGORIES_PATH;
   const outputPath = options.outputPath || DEFAULT_OUTPUT_PATH;
   const force = Boolean(options.force);
-  const skipTranslation = Boolean(options.skipTranslation);
+  const offline = Boolean(options.offline);
+  const skipTranslation = Boolean(options.skipTranslation || offline);
   const fetchImpl = options.fetchImpl || globalThis.fetch;
   const now = options.now ? new Date(options.now) : new Date();
   const todayStr = formatDateUTC(now);
@@ -1609,6 +1687,8 @@ export async function syncReleaseRadar(options = {}) {
   const prevById = new Map(
     (prevSnapshot && Array.isArray(prevSnapshot.tools) ? prevSnapshot.tools : []).map((t) => [t.id, t])
   );
+  const prevTrending =
+    prevSnapshot && Array.isArray(prevSnapshot.trending_repos) ? prevSnapshot.trending_repos : [];
 
   let successCount = 0;
   let fallbackCount = 0;
@@ -1616,17 +1696,39 @@ export async function syncReleaseRadar(options = {}) {
 
   const tools = await runPool(toolConfigs, FETCH_CONCURRENCY, async (tool) => {
     const prevRecord = prevById.get(tool.id) || null;
+    if (offline) {
+      if (prevRecord) {
+        successCount += 1;
+        return {
+          ...prevRecord,
+          name: tool.name,
+          family: tool.family || null,
+          track: tool.track || null,
+          category: tool.category,
+          category_name: (categoryMap.get(tool.category) || {}).name || tool.category,
+          upgrade_cmd: tool.upgrade_cmd,
+          summary: tool.summary,
+          featured: tool.featured,
+          tags: tool.tags,
+          freshness: computeFreshness(prevRecord.published_at, now)
+        };
+      }
+      failures.push(`${tool.id}: missing in offline snapshot`);
+    }
     try {
+      if (offline) throw new Error('offline mode');
       const record = await fetchToolReleaseSnapshot(tool, categoryMap, token, now, fetchImpl, prevRecord);
       successCount += 1;
       return record;
     } catch (err) {
-      failures.push(`${tool.id}: ${err.message}`);
+      if (!offline) failures.push(`${tool.id}: ${err.message}`);
       if (prevRecord) {
         fallbackCount += 1;
         return {
           ...prevRecord,
           name: tool.name,
+          family: tool.family || null,
+          track: tool.track || null,
           category: tool.category,
           category_name: (categoryMap.get(tool.category) || {}).name || tool.category,
           upgrade_cmd: tool.upgrade_cmd,
@@ -1640,6 +1742,8 @@ export async function syncReleaseRadar(options = {}) {
       return {
         id: tool.id,
         name: tool.name,
+        family: tool.family || null,
+        track: tool.track || null,
         category: tool.category,
         category_name: catObj ? catObj.name : tool.category,
         source_type: tool.source_type,
@@ -1687,6 +1791,23 @@ export async function syncReleaseRadar(options = {}) {
     skipTranslation
   });
 
+  const trackedRepos = new Set(toolConfigs.map((t) => t.repo).filter(Boolean));
+  let trendingRepos = prevTrending;
+  if (!offline) {
+    try {
+      trendingRepos = await fetchTrendingAiRepos({
+        token,
+        now,
+        fetchImpl,
+        excludeRepos: trackedRepos,
+        prevTrending
+      });
+    } catch (err) {
+      failures.push(`trending_repos: ${err.message}`);
+      trendingRepos = prevTrending;
+    }
+  }
+
   const summary = buildSummary(tools, categories, now);
   const nextSnapshot = {
     schema_version: 1,
@@ -1694,7 +1815,8 @@ export async function syncReleaseRadar(options = {}) {
     as_of: todayStr,
     summary,
     categories,
-    tools
+    tools,
+    trending_repos: trendingRepos
   };
 
   const prevComparable = JSON.stringify(stripVolatileFields(prevSnapshot));
@@ -1719,12 +1841,14 @@ export async function syncReleaseRadar(options = {}) {
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === __filename;
 if (isMain) {
   const force = process.argv.includes('--force');
+  const offline = process.argv.includes('--offline');
   const skipTranslation = process.argv.includes('--no-translate');
-  syncReleaseRadar({ force, skipTranslation })
+  syncReleaseRadar({ force, offline, skipTranslation })
     .then((res) => {
       console.log(
         `[sync-release-radar] synced ${res.successCount}/${res.snapshot.summary.total_tools} tools` +
-          ` (fallback=${res.fallbackCount}, changed=${res.changed}, 7d=${res.snapshot.summary.released_7d_count},` +
+          ` (fallback=${res.fallbackCount}, trending=${(res.snapshot.trending_repos || []).length},` +
+          ` changed=${res.changed}, 7d=${res.snapshot.summary.released_7d_count},` +
           ` 30d=${res.snapshot.summary.released_30d_count}, translated=${res.translationStats.translated})`
       );
       if (res.failures.length > 0) {

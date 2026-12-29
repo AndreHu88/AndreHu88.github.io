@@ -19,39 +19,44 @@ favicon: /images/favicon.svg
 
 # 全部栏目按 group 分组，按配置顺序展示。设置唯一的正整数 pin 后，按从小到大的顺序常驻顶部。
 navigation:
+  - name: 首页
+    url: /
+    group: 雷达
+    pin: 1
   - name: 早报
     url: /brief/
     group: 雷达
-    pin: 1
+    pin: 2
   - name: 市场看板
     url: /market/
     group: 雷达
-    pin: 2
+    pin: 3
   - name: 70城房价
     url: /housing/
     group: 雷达
-    pin: 3
+    pin: 4
   - name: 人口看板
     url: /population/
-    group: 雷达
-    pin: 4
-  - name: 工具动态
-    url: /releases/
     group: 雷达
     pin: 5
   - name: 掘金
     url: /indie/
     group: 雷达
-  - name: 模型图谱
+  - name: AI 专区
     url: /models/
     group: AI 专区
     pin: 6
   - name: AI 订阅
     url: /models/subscriptions/
     group: AI 专区
-    pin: 7
   - name: 成本罗盘
     url: /models/cost/
+    group: AI 专区
+  - name: Skill 广场
+    url: /skills/
+    group: AI 专区
+  - name: 工具动态
+    url: /releases/
     group: AI 专区
   - name: 黑话辞典
     url: /models/jargon/
@@ -59,10 +64,7 @@ navigation:
   - name: 工具
     url: /tools/
     group: 开发资源
-    pin: 8
-  - name: Skill 广场
-    url: /skills/
-    group: 开发资源
+    pin: 7
   - name: 文章归档
     url: /archive/
     group: 阅读与站点

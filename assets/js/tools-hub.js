@@ -106,15 +106,6 @@
     }
   }
 
-  function scrollToActiveCategory() {
-    if (activeCategory === 'all') return;
-    var target = hub.querySelector('[data-tool-section="' + activeCategory + '"]');
-    if (!target || target.hidden) return;
-    if (typeof target.scrollIntoView === 'function') {
-      target.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
-    }
-  }
-
   function setView(view, persist) {
     activeView = view === 'compact' ? 'compact' : 'grid';
     if (typeof hub.setAttribute === 'function') {
@@ -315,7 +306,6 @@
         item.setAttribute('aria-pressed', String(active));
       });
       applyFilters();
-      scrollToActiveCategory();
     });
   });
 

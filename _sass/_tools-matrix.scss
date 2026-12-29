@@ -2,6 +2,10 @@
    /tools/ & Tool Workbench — Geek Matrix High-Contrast Tech Theme
    ========================================================================== */
 
+.tools-hub.tools-matrix {
+  min-height: 100svh;
+}
+
 .tools-hub.tools-matrix,
 .tool-page.tool-workbench {
   position: relative;
@@ -497,62 +501,137 @@ button.telemetry-card[aria-pressed="true"] {
    ========================================================================== */
 
 .tools-hub.tools-matrix .tools-discovery {
+  position: sticky;
+  top: var(--sticky-height, 64px);
+  z-index: 25;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px 20px;
-  padding: 12px 14px;
-  border: 1px solid var(--matrix-card-border);
-  border-radius: 12px;
-  background: var(--matrix-card-bg);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  gap: 10px 16px;
+  padding: 10px 0;
+  border: 0;
+  border-radius: 0;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 .tools-hub.tools-matrix .tools-filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  margin: 0;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-subtle);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tools-hub.tools-matrix .tools-filters::-webkit-scrollbar {
+  display: none;
 }
 
 .tools-hub.tools-matrix .tools-filters button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   min-height: 32px;
-  padding: 0 11px;
-  border: 1px solid transparent;
-  border-radius: 7px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
   background: transparent;
   color: var(--ink-soft);
-  font-size: 12.5px;
-  font-weight: 500;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.tools-hub.tools-matrix .tools-filters button .skills-filter-dot {
+  display: none;
+}
+
+.tools-hub.tools-matrix .tools-filters button .tools-count {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  opacity: 0.72;
 }
 
 .tools-hub.tools-matrix .tools-filters button:hover {
-  background: var(--matrix-pill-bg);
   color: var(--ink);
+  background: color-mix(in srgb, var(--surface) 55%, transparent);
 }
 
 .tools-hub.tools-matrix .tools-filters button.is-active,
 .tools-hub.tools-matrix .tools-filters button[aria-pressed="true"] {
-  border-color: var(--cta-bg);
-  background: var(--cta-bg);
-  color: var(--cta-ink);
+  background: var(--surface);
+  color: var(--accent);
   font-weight: 600;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08), 0 0 0 1px color-mix(in srgb, var(--accent) 14%, var(--border));
+}
+
+[data-theme="dark"] .tools-hub.tools-matrix .tools-filters button.is-active,
+[data-theme="dark"] .tools-hub.tools-matrix .tools-filters button[aria-pressed="true"],
+[data-theme="dark"] .tools-quick-pill.is-active,
+[data-theme="dark"] .tools-quick-pill[aria-pressed="true"],
+[data-theme="dark"] .tools-view-switch button.is-active,
+[data-theme="dark"] .tools-view-switch button[aria-pressed="true"] {
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
 }
 
 .tools-controls {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
+  gap: 10px 12px;
   margin-left: auto;
+}
+
+.tools-quick-toggles {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tools-quick-pill {
+  min-height: 30px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-subtle);
+  color: var(--ink-soft);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 0.16s, background 0.16s, color 0.16s, box-shadow 0.16s;
+}
+
+.tools-quick-pill:hover {
+  border-color: color-mix(in srgb, var(--accent) 35%, var(--border));
+  color: var(--accent);
+}
+
+.tools-quick-pill.is-active,
+.tools-quick-pill[aria-pressed="true"] {
+  border-color: color-mix(in srgb, var(--accent) 32%, var(--border));
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
 }
 
 .tools-view-switch {
   display: inline-flex;
   padding: 3px;
-  border: 1px solid var(--matrix-pill-border);
-  border-radius: 8px;
-  background: var(--matrix-pill-bg);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-subtle);
 }
 
 .tools-view-switch button {
@@ -560,13 +639,14 @@ button.telemetry-card[aria-pressed="true"] {
   align-items: center;
   gap: 5px;
   min-height: 28px;
-  padding: 0 10px;
+  padding: 0 12px;
   border: 0;
-  border-radius: 6px;
+  border-radius: 999px;
   background: transparent;
-  color: var(--muted);
+  color: var(--ink-soft);
   font-size: 12px;
-  font-weight: 500;
+  font-weight: 600;
+  cursor: pointer;
   transition: color 0.16s, background 0.16s, box-shadow 0.16s;
 }
 
@@ -581,9 +661,9 @@ button.telemetry-card[aria-pressed="true"] {
 .tools-view-switch button.is-active,
 .tools-view-switch button[aria-pressed="true"] {
   background: var(--surface);
-  color: var(--ink);
+  color: var(--accent);
   font-weight: 600;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.10);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08), 0 0 0 1px color-mix(in srgb, var(--accent) 14%, var(--border));
 }
 
 /* ==========================================================================
@@ -1172,7 +1252,12 @@ button.telemetry-card[aria-pressed="true"] {
   }
 
   .tools-hub.tools-matrix .tools-discovery {
-    padding: 12px;
+    padding: 8px 0;
+  }
+
+  .tools-hub.tools-matrix .tools-filters {
+    margin: 0;
+    padding: 4px;
   }
 
   .tools-controls {

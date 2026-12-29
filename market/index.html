@@ -1,10 +1,11 @@
 ---
 layout: default
 title: 市场
-description: 全球核心资产与宏观行情终端：A股、港股、美股、黄金、原油、汇率与国债收益率多周期联动追踪，工作日自动更新。
+description: 全球核心资产行情与中国宏观 6 维度月度看板：中美股债、黄金原油、宽基估值，以及 M1/M2、CPI/PPI、新增信贷社融、准货币沉淀、社零消费与海关进出口。
 permalink: /market/
 ---
 {% assign mr = site.data.market_radar %}
+{% assign cm = site.data.cn_macro %}
 
 <section class="mk-terminal" data-market-hub>
   <!-- 1. 极简页头 + 周期控制 + 一键复制速报 -->
@@ -13,7 +14,7 @@ permalink: /market/
       <h1>市场</h1>
       <span class="mk-topbar__meta">
         <i class="mk-live-dot" aria-hidden="true"></i>
-        截至 {{ mr.as_of }} · 红涨绿跌 · 工作日早晚自动同步
+        <span data-mk-meta-text>截至 {{ mr.as_of }} · 红涨绿跌 · 工作日早晚自动同步</span>
       </span>
     </div>
     <div class="mk-topbar__right">
@@ -21,65 +22,85 @@ permalink: /market/
         <span class="material-symbols-rounded" aria-hidden="true">content_copy</span>
         <span>复制速报</span>
       </button>
-      <div class="mk-seg" role="group" aria-label="走势周期">
+      <div class="mk-seg" role="group" aria-label="全球行情走势周期" data-mk-global-controls>
         <button class="mk-seg__btn" type="button" data-mk-window="90">90D</button>
         <button class="mk-seg__btn is-active" type="button" data-mk-window="365">1Y</button>
         <button class="mk-seg__btn" type="button" data-mk-window="1095">3Y</button>
       </div>
+      <div class="mk-seg" role="group" aria-label="国内宏观月度周期" data-mk-macro-controls hidden>
+        <button class="mk-seg__btn" type="button" data-mk-macro-months="12">1Y</button>
+        <button class="mk-seg__btn is-active" type="button" data-mk-macro-months="36">3Y</button>
+        <button class="mk-seg__btn" type="button" data-mk-macro-months="60">5Y</button>
+      </div>
     </div>
   </header>
 
-  <!-- 1.5 首屏市场温度计与宏观速读 -->
-  <section class="mk-temp-panel" data-mk-temperature aria-label="市场温度计总览"></section>
+  <!-- 1.2 二级 Tab 切换：全球行情 / 国内宏观（与房价、人口看板保持统一设计语言） -->
+  <nav class="pop-subnav" role="tablist" aria-label="市场与国内宏观视角切换">
+    <button class="pop-subnav__tab is-active" type="button" role="tab" aria-selected="true" data-mk-tab="global">
+      <span class="material-symbols-rounded" aria-hidden="true">monitoring</span>
+      <span>全球行情</span>
+      <em class="pop-subnav__badge">温度 {{ mr.temperature.score }}°</em>
+    </button>
+    <button class="pop-subnav__tab" type="button" role="tab" aria-selected="false" data-mk-tab="macro">
+      <span class="material-symbols-rounded" aria-hidden="true">account_balance</span>
+      <span>国内宏观</span>
+      <em class="pop-subnav__badge">截至 {{ cm.as_of }}</em>
+    </button>
+  </nav>
 
-  <!-- 2. 首屏顶部：6 格宏观与风险晴雨表（先看资金、汇率与情绪水位，不与大类资产重复） -->
-  <section class="mk-block mk-block--first" aria-labelledby="mk-macro-title">
-    <div class="mk-block__head">
-      <div>
-        <h2 id="mk-macro-title">宏观与风险晴雨表</h2>
-        <p>中国 10Y 国债、美国 10Y 国债、中美利差、美元/人民币、VIX 恐慌指数与高收益债信用利差，先看清全球资金成本与风险情绪。</p>
-      </div>
-    </div>
-    <div class="mk-anchor-grid" data-mk-macro></div>
-  </section>
+  <!-- ==================== 视图一：全球行情 ==================== -->
+  <div class="mk-panel" data-mk-panel="global">
+    <!-- 首屏市场温度计与宏观速读 -->
+    <section class="mk-temp-panel" data-mk-temperature aria-label="市场温度计总览"></section>
 
-  <!-- 2.5 中国流动性与通胀（M1/M2 & CPI/PPI 剪刀差） -->
-  <section class="mk-block" id="mk-cn-macro" aria-labelledby="mk-cn-macro-title">
-    <div class="mk-block__head">
-      <div>
-        <h2 id="mk-cn-macro-title">中国流动性与通胀水温</h2>
-        <p>追踪央行 M1/M2 货币供应量与国家统计局 CPI/PPI 同比走势及剪刀差，辅助判断国内资金活化度与内需周期。</p>
+    <!-- 6 格宏观与风险晴雨表 -->
+    <section class="mk-block mk-block--first" aria-labelledby="mk-macro-title">
+      <div class="mk-block__head">
+        <div>
+          <h2 id="mk-macro-title">宏观与风险晴雨表</h2>
+          <p>中国 10Y 国债、美国 10Y 国债、中美利差、美元/人民币、VIX 恐慌指数与高收益债信用利差，先看清全球资金成本与风险情绪。</p>
+        </div>
       </div>
-    </div>
-    <div class="mk-cn-grid" data-mk-cn-macro></div>
-  </section>
+      <div class="mk-anchor-grid" data-mk-macro></div>
+    </section>
 
-  <!-- 3. 中段主角：6 大全球代表资产 3×2 大看板 -->
-  <section class="mk-block" aria-labelledby="mk-core-title">
-    <div class="mk-block__head">
-      <div>
-        <h2 id="mk-core-title">核心市场资产</h2>
-        <p>上证指数、恒生指数、标普 500、纳斯达克、现货黄金与 WTI 原油，悬停走势图实时查价，点击标题展开高清大图。</p>
+    <!-- 6 大全球代表资产 3×2 大看板 -->
+    <section class="mk-block" aria-labelledby="mk-core-title">
+      <div class="mk-block__head">
+        <div>
+          <h2 id="mk-core-title">核心市场资产</h2>
+          <p>上证指数、恒生指数、标普 500、纳斯达克、现货黄金与 WTI 原油，悬停走势图实时查价，点击标题展开高清大图。</p>
+        </div>
       </div>
-    </div>
-    <div class="mk-core-grid" data-mk-core-grid aria-label="6 大核心市场指标"></div>
-  </section>
+      <div class="mk-core-grid" data-mk-core-grid aria-label="6 大核心市场指标"></div>
+    </section>
 
-  <!-- 4. 下段：核心宽基 ETF 估值与分红财务表 -->
-  <section class="mk-block" aria-labelledby="mk-val-title">
-    <div class="mk-block__head mk-block__head--row">
-      <div>
-        <h2 id="mk-val-title">核心宽基 ETF 估值与分红</h2>
-        <p>每日同步 PE-TTM、历史估值分位、PB、股息率（分红率）与 ROE；股息率高于当前 10Y 中债（{{ mr.series.CN10Y.latest }}%）自动标注。</p>
+    <!-- 核心宽基 ETF 估值与分红财务表 -->
+    <section class="mk-block" aria-labelledby="mk-val-title">
+      <div class="mk-block__head">
+        <div>
+          <h2 id="mk-val-title">核心宽基 ETF 估值与分红</h2>
+          <p>每日同步 PE-TTM、历史估值分位、PB、股息率（分红率）与 ROE，点击表头即可升降序排序；股息率高于当前 10Y 中债（{{ mr.series.CN10Y.latest }}%）自动标注。</p>
+        </div>
       </div>
-      <div class="mk-seg" role="group" aria-label="估值排序方式">
-        <button class="mk-seg__btn is-active" type="button" data-val-sort="default">默认</button>
-        <button class="mk-seg__btn" type="button" data-val-sort="dividend">股息率 ↓</button>
-        <button class="mk-seg__btn" type="button" data-val-sort="pe_pct">PE 分位 ↑</button>
+      <div class="mk-val-table" data-mk-valuations></div>
+    </section>
+  </div>
+
+  <!-- ==================== 视图二：国内宏观 ==================== -->
+  <div class="mk-panel" data-mk-panel="macro" hidden>
+    <section class="mk-block mk-block--first" id="mk-cn-macro" aria-labelledby="mk-cn-macro-title">
+      <div class="mk-block__head">
+        <div>
+          <h2 id="mk-cn-macro-title">国内宏观 6 维度月度看板</h2>
+          <p>精选货币活化、物价传导、信用扩张、储蓄沉淀、内需消费与外需韧性 6 组核心月度因子；悬停图表可逐月查数，点击图例可单独显隐曲线。</p>
+        </div>
       </div>
-    </div>
-    <div class="mk-val-table" data-mk-valuations></div>
-  </section>
+      <div class="mk-cn-overview" data-mk-cn-overview aria-label="国内宏观 6 维度 10 秒速览"></div>
+      <div class="mk-cn-grid" data-mk-cn-macro></div>
+    </section>
+  </div>
 
   <!-- 按需高清详情浮层 -->
   <dialog class="mk-modal" data-mk-modal aria-labelledby="mk-modal-title">
@@ -103,4 +124,5 @@ permalink: /market/
 
 <script id="market-radar-data" type="application/json">{{ site.data.market_radar | jsonify | replace: '</', '<\/' | replace: '<!--', '\u003c!--' }}</script>
 <script id="cn-macro-data" type="application/json">{{ site.data.cn_macro | jsonify | replace: '</', '<\/' | replace: '<!--', '\u003c!--' }}</script>
+<script src="{{ site.baseurl }}/assets/js/cn-macro-panel.js?v={{ site.time | date: '%s' }}"></script>
 <script src="{{ site.baseurl }}/assets/js/market-radar.js?v={{ site.time | date: '%s' }}"></script>

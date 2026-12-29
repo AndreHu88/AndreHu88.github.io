@@ -8,10 +8,19 @@
     {%- assign current_item = item -%}
     {%- break -%}
   {%- endif -%}
-  {%- assign prefix = page.url | slice: 0, item.url.size -%}
-  {%- if prefix == item.url and item.url.size > matched_length -%}
-    {%- assign current_item = item -%}
-    {%- assign matched_length = item.url.size -%}
+  {%- if item.url == '/' -%}
+    {%- if page.url == '/' or page.url == '/index.html' -%}
+      {%- if item.url.size > matched_length -%}
+        {%- assign current_item = item -%}
+        {%- assign matched_length = item.url.size -%}
+      {%- endif -%}
+    {%- endif -%}
+  {%- else -%}
+    {%- assign prefix = page.url | slice: 0, item.url.size -%}
+    {%- if prefix == item.url and item.url.size > matched_length -%}
+      {%- assign current_item = item -%}
+      {%- assign matched_length = item.url.size -%}
+    {%- endif -%}
   {%- endif -%}
 {%- endfor -%}
 <header class="site-header" data-site-header>
@@ -21,7 +30,7 @@
 
     <div class="header-actions">
       <details class="site-directory" data-site-directory>
-        <summary{% if current_item and current_item.pin == nil %} class="is-current" aria-label="全部栏目，当前栏目为{{ current_item.name | escape }}"{% endif %}>
+        <summary{% if current_item and current_item.pin == nil and current_item.group != 'AI 专区' %} class="is-current" aria-label="全部栏目，当前栏目为{{ current_item.name | escape }}"{% endif %}>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>
           全部栏目
           <svg class="site-directory__caret" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>

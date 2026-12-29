@@ -4,6 +4,8 @@
 
 .skills-hub.skills-radar {
   position: relative;
+  width: min(1240px, calc(100% - 64px));
+  padding: 28px 0 64px;
   --radar-grid-dot: rgba(15, 23, 42, 0.085);
   --radar-glow: rgba(36, 99, 235, 0.10);
   --radar-card-bg: rgba(255, 255, 255, 0.88);
@@ -18,7 +20,6 @@
   --radar-amber: #D97706;
   --radar-amber-soft: rgba(217, 119, 6, 0.11);
   --radar-amber-border: rgba(217, 119, 6, 0.28);
-  padding-bottom: 24px;
 }
 
 [data-theme="dark"] .skills-hub.skills-radar {
@@ -986,6 +987,13 @@ button.barometer-card[aria-pressed="true"] {
 
   .skills-barometer {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .skills-hub.skills-radar {
+    width: calc(100% - 32px);
+    padding: 20px 0 56px;
   }
 }
 

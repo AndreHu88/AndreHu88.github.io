@@ -14,6 +14,7 @@ permalink: /models/jargon/
 {% assign top_rising_meta = radar.terms[summary.top_rising_id] %}
 
 <section class="ai-hub ai-jargon" data-ai-jargon-app data-baseurl="{{ site.baseurl }}">
+  {% include ai-subnav.html %}
   <header class="ai-hero ai-hero--jargon">
     <div class="jargon-hero__row">
       <div class="jargon-hero__main">
@@ -21,7 +22,7 @@ permalink: /models/jargon/
           <span class="ai-live-dot" aria-hidden="true"></span>
           <span>JARGON RADAR · {{ radar.week_id }} · 每周一自动扫描三源热帖</span>
         </div>
-        <h1>AI 圈黑话雷达 &amp; 说人话辞典</h1>
+        <h1>AI 词典</h1>
         <p>半年不看 AI 圈就听不懂周报了？每周追踪 GitHub、Hacker News 与 Hugging Face 高频热词趋势，左边讲清正经定义，右边直接翻成大白话。</p>
         <div class="jargon-hero__actions">
           <div class="ai-segmented" role="group" aria-label="辞典阅读模式" data-jargon-mode-group>

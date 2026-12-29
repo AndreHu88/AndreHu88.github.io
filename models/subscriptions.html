@@ -9,6 +9,7 @@ permalink: /models/subscriptions/
 {% assign usd = fx.currencies.USD %}
 
 <section class="ai-hub fx-radar" data-fx-radar-app data-baseurl="{{ site.baseurl }}">
+  {% include ai-subnav.html %}
   <header class="ai-hero fx-hero">
     <div class="fx-hero__grid">
       <div class="ai-hero__main">
@@ -16,7 +17,7 @@ permalink: /models/subscriptions/
           <span class="ai-live-dot" aria-hidden="true"></span>
           <span>SUBSCRIPTION FX RADAR · ECB 每日同步 · {{ fx.as_of }}</span>
         </div>
-        <h1>AI 订阅与外区汇率雷达</h1>
+        <h1>AI 会员跨区比价</h1>
         <p>实时追踪美区（USD）、土区（TRY）、日区（JPY）、印尼区（IDR）近 180 天官方汇率高低位，一眼看清 ChatGPT、Claude、Gemini、Muse、Grok 各外区今天折合多少人民币，勾选即得你的个人 AI 月账单。</p>
         <div class="ai-hero__toolbar">
           <a class="button button--primary" href="#fx-subscriptions">
@@ -98,6 +99,67 @@ permalink: /models/subscriptions/
     {% endfor %}
   </section>
 
+  <section class="fx-chart-panel" aria-labelledby="fx-chart-title">
+    <div class="fx-chart-layout">
+      <div class="fx-chart-main">
+        <div class="fx-chart-panel__head">
+          <div class="fx-chart-title-wrap">
+            <h2 id="fx-chart-title" data-chart-heading>美元（USD）180 天走势</h2>
+            <div class="fx-chart-readout" data-chart-readout>
+              <strong data-readout-value>¥{{ usd.display_rate }}</strong>
+              <span data-readout-date>{{ fx.as_of }}</span>
+              <small data-readout-note>悬停曲线查历史价</small>
+            </div>
+          </div>
+          <div class="fx-chart-panel__controls">
+            <div class="ai-segmented" role="group" aria-label="切换走势币种" data-chart-currency-group>
+              <button type="button" class="is-active" data-chart-currency="USD" aria-pressed="true">USD</button>
+              <button type="button" data-chart-currency="TRY" aria-pressed="false">TRY</button>
+              <button type="button" data-chart-currency="JPY" aria-pressed="false">JPY</button>
+              <button type="button" data-chart-currency="IDR" aria-pressed="false">IDR</button>
+            </div>
+            <div class="ai-segmented" role="group" aria-label="切换时间窗口" data-chart-window-group>
+              <button type="button" data-chart-window="30" aria-pressed="false">30天</button>
+              <button type="button" data-chart-window="90" aria-pressed="false">90天</button>
+              <button type="button" class="is-active" data-chart-window="180" aria-pressed="true">180天</button>
+            </div>
+          </div>
+        </div>
+        <div class="fx-chart-stage" data-chart-stage></div>
+      </div>
+
+      <aside class="fx-quick-calc" aria-label="快速外币折算">
+        <div class="fx-quick-calc__title">
+          <strong>快速外币折算</strong>
+          <small>ECB · {{ fx.as_of }}</small>
+        </div>
+        <div class="fx-quick-calc__box">
+          <select data-calc-currency aria-label="选择币种">
+            <option value="USD">USD ($)</option>
+            <option value="TRY">TRY (₺)</option>
+            <option value="JPY">JPY (¥)</option>
+            <option value="IDR">IDR (Rp)</option>
+          </select>
+          <input type="number" min="0" step="any" value="20" inputmode="decimal" data-calc-amount aria-label="外币金额">
+        </div>
+        <div class="fx-quick-calc__result">
+          <div>
+            <span>今日折合</span>
+            <strong data-calc-today>—</strong>
+          </div>
+          <div>
+            <span>半年区间</span>
+            <strong data-calc-band>—</strong>
+          </div>
+          <div>
+            <span>对比半年高位</span>
+            <strong data-calc-diff>—</strong>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
   <section class="fx-subs" id="fx-subscriptions" aria-labelledby="fx-subs-title">
     <div class="fx-subs__head">
       <div>
@@ -170,67 +232,6 @@ permalink: /models/subscriptions/
     <p class="fx-custom-error" data-custom-sub-error role="alert" hidden></p>
 
     <div class="fx-subs__grid" data-subs-grid></div>
-  </section>
-
-  <section class="fx-chart-panel" aria-labelledby="fx-chart-title">
-    <div class="fx-chart-layout">
-      <div class="fx-chart-main">
-        <div class="fx-chart-panel__head">
-          <div class="fx-chart-title-wrap">
-            <h2 id="fx-chart-title" data-chart-heading>美元（USD）180 天走势</h2>
-            <div class="fx-chart-readout" data-chart-readout>
-              <strong data-readout-value>¥{{ usd.display_rate }}</strong>
-              <span data-readout-date>{{ fx.as_of }}</span>
-              <small data-readout-note>悬停曲线查历史价</small>
-            </div>
-          </div>
-          <div class="fx-chart-panel__controls">
-            <div class="ai-segmented" role="group" aria-label="切换走势币种" data-chart-currency-group>
-              <button type="button" class="is-active" data-chart-currency="USD" aria-pressed="true">USD</button>
-              <button type="button" data-chart-currency="TRY" aria-pressed="false">TRY</button>
-              <button type="button" data-chart-currency="JPY" aria-pressed="false">JPY</button>
-              <button type="button" data-chart-currency="IDR" aria-pressed="false">IDR</button>
-            </div>
-            <div class="ai-segmented" role="group" aria-label="切换时间窗口" data-chart-window-group>
-              <button type="button" data-chart-window="30" aria-pressed="false">30天</button>
-              <button type="button" data-chart-window="90" aria-pressed="false">90天</button>
-              <button type="button" class="is-active" data-chart-window="180" aria-pressed="true">180天</button>
-            </div>
-          </div>
-        </div>
-        <div class="fx-chart-stage" data-chart-stage></div>
-      </div>
-
-      <aside class="fx-quick-calc" aria-label="快速外币折算">
-        <div class="fx-quick-calc__title">
-          <strong>快速外币折算</strong>
-          <small>ECB · {{ fx.as_of }}</small>
-        </div>
-        <div class="fx-quick-calc__box">
-          <select data-calc-currency aria-label="选择币种">
-            <option value="USD">USD ($)</option>
-            <option value="TRY">TRY (₺)</option>
-            <option value="JPY">JPY (¥)</option>
-            <option value="IDR">IDR (Rp)</option>
-          </select>
-          <input type="number" min="0" step="any" value="20" inputmode="decimal" data-calc-amount aria-label="外币金额">
-        </div>
-        <div class="fx-quick-calc__result">
-          <div>
-            <span>今日折合</span>
-            <strong data-calc-today>—</strong>
-          </div>
-          <div>
-            <span>半年区间</span>
-            <strong data-calc-band>—</strong>
-          </div>
-          <div>
-            <span>对比半年高位</span>
-            <strong data-calc-diff>—</strong>
-          </div>
-        </div>
-      </aside>
-    </div>
   </section>
 
   <p class="fx-footnote">

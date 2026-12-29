@@ -295,6 +295,9 @@ test('Release Radar page, styles, navigation, search index, about page, and work
 
   assert.ok(readNavigation().some(item => item.name === '工具动态' && item.url === '/releases/'));
   assert.match(page, /data-rr-flagship/);
+  assert.match(page, /data-rr-trending/);
+  assert.doesNotMatch(page, /data-rr-watch-toggle/);
+  assert.doesNotMatch(page, /data-rr-view=/);
 
   const footer = readFile('_includes/footer.html');
   assert.match(footer, /\/releases\/">工具动态</);
@@ -349,4 +352,29 @@ test('web changelog parsers extract Antigravity, Claude Desktop, and Codex Deskt
   assert.equal(codexEntries[0].version, 'v26.1209');
   assert.equal(codexEntries[0].published_at, '2026-12-10T00:00:00Z');
   assert.doesNotMatch(codexEntries[0].body, /data-codex-topics=/);
+});
+
+test('filterTrendingRepos excludes tracked repos, forks, low-star items, and spam/awesome lists', async () => {
+  const sync = await loadSyncModule();
+  const sample = [
+    { full_name: 'openai/codex', name: 'codex', description: 'Already tracked coding agent', stargazers_count: 50000, html_url: 'https://github.com/openai/codex' },
+    { full_name: 'spam/awesome-ai-agents', name: 'awesome-ai-agents', description: 'A curated list of AI agents', stargazers_count: 9000, html_url: 'https://github.com/spam/awesome-ai-agents' },
+    { full_name: 'spam/free-model-proxy', name: 'free-model-proxy', description: '免费使用不限量免费模型接口', stargazers_count: 80000, html_url: 'https://github.com/spam/free-model-proxy' },
+    { full_name: 'cool/openfilm', name: 'openfilm', description: 'The open source AI video agent for coding workflows', stargazers_count: 11700, language: 'TypeScript', created_at: '2026-10-12T00:00:00Z', pushed_at: '2026-12-28T00:00:00Z', html_url: 'https://github.com/cool/openfilm' },
+    { full_name: 'tiny/demo', name: 'demo', description: 'Small demo repo under star threshold', stargazers_count: 120, html_url: 'https://github.com/tiny/demo' }
+  ];
+  const filtered = sync.filterTrendingRepos(sample, new Set(['openai/codex']), 6);
+  assert.equal(filtered.length, 1);
+  assert.equal(filtered[0].repo, 'cool/openfilm');
+  assert.equal(filtered[0].stars, 11700);
+  assert.equal(filtered[0].created_at, '2026-10-12');
+});
+
+test('syncReleaseRadar offline mode preserves trending_repos and is idempotent', async () => {
+  const sync = await loadSyncModule();
+  const snapshot = JSON.parse(readFile('_data/release_radar.json'));
+  const res = await sync.syncReleaseRadar({ offline: true, now: snapshot.updated_at });
+  assert.equal(res.changed, false);
+  assert.equal(res.fallbackCount, 0);
+  assert.ok(Array.isArray(res.snapshot.trending_repos) && res.snapshot.trending_repos.length > 0);
 });

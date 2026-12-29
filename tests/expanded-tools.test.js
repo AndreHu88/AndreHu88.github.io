@@ -448,7 +448,7 @@ test('hub keeps search, category counts, empty state and clear action synchroniz
   buttons[1].click();
   assert.equal(status.textContent, '找到 1 个工具');
   assert.equal(buttons[1].attributes['aria-pressed'], 'true');
-  assert.equal(sections[0].scrolled, true);
+  assert.equal(sections[0].scrolled, false);
   assert.equal(sections[1].hidden, true);
   assert.equal(sections[1].count.textContent, '0 个工具');
   input.value = 'no-match'; handlers.search();

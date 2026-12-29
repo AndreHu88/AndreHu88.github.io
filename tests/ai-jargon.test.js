@@ -165,7 +165,7 @@ test('jargon route, Cockpit Bar, footer, homepage link, search index, and workfl
   const workflow = fs.readFileSync(path.join(projectRoot, '.github/workflows/sync-ai-jargon.yml'), 'utf8');
 
   assert.ok(page.includes('permalink: /models/jargon/'));
-  assert.ok(!page.includes('ai-subnav.html'));
+  assert.ok(page.includes('ai-subnav.html'));
   assert.ok(page.includes('assets/js/ai-jargon.js'));
 
   assert.ok(footer.includes('/models/jargon/'));

@@ -9,6 +9,7 @@ permalink: /models/cost/
 {% assign provider_count = catalog.providers | size %}
 
 <section class="ai-hub" data-ai-models-app>
+  {% include ai-subnav.html %}
   <header class="ai-hero">
     <div class="ai-hero__grid">
       <div class="ai-hero__main">
@@ -16,7 +17,7 @@ permalink: /models/cost/
           <span class="ai-live-dot" aria-hidden="true"></span>
           <span>COST COMPASS · 实时精算 · {{ catalog.updated_at | slice: 0, 10 }}</span>
         </div>
-        <h1>AI 成本罗盘</h1>
+        <h1>API 调用算账</h1>
         <p>输入真实调用频次、输入输出量与缓存命中率，横向精算 {{ model_count }} 款主流模型的月度账单与性价比甜点区，一键导出团队评审预算表。</p>
         <div class="ai-hero__toolbar">
           <div class="ai-segmented" role="group" aria-label="计价币种">

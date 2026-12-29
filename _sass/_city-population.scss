@@ -57,14 +57,15 @@
 
 // 独立二级子导航条：宏观（新生儿）→ 中观（31省）→ 微观（36城）
 .pop-subnav {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 6px;
-  margin-bottom: 18px;
+  gap: 4px;
+  padding: 4px;
+  margin-bottom: 20px;
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: 999px;
   background: var(--surface-subtle);
+  max-width: 100%;
   overflow-x: auto;
   scrollbar-width: none;
 
@@ -74,38 +75,32 @@
 .pop-subnav__tab {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 9px 16px;
-  border: 1px solid transparent;
-  border-radius: 10px;
+  gap: 7px;
+  padding: 7px 18px;
+  border: 0;
+  border-radius: 999px;
   background: transparent;
   color: var(--ink-soft);
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 600;
+  text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
-  transition: background .16s ease, color .16s ease, border-color .16s ease, box-shadow .16s ease;
+  transition: background .18s ease, color .18s ease, box-shadow .18s ease;
 
   .material-symbols-rounded {
-    font-size: 18px;
-    opacity: .78;
+    display: none;
   }
 
   &:hover {
     color: var(--ink);
-    background: color-mix(in srgb, var(--surface) 60%, transparent);
+    background: color-mix(in srgb, var(--surface) 55%, transparent);
   }
 
   &.is-active {
     background: var(--surface);
-    color: var(--ink);
-    border-color: var(--border);
-    box-shadow: 0 2px 6px rgba(15, 23, 42, .06);
-
-    .material-symbols-rounded {
-      color: var(--accent);
-      opacity: 1;
-    }
+    color: var(--accent);
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08), 0 0 0 1px color-mix(in srgb, var(--accent) 14%, var(--border));
 
     .pop-subnav__badge {
       background: var(--accent-soft);

@@ -1,23 +1,23 @@
-- id: ai
-  name: AI 编码与 Agent
+- id: agent
+  name: AI 编程 Agent
   icon: smart_toy
-  tone: ai
-  description: 终端编码 Agent、MCP 协议 SDK、本地模型推理引擎与 AI 应用开发框架
+  tone: agent
+  description: 终端与桌面端一线 AI 编程智能体（Claude Code、Codex、Antigravity、Gemini CLI、OpenCode、Cline）
 
-- id: web
-  name: 前端与全栈
-  icon: web
-  tone: web
-  description: 现代 React/Next.js 全栈生态、构建工具、类型系统、样式引擎与端到端测试
+- id: client
+  name: 桌面与对话客户端
+  icon: chat_bubble
+  tone: client
+  description: 装上就能用的个人全能 AI 桌面端与自托管对话工作台
 
-- id: mobile
-  name: 移动端与客户端
-  icon: smartphone
-  tone: mobile
-  description: Apple 平台工具链（Xcode / Swift）、跨端框架与原生语言演进
+- id: workflow
+  name: 自动化与个人 Agent
+  icon: hub
+  tone: workflow
+  description: 个人助理、可视化 AI 工作流编排与浏览器自动化 Agent
 
-- id: infra
-  name: 系统与基建
-  icon: terminal
-  tone: infra
-  description: 高频运行时、系统编程语言、包管理器与容器编排核心工具
+- id: creative
+  name: 创作与编程新玩具
+  icon: auto_awesome
+  tone: creative
+  description: 生图视频工作流引擎与新一代 Vibe Coding 热门开源工具

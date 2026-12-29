@@ -1,17 +1,18 @@
 ---
 layout: default
 title: 工具动态
-description: 每日自动追踪 Claude Code、Codex、Antigravity 及核心 AI 与开发工具链的最新稳定版本、发布时间与中英双语更新亮点。
+description: 每日自动追踪 Claude Code、Codex、Antigravity、Gemini CLI、OpenCode、Cline 等主力 AI 编程 Agent 与 GitHub 热门 AI 开源应用的最新发版动态。
 permalink: /releases/
 ---
 {% assign rr = site.data.release_radar %}
 
 <section class="rr-terminal" data-release-radar>
-  <!-- 1. 极简顶栏：标题 + 时间窗 + 语言切换 + 复制速报 -->
+  {% include ai-subnav.html %}
+  <!-- 1. 极简顶栏：标题 + 时间窗 + 语言切换 -->
   <header class="rr-topbar">
     <div class="rr-topbar__left">
       <div class="rr-topbar__title-row">
-        <h1>工具动态</h1>
+        <h1>AI 工具发版动态</h1>
       </div>
       <span class="rr-topbar__meta">
         <i class="rr-live-dot" aria-hidden="true"></i>
@@ -29,45 +30,26 @@ permalink: /releases/
         <button class="rr-seg__btn is-active" type="button" data-rr-lang="zh" aria-pressed="true">中文</button>
         <button class="rr-seg__btn" type="button" data-rr-lang="bilingual" aria-pressed="false">中英</button>
       </div>
-      <button class="rr-action-btn rr-action-btn--accent" type="button" data-rr-copy-brief>
-        <span class="material-symbols-rounded" aria-hidden="true">content_copy</span>
-        <span>复制速报</span>
-      </button>
     </div>
   </header>
 
-  <!-- 2. 置顶焦点：三大主力 AI 工具双轨监控（Desktop App + CLI） -->
+  <!-- 2. 上半区：6 款主力 AI 编程 Agent（2×3 上选下看 + 一键升级命令） -->
   <section class="rr-block rr-block--first" aria-labelledby="rr-flagship-title">
     <div class="rr-block__head">
       <div>
-        <h2 id="rr-flagship-title">三大主力 AI 工具</h2>
-        <p>Claude Code、Codex 与 Antigravity 桌面端 App 与 CLI 双轨版本，点击查看更新详情。</p>
+        <h2 id="rr-flagship-title">主力 AI 编程 Agent</h2>
+        <p>覆盖 6 款高频 AI 编程工具的最新版本、核心亮点与一键升级命令，点选切换细看。</p>
       </div>
     </div>
     <div class="rr-flagship-grid" data-rr-flagship></div>
   </section>
 
-  <!-- 3. 精简主控台 + 更新流/列表视图 -->
+  <!-- 3. 中段：GitHub 热门 AI 应用风向标（去重、3 分类、无 MCP 与后端 SDK） -->
   <section class="rr-block" aria-labelledby="rr-feed-title">
     <div class="rr-block__head rr-block__head--row">
       <div>
-        <h2 id="rr-feed-title">全部工具更新</h2>
-        <p data-rr-status>正在加载工具动态…</p>
-      </div>
-      <div class="rr-view-controls">
-        <button class="rr-action-btn" type="button" data-rr-watch-toggle aria-pressed="false">
-          <span class="material-symbols-rounded" aria-hidden="true">push_pin</span>
-          <span>我的关注</span>
-          <em class="rr-count-dot" data-rr-watch-count>0</em>
-        </button>
-        <div class="rr-seg" role="group" aria-label="视图切换">
-          <button class="rr-seg__btn is-active" type="button" data-rr-view="cards" aria-pressed="true" aria-label="卡片视图" title="卡片视图">
-            <span class="material-symbols-rounded" aria-hidden="true">grid_view</span>
-          </button>
-          <button class="rr-seg__btn" type="button" data-rr-view="table" aria-pressed="false" aria-label="紧凑列表视图" title="紧凑列表视图">
-            <span class="material-symbols-rounded" aria-hidden="true">table_rows</span>
-          </button>
-        </div>
+        <h2 id="rr-feed-title">GitHub 热门 AI 应用风向标</h2>
+        <p data-rr-status>正在加载热门 AI 应用发版动态…</p>
       </div>
     </div>
 
@@ -75,14 +57,14 @@ permalink: /releases/
       <div class="rr-controls__top">
         <div class="rr-search">
           <span class="material-symbols-rounded" aria-hidden="true">search</span>
-          <input type="search" aria-label="搜索工具名、版本号或更新亮点" placeholder="搜索工具名、版本号或更新亮点（如 Claude、MCP、Xcode）" autocomplete="off" data-rr-search>
+          <input type="search" aria-label="搜索 AI 应用名、版本号或更新亮点" placeholder="搜索 AI 工具名、版本号或更新亮点（如 Cherry、OpenClaw、ComfyUI、T3）" autocomplete="off" data-rr-search>
           <button type="button" class="rr-search__clear" data-rr-search-clear hidden aria-label="清空搜索">
             <span class="material-symbols-rounded" aria-hidden="true">close</span>
           </button>
         </div>
       </div>
 
-      <div class="rr-cats" role="group" aria-label="按工具链领域筛选" data-rr-cats></div>
+      <div class="rr-cats" role="group" aria-label="按应用类型筛选" data-rr-cats></div>
 
       <div class="rr-mode-banner" data-rr-mode-banner hidden></div>
     </div>
@@ -91,9 +73,20 @@ permalink: /releases/
 
     <div class="rr-empty" data-rr-empty hidden>
       <span class="material-symbols-rounded" aria-hidden="true">radar</span>
-      <p data-rr-empty-text>当前筛选条件下没有匹配的工具动态。</p>
+      <p data-rr-empty-text>当前筛选条件下没有匹配的 AI 应用动态。</p>
       <button type="button" class="rr-action-btn" data-rr-reset>重置筛选</button>
     </div>
+  </section>
+
+  <!-- 4. 底部：GitHub 近期爆火 AI 新秀（每日自动扫描） -->
+  <section class="rr-block rr-trending-block" data-rr-trending-section aria-labelledby="rr-trending-title" hidden>
+    <div class="rr-block__head">
+      <div>
+        <h2 id="rr-trending-title">GitHub 近期爆火 AI 新秀</h2>
+        <p>每日自动扫描近 4 个月新起且星标快速飙升的开源 AI 项目，发现值得尝鲜的新玩具。</p>
+      </div>
+    </div>
+    <div class="rr-trending-grid" data-rr-trending></div>
   </section>
 
   <!-- 版本详情弹窗 -->
@@ -102,9 +95,6 @@ permalink: /releases/
       <div class="rr-modal__head">
         <div class="rr-modal__head-meta" data-modal-meta></div>
         <div class="rr-modal__head-actions">
-          <button type="button" class="rr-icon-btn" data-modal-watch aria-label="钉选到我的关注" aria-pressed="false">
-            <span class="material-symbols-rounded" aria-hidden="true">push_pin</span>
-          </button>
           <button type="button" class="rr-icon-btn" data-modal-close aria-label="关闭弹窗">
             <span class="material-symbols-rounded" aria-hidden="true">close</span>
           </button>

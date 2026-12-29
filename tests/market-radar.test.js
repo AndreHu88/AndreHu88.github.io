@@ -69,6 +69,11 @@ test('valuation sorting and daily market brief formatting work accurately', () =
   assert.match(brief, /市场速报/);
   assert.match(brief, /上证指数/);
   assert.match(brief, /10Y 中债/);
+
+  const scale = marketRadar.computeAssetRangeScale(snapshot.series.SP500);
+  assert.ok(scale && scale.posPct >= 0 && scale.posPct <= 100);
+  assert.equal(marketRadar.computeAssetRangeScale(null), null);
+  assert.equal(marketRadar.computeAssetRangeScale({ min_3y: 10, max_3y: 10, latest: 10 }).posPct, 50);
 });
 
 test('market route, Cockpit Bar, header nav, footer, search index, and daily workflow are wired cleanly', () => {

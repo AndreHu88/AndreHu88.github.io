@@ -113,7 +113,7 @@ test('subscriptions route, Cockpit Bar, header, footer, homepage, search index, 
   const workflow = fs.readFileSync(path.join(projectRoot, '.github/workflows/sync-fx-radar.yml'), 'utf8');
 
   assert.ok(page.includes('permalink: /models/subscriptions/'));
-  assert.ok(!page.includes('ai-subnav.html'));
+  assert.ok(page.includes('ai-subnav.html'));
   assert.ok(page.includes('assets/js/fx-radar.js'));
 
   assert.ok(footer.includes('/models/subscriptions/'));

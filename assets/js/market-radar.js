@@ -31,15 +31,27 @@
     return { key: 'hot', tone: 'high', label: '3年高位' };
   }
 
-  function sortValuations(list, sortKey) {
+  function sortValuations(list, sortKey, sortDir) {
     var copy = Array.isArray(list) ? list.slice() : [];
-    if (sortKey === 'dividend') {
-      return copy.sort(function (a, b) { return (b.dividend_yield || 0) - (a.dividend_yield || 0); });
-    }
-    if (sortKey === 'pe_pct') {
-      return copy.sort(function (a, b) { return (a.pe_percentile || 0) - (b.pe_percentile || 0); });
-    }
-    return copy;
+    var fieldMap = {
+      dividend: { field: 'dividend_yield', defaultDir: 'desc' },
+      pe_pct: { field: 'pe_percentile', defaultDir: 'asc' },
+      pb: { field: 'pb', defaultDir: 'asc' },
+      roe: { field: 'roe', defaultDir: 'desc' }
+    };
+    var cfg = fieldMap[sortKey];
+    if (!cfg) return copy;
+    var dir = sortDir === 'asc' || sortDir === 'desc' ? sortDir : cfg.defaultDir;
+    return copy.sort(function (a, b) {
+      var av = Number(a && a[cfg.field]);
+      var bv = Number(b && b[cfg.field]);
+      var aOk = Number.isFinite(av);
+      var bOk = Number.isFinite(bv);
+      if (!aOk && !bOk) return 0;
+      if (!aOk) return 1;
+      if (!bOk) return -1;
+      return dir === 'asc' ? av - bv : bv - av;
+    });
   }
 
   function formatMarketBrief(snapshot) {
@@ -194,6 +206,61 @@
     '</svg>';
   }
 
+  function computeAssetRangeScale(item) {
+    if (!item || !Number.isFinite(item.min_3y) || !Number.isFinite(item.max_3y) || !Number.isFinite(item.latest)) {
+      return null;
+    }
+    var span = item.max_3y - item.min_3y;
+    var pos = span > 0 ? clamp(((item.latest - item.min_3y) / span) * 100, 0, 100) : 50;
+    return {
+      min: item.min_3y,
+      max: item.max_3y,
+      current: item.latest,
+      posPct: Math.round(pos * 10) / 10
+    };
+  }
+
+  function buildMiniAssetSparkSvg(sliced, stroke, id) {
+    if (!Array.isArray(sliced) || sliced.length < 2) return '';
+    var w = 148;
+    var h = 28;
+    var padX = 2;
+    var padY = 4;
+    var vals = sliced.map(function (p) { return p[1]; });
+    var minV = Math.min.apply(null, vals);
+    var maxV = Math.max.apply(null, vals);
+    var span = maxV - minV || 1;
+    var denom = Math.max(1, sliced.length - 1);
+    var coords = sliced.map(function (p, i) {
+      var x = padX + (i / denom) * (w - padX * 2);
+      var y = padY + (1 - (p[1] - minV) / span) * (h - padY * 2);
+      return [x, y];
+    });
+    var lineD = coords.map(function (c, i) {
+      return (i === 0 ? 'M ' : 'L ') + c[0].toFixed(1) + ' ' + c[1].toFixed(1);
+    }).join(' ');
+    var lastC = coords[coords.length - 1];
+    var areaD = lineD + ' L ' + lastC[0].toFixed(1) + ' ' + h + ' L ' + coords[0][0].toFixed(1) + ' ' + h + ' Z';
+    var gradId = 'mk-as-grad-' + String(id || 'a').replace(/[^a-z0-9_-]/gi, '');
+    return '<svg class="mk-cn-spark" viewBox="0 0 ' + w + ' ' + h + '" aria-hidden="true">' +
+      '<defs><linearGradient id="' + gradId + '" x1="0" y1="0" x2="0" y2="1">' +
+        '<stop offset="0%" stop-color="' + escapeHtml(stroke) + '" stop-opacity="0.24"/>' +
+        '<stop offset="100%" stop-color="' + escapeHtml(stroke) + '" stop-opacity="0.01"/>' +
+      '</linearGradient></defs>' +
+      '<path d="' + areaD + '" fill="url(#' + gradId + ')"/>' +
+      '<path d="' + lineD + '" fill="none" stroke="' + escapeHtml(stroke) + '" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<circle cx="' + lastC[0].toFixed(1) + '" cy="' + lastC[1].toFixed(1) + '" r="2.6" fill="' + escapeHtml(stroke) + '"/>' +
+    '</svg>';
+  }
+
+  function parseInitialTab(search, hash) {
+    var h = String(hash || '').toLowerCase();
+    if (h === '#macro' || h === '#cn-macro' || h.indexOf('#mk-cn-macro') === 0) return 'macro';
+    var s = String(search || '');
+    if (/[?&]tab=macro(?:&|$)/i.test(s)) return 'macro';
+    return 'global';
+  }
+
   function mountMarketHub() {
     var rootEl = document.querySelector('[data-market-hub]');
     var dataEl = document.getElementById('market-radar-data');
@@ -208,20 +275,37 @@
 
     var assetOrder = snapshot.asset_order || [];
     var state = {
+      activeTab: parseInitialTab(window.location.search, window.location.hash),
+      activeAssetId: assetOrder[0] || 'SSEC',
       windowDays: 365,
-      valSort: 'default'
+      macroMonths: 36,
+      valSort: 'default',
+      valDir: 'desc'
     };
 
     var tempEl = rootEl.querySelector('[data-mk-temperature]');
     var coreGridEl = rootEl.querySelector('[data-mk-core-grid]');
     var macroEl = rootEl.querySelector('[data-mk-macro]');
+    var cnOverviewEl = rootEl.querySelector('[data-mk-cn-overview]');
     var cnMacroEl = rootEl.querySelector('[data-mk-cn-macro]');
     var valEl = rootEl.querySelector('[data-mk-valuations]');
+    var metaTextEl = rootEl.querySelector('[data-mk-meta-text]');
+    var globalControlsEl = rootEl.querySelector('[data-mk-global-controls]');
+    var macroControlsEl = rootEl.querySelector('[data-mk-macro-controls]');
+    var tabBtns = Array.prototype.slice.call(rootEl.querySelectorAll('[data-mk-tab]'));
+    var panels = Array.prototype.slice.call(rootEl.querySelectorAll('[data-mk-panel]'));
     var cnMacroElScript = document.getElementById('cn-macro-data');
     var cnMacro = null;
     try { if (cnMacroElScript) cnMacro = JSON.parse(cnMacroElScript.textContent); } catch (e) { cnMacro = null; }
-    var cnHoverMoney = null;
-    var cnHoverPrice = null;
+    var cnMacroApi = (typeof window !== 'undefined' && window.JackCnMacroPanel) ? window.JackCnMacroPanel : null;
+    var cnController = (cnMacro && cnMacroApi && typeof cnMacroApi.createController === 'function')
+      ? cnMacroApi.createController({
+          overviewEl: cnOverviewEl,
+          gridEl: cnMacroEl,
+          cnMacro: cnMacro,
+          monthsCount: state.macroMonths
+        })
+      : null;
     var copyBtn = rootEl.querySelector('[data-mk-copy-brief]');
     var modalEl = rootEl.querySelector('[data-mk-modal]');
     var modalTitle = rootEl.querySelector('[data-modal-title]');
@@ -450,20 +534,67 @@
 
     function renderCoreGrid() {
       if (!coreGridEl) return;
-      coreGridEl.innerHTML = assetOrder.map(function (id) {
-        var item = snapshot.series[id];
-        if (!item) return '';
-        var sliced = sliceHistoryByDays(item.history, state.windowDays);
-        var periodRet = sliced.length >= 2 && sliced[0][1] > 0
-          ? round2(((sliced[sliced.length - 1][1] - sliced[0][1]) / sliced[0][1]) * 100)
-          : item.change_1y_pct;
-        var stroke = periodRet >= 0 ? 'var(--mk-up)' : 'var(--mk-down)';
-        var zone = classifyPercentileZone(item.percentile_3y);
-        var med3y = medianValue(item.history.map(function (p) { return p[1]; }));
-        var svg = buildInteractiveCardSvg(sliced, stroke, id + '-' + state.windowDays, med3y, 78);
-        var windowLabel = state.windowDays === 90 ? '90D' : state.windowDays === 1095 ? '3Y' : '1Y';
+      var windowLabel = state.windowDays === 90 ? '90D' : state.windowDays === 1095 ? '3Y' : '1Y';
+      if (!snapshot.series[state.activeAssetId] && assetOrder.length) {
+        state.activeAssetId = assetOrder[0];
+      }
+
+      var stripHtml = '<div class="mk-asset-strip" role="group" aria-label="核心市场资产切换">' +
+        assetOrder.map(function (id) {
+          var item = snapshot.series[id];
+          if (!item) return '';
+          var sliced = sliceHistoryByDays(item.history, state.windowDays);
+          var periodRet = sliced.length >= 2 && sliced[0][1] > 0
+            ? round2(((sliced[sliced.length - 1][1] - sliced[0][1]) / sliced[0][1]) * 100)
+            : item.change_1y_pct;
+          var stroke = periodRet >= 0 ? '#DC2626' : '#059669';
+          var sc = computeAssetRangeScale(item);
+          var isActive = id === state.activeAssetId;
+          var sparkHtml = buildMiniAssetSparkSvg(sliced, stroke, id + '-' + state.windowDays);
+
+          return '<button type="button" class="mk-cn-ov-item mk-asset-ov-item' + (isActive ? ' is-active' : '') + '" data-asset-select="' + escapeHtml(id) + '" aria-pressed="' + isActive + '">' +
+            '<div class="mk-cn-ov-item__top">' +
+              '<span class="mk-cn-ov-item__title">' + escapeHtml(item.short_name || item.name) + '</span>' +
+              '<span class="mk-badge ' + badgeClass(periodRet) + '">' + windowLabel + ' ' + (periodRet > 0 ? '+' : '') + periodRet.toFixed(1) + '%</span>' +
+            '</div>' +
+            '<div class="mk-cn-ov-item__metric">' + escapeHtml(item.market || '') + '</div>' +
+            '<div class="mk-cn-ov-item__val">' + formatNumber(item.latest, item.decimals) +
+              (item.unit ? '<span class="mk-asset-ov-unit">' + escapeHtml(item.unit.trim()) + '</span>' : '') +
+            '</div>' +
+            '<div class="mk-cn-ov-item__sub">1日 <b class="' + dirClass(item.change_1d_pct) + '">' + (item.change_1d_pct > 0 ? '+' : '') + item.change_1d_pct.toFixed(2) + '%</b></div>' +
+            sparkHtml +
+            (sc
+              ? '<div class="mk-cn-meter" title="' + escapeHtml('近 3 年最低 ' + formatNumber(sc.min, item.decimals) + '，最高 ' + formatNumber(sc.max, item.decimals)) + '">' +
+                  '<div class="mk-cn-meter__bar">' +
+                    '<span class="mk-cn-meter__fill" style="width:' + sc.posPct.toFixed(1) + '%"></span>' +
+                    '<i style="left:' + sc.posPct.toFixed(1) + '%"></i>' +
+                  '</div>' +
+                  '<div class="mk-cn-meter__bounds">' +
+                    '<span>' + escapeHtml(formatNumber(sc.min, item.decimals)) + '</span>' +
+                    '<em>3年区间</em>' +
+                    '<span>' + escapeHtml(formatNumber(sc.max, item.decimals)) + '</span>' +
+                  '</div>' +
+                '</div>'
+              : '') +
+          '</button>';
+        }).join('') +
+      '</div>';
+
+      var activeItem = snapshot.series[state.activeAssetId];
+      var focusHtml = '';
+      if (activeItem) {
+        var fSliced = sliceHistoryByDays(activeItem.history, state.windowDays);
+        var fRet = fSliced.length >= 2 && fSliced[0][1] > 0
+          ? round2(((fSliced[fSliced.length - 1][1] - fSliced[0][1]) / fSliced[0][1]) * 100)
+          : activeItem.change_1y_pct;
+        var fStroke = fRet >= 0 ? 'var(--mk-up)' : 'var(--mk-down)';
+        var fMed3y = medianValue(activeItem.history.map(function (p) { return p[1]; }));
+        var fSc = computeAssetRangeScale(activeItem);
+        var fZone = classifyPercentileZone(activeItem.percentile_3y);
+        var fSvg = buildInteractiveCardSvg(fSliced, fStroke, 'focus-' + state.activeAssetId + '-' + state.windowDays, fMed3y, 146);
+
         var cnGoldChip = '';
-        if (id === 'GOLD' && snapshot.series.AU9999) {
+        if (state.activeAssetId === 'GOLD' && snapshot.series.AU9999) {
           var au = snapshot.series.AU9999;
           cnGoldChip = '<button class="mk-au-chip" type="button" data-open-modal="AU9999" title="查看上海金 AU9999 3年走势">' +
             '<span>国内金 AU9999</span>' +
@@ -472,35 +603,76 @@
           '</button>';
         }
 
-        return '<article class="mk-hero-card" data-spotlight data-card-id="' + escapeHtml(id) + '">' +
-          '<div class="mk-hero-card__top">' +
-            '<button class="mk-hero-card__title mk-title-btn" type="button" data-open-modal="' + escapeHtml(id) + '" title="展开高清详情">' +
-              '<h2>' + escapeHtml(item.name) + '</h2>' +
-              '<span>' + escapeHtml(item.market || '') + '</span>' +
-              '<span class="material-symbols-rounded mk-expand-icon" aria-hidden="true">open_in_full</span>' +
-            '</button>' +
-            '<span class="mk-badge ' + badgeClass(periodRet) + '">' + windowLabel + ' ' + (periodRet > 0 ? '+' : '') + periodRet.toFixed(1) + '%</span>' +
+        focusHtml = '<article class="mk-cn-card mk-cn-focus mk-asset-focus" data-card-id="' + escapeHtml(state.activeAssetId) + '">' +
+          '<div class="mk-cn-card__head">' +
+            '<div class="mk-asset-focus__title-group">' +
+              '<h3>' + escapeHtml(activeItem.name) + '</h3>' +
+              '<div class="mk-cn-card__meta">' +
+                '<span class="mk-cn-pro-tag">' + escapeHtml(activeItem.market || '') + '</span>' +
+                '<span class="mk-cn-asof">截至 ' + escapeHtml(activeItem.as_of || '—') + '</span>' +
+                '<span class="mk-badge ' + badgeClass(fRet) + '">' + windowLabel + ' ' + (fRet > 0 ? '+' : '') + fRet.toFixed(1) + '%</span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="mk-asset-focus__actions">' +
+              cnGoldChip +
+              '<button class="mk-copy-btn" type="button" data-open-modal="' + escapeHtml(state.activeAssetId) + '">' +
+                '<span class="material-symbols-rounded" aria-hidden="true">open_in_full</span>' +
+                '<span>全屏大图</span>' +
+              '</button>' +
+            '</div>' +
           '</div>' +
-          '<div class="mk-hero-card__price-row">' +
-            '<strong class="mk-hero-card__price" data-card-price>' + formatNumber(item.latest, item.decimals) +
-              (item.unit ? '<span class="mk-hero-card__unit">' + escapeHtml(item.unit.trim()) + '</span>' : '') +
-            '</strong>' +
-            '<span class="mk-hero-card__hover" data-card-hover>1日 <b class="' + dirClass(item.change_1d_pct) + '">' + (item.change_1d_pct > 0 ? '+' : '') + item.change_1d_pct.toFixed(2) + '%</b></span>' +
-          '</div>' +
-          cnGoldChip +
-          svg +
-          '<div class="mk-level-wrap">' +
-            '<div class="mk-level-row"><span>3年 ' + formatNumber(item.min_3y, item.decimals) + ' – ' + formatNumber(item.max_3y, item.decimals) + '</span><span>' + zone.label + ' ' + Math.round(item.percentile_3y) + '%</span></div>' +
-            '<div class="mk-bar-track"><i class="mk-bar-fill mk-bar-fill--' + zone.tone + '" style="width:' + clamp(item.percentile_3y, 3, 100) + '%"></i></div>' +
-          '</div>' +
-          '<div class="mk-hero-card__foot">' +
-            '<span class="mk-hero-card__deltas">30日 <strong class="' + dirClass(item.change_30d_pct) + '">' + (item.change_30d_pct > 0 ? '+' : '') + item.change_30d_pct.toFixed(1) + '%</strong> · 回撤 <strong class="mk-down">' + item.drawdown_52w_pct.toFixed(1) + '%</strong></span>' +
-            '<span>' + escapeHtml(item.as_of) + '</span>' +
+          '<div class="mk-cn-focus__body">' +
+            '<div class="mk-cn-focus__chart">' +
+              '<div class="mk-asset-focus__price-bar">' +
+                '<strong class="mk-hero-card__price" data-card-price>' + formatNumber(activeItem.latest, activeItem.decimals) +
+                  (activeItem.unit ? '<span class="mk-hero-card__unit">' + escapeHtml(activeItem.unit.trim()) + '</span>' : '') +
+                '</strong>' +
+                '<span class="mk-hero-card__hover" data-card-hover>1日 <b class="' + dirClass(activeItem.change_1d_pct) + '">' + (activeItem.change_1d_pct > 0 ? '+' : '') + activeItem.change_1d_pct.toFixed(2) + '%</b> · 悬停曲线逐日查价</span>' +
+              '</div>' +
+              fSvg +
+            '</div>' +
+            '<div class="mk-cn-focus__info">' +
+              '<div class="mk-asset-focus__kpis">' +
+                '<div><span>' + windowLabel + ' 区间涨跌</span><strong class="' + dirClass(fRet) + '">' + (fRet > 0 ? '+' : '') + fRet.toFixed(1) + '%</strong></div>' +
+                '<div><span>近 30 日涨跌</span><strong class="' + dirClass(activeItem.change_30d_pct) + '">' + (activeItem.change_30d_pct > 0 ? '+' : '') + activeItem.change_30d_pct.toFixed(1) + '%</strong></div>' +
+                '<div><span>52 周回撤</span><strong class="mk-down">' + activeItem.drawdown_52w_pct.toFixed(1) + '%</strong></div>' +
+                '<div><span>3 年中位数</span><strong>' + formatNumber(fMed3y, activeItem.decimals) + '</strong></div>' +
+              '</div>' +
+              (fSc
+                ? '<div class="mk-cn-scale">' +
+                    '<div class="mk-cn-scale__head">' +
+                      '<span>近 3 年价格区间（' + escapeHtml(fZone.label) + '）</span>' +
+                      '<strong>最低 ' + escapeHtml(formatNumber(fSc.min, activeItem.decimals)) + ' · 最高 ' + escapeHtml(formatNumber(fSc.max, activeItem.decimals)) + '</strong>' +
+                    '</div>' +
+                    '<div class="mk-cn-meter__bar">' +
+                      '<span class="mk-cn-meter__fill" style="width:' + fSc.posPct.toFixed(1) + '%"></span>' +
+                      '<i style="left:' + fSc.posPct.toFixed(1) + '%"></i>' +
+                    '</div>' +
+                  '</div>'
+                : '') +
+              (activeItem.plain_tip
+                ? '<div class="mk-cn-takeaway">' +
+                    '<span class="material-symbols-rounded" aria-hidden="true">tips_and_updates</span>' +
+                    '<p>' + escapeHtml(activeItem.plain_tip) + '</p>' +
+                  '</div>'
+                : '') +
+            '</div>' +
           '</div>' +
         '</article>';
-      }).join('');
+      }
 
-      wireCardHover(coreGridEl, 78);
+      coreGridEl.innerHTML = stripHtml + focusHtml;
+
+      coreGridEl.querySelectorAll('[data-asset-select]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var nextId = btn.getAttribute('data-asset-select');
+          if (!nextId || nextId === state.activeAssetId) return;
+          state.activeAssetId = nextId;
+          renderCoreGrid();
+        });
+      });
+
+      wireCardHover(coreGridEl, 146);
     }
 
     function renderMacroAnchors() {
@@ -508,47 +680,37 @@
       macroEl.innerHTML = (snapshot.macro_order || []).map(function (id) {
         var item = snapshot.series[id];
         if (!item) return '';
-        var sliced = sliceHistoryByDays(item.history, state.windowDays);
-        var diff = sliced.length >= 2 ? sliced[sliced.length - 1][1] - sliced[0][1] : item.change_30d;
-        var stroke = diff >= 0 ? 'var(--mk-up)' : 'var(--mk-down)';
         var zone = classifyPercentileZone(item.percentile_3y);
-        var med3y = medianValue(item.history.map(function (p) { return p[1]; }));
-        var svg = buildInteractiveCardSvg(sliced, stroke, 'm-' + id + '-' + state.windowDays, med3y, 54);
         var deltaText = item.change_mode === 'bp'
-          ? '30D ' + (item.change_30d >= 0 ? '+' : '') + Math.round(item.change_30d * 100) + 'bp'
+          ? (item.change_30d >= 0 ? '+' : '') + Math.round(item.change_30d * 100) + 'bp'
           : item.change_mode === 'pct'
-            ? '30D ' + (item.change_30d_pct >= 0 ? '+' : '') + item.change_30d_pct.toFixed(1) + '%'
-            : '30D ' + (item.change_30d >= 0 ? '+' : '') + item.change_30d.toFixed(1);
+            ? (item.change_30d_pct >= 0 ? '+' : '') + item.change_30d_pct.toFixed(1) + '%'
+            : (item.change_30d >= 0 ? '+' : '') + item.change_30d.toFixed(1);
         var deltaVal = item.change_mode === 'pct' ? item.change_30d_pct : item.change_30d;
 
-        return '<article class="mk-anchor-card" data-spotlight data-card-id="' + escapeHtml(id) + '">' +
+        return '<button type="button" class="mk-anchor-card mk-anchor-card--compact" data-open-modal="' + escapeHtml(id) + '" title="' + escapeHtml(item.plain_tip || '点击查看高清历史曲线') + '">' +
           '<div class="mk-anchor-card__head">' +
-            '<button class="mk-title-btn" type="button" data-open-modal="' + escapeHtml(id) + '" title="展开高清详情">' +
-              '<strong>' + escapeHtml(item.name) + '</strong>' +
-              '<span class="material-symbols-rounded mk-expand-icon" aria-hidden="true">open_in_full</span>' +
-            '</button>' +
-            '<small class="' + dirClass(deltaVal) + '" data-card-hover>' + deltaText + '</small>' +
+            '<strong>' + escapeHtml(item.short_name || item.name) + '</strong>' +
+            '<small class="' + dirClass(deltaVal) + '">' + escapeHtml(deltaText) + '</small>' +
           '</div>' +
-          '<div class="mk-anchor-card__val" data-card-price>' + formatNumber(item.latest, item.decimals) +
+          '<div class="mk-anchor-card__val">' + formatNumber(item.latest, item.decimals) +
             (item.unit ? '<span class="mk-hero-card__unit">' + escapeHtml(item.unit.trim()) + '</span>' : '') +
           '</div>' +
-          svg +
-          '<div class="mk-level-wrap">' +
-            '<div class="mk-level-row"><span>3年 ' + formatNumber(item.min_3y, item.decimals) + ' – ' + formatNumber(item.max_3y, item.decimals) + '</span><span>' + zone.label + ' ' + Math.round(item.percentile_3y) + '%</span></div>' +
-            '<div class="mk-bar-track"><i class="mk-bar-fill mk-bar-fill--' + zone.tone + '" style="width:' + clamp(item.percentile_3y, 3, 100) + '%"></i></div>' +
-          '</div>' +
-          '<p class="mk-anchor-card__tip">' + escapeHtml(item.plain_tip) + '</p>' +
-          '<div class="mk-anchor-card__foot"><span>' + escapeHtml(item.source || '') + '</span><time>' + escapeHtml(item.as_of || '') + '</time></div>' +
-        '</article>';
+          '<div class="mk-anchor-card__meta"><span>' + escapeHtml(zone.label) + '</span><span>点看大图 ↗</span></div>' +
+        '</button>';
       }).join('');
 
-      wireCardHover(macroEl, 54);
+      macroEl.querySelectorAll('[data-open-modal]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          openDetailModal(btn.getAttribute('data-open-modal'));
+        });
+      });
     }
 
     function renderValuations() {
       if (!valEl) return;
       var cn10y = snapshot.series && snapshot.series.CN10Y ? snapshot.series.CN10Y.latest : 1.55;
-      var sorted = sortValuations(snapshot.valuations || [], state.valSort);
+      var sorted = sortValuations(snapshot.valuations || [], state.valSort, state.valDir);
 
       var evaMeta = {
         low: { cls: 'mk-eva--low', label: '低估' },
@@ -556,8 +718,21 @@
         high: { cls: 'mk-eva--high', label: '偏高' }
       };
 
+      var thBtn = function (key, label) {
+        var active = state.valSort === key;
+        var arrow = active ? (state.valDir === 'asc' ? ' ↑' : ' ↓') : ' ↕';
+        return '<button type="button" class="mk-val-sort-btn' + (active ? ' is-active' : '') + '" data-val-th="' + key + '" aria-pressed="' + active + '">' +
+          escapeHtml(label) + '<span class="mk-val-sort-arrow" aria-hidden="true">' + arrow + '</span>' +
+        '</button>';
+      };
+
       var header = '<div class="mk-val-row mk-val-row--head">' +
-        '<span>指数 / 代表 ETF</span><span>状态</span><span>PE-TTM（历史分位）</span><span>PB</span><span>股息率（分红）</span><span>ROE</span>' +
+        '<span>指数 / 代表 ETF</span>' +
+        '<span>状态</span>' +
+        thBtn('pe_pct', 'PE-TTM（历史分位）') +
+        thBtn('pb', 'PB') +
+        thBtn('dividend', '股息率（分红）') +
+        thBtn('roe', 'ROE') +
       '</div>';
 
       var rows = sorted.map(function (v) {
@@ -583,7 +758,57 @@
       }).join('');
 
       valEl.innerHTML = header + rows;
+
+      valEl.querySelectorAll('[data-val-th]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var key = btn.getAttribute('data-val-th');
+          var defaultDir = (key === 'pe_pct' || key === 'pb') ? 'asc' : 'desc';
+          if (state.valSort === key) {
+            state.valDir = state.valDir === 'asc' ? 'desc' : 'asc';
+          } else {
+            state.valSort = key;
+            state.valDir = defaultDir;
+          }
+          renderValuations();
+        });
+      });
     }
+
+    function setActiveTab(tab, pushUrl) {
+      state.activeTab = tab === 'macro' ? 'macro' : 'global';
+      tabBtns.forEach(function (btn) {
+        var on = btn.getAttribute('data-mk-tab') === state.activeTab;
+        btn.classList.toggle('is-active', on);
+        btn.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      panels.forEach(function (panel) {
+        panel.hidden = panel.getAttribute('data-mk-panel') !== state.activeTab;
+      });
+      if (globalControlsEl) globalControlsEl.hidden = state.activeTab !== 'global';
+      if (macroControlsEl) macroControlsEl.hidden = state.activeTab !== 'macro';
+      if (metaTextEl) {
+        if (state.activeTab === 'macro' && cnMacro) {
+          metaTextEl.textContent = '截至 ' + (cnMacro.as_of || '—') + ' · 央行 / 统计局 / 海关总署 · 月度自动同步';
+        } else {
+          metaTextEl.textContent = '截至 ' + (snapshot.as_of || '—') + ' · 红涨绿跌 · 工作日早晚自动同步';
+        }
+      }
+      if (pushUrl && window.history && typeof window.history.replaceState === 'function') {
+        var nextUrl = state.activeTab === 'macro' ? (window.location.pathname + '?tab=macro') : window.location.pathname;
+        window.history.replaceState(null, '', nextUrl);
+      }
+    }
+
+    tabBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        setActiveTab(btn.getAttribute('data-mk-tab'), true);
+      });
+    });
+
+    window.addEventListener('hashchange', function () {
+      var nextTab = parseInitialTab(window.location.search, window.location.hash);
+      if (nextTab !== state.activeTab) setActiveTab(nextTab, false);
+    });
 
     // Global period switcher
     rootEl.querySelectorAll('[data-mk-window]').forEach(function (btn) {
@@ -592,7 +817,15 @@
         rootEl.querySelectorAll('[data-mk-window]').forEach(function (b) { b.classList.toggle('is-active', b === btn); });
         renderCoreGrid();
         renderMacroAnchors();
-        renderCnMacro();
+      });
+    });
+
+    // CN macro monthly period switcher
+    rootEl.querySelectorAll('[data-mk-macro-months]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        state.macroMonths = Number(btn.getAttribute('data-mk-macro-months')) || 36;
+        rootEl.querySelectorAll('[data-mk-macro-months]').forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+        if (cnController) cnController.setMonthsCount(state.macroMonths);
       });
     });
 
@@ -609,7 +842,9 @@
     if (copyBtn) {
       var copyTimer = null;
       copyBtn.addEventListener('click', function () {
-        var text = formatMarketBrief(snapshot);
+        var text = (state.activeTab === 'macro' && cnMacro && cnMacroApi)
+          ? cnMacroApi.formatCnMacroBrief(cnMacro)
+          : formatMarketBrief(snapshot);
         function done() {
           copyBtn.classList.add('is-copied');
           copyBtn.querySelector('span:last-child').textContent = '已复制速报';
@@ -644,143 +879,12 @@
       modalEl.addEventListener('click', function (ev) { if (ev.target === modalEl) modalEl.close(); });
     }
 
-    function buildCnDualChartSvg(months, lineA, lineB, spread, opts) {
-      if (!months || months.length < 2) return '';
-      var w = 540, h = 196, padL = 44, padR = 26, padT = 14, padB = 26;
-      var plotW = w - padL - padR, plotH = h - padT - padB;
-      var all = lineA.concat(lineB, spread).filter(Number.isFinite);
-      if (!all.length) return '';
-      var minV = Math.min.apply(null, all.concat([0]));
-      var maxV = Math.max.apply(null, all.concat([0]));
-      var span = (maxV - minV) || 4;
-      minV -= span * 0.1;
-      maxV += span * 0.1;
-      var n = months.length;
-      var xOf = function (i) { return padL + (i / (n - 1)) * plotW; };
-      var yOf = function (v) { return padT + (1 - (v - minV) / (maxV - minV || 1)) * plotH; };
-      var zeroY = yOf(0);
-      var hoverIdx = opts.hoverIdx;
-      var stepW = Math.max(3, Math.min(10, (plotW / n) * 0.55));
-
-      var grid = '', bars = '', ptsA = [], ptsB = [], xLabels = '';
-      for (var g = 0; g <= 3; g += 1) {
-        var gy = padT + (g / 3) * plotH;
-        var gv = maxV - (g / 3) * (maxV - minV);
-        grid += '<line x1="' + padL + '" y1="' + gy.toFixed(1) + '" x2="' + (w - padR) + '" y2="' + gy.toFixed(1) + '" stroke="var(--border)" stroke-dasharray="3 3"/>';
-        grid += '<text x="' + (padL - 6) + '" y="' + (gy + 3.5).toFixed(1) + '" text-anchor="end" font-size="10.5" fill="var(--muted)" font-family="var(--mono)">' + gv.toFixed(1) + '%</text>';
-      }
-      grid += '<line x1="' + padL + '" y1="' + zeroY.toFixed(1) + '" x2="' + (w - padR) + '" y2="' + zeroY.toFixed(1) + '" stroke="var(--ink-soft)" stroke-opacity="0.35" stroke-width="1"/>';
-
-      for (var i = 0; i < n; i += 1) {
-        var cx = xOf(i);
-        if (Number.isFinite(spread[i])) {
-          var sy = yOf(spread[i]);
-          var bh = Math.max(1.5, Math.abs(sy - zeroY));
-          var by = spread[i] >= 0 ? sy : zeroY;
-          bars += '<rect x="' + (cx - stepW / 2).toFixed(1) + '" y="' + by.toFixed(1) + '" width="' + stepW.toFixed(1) + '" height="' + bh.toFixed(1) + '" rx="1.5" fill="' + (spread[i] >= 0 ? '#DC2626' : '#059669') + '" fill-opacity="' + (hoverIdx === i ? '0.45' : '0.18') + '"/>';
-        }
-        if (Number.isFinite(lineA[i])) ptsA.push(cx.toFixed(1) + ',' + yOf(lineA[i]).toFixed(1));
-        if (Number.isFinite(lineB[i])) ptsB.push(cx.toFixed(1) + ',' + yOf(lineB[i]).toFixed(1));
-      }
-
-      var tickIdxs = [0, Math.floor((n - 1) / 2), n - 1];
-      tickIdxs.forEach(function (ti, pos) {
-        var anchor = pos === 0 ? 'start' : (pos === tickIdxs.length - 1 ? 'end' : 'middle');
-        xLabels += '<text x="' + xOf(ti).toFixed(1) + '" y="' + (h - 7) + '" text-anchor="' + anchor + '" font-size="10.5" fill="var(--muted)" font-family="var(--mono)">' + escapeHtml(months[ti]) + '</text>';
-      });
-
-      var guide = '';
-      if (hoverIdx !== null && hoverIdx >= 0 && hoverIdx < n) {
-        var gx = xOf(hoverIdx).toFixed(1);
-        guide += '<line x1="' + gx + '" y1="' + padT + '" x2="' + gx + '" y2="' + (padT + plotH) + '" stroke="var(--ink-soft)" stroke-dasharray="3 3" stroke-opacity="0.5"/>';
-        if (Number.isFinite(lineA[hoverIdx])) guide += '<circle cx="' + gx + '" cy="' + yOf(lineA[hoverIdx]).toFixed(1) + '" r="4" fill="' + opts.colorA + '" stroke="var(--surface)" stroke-width="1.5"/>';
-        if (Number.isFinite(lineB[hoverIdx])) guide += '<circle cx="' + gx + '" cy="' + yOf(lineB[hoverIdx]).toFixed(1) + '" r="4" fill="' + opts.colorB + '" stroke="var(--surface)" stroke-width="1.5"/>';
-      }
-
-      return '<svg class="mk-cn-svg" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' + escapeHtml(opts.ariaLabel) + '">' +
-        grid + bars +
-        (ptsA.length >= 2 ? '<polyline fill="none" stroke="' + opts.colorA + '" stroke-width="2.2" stroke-linejoin="round" points="' + ptsA.join(' ') + '"/>' : '') +
-        (ptsB.length >= 2 ? '<polyline fill="none" stroke="' + opts.colorB + '" stroke-width="2" stroke-linejoin="round" stroke-dasharray="4 3" points="' + ptsB.join(' ') + '"/>' : '') +
-        guide + xLabels +
-        '<rect data-cn-hitbox="' + opts.id + '" x="' + padL + '" y="' + padT + '" width="' + plotW + '" height="' + plotH + '" fill="transparent" style="cursor:crosshair"/>' +
-      '</svg>';
-    }
-
-    function renderCnMacro() {
-      if (!cnMacroEl || !cnMacro || !Array.isArray(cnMacro.months) || cnMacro.months.length < 2) return;
-      var count = state.windowDays <= 90 ? 12 : (state.windowDays <= 365 ? 36 : 60);
-      var sliceStart = Math.max(0, cnMacro.months.length - count);
-      var months = cnMacro.months.slice(sliceStart);
-      var s = cnMacro.series || {};
-      var m1 = (s.m1_yoy || []).slice(sliceStart);
-      var m2 = (s.m2_yoy || []).slice(sliceStart);
-      var mSpread = (s.m1_m2_spread || []).slice(sliceStart);
-      var cpi = (s.cpi_yoy || []).slice(sliceStart);
-      var ppi = (s.ppi_yoy || []).slice(sliceStart);
-      var pSpread = (s.cpi_ppi_spread || []).slice(sliceStart);
-      var lat = cnMacro.latest || {};
-
-      var mIdx = cnHoverMoney !== null && cnHoverMoney < months.length ? cnHoverMoney : months.length - 1;
-      var pIdx = cnHoverPrice !== null && cnHoverPrice < months.length ? cnHoverPrice : months.length - 1;
-
-      var fmtPct = function (v) { return Number.isFinite(v) ? ((v > 0 ? '+' : '') + v.toFixed(1) + '%') : '—'; };
-      var moneyHint = Number.isFinite(lat.m1_m2_spread)
-        ? (lat.m1_m2_spread >= 0 ? 'M1 高于 M2，企业活期资金充裕、交易活化度高' : 'M1 低于 M2，资金偏定期沉淀，关注剪刀差收窄拐点')
-        : '';
-      var priceHint = Number.isFinite(lat.cpi_yoy)
-        ? (lat.cpi_yoy < 0.5 ? 'CPI 处于低位温和区间，内需修复仍有空间' : 'CPI 温和回升，关注上游 PPI 向消费端传导')
-        : '';
-
-      cnMacroEl.innerHTML =
-        '<article class="mk-cn-card">' +
-          '<div class="mk-cn-card__head">' +
-            '<div><h3>M1 / M2 货币供应量与剪刀差</h3><p>' + escapeHtml(moneyHint) + '</p></div>' +
-            '<span class="mk-cn-asof">截至 ' + escapeHtml(lat.money_month || cnMacro.as_of) + '</span>' +
-          '</div>' +
-          '<div class="mk-cn-kpis">' +
-            '<div><span>M1 同比</span><strong style="color:#2463EB">' + fmtPct(lat.m1_yoy) + '</strong></div>' +
-            '<div><span>M2 同比</span><strong style="color:#D97706">' + fmtPct(lat.m2_yoy) + '</strong></div>' +
-            '<div><span>M1−M2 剪刀差</span><strong class="' + (lat.m1_m2_spread >= 0 ? 'is-up' : 'is-down') + '">' + fmtPct(lat.m1_m2_spread) + '</strong></div>' +
-          '</div>' +
-          '<div class="mk-cn-readout"><strong>' + escapeHtml(months[mIdx]) + '</strong> · M1 <b>' + fmtPct(m1[mIdx]) + '</b> · M2 <b>' + fmtPct(m2[mIdx]) + '</b> · 剪刀差 <b>' + fmtPct(mSpread[mIdx]) + '</b></div>' +
-          buildCnDualChartSvg(months, m1, m2, mSpread, { id: 'money', colorA: '#2463EB', colorB: '#D97706', hoverIdx: cnHoverMoney, ariaLabel: '中国 M1 与 M2 同比及剪刀差走势图' }) +
-        '</article>' +
-        '<article class="mk-cn-card">' +
-          '<div class="mk-cn-card__head">' +
-            '<div><h3>CPI / PPI 价格指数与剪刀差</h3><p>' + escapeHtml(priceHint) + '</p></div>' +
-            '<span class="mk-cn-asof">截至 ' + escapeHtml(lat.price_month || cnMacro.as_of) + '</span>' +
-          '</div>' +
-          '<div class="mk-cn-kpis">' +
-            '<div><span>CPI 同比</span><strong style="color:#2463EB">' + fmtPct(lat.cpi_yoy) + '</strong></div>' +
-            '<div><span>PPI 同比</span><strong style="color:#7C3AED">' + fmtPct(lat.ppi_yoy) + '</strong></div>' +
-            '<div><span>CPI−PPI 剪刀差</span><strong class="' + (lat.cpi_ppi_spread >= 0 ? 'is-up' : 'is-down') + '">' + fmtPct(lat.cpi_ppi_spread) + '</strong></div>' +
-          '</div>' +
-          '<div class="mk-cn-readout"><strong>' + escapeHtml(months[pIdx]) + '</strong> · CPI <b>' + fmtPct(cpi[pIdx]) + '</b> · PPI <b>' + fmtPct(ppi[pIdx]) + '</b> · 剪刀差 <b>' + fmtPct(pSpread[pIdx]) + '</b></div>' +
-          buildCnDualChartSvg(months, cpi, ppi, pSpread, { id: 'price', colorA: '#2463EB', colorB: '#7C3AED', hoverIdx: cnHoverPrice, ariaLabel: '中国 CPI 与 PPI 同比及剪刀差走势图' }) +
-        '</article>';
-
-      cnMacroEl.querySelectorAll('[data-cn-hitbox]').forEach(function (hb) {
-        var which = hb.getAttribute('data-cn-hitbox');
-        hb.addEventListener('mousemove', function (ev) {
-          var rect = hb.getBoundingClientRect();
-          if (!rect.width) return;
-          var ratio = Math.max(0, Math.min(1, (ev.clientX - rect.left) / rect.width));
-          var idx = Math.round(ratio * (months.length - 1));
-          if (which === 'money' && idx !== cnHoverMoney) { cnHoverMoney = idx; renderCnMacro(); }
-          if (which === 'price' && idx !== cnHoverPrice) { cnHoverPrice = idx; renderCnMacro(); }
-        });
-        hb.addEventListener('mouseleave', function () {
-          if (which === 'money' && cnHoverMoney !== null) { cnHoverMoney = null; renderCnMacro(); }
-          if (which === 'price' && cnHoverPrice !== null) { cnHoverPrice = null; renderCnMacro(); }
-        });
-      });
-    }
-
     renderTemperature();
     renderCoreGrid();
     renderMacroAnchors();
-    renderCnMacro();
+    if (cnController) cnController.render();
     renderValuations();
+    setActiveTab(state.activeTab, false);
   }
 
   if (typeof document !== 'undefined') {
@@ -792,6 +896,8 @@
   }
 
   return {
+    parseInitialTab: parseInitialTab,
+    computeAssetRangeScale: computeAssetRangeScale,
     classifyPercentileZone: classifyPercentileZone,
     sortValuations: sortValuations,
     formatMarketBrief: formatMarketBrief,

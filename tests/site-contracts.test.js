@@ -123,7 +123,7 @@ test('the shared header includes shortcuts and a grouped directory on every layo
   assert.match(header, /current_item and current_item.pin == nil[\s\S]*?class="is-current"/);
   assert.doesNotMatch(header, /\/archive\/|\/topics\//);
   assert.match(header, /include navigation-icon.html group=group.name/);
-  assert.match(link, /include navigation-icon.html group=include.item.group/);
+  assert.doesNotMatch(link, /include navigation-icon\.html/);
 
   assert.doesNotMatch(readProjectFile('_includes/footer.html'), /\/lab\/|\/ai\//);
   assert.match(readProjectFile('_includes/footer.html'), /\/topics\/">知识库/);
@@ -159,12 +159,12 @@ test('navigation URLs and pin positions are unique and all frequent destinations
     assert.ok(items.some(item => item.collection === collection), 'missing collection ' + collection);
   }
   for (const url of [
-    '/brief/', '/market/', '/housing/', '/population/', '/releases/',
-    '/models/', '/models/subscriptions/', '/tools/'
+    '/', '/brief/', '/market/', '/housing/', '/population/', '/models/', '/tools/'
   ]) {
     assert.ok(pins.some(item => item.url === url), 'missing shortcut ' + url);
   }
-  for (const url of ['/indie/', '/models/cost/', '/models/jargon/', '/skills/', '/tags/', '/about/']) {
+  assert.equal(pins.length, 7, 'top navigation should stay focused on 7 pinned destinations');
+  for (const url of ['/indie/', '/models/subscriptions/', '/models/cost/', '/models/jargon/', '/skills/', '/releases/', '/tags/', '/about/']) {
     assert.ok(items.some(item => item.url === url), 'missing directory link ' + url);
   }
 });
@@ -510,16 +510,19 @@ test('legacy /lab/ and /ai/ are removed while /models/ and /models/cost/ are cle
 
   const modelsPage = readProjectFile('models/index.html');
   assert.match(modelsPage, /permalink: \/models\//);
-  assert.doesNotMatch(modelsPage, /ai-subnav\.html/);
+  assert.match(modelsPage, /ai-subnav\.html/);
   assert.match(modelsPage, /assets\/js\/ai-models-catalog\.js/);
 
   const costPage = readProjectFile('models/cost.html');
   assert.match(costPage, /permalink: \/models\/cost\//);
-  assert.doesNotMatch(costPage, /ai-subnav\.html/);
+  assert.match(costPage, /ai-subnav\.html/);
   assert.match(costPage, /assets\/js\/ai-models-app\.js/);
 
-  const skillsPage = readProjectFile('skills/index.html');
-  assert.doesNotMatch(skillsPage, /ai-subnav\.html/);
+  for (const aiPage of ['models/subscriptions.html', 'skills/index.html', 'releases/index.html', 'models/jargon.html']) {
+    assert.match(readProjectFile(aiPage), /ai-subnav\.html/, `${aiPage} should include ai-subnav.html`);
+  }
+
+  assert.doesNotMatch(readProjectFile('tools/index.html'), /工具矩阵概览/);
 });
 
 test('expanded skills plaza covers 6 categories, featured picks, and non-nested copy controls', () => {

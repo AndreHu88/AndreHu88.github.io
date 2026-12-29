@@ -1,58 +1,230 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T08:21:03.722Z",
+  "updated_at": "2026-12-29T10:14:21.844Z",
   "as_of": "2026-12-29",
   "summary": {
-    "total_tools": 30,
-    "tracked_tools": 30,
-    "released_7d_count": 11,
-    "released_30d_count": 27,
-    "breaking_count": 6,
-    "major_minor_count": 9,
-    "latest_tool_id": "antigravity-cli",
+    "total_tools": 19,
+    "tracked_tools": 19,
+    "released_7d_count": 13,
+    "released_30d_count": 18,
+    "breaking_count": 2,
+    "major_minor_count": 4,
+    "latest_tool_id": "opencode",
     "category_counts": {
-      "ai": 12,
-      "web": 6,
-      "mobile": 5,
-      "infra": 7
+      "agent": 9,
+      "client": 4,
+      "workflow": 4,
+      "creative": 2
     }
   },
   "categories": [
     {
-      "id": "ai",
-      "name": "AI 编码与 Agent",
+      "id": "agent",
+      "name": "AI 编程 Agent",
       "icon": "smart_toy",
-      "tone": "ai",
-      "description": "终端编码 Agent、MCP 协议 SDK、本地模型推理引擎与 AI 应用开发框架"
+      "tone": "agent",
+      "description": "终端与桌面端一线 AI 编程智能体（Claude Code、Codex、Antigravity、Gemini CLI、OpenCode、Cline）"
     },
     {
-      "id": "web",
-      "name": "前端与全栈",
-      "icon": "web",
-      "tone": "web",
-      "description": "现代 React/Next.js 全栈生态、构建工具、类型系统、样式引擎与端到端测试"
+      "id": "client",
+      "name": "桌面与对话客户端",
+      "icon": "chat_bubble",
+      "tone": "client",
+      "description": "装上就能用的个人全能 AI 桌面端与自托管对话工作台"
     },
     {
-      "id": "mobile",
-      "name": "移动端与客户端",
-      "icon": "smartphone",
-      "tone": "mobile",
-      "description": "Apple 平台工具链（Xcode / Swift）、跨端框架与原生语言演进"
+      "id": "workflow",
+      "name": "自动化与个人 Agent",
+      "icon": "hub",
+      "tone": "workflow",
+      "description": "个人助理、可视化 AI 工作流编排与浏览器自动化 Agent"
     },
     {
-      "id": "infra",
-      "name": "系统与基建",
-      "icon": "terminal",
-      "tone": "infra",
-      "description": "高频运行时、系统编程语言、包管理器与容器编排核心工具"
+      "id": "creative",
+      "name": "创作与编程新玩具",
+      "icon": "auto_awesome",
+      "tone": "creative",
+      "description": "生图视频工作流引擎与新一代 Vibe Coding 热门开源工具"
     }
   ],
   "tools": [
     {
+      "id": "opencode",
+      "name": "OpenCode",
+      "category": "agent",
+      "category_name": "AI 编程 Agent",
+      "source_type": "github_release",
+      "repo": "anomalyco/opencode",
+      "repo_url": "https://github.com/anomalyco/opencode",
+      "docs_url": null,
+      "upgrade_cmd": "brew upgrade opencode",
+      "summary": "开源多模型终端与桌面 AI 编程 Agent，支持自由切换任意模型提供商与原生 LSP 集成。",
+      "featured": true,
+      "tags": [
+        "Agent",
+        "Open Source",
+        "Multi-Model"
+      ],
+      "stars": 237404,
+      "archived": false,
+      "latest_version": "v2.7.0",
+      "display_version": "v2.7.0",
+      "prev_version": "v2.6.7",
+      "bump_type": "minor",
+      "published_at": "2026-12-29T08:51:22Z",
+      "release_url": "https://github.com/anomalyco/opencode/releases/tag/v2.7.0",
+      "latest_prerelease": null,
+      "prerelease_url": null,
+      "freshness": "hot",
+      "has_breaking": true,
+      "highlights": [
+        {
+          "kind": "breaking",
+          "text": "Added `/side` as an alias for `/btw`, and replaced the deprecated `model.dialog.usage` keybind (`ctrl+u`) with `/usage`. (#76909, #69819)",
+          "text_zh": null
+        },
+        {
+          "kind": "feat",
+          "text": "Call OpenCode from Code Mode: Scripts can now call allowlisted OpenCode API routes with `fetch(\"opencode:///api/...\")`, controlled by the new `opencode_api` permission. (#76688, #76081, #77067…",
+          "text_zh": "从代码模式调用 OpenCode：脚本现在可以使用 `fetch(\"opencode:///api/...\")` 调用允许列表中的 OpenCode API 路由，由新的 `opencode_api` 权限控制。（#76688、#76081、#77067…"
+        },
+        {
+          "kind": "feat",
+          "text": "Web fetching moves into Code Mode: Replaced the standalone `webfetch` tool with `fetch()` inside Code Mode, still gated by the `webfetch` permission, and enabled `execute` on `explore` by default…",
+          "text_zh": null
+        },
+        {
+          "kind": "feat",
+          "text": "Subagents and background jobs stay in sync: Subagents now wait for their background work before reporting, `persistent: true` keeps servers running, and compaction checkpoints retain subagents and…",
+          "text_zh": "子代理和后台作业保持同步：子代理现在会在报告之前等待其后台工作完成，“persistent: true”使服务器保持运行，而压缩检查点则保留子代理和……"
+        },
+        {
+          "kind": "feat",
+          "text": "Cleaner Markdown tables on Desktop: Tables now use balanced column sizing, break out of narrow prose columns with soft edge fades, and reflow live as you resize panes. (#75195, #76767, #77029)",
+          "text_zh": "桌面版上更简洁的Markdown表格：表格现在使用平衡的列宽，通过柔和的边缘淡出效果摆脱狭窄的文字列，并在您调整窗格大小时实时重排。（#75195、#76767、#77029）"
+        }
+      ],
+      "notes_excerpt": "## Highlights\n- Call OpenCode from Code Mode: Scripts can now call allowlisted OpenCode API routes with `fetch(\"opencode:///api/...\")`, controlled by the new `opencode_api` permission. (#76688, #76081, #77067, #77072)\n- Web fetching moves into Code Mode: Replaced the standalone `webfetch` tool with `fetch()` inside Code Mode, still gated by the `webfetch` permission, and enabled `execute` on `explore` by default. (#75741, #75480, #77063)\n- Subagents and background jobs stay in sync: Subagents now wait for their background work before reporting, `persistent: true` keeps servers running, and compaction checkpoints retain subagents and active jobs. (#75744, #75467)\n- Cleaner Markdown tables on Desktop: Tables now use balanced column sizing, break out of narrow prose columns with soft edge fades, and reflow live as you resize panes. (#75195, #76767, #77029)\n## Upgrade notes\n- Removed `webfetch` tool: Web fetching now goes through Code Mode `fetch`, still gated by the `webfetch` permission. Built-in `explore` now allows `execute` by default; custom agents that deny `execute` need to allow it to fetch URLs directly. (#75741, #77063)\n- New `opencode_api` permission: `opencode://` requests use `opencode_api` (for example `POST /api/session`) instead of `shell` rules for `opencode api`. The built-in `plan` agent denies `opencode_api` by default, requests targeting other directories check `external_directory`, and saved approvals match the specific route pattern. Add an `opencode_api` rule if you restrict `shell` or run locked-down custom agents. (#76081, #76688, #77067, #77072)\n- Graduated and removed flags: `subagent_join`, `codemode_shell_timeout`, `opencode_api`, `compaction_jobs`, and `litellm_gateways` are now always on, and `no_project` was replaced by the experimental Desktop Home folder setting. Leftover `experimental. ` entries in config are ignored, so `false` opt-outs no longer apply. (#75744, #75726, #75467, #75096, #75716)\n- Normalized Git project IDs: Repositories with mixed-case remotes on major hosts or userless SCP remotes now share one project ID. Sessions, automations, saved permissions, and local artifacts move automatically. (#75880, #77079)\n- CLI and header changes: `opencode api` no longer appends a trailing newline when stdout is not a TTY, and custom provider/model `headers` now override default auth and `content-type` headers. (#75796…",
+      "recent_releases": [
+        {
+          "tag": "v2.7.0",
+          "version": "v2.7.0",
+          "published_at": "2026-12-29T08:51:22Z",
+          "url": "https://github.com/anomalyco/opencode/releases/tag/v2.7.0",
+          "bump_type": "minor",
+          "highlight_count": 5
+        },
+        {
+          "tag": "v2.6.7",
+          "version": "v2.6.7",
+          "published_at": "2026-12-22T10:06:34Z",
+          "url": "https://github.com/anomalyco/opencode/releases/tag/v2.6.7",
+          "bump_type": "patch",
+          "highlight_count": 3
+        },
+        {
+          "tag": "v2.6.6",
+          "version": "v2.6.6",
+          "published_at": "2026-12-20T07:28:46Z",
+          "url": "https://github.com/anomalyco/opencode/releases/tag/v2.6.6",
+          "bump_type": "patch",
+          "highlight_count": 3
+        }
+      ],
+      "family": "opencode",
+      "track": "cli"
+    },
+    {
+      "id": "openclaw",
+      "name": "OpenClaw",
+      "category": "workflow",
+      "category_name": "自动化与个人 Agent",
+      "source_type": "github_release",
+      "repo": "openclaw/openclaw",
+      "repo_url": "https://github.com/openclaw/openclaw",
+      "docs_url": null,
+      "upgrade_cmd": "npm i -g openclaw@latest",
+      "summary": "爆火的开源个人 AI 助理与跨通道 Agent 网关，可接入聊天软件、定时自动化与丰富技能。",
+      "featured": true,
+      "tags": [
+        "Personal Agent",
+        "Automation",
+        "Gateway"
+      ],
+      "stars": 397014,
+      "archived": false,
+      "latest_version": "v2026.12.23",
+      "display_version": "v2026.12.23",
+      "prev_version": "v2026.12.22",
+      "bump_type": "patch",
+      "published_at": "2026-12-29T06:20:53Z",
+      "release_url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.23",
+      "latest_prerelease": null,
+      "prerelease_url": null,
+      "freshness": "hot",
+      "has_breaking": false,
+      "highlights": [
+        {
+          "kind": "other",
+          "text": "Release notes — formatted for people.",
+          "text_zh": "版本说明 — 针对用户进行格式化。"
+        },
+        {
+          "kind": "other",
+          "text": "Changelog — plain Markdown for AI agents and tools.",
+          "text_zh": "变更日志 - AI 代理和工具的纯 Markdown。"
+        },
+        {
+          "kind": "other",
+          "text": "npm package: https://www.npmjs.com/package/openclaw/v/2026.12.23",
+          "text_zh": "npm 包：https://www.npmjs.com/package/openclaw/v/2026.12.23"
+        },
+        {
+          "kind": "other",
+          "text": "registry tarball: https://registry.npmjs.org/openclaw/-/openclaw-2026.12.23.tgz",
+          "text_zh": "注册表压缩包：https://registry.npmjs.org/openclaw/-/openclaw-2026.12.23.tgz"
+        },
+        {
+          "kind": "other",
+          "text": "integrity: `sha512-pe7nYzwt6gX6HQkdnpGkoNvZHdKCOkT8RFunWt+8f1MReLhNHRLS9pnDCDddYovMa8p2Hbl/WqSrpLoZb9uARA==`",
+          "text_zh": "完整性：`sha512-pe7nYzwt6gX6HQkdnpGkoNvZHdKCOkT8RFunWt+8f1MReLhNHRLS9pnDCDddYovMa8p2Hbl/WqSrpLoZb9uARA==`"
+        }
+      ],
+      "notes_excerpt": "## OpenClaw v2026.12.23\n209 commits · 183 pull requests · 69 contributors\n## Changes included in this release\nThe release notes and changelog contain the same content, presented in two formats:\n- Release notes — formatted for people.\n- Changelog — plain Markdown for AI agents and tools.\nComplete contribution record\n## Thanks\n@a9ia @alexph-dev @Alix-007 @amittell @anmol0b @bautrey @begcdn @Bharani-o7 @bondskin @bpdulog @brandon-julio-t @caibinice @ceckert @ceo633 @chelsealong @Cyb3rb1ade @daniel-lxs @demerzel-ops @devluketaylor @dfmore @dkrichun @eappel @eleqtrizit @etzelm @garrytan @gloss-dandelion-cult @holgergruenhagen @ibnaleem @igs-rogenlo @indra622 @jalehman @jjjhenriksen @kitiyeung @kk7a7kk-ui @krishna-bairagi @lazyboy1234 @leappower @Leon-SK668 @lumpinif @m4rs1l @Marvinthebored @mcdax @obviyus @pei711 @Quarks07 @rgoza1996 @RomneyDa @Saharory @saybil-lab @scribe-dandelion-cult @Sedrak-Hovhannisyan @stealthybear @sukhdeepjohar @sunlit-deng @SunnyShu0925 @thatsrue @TheAngryPit @TrueHOOHA @VACInc @vincentkoc @vinny4820 @vovarbv @vyctorbrzezowski @wangmiao0668000666 @wenwen-666 @WG-Mojo @yetval @Yolo521-bot @zeyadsobh\n## Release verification\n- npm package: https://www.npmjs.com/package/openclaw/v/2026.12.23\n- registry tarball: https://registry.npmjs.org/openclaw/-/openclaw-2026.12.23.tgz\n- integrity: `sha512-pe7nYzwt6gX6HQkdnpGkoNvZHdKCOkT8RFunWt+8f1MReLhNHRLS9pnDCDddYovMa8p2Hbl/WqSrpLoZb9uARA==`\n- release SHA: `f21b3e01ff2dac6ced8f08fdf6cff23bbc95c108`\n- full release CI report: https://github.com/openclaw/releases/blob/main/evidence/2026.12.23/release-evidence.md\n- release publish: https://github.com/openclaw/openclaw/actions/runs/52446157474\n- npm preflight: https://github.com/openclaw/openclaw/actions/runs/52281396083\n- full release validation: https://github.com/openclaw/openclaw/actions/runs/52405636478\n- plugin npm publish: https://github.com/openclaw/openclaw/actions/runs/52451794461\n- ClawHub registry update: independent publication; see the release publish run summary for its status.\n- OpenClaw npm publish: https://github.com/openclaw/openclaw/actions/runs/52453788692\n- npm Telegram beta E2E: not supplied\n- Android APK: skipped — Android releases are independent of Gateway releases.",
+      "recent_releases": [
+        {
+          "tag": "v2026.12.23",
+          "version": "v2026.12.23",
+          "published_at": "2026-12-29T06:20:53Z",
+          "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.23",
+          "bump_type": "patch",
+          "highlight_count": 5
+        },
+        {
+          "tag": "v2026.12.22",
+          "version": "v2026.12.22",
+          "published_at": "2026-12-28T05:32:38Z",
+          "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.22",
+          "bump_type": "patch",
+          "highlight_count": 3
+        },
+        {
+          "tag": "v2026.12.21",
+          "version": "v2026.12.21",
+          "published_at": "2026-12-25T23:17:27Z",
+          "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.21",
+          "bump_type": "patch",
+          "highlight_count": 3
+        }
+      ],
+      "family": null,
+      "track": null
+    },
+    {
       "id": "antigravity-cli",
       "name": "Antigravity CLI",
-      "category": "ai",
-      "category_name": "AI 编码与 Agent",
+      "category": "agent",
+      "category_name": "AI 编程 Agent",
       "source_type": "github_release",
       "repo": "google-antigravity/antigravity-cli",
       "repo_url": "https://github.com/google-antigravity/antigravity-cli",
@@ -65,7 +237,7 @@
         "CLI",
         "Google"
       ],
-      "stars": 3950,
+      "stars": 3952,
       "archived": false,
       "latest_version": "1.6.5",
       "display_version": "v1.6.5",
@@ -135,164 +307,12 @@
       "track": "cli"
     },
     {
-      "id": "vercel-ai-sdk",
-      "name": "Vercel AI SDK",
-      "category": "ai",
-      "category_name": "AI 编码与 Agent",
-      "source_type": "github_release",
-      "repo": "vercel/ai",
-      "repo_url": "https://github.com/vercel/ai",
-      "docs_url": null,
-      "upgrade_cmd": "npm i ai@latest",
-      "summary": "TypeScript AI 应用开发标准套件，统一多模型流式输出、工具调用与结构化生成。",
-      "featured": false,
-      "tags": [
-        "AI SDK",
-        "TypeScript",
-        "Streaming"
-      ],
-      "stars": 28785,
-      "archived": false,
-      "latest_version": "ai@7.1.22",
-      "display_version": "v7.1.22",
-      "prev_version": "v7.1.21",
-      "bump_type": "patch",
-      "published_at": "2026-12-29T02:12:22Z",
-      "release_url": "https://github.com/vercel/ai/releases/tag/ai%407.1.22",
-      "latest_prerelease": null,
-      "prerelease_url": null,
-      "freshness": "hot",
-      "has_breaking": false,
-      "highlights": [
-        {
-          "kind": "fix",
-          "text": "fec9dbf: fix(ai): index tool parts in `processUIMessageStream` to avoid quadratic lookup cost during tool approval replay",
-          "text_zh": "fec9dbf：修复（ai）：在“processUIMessageStream”中索引工具部分，以避免工具批准重放期间的二次查找成本"
-        }
-      ],
-      "notes_excerpt": "## Patch Changes\n- fec9dbf: fix(ai): index tool parts in `processUIMessageStream` to avoid quadratic lookup cost during tool approval replay",
-      "recent_releases": [
-        {
-          "tag": "ai@7.1.22",
-          "version": "v7.1.22",
-          "published_at": "2026-12-29T02:12:22Z",
-          "url": "https://github.com/vercel/ai/releases/tag/ai%407.1.22",
-          "bump_type": "patch",
-          "highlight_count": 1
-        },
-        {
-          "tag": "ai@7.1.21",
-          "version": "v7.1.21",
-          "published_at": "2026-12-27T00:16:50Z",
-          "url": "https://github.com/vercel/ai/releases/tag/ai%407.1.21",
-          "bump_type": "patch",
-          "highlight_count": 1
-        },
-        {
-          "tag": "ai@6.0.355",
-          "version": "v6.0.355",
-          "published_at": "2026-12-29T02:23:42Z",
-          "url": "https://github.com/vercel/ai/releases/tag/ai%406.0.355",
-          "bump_type": "patch",
-          "highlight_count": 1
-        }
-      ],
-      "family": null,
-      "track": null
-    },
-    {
-      "id": "homebrew",
-      "name": "Homebrew",
-      "category": "infra",
-      "category_name": "系统与基建",
-      "source_type": "github_release",
-      "repo": "Homebrew/brew",
-      "repo_url": "https://github.com/Homebrew/brew",
-      "docs_url": null,
-      "upgrade_cmd": "brew update",
-      "summary": "macOS 与 Linux 开发者主力包管理器，管理本地 CLI 工具与开发环境依赖。",
-      "featured": false,
-      "tags": [
-        "macOS",
-        "CLI",
-        "Package Manager"
-      ],
-      "stars": 50664,
-      "archived": false,
-      "latest_version": "7.0.23",
-      "display_version": "v7.0.23",
-      "prev_version": "v7.0.22",
-      "bump_type": "patch",
-      "published_at": "2026-12-28T14:30:02Z",
-      "release_url": "https://github.com/Homebrew/brew/releases/tag/7.0.23",
-      "latest_prerelease": null,
-      "prerelease_url": null,
-      "freshness": "hot",
-      "has_breaking": false,
-      "highlights": [
-        {
-          "kind": "feat",
-          "text": "Add cop for unsupported platform checksums (#25094)",
-          "text_zh": "为不支持的平台校验和添加警察 (#25094)"
-        },
-        {
-          "kind": "feat",
-          "text": "Add more CPU versions for matching (#25127)",
-          "text_zh": "添加更多 CPU 版本以进行匹配 (#25127)"
-        },
-        {
-          "kind": "fix",
-          "text": "Fix Sorbet LSP go-to paths from the repository root (#25091)",
-          "text_zh": "修复存储库根目录中的 Sorbet LSP 转到路径 (#25091)"
-        },
-        {
-          "kind": "fix",
-          "text": "Fix misleading command advice (#25111)",
-          "text_zh": "修复误导性命令建议 (#25111)"
-        },
-        {
-          "kind": "fix",
-          "text": "Fix unsafe `brew doctor` advice (#25109)",
-          "text_zh": "修复不安全的“brew doctor”建议（#25109）"
-        }
-      ],
-      "notes_excerpt": "## What's Changed\n- Fix Sorbet LSP go-to paths from the repository root (#25091)\n- unpack_strategy/tar: support `.tzst` extension (#25098)\n- Correct reviewer in stale approval docs (#25102)\n- Stub API in public tap visibility test (#25103)\n- Add cop for unsupported platform checksums (#25094)\n- formula_installer: keep unlinked dependencies unlinked (#25100)\n- Count clean CodeRabbit reviews for approval (#25104)\n- Use a local repository in the SVN remote test (#25105)\n- Preview trust changes in `brew bundle cleanup` (#25110)\n- Fix misleading command advice (#25111)\n- Make command output clearer and more direct (#25112)\n- Fix unsafe `brew doctor` advice (#25109)\n- Clarify help text and documentation (#25113)\n- Reword jokes and asides in code comments (#25115)\n- Remove exclamation marks from messages (#25116)\n- bundle add: start new entries on a new line (#25118)\n- Reinstall casks with invalid installed JSON (#25114)\n- Leave uninstalled gems off the load path (#25090)\n- search: treat formulae and casks alike, tighten install suggestions (#25081)\n- Extend recognised CPUs to correctly map levels (#25106)\n- pin: warn when a sibling formula is linked instead (#25108)\n- pr-pull: check replays against the pull request (#25089)\n- Hand gh tokens to Enterprise clones (#25097)\n- fetch: skip hook on unsupported OS (#25084)\n- formula_installer: keep `installed_on_request` (#25126)\n- Speed up package metadata reads (#25123)\n- Make `utils/gem_setup.rb` `typed: strict` (#25129)\n- Keep default prefixes in `brew prof` (#25128)\n- Uninstall casks with invalid installed JSON (#25122)\n- Escape GitHub Actions annotation properties (#25131)\n- Enable InternalAffairs cops for custom RuboCops (#25099)\n- Keep GHSA identifier casing in advisories (#25132)\n- Infer RuboCop node pattern types in RBIs (#25121)\n- Report each finished download once (#25137)\n- Load rarely used code on demand (#25138)\n- bump: accept case fixes and arch splits (#25107)\n- Verify attestations for developers (#25024)\n- Avoid nested sandboxing for macOS `staff` users (#25146)\n- Skip equivalent taps in trust change preview (#25139)\n- Verify each download that shares a file (#25133)\n- Uninstall renamed casks from the right tap (#25141)\n- Refuse to uninstall renamed cask dependencies (#25136)\n- Define major software distributions for forks (#25101)\n- Share curl 8.14 retry version with Ruby (#25147)\n- Remove stale PR…",
-      "recent_releases": [
-        {
-          "tag": "7.0.23",
-          "version": "v7.0.23",
-          "published_at": "2026-12-28T14:30:02Z",
-          "url": "https://github.com/Homebrew/brew/releases/tag/7.0.23",
-          "bump_type": "patch",
-          "highlight_count": 5
-        },
-        {
-          "tag": "7.0.22",
-          "version": "v7.0.22",
-          "published_at": "2026-12-21T20:16:06Z",
-          "url": "https://github.com/Homebrew/brew/releases/tag/7.0.22",
-          "bump_type": "patch",
-          "highlight_count": 3
-        },
-        {
-          "tag": "7.0.21",
-          "version": "v7.0.21",
-          "published_at": "2026-12-11T13:03:22Z",
-          "url": "https://github.com/Homebrew/brew/releases/tag/7.0.21",
-          "bump_type": "patch",
-          "highlight_count": 3
-        }
-      ],
-      "family": null,
-      "track": null
-    },
-    {
       "id": "claude-desktop",
       "name": "Claude Desktop",
       "family": "claude",
       "track": "app",
-      "category": "ai",
-      "category_name": "AI 编码与 Agent",
+      "category": "agent",
+      "category_name": "AI 编程 Agent",
       "source_type": "claude_desktop_changelog",
       "repo": null,
       "repo_url": null,
@@ -356,84 +376,342 @@
       ]
     },
     {
-      "id": "vllm",
-      "name": "vLLM",
-      "category": "ai",
-      "category_name": "AI 编码与 Agent",
+      "id": "lobehub",
+      "name": "LobeChat",
+      "category": "client",
+      "category_name": "桌面与对话客户端",
       "source_type": "github_release",
-      "repo": "vllm-project/vllm",
-      "repo_url": "https://github.com/vllm-project/vllm",
+      "repo": "lobehub/lobehub",
+      "repo_url": "https://github.com/lobehub/lobehub",
       "docs_url": null,
-      "upgrade_cmd": "uv pip install -U vllm",
-      "summary": "高吞吐生产级大模型推理与服务引擎，基于 PagedAttention 持续适配前沿架构。",
+      "upgrade_cmd": "docker pull lobehub/lobe-chat:latest",
+      "summary": "高颜值开源 AI 对话与 Agent 协作空间，支持多模态、分支对话、知识库与桌面端体验。",
       "featured": false,
       "tags": [
-        "Inference",
-        "Serving",
-        "GPU"
+        "WebUI",
+        "Multi-Modal",
+        "Workspace"
       ],
-      "stars": 99809,
+      "stars": 87005,
       "archived": false,
-      "latest_version": "v0.36.0",
-      "display_version": "v0.36.0",
-      "prev_version": "v0.35.0",
-      "bump_type": "minor",
-      "published_at": "2026-12-25T10:21:27Z",
-      "release_url": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0",
-      "latest_prerelease": null,
-      "prerelease_url": null,
+      "latest_version": "v2.3.12",
+      "display_version": "v2.3.12",
+      "prev_version": "v2.3.11",
+      "bump_type": "patch",
+      "published_at": "2026-12-26T04:31:02Z",
+      "release_url": "https://github.com/lobehub/lobehub/releases/tag/v2.3.12",
+      "latest_prerelease": "v2.3.13-canary.4",
+      "prerelease_url": "https://github.com/lobehub/lobehub/releases/tag/v2.3.13-canary.4",
       "freshness": "recent",
-      "has_breaking": true,
+      "has_breaking": false,
       "highlights": [
         {
-          "kind": "breaking",
-          "text": "`LLM(chat_template=...)` is deprecated in favor of `ChatTemplateConfig` (#73329).",
-          "text_zh": "`LLM(chat_template=...)` 已弃用，取而代之的是 `ChatTemplateConfig` (#73329)。"
+          "kind": "feat",
+          "text": "Next.js removed, Hono serves the app — the app ships from the Hono server, with translated SPA HTML metadata and inlined small chunks. (#25205, #25369, #25465)",
+          "text_zh": "Next.js 被删除，Hono 为应用程序提供服务 — 该应用程序从 Hono 服务器发送，带有翻译后的 SPA HTML 元数据和内联小块。 （＃25205，＃25369，＃25465）"
         },
         {
-          "kind": "breaking",
-          "text": "KV offload tiering lookup sync delay histogram is deprecated in favor of sync time counters (#67535).",
-          "text_zh": "KV 卸载分层查找同步延迟直方图已被弃用，转而使用同步时间计数器 (#67535)。"
+          "kind": "feat",
+          "text": "Remote view reaches more devices — another Mac's desktop, iOS Simulators and Android phones stream from the desktop, with clipboard sync, resolution/bitrate limits and Retina detail over the LAN…",
+          "text_zh": "远程视图可覆盖更多设备 - 另一台 Mac 桌面、iOS 模拟器和 Android 手机从桌面进行流式传输，并通过 LAN 提供剪贴板同步、分辨率/比特率限制和 Retina 细节……"
         },
         {
-          "kind": "breaking",
-          "text": "The gRPC `Render` service is removed from the Rust frontend (#71801).",
-          "text_zh": "gRPC `Render` 服务已从 Rust 前端删除 (#71801)。"
+          "kind": "feat",
+          "text": "Shared device exec approval — a member can ask for exec on a shared device and wait for approval. (#25270)",
+          "text_zh": "共享设备执行批准 - 成员可以在共享设备上请求执行并等待批准。 (#25270)"
         },
         {
-          "kind": "breaking",
-          "text": "Legacy `gptq_gemm` and `ExllamaLinearKernel` are replaced by Humming (#73517).",
-          "text_zh": "旧的 `gptq_gemm` 和 `ExllamaLinearKernel` 被 Humming 取代 (#73517)。"
+          "kind": "feat",
+          "text": "Claude Opus 5.6 & Sonnet 5.6, Gemini Helium — new model cards, provider mirrors and Google runtime support, plus per-model preserve-thinking. (#25498, #25551, #25396, #25499)",
+          "text_zh": "Claude Opus 5.6 和 Sonnet 5.6、Gemini Helium — 新模型卡、提供商镜像和 Google 运行时支持，以及每个模型的保留思维。 （#25498、#25551、#25396、#25499）"
         },
         {
-          "kind": "breaking",
-          "text": "`oss-harmony` dependency is dropped in favor of the native Rust Harmony parser (#71095); `nixl-cu12` is dropped from CUDA 13 release images (#71639).",
-          "text_zh": "`oss-harmony` 依赖项被放弃，转而支持本机 Rust Harmony 解析器 (#71095)； `nixl-cu12` 已从 CUDA 13 发布映像中删除 (#71639)。"
+          "kind": "feat",
+          "text": "Memory gets explicit controls — add/update/remove for context, preference and activity memories, one search hit per matter, and a deployment-level lock on the background memory writer's model…",
+          "text_zh": "内存获得显式控制——添加/更新/删除上下文、偏好和活动内存、每件事一次搜索命中，以及后台内存编写器模型的部署级锁定……"
         }
       ],
-      "notes_excerpt": "## v0.36.0\n## Highlights\nThis release features 1,055 commits from 427 contributors (107 new)!\n- New models & multimodal support: Qwen4 MoE across NVIDIA, AMD ROCm, and Intel XPU with RedHat NVFP4 and DGX Spark recipes (#71659, #71866, #60650, #74366); Amazon-FMR Ergo on NVIDIA and AMD MI350X/MI355X with Hopper Humming MXFP4xBlockFP8, fused QK-norm/RoPE/KV-insert, and specialized decode (#71117, #71232, #72370, #72928, #72980, #73069); Molmo3 multimodal (#73788); Cohere Transcribe 2.0 and Sirocco-ASR-v1 (#73094, #71707); SigLIP2 NaFlex embeddings (#72034, #74548); Alpamayo 2 Edge (#67585); OmniEVIE-4B (#71616); Kanana-2-v-decide (#68878) and NemotronForDecision (#69723); Inkling 2 Small on ROCm (#67685); and Nemotron 3 Nano Omni on CPU (#74172).\n- Attention, KV cache & speculative decoding: Native FP8-KV attention on Hopper SM90 via FlashAttention 4 (#63139); NVFP4 KV cache for full attention paired with FP8 for sliding-window layers (#69031); `--attention-backend CAKE` (FlashInfer Cake FMHA) (#71023); Intel XPU `XPU_ATTN` backend and Extensible KV Cache (#69588, #65280); ZAYA1.5-8B-Diffusion self-speculative decoding (#73426), standalone Cohere DSpark drafts (#73757), hierarchical LM heads (#67300), and Nemotron-3.5-Transcribe ReplaySSM (#65520); plus KV cache sizing warmup writing to the null block (#72725, #75342) and bounded-chunk eager vision tower forward for MiniMax-M3 (#77106).\n- Major NVIDIA performance wins: GLM-5.3-Flash full specialized decode on Hopper (+11.8–12.0% E2E throughput, #70003) and grouped CuTeDSL MoE (+4.2% E2E throughput, #73101); Humming WNA16 linear replacing per-forward dequantization (1.1–3.4x E2E throughput, #69020) and replacing legacy `gptq_gemm`/`ExllamaLinearKernel` (#73517); ~3x faster exact Triton top-k/top-p sampler (#66792); Qwen4Exp skinny GEMM and hyperconnection kernels across SM80–SM121 (#71869, #71876, #72187, #73057); Nemotron Shortcut NVFP4 speedups and nonlocal expert skipping (#72056, #73933); Kimi K3 low-latency TP8×DCP8/DCP16 decode (#69998); and Qwen3 DFlash/DSpark fused QK-norm/RoPE/KV writes (#72349).\n- AMD ROCm: ROCm 10.1 image upgraded to PyTorch 2.14 (#62530), AITER v0.1.31.post1 (#72322), `amd-kernels v20261201.00` (#70981), and DeepEP intranode combine deadlock fix (#76844); HiSparse enabled on ROCm (#60358); faster DeepSeek-V4.1-Flash mono decode with FP8 KV cache, merged K2+K1, and DSpark draft…",
+      "notes_excerpt": "## Release v2.3.12\nFrom PR #25828: (#25828)\n## LobeHub Release (20261226)\nRelease Date: December 26, 2026\nSince v2.3.11: 369 merged PRs · 11 contributors\nThe app now runs on the Hono server with Next.js removed, remote view reaches other Macs, iOS Simulators and Android phones, knowledge bases and documents share one entry, and memory, skills and models all gain explicit controls.\n## Highlights\n- Next.js removed, Hono serves the app — the app ships from the Hono server, with translated SPA HTML metadata and inlined small chunks. (#25205, #25369, #25465)\n- Remote view reaches more devices — another Mac's desktop, iOS Simulators and Android phones stream from the desktop, with clipboard sync, resolution/bitrate limits and Retina detail over the LAN. (#25466, #25492, #25421, #25529, #25537, #25616)\n- Shared device exec approval — a member can ask for exec on a shared device and wait for approval. (#25270)\n- Claude Opus 5.6 & Sonnet 5.6, Gemini Helium — new model cards, provider mirrors and Google runtime support, plus per-model preserve-thinking. (#25498, #25551, #25396, #25499)\n- Memory gets explicit controls — add/update/remove for context, preference and activity memories, one search hit per matter, and a deployment-level lock on the background memory writer's model. (#25497, #25560, #25547)\n- Artboards show rendered work — rendered work moves onto artboards instead of Canvas, with board tools in a bottom toolbar. (#25591, #25631)\n- Projects merge goals into tasks — acceptance is dropped and the home composer is simplified. (#25387)\n- Skills versioned on every write — library skill writes publish a version, the newest 100 versions are kept, and files are no longer copied per version. (#25325, #25568, #25573)\n- Passkeys on the web — sign in with and manage passkeys from the web. (#25502)\n- Knowledge base and documents share one entry — one knowledge base entry on by default, one tool for documents and knowledge bases, and agents can read, search and recover their own library. (#25695, #25632, #25630)\n- Unified search overhaul — search gets a reworked experience with folded-step reveal. (#25633)\n- An OIDC service in Go — a Go OIDC service lands behind a switch, signs internal tokens and exposes Prometheus metrics; new connectors and OAuth apps move to the OIDC domain. (#25640, #25637, #25736, #25742, #25743)\n- File storage insight — storage usage is broken…",
       "recent_releases": [
         {
-          "tag": "v0.36.0",
-          "version": "v0.36.0",
-          "published_at": "2026-12-25T10:21:27Z",
-          "url": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0",
-          "bump_type": "minor",
+          "tag": "v2.3.12",
+          "version": "v2.3.12",
+          "published_at": "2026-12-26T04:31:02Z",
+          "url": "https://github.com/lobehub/lobehub/releases/tag/v2.3.12",
+          "bump_type": "patch",
           "highlight_count": 5
         },
         {
-          "tag": "v0.35.0",
-          "version": "v0.35.0",
-          "published_at": "2026-12-08T11:07:57Z",
-          "url": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0",
+          "tag": "v2.3.11",
+          "version": "v2.3.11",
+          "published_at": "2026-12-20T04:00:55Z",
+          "url": "https://github.com/lobehub/lobehub/releases/tag/v2.3.11",
+          "bump_type": "patch",
+          "highlight_count": 3
+        },
+        {
+          "tag": "v2.3.10",
+          "version": "v2.3.10",
+          "published_at": "2026-12-18T14:44:48Z",
+          "url": "https://github.com/lobehub/lobehub/releases/tag/v2.3.10",
+          "bump_type": "patch",
+          "highlight_count": 3
+        }
+      ],
+      "family": null,
+      "track": null
+    },
+    {
+      "id": "t3code",
+      "name": "T3 Code",
+      "category": "creative",
+      "category_name": "创作与编程新玩具",
+      "source_type": "github_release",
+      "repo": "pingdotgg/t3code",
+      "repo_url": "https://github.com/pingdotgg/t3code",
+      "docs_url": null,
+      "upgrade_cmd": "brew upgrade --cask t3-code",
+      "summary": "GitHub 爆火的轻量级多编码 Agent 桌面外壳（T3 出品），专注极速并行调度与清爽 Diff 体验。",
+      "featured": true,
+      "tags": [
+        "Vibe Coding",
+        "Desktop",
+        "Multi-Agent"
+      ],
+      "stars": 116154,
+      "archived": false,
+      "latest_version": "v0.1.18",
+      "display_version": "v0.1.18",
+      "prev_version": "v0.1.17",
+      "bump_type": "patch",
+      "published_at": "2026-12-26T00:39:33Z",
+      "release_url": "https://github.com/pingdotgg/t3code/releases/tag/v0.1.18",
+      "latest_prerelease": "v0.1.19-nightly.2026122…",
+      "prerelease_url": "https://github.com/pingdotgg/t3code/releases/tag/v0.1.19-nightly.20261229.6965",
+      "freshness": "recent",
+      "has_breaking": false,
+      "highlights": [
+        {
+          "kind": "feat",
+          "text": "feat(mobile-nitro): a pull request URL submitted in pull request search opens it (#59968)",
+          "text_zh": "feat(mobile-ninto)：在拉取请求搜索中提交的拉取请求 URL 将打开它 (#59968)"
+        },
+        {
+          "kind": "feat",
+          "text": "feat(cli): add read-only usage commands by @t3-code-bot[bot] in (#13920)",
+          "text_zh": "feat(cli)：通过 @t3-code-bot[bot] 添加只读使用命令 (#13920)"
+        },
+        {
+          "kind": "feat",
+          "text": "feat: restore agent feedback in Maintenance with When I ask as the default (#59839)",
+          "text_zh": "壮举：在维护中恢复代理反馈，并将“当我询问”作为默认值（#59839）"
+        },
+        {
+          "kind": "feat",
+          "text": "feat(web): keep workflow definitions open across servers (#55581)",
+          "text_zh": "feat(web)：保持工作流程定义跨服务器开放 (#55581)"
+        },
+        {
+          "kind": "feat",
+          "text": "feat: add a secret to a message from the composer on web and mobile (#60929)",
+          "text_zh": "壮举：在网络和移动设备上向来自作曲家的消息添加秘密 (#60929)"
+        }
+      ],
+      "notes_excerpt": "v0.1.18 · 2398 changes from 262 contributors\n- T3 Code Wrapped 2026. View your year across connected computers with usage totals, top models, and a shareable card.\n- Built-in GitHub Copilot. Sign in from T3 Code to run Copilot natively with fork, rewind, plan limits, and usage history.\n- Keep running in tray (beta). Close the desktop window on Windows or Linux without stopping local agents or remote sessions.\n- Chat file link dialog. Open file links in a dialog with inline editing instead of covering your diff, terminal, or browser panel.\n- Copy file to clipboard. Right-click local or remote files on desktop to paste them directly into Finder, Explorer, or Slack.\n- Secrets in the composer. Use `/secret` or the attach menu to pass masked values or 1Password references without pasting keys into chat.\n- On-demand MCP servers. Agents start T3 Code MCP command servers only on first use, cutting idle memory across open sessions.\n## Plus 2130 more bug fixes and performance improvements.\n## What's Changed\n- fix(web): keep raised and lowered numbers in EPUB chapter titles (#59832)\n- test(client-runtime): subagent entry points drop an archived settled child (#59734)\n- fix(scenarios): keep repeated before-and-after captures in proof tables (#59841)\n- fix(server): keep task list checkboxes in Word attachment text (#59828)\n- fix(web): terminal links keep paths with shell-escaped spaces in one link (#59838)\n- perf(source-control): split only the part of a CI log the tail can show (#59848)\n- ci: collapse PR Size to one job with blobless sparse checkout (#59827)\n- perf(review): stop joining a quoted file once composer context is full (#59849)\n- perf(server): workspace search rereads only changed folders for symlinks (#59854)\n- fix(web): Cmd/Ctrl+F focuses pull request search on non-Latin layouts (#59824)\n- perf(web): share one diff-count number formatter across file rows (#59846)\n- fix(web): link spaced psql script paths (#59851)\n- perf(source-control): return short-line diffs without splitting them into lines (#59845)\n- perf(server): read plain ASCII runs at once when extracting RTF attachment text (#59844)\n- perf(terminal): skip link extraction for rows that cannot contain a link (#59843)\n- fix(web): link Bash errors from script paths with spaces (#59840)\n- fix(web): Settings and Usage modals clear the native titlebar at lg width (#59853)\n- fix(web): environment-wide…",
+      "recent_releases": [
+        {
+          "tag": "v0.1.18",
+          "version": "v0.1.18",
+          "published_at": "2026-12-26T00:39:33Z",
+          "url": "https://github.com/pingdotgg/t3code/releases/tag/v0.1.18",
+          "bump_type": "patch",
+          "highlight_count": 5
+        },
+        {
+          "tag": "v0.1.17",
+          "version": "v0.1.17",
+          "published_at": "2026-12-19T03:06:50Z",
+          "url": "https://github.com/pingdotgg/t3code/releases/tag/v0.1.17",
+          "bump_type": "patch",
+          "highlight_count": 3
+        },
+        {
+          "tag": "v0.1.16",
+          "version": "v0.1.16",
+          "published_at": "2026-12-12T12:02:00Z",
+          "url": "https://github.com/pingdotgg/t3code/releases/tag/v0.1.16",
+          "bump_type": "patch",
+          "highlight_count": 3
+        }
+      ],
+      "family": null,
+      "track": null
+    },
+    {
+      "id": "cherry-studio",
+      "name": "Cherry Studio",
+      "category": "client",
+      "category_name": "桌面与对话客户端",
+      "source_type": "github_release",
+      "repo": "CherryHQ/cherry-studio",
+      "repo_url": "https://github.com/CherryHQ/cherry-studio",
+      "docs_url": null,
+      "upgrade_cmd": "brew upgrade --cask cherry-studio",
+      "summary": "极受欢迎的全能开源 AI 桌面客户端，内置多模型聚合、本地知识库、生图与助手市场。",
+      "featured": true,
+      "tags": [
+        "Desktop",
+        "Multi-Model",
+        "Knowledge Base"
+      ],
+      "stars": 54930,
+      "archived": false,
+      "latest_version": "v2.2.12",
+      "display_version": "v2.2.12",
+      "prev_version": "v2.2.11",
+      "bump_type": "patch",
+      "published_at": "2026-12-25T12:48:44Z",
+      "release_url": "https://github.com/CherryHQ/cherry-studio/releases/tag/v2.2.12",
+      "latest_prerelease": null,
+      "prerelease_url": null,
+      "freshness": "recent",
+      "has_breaking": false,
+      "highlights": [
+        {
+          "kind": "feat",
+          "text": "feat(i18n): check renderer literal translation key coverage in i18n:check (#29723)",
+          "text_zh": "feat(i18n)：检查 i18n 中的渲染器直译键覆盖率：check (#29723)"
+        },
+        {
+          "kind": "feat",
+          "text": "feat(plugin-download): verify npm tarballs against the signed catalog (#28690)",
+          "text_zh": "feat(plugin-download)：根据签名目录验证 npm tarballs (#28690)"
+        },
+        {
+          "kind": "feat",
+          "text": "feat(provider-registry): add Gemini Helium to the Gemini API (#28827)",
+          "text_zh": "feat(provider-registry)：将 Gemini Helium 添加到 Gemini API (#28827)"
+        },
+        {
+          "kind": "feat",
+          "text": "feat(provider): gzip-compress CherryIN and Cherry Cloud request bodies (#29760)",
+          "text_zh": "feat(provider)：gzip-compress CherryIN 和 Cherry Cloud 请求主体 (#29760)"
+        },
+        {
+          "kind": "feat",
+          "text": "feat(chat-process-group): refine live/completed folding, retry header, and motion (#29807)",
+          "text_zh": "feat(chat-process-group)：优化实时/完成的折叠、重试标题和动作 (#29807)"
+        }
+      ],
+      "notes_excerpt": "## What's Changed\n- fix(claude-code): deny Read of PDFs when the connection cannot take documents by @cherry-coding[bot] in (#23745)\n- fix(openclaw): preserve existing gateway auth token during config sync (#29660)\n- fix(agent-sessions): preserve other sessions when reusing a task (#29323)\n- fix(extensions): scope empty scan results to the selected category (#28187)\n- feat(i18n): check renderer literal translation key coverage in i18n:check (#29723)\n- perf(search): size the first search chunk to the requested page (#29724)\n- hotfix(telegram): restore packaged channel setup and log underlying error causes by @cherry-coding[bot] in (#29715)\n- hotfix(extensions): move agent management to My Extensions (#29717)\n- perf(agent-session): skip task plan sync while tool input streams (#29727)\n- fix(agent-orphan-sweep): require UUID tokens, preserve clean contexts on crash reconcile, and log removed paths (#29731)\n- hotfix(agent-runtime): omit compaction summaries and meta entries from dialogue projection (#29739)\n- hotfix(process-env): sanitize NUL bytes at preboot and spawn boundaries (#29729)\n- fix(pi-durable): stop repeated reconnects and defer archived child loading (#29742)\n- hotfix(i18n): restore finished_tasks and add terminal/shell_task builtin tool keys (#29719)\n- fix(release): skip malformed hotfix notes without blocking backports (#29748)\n- hotfix(markdown): fall back to input tree when harden returns undefined (#29720)\n- fix(pi-durable): bound edit results for oversized lines by @cherry-coding[bot] in (#29673)\n- hotfix(agent-runtime-claude-code): guard active turns against unowned and coalesced empty results (#29743)\n- hotfix(chat): align the thinking indicator with other progress labels (#29749)\n- fix(models): keep pinned models in provider list and preserve scroll position (#29678)\n- fix(local-agents): support generic in-place CLI upgrades (#29762)\n- chore(release): sync v2.2.11 metadata (#29753)\n- fix(tooltips): suppress redundant hover hints (#29775)\n- fix(browser-panel): remove tabs closed by window.close() (#29779)\n- hotfix(ai-retry): honor developerRole dialect and expand developer-role fallback (#29725)\n- fix(responses): harden Responses API stream, error, and gateway compatibility (#29741)\n- fix(computer-use): update to 0.4.2 to prevent macOS permission window memory growth (#29752)\n- ci(plugin-release): publish reviewed plugins via npm trusted…",
+      "recent_releases": [
+        {
+          "tag": "v2.2.12",
+          "version": "v2.2.12",
+          "published_at": "2026-12-25T12:48:44Z",
+          "url": "https://github.com/CherryHQ/cherry-studio/releases/tag/v2.2.12",
+          "bump_type": "patch",
+          "highlight_count": 5
+        },
+        {
+          "tag": "v2.2.11",
+          "version": "v2.2.11",
+          "published_at": "2026-12-23T00:36:55Z",
+          "url": "https://github.com/CherryHQ/cherry-studio/releases/tag/v2.2.11",
+          "bump_type": "patch",
+          "highlight_count": 3
+        },
+        {
+          "tag": "v2.2.10",
+          "version": "v2.2.10",
+          "published_at": "2026-12-21T16:28:49Z",
+          "url": "https://github.com/CherryHQ/cherry-studio/releases/tag/v2.2.10",
+          "bump_type": "patch",
+          "highlight_count": 0
+        }
+      ],
+      "family": null,
+      "track": null
+    },
+    {
+      "id": "dify",
+      "name": "Dify",
+      "category": "workflow",
+      "category_name": "自动化与个人 Agent",
+      "source_type": "github_release",
+      "repo": "langgenius/dify",
+      "repo_url": "https://github.com/langgenius/dify",
+      "docs_url": null,
+      "upgrade_cmd": "git pull && docker compose up -d",
+      "summary": "开源 LLM 应用与可视化 Agent 工作流平台，一站式覆盖 Prompt 编排、RAG 管道与发布。",
+      "featured": false,
+      "tags": [
+        "Workflow",
+        "LLMOps",
+        "RAG"
+      ],
+      "stars": 163923,
+      "archived": false,
+      "latest_version": "1.21.1",
+      "display_version": "v1.21.1",
+      "prev_version": "v1.21.0",
+      "bump_type": "patch",
+      "published_at": "2026-12-25T04:20:58Z",
+      "release_url": "https://github.com/langgenius/dify/releases/tag/1.21.1",
+      "latest_prerelease": null,
+      "prerelease_url": null,
+      "freshness": "recent",
+      "has_breaking": false,
+      "highlights": [
+        {
+          "kind": "other",
+          "text": "Custom Web deployments need a new build and start command. Dify Web now runs as a Vite single-page app with React Router v8 and a Hono server. Replace Next.js or vinext launch scripts with `pnpm -C…",
+          "text_zh": "自定义 Web 部署需要新的构建和启动命令。 Dify Web 现在作为带有 React Router v8 和 Hono 服务器的 Vite 单页应用程序运行。将 Next.js 或 vinext 启动脚本替换为 `pnpm -C..."
+        },
+        {
+          "kind": "other",
+          "text": "Check clients that consume published runs. OpenAPI streams for published apps omit node, loop and iteration inputs, outputs and token usage, along with annotation replies. `stop.task` returns `404`…",
+          "text_zh": "检查使用已发布运行的客户端。已发布应用程序的 OpenAPI 流省略节点、循环和迭代输入、输出和令牌使用以及注释回复。 `stop.task` 返回 `404`..."
+        },
+        {
+          "kind": "other",
+          "text": "Review automated imports and node tests. Serve DSL downloads without HTTP content encoding. OpenAPI limits linked DSLs to 10 MiB. For non-Start nodes, OpenAPI now rejects unused inputs and `#env.*#`…",
+          "text_zh": "查看自动导入和节点测试。提供 DSL 下载服务，无需 HTTP 内容编码。 OpenAPI 将链接的 DSL 限制为 10 MiB。对于非启动节点，OpenAPI 现在拒绝未使用的输入和“#env.*#”..."
+        },
+        {
+          "kind": "other",
+          "text": "Remove legacy KnowledgeFS Compose profiles. Community Edition no longer bundles the unsupported KnowledgeFS server, dedicated parser or six workers. Remove `knowledge-fs`, `knowledge-fs-celery` and…",
+          "text_zh": "删除旧的 KnowledgeFS Compose 配置文件。社区版不再捆绑不受支持的 KnowledgeFS 服务器、专用解析器或六个工作线程。删除“knowledge-fs”、“knowledge-fs-celery”和..."
+        },
+        {
+          "kind": "other",
+          "text": "Manage trigger subscriptions from scripts. Inspect trigger providers and create, update or delete subscriptions through `/openapi/v1`. Manual and API-key subscriptions return an endpoint URL on…",
+          "text_zh": "通过脚本管理触发器订阅。检查触发器提供程序并通过“/openapi/v1”创建、更新或删除订阅。手动和 API 密钥订阅返回端点 URL..."
+        }
+      ],
+      "notes_excerpt": "Dify 1.21.1 lets you build and test apps from Claude Code or Codex and choose what each connected MCP agent can access. Point and Talk turns a spoken or typed request into edits on your workflow canvas. Studio opens faster, and long-running Celery workers get a fix for a Redis memory leak. If you run a rolling deployment, review the worker upgrade order before you start.\n[Breaking Changes](#user-content-breaking-changes) · [New Features](#user-content-new-features) · [Improvements](#user-content-improvements) · [Security Enhancements & Bug Fixes](#user-content-security-enhancements--bug-fixes) · [Configuration & Deployment Changes](#user-content-configuration--deployment-changes) · [Database Migrations](#user-content-database-migrations) · [Upgrade Guide](#user-content-upgrade-guide)\nUpgrade workflow resume workers first and roll them back last. Graphon 0.10.0 reads older reply checkpoints and writes v4 when a run pauses. Workers on 1.21.0 cannot read v4. Drain old consumers before any upgraded component can save a pause. See the [rollout and rollback steps](#user-content-upgrade-guide). (#48066)\n- Custom Web deployments need a new build and start command. Dify Web now runs as a Vite single-page app with React Router v8 and a Hono server. Replace Next.js or vinext launch scripts with `pnpm -C web run build` and `pnpm -C web run start`. Keep your `NEXT_PUBLIC_*` settings, including `NEXT_PUBLIC_BASE_PATH`. The production server reads `.env*` values literally, so resolve `${VAR}` references before deployment. The official Web image handles the new entry point. (#49098)\n- Check clients that consume published runs. OpenAPI streams for published apps omit node, loop and iteration inputs, outputs and token usage, along with annotation replies. `stop.task` returns `404` for a missing reply or one owned by another caller. When a workspace invitation grants immediate access, `invite_url` can be `null`. (#49074)\n- Review automated imports and node tests. Serve DSL downloads without HTTP content encoding. OpenAPI limits linked DSLs to 10 MiB. For non-Start nodes, OpenAPI now rejects unused inputs and `#env.*#` overrides with `400`. Send the user query in `query`. Running an unpublished Workflow or Chatflow returns `409 app_not_published`. (#49074, #48160)\n- Remove legacy KnowledgeFS Compose profiles. Community Edition no longer bundles the unsupported KnowledgeFS…",
+      "recent_releases": [
+        {
+          "tag": "1.21.1",
+          "version": "v1.21.1",
+          "published_at": "2026-12-25T04:20:58Z",
+          "url": "https://github.com/langgenius/dify/releases/tag/1.21.1",
+          "bump_type": "patch",
+          "highlight_count": 5
+        },
+        {
+          "tag": "1.21.0",
+          "version": "v1.21.0",
+          "published_at": "2026-12-11T07:49:12Z",
+          "url": "https://github.com/langgenius/dify/releases/tag/1.21.0",
           "bump_type": "minor",
           "highlight_count": 3
         },
         {
-          "tag": "v0.34.0",
-          "version": "v0.34.0",
-          "published_at": "2026-11-16T23:22:00Z",
-          "url": "https://github.com/vllm-project/vllm/releases/tag/v0.34.0",
+          "tag": "1.20.0",
+          "version": "v1.20.0",
+          "published_at": "2026-11-18T09:55:28Z",
+          "url": "https://github.com/langgenius/dify/releases/tag/1.20.0",
           "bump_type": "minor",
           "highlight_count": 3
         }
@@ -442,258 +720,71 @@
       "track": null
     },
     {
-      "id": "rust",
-      "name": "Rust",
-      "category": "infra",
-      "category_name": "系统与基建",
+      "id": "n8n",
+      "name": "n8n",
+      "category": "workflow",
+      "category_name": "自动化与个人 Agent",
       "source_type": "github_release",
-      "repo": "rust-lang/rust",
-      "repo_url": "https://github.com/rust-lang/rust",
+      "repo": "n8n-io/n8n",
+      "repo_url": "https://github.com/n8n-io/n8n",
       "docs_url": null,
-      "upgrade_cmd": "rustup update",
-      "summary": "内存安全与零成本抽象的系统级编程语言，每 6 周稳定发布一次版本列车。",
+      "upgrade_cmd": "docker pull docker.n8n.io/n8nio/n8n:latest",
+      "summary": "开发者最爱的开源可视化工作流与 AI Agent 编排平台，内置 400+ 节点与代码扩展能力。",
       "featured": true,
       "tags": [
-        "Systems",
-        "Compiler",
-        "Cargo"
+        "Workflow",
+        "Automation",
+        "Low-Code"
       ],
-      "stars": 122419,
+      "stars": 215914,
       "archived": false,
-      "latest_version": "1.101.0",
-      "display_version": "v1.101.0",
-      "prev_version": "v1.100.1",
-      "bump_type": "minor",
-      "published_at": "2026-12-24T14:03:34Z",
-      "release_url": "https://github.com/rust-lang/rust/releases/tag/1.101.0",
+      "latest_version": "n8n@3.7.6",
+      "display_version": "v3.7.6",
+      "prev_version": "v3.7.5",
+      "bump_type": "patch",
+      "published_at": "2026-12-24T08:27:21Z",
+      "release_url": "https://github.com/n8n-io/n8n/releases/tag/n8n%403.7.6",
       "latest_prerelease": null,
       "prerelease_url": null,
       "freshness": "recent",
-      "has_breaking": true,
+      "has_breaking": false,
       "highlights": [
         {
-          "kind": "breaking",
-          "text": "`std::vec::from_elem`, an implementation detail of the `vec!` macro, was incorrectly marked as stable since 1.0 and is now deprecated. In all cases, `std::vec::from_elem(x, n)` should be replaced…",
-          "text_zh": "`std::vec::from_elem` 是 `vec!` 宏的实现细节，自 1.0 起被错误地标记为稳定，现已弃用。在所有情况下，应该替换`std::vec::from_elem(x, n)`......"
-        },
-        {
-          "kind": "feat",
-          "text": "Add `let_underscore_drop_guard` lint. It lints against using `let _ = expr;` or `_ = expr` in order to ignore a `DropGuard`.",
-          "text_zh": "添加 `let_underscore_drop_guard` lint。它反对使用 `let _ = expr;` 或 `_ = expr` 来忽略 `DropGuard`。"
-        },
-        {
-          "kind": "feat",
-          "text": "Add future incompatibility lint for accidentally allowed imports of items in the unstable `intrinsics` module",
-          "text_zh": "添加未来不兼容 lint，以防止意外允许导入不稳定的“intrinsics”模块中的项目"
+          "kind": "fix",
+          "text": "core: Name the n8n version when a promotion branch has no manifest.json (#48495) (5436579)",
+          "text_zh": "core: 当升级分支没有manifest.json时命名n8n版本 (#48495) (5436579)"
         },
         {
           "kind": "fix",
-          "text": "`String::into_chars`",
-          "text_zh": "`字符串::into_chars`"
-        },
-        {
-          "kind": "fix",
-          "text": "`Vec::try_remove`",
-          "text_zh": null
+          "text": "core: Remove SSO project access when the project roles claim is missing (#48595) (d93aecb)",
+          "text_zh": "核心：当项目角色声明缺失时删除 SSO 项目访问权限 (#48595) (d93aecb)"
         }
       ],
-      "notes_excerpt": "## Language\n- [Stabilize the `#[optimize]` attribute]((#157273)), which lets you hint the compiler to optimize an individual function for `size` or `speed`, or to reduce optimizations with `none` (similar to `-Copt-level=0`). The attribute also applies to closures defined inside the annotated function.\n- Allow unary operand types to be inferred later\n- Implement `Fn` traits for safe functions of any ABI\n- Stabilize the WebAssembly `wide-arithmetic` target feature\n- Guarantee that `extern \"C\"` and `extern \"C-unwind\"` functions are mutually ABI-compatible\n- Paths to associated types in type parameter defaults that are not fully qualified now get properly resolved\n- Add `let_underscore_drop_guard` lint. It lints against using `let _ = expr;` or `_ = expr` in order to ignore a `DropGuard`.\n## Compiler\n- Make inline attributes apply to the generated `poll` in async fn\n- [Allow `#[inline(always)]` together with `#[target_feature(enable = \" \")]`]((#162460)). This was previously a hard error due to soundness issues unearthed in LLVM. These issues have been fixed as of LLVM23, as such the feature is now available.\n- Stabilize `-Zembed-metadata` as `-Cembed-metadata`. This flag can be used to reduce the disk size of generated .rlib files. Cargo might use it in the future to reduce the size of the build directory.\n- Retry linking without `--no-rosegment` if unsupported\n## Libraries\n- Guarantee that the alignment of `RawWakerVTable` is at least 8 bytes\n- `'static` lifetimes in `thread_local!` are now elided like in ordinary `static` variables\n- `Vec::into_boxed_slice` is now guaranteed to be in-place if `len() == capacity()`\n## Stabilized APIs\n- `String::into_chars`\n- `string::IntoChars`\n- `Vec::try_remove`\n- `vec::IntoIter` is now explicitly nameable as a type with custom allocators\n- `vec::IntoIter::allocator`\n- ` ::split_once`\n- ` ::rsplit_once`\n- ` ::try_cast_aligned`\n- ` ::try_cast_aligned`\n- `NonNull::try_cast_aligned`\n- ` ::cast_slice`\n- ` ::cast_slice`\n- `NonNull::cast_slice`\n- ` ::funnel_shl`\n- ` ::funnel_shr`\n- ` ::unchecked_funnel_shl`\n- ` ::unchecked_funnel_shr`\n- `From > for &T`\n- [`From ; N]> for [T; N]`](https://doc.rust-lang.org/stable/std/convert/trait.From.html#impl-From%3C%5BNonZero%3CT%3E;+N%5D%3E-for-%5BT;+N%5D)\n- `TryFrom for &NonZero `\n- [`TryFrom for &[NonZero…",
+      "notes_excerpt": "## 3.7.6 (2026-12-24)\n## Bug Fixes\n- core: Name the n8n version when a promotion branch has no manifest.json (#48495) (5436579)\n- core: Remove SSO project access when the project roles claim is missing (#48595) (d93aecb)",
       "recent_releases": [
         {
-          "tag": "1.101.0",
-          "version": "v1.101.0",
-          "published_at": "2026-12-24T14:03:34Z",
-          "url": "https://github.com/rust-lang/rust/releases/tag/1.101.0",
-          "bump_type": "minor",
-          "highlight_count": 5
-        },
-        {
-          "tag": "1.100.1",
-          "version": "v1.100.1",
-          "published_at": "2026-11-27T19:31:41Z",
-          "url": "https://github.com/rust-lang/rust/releases/tag/1.100.1",
+          "tag": "n8n@3.7.6",
+          "version": "v3.7.6",
+          "published_at": "2026-12-24T08:27:21Z",
+          "url": "https://github.com/n8n-io/n8n/releases/tag/n8n%403.7.6",
           "bump_type": "patch",
           "highlight_count": 2
         },
         {
-          "tag": "1.100.0",
-          "version": "v1.100.0",
-          "published_at": "2026-11-12T18:19:42Z",
-          "url": "https://github.com/rust-lang/rust/releases/tag/1.100.0",
-          "bump_type": "minor",
-          "highlight_count": 3
-        }
-      ],
-      "family": null,
-      "track": null
-    },
-    {
-      "id": "vite",
-      "name": "Vite",
-      "category": "web",
-      "category_name": "前端与全栈",
-      "source_type": "github_release",
-      "repo": "vitejs/vite",
-      "repo_url": "https://github.com/vitejs/vite",
-      "docs_url": null,
-      "upgrade_cmd": "npm i -D vite@latest",
-      "summary": "下一代前端构建与开发服务器，围绕原生 ESM、Rolldown 与 Environment API 加速研发。",
-      "featured": true,
-      "tags": [
-        "Bundler",
-        "ESM",
-        "DX"
-      ],
-      "stars": 85116,
-      "archived": false,
-      "latest_version": "v8.4.6",
-      "display_version": "v8.4.6",
-      "prev_version": "v8.4.5",
-      "bump_type": "patch",
-      "published_at": "2026-12-24T05:12:18Z",
-      "release_url": "https://github.com/vitejs/vite/releases/tag/v8.4.6",
-      "latest_prerelease": "v8.5.0-beta.0",
-      "prerelease_url": "https://github.com/vitejs/vite/releases/tag/v8.5.0-beta.0",
-      "freshness": "recent",
-      "has_breaking": false,
-      "highlights": [
-        {
-          "kind": "fix",
-          "text": "asset: cache built URLs by inlining policy (#24384) (e2abf05)",
-          "text_zh": "asset：通过内联策略缓存构建的 URL (#24384) (e2abf05)"
-        },
-        {
-          "kind": "fix",
-          "text": "asset: check the loaded module when deciding whether to inline an entry asset (#24278) (46e06b1)",
-          "text_zh": "asset：在决定是否内联入口 asset 时检查加载的模块 (#24278) (46e06b1)"
-        },
-        {
-          "kind": "fix",
-          "text": "bundled-dev: don't lose an update when a page connects after it (#24560) (d36ac00)",
-          "text_zh": "Bundled-dev：当页面连接后不会丢失更新 (#24560) (d36ac00)"
-        },
-        {
-          "kind": "fix",
-          "text": "config: preserve `true` when merging `preview.allowedHosts` (#24589) (4ad9d18)",
-          "text_zh": "配置：合并 `preview.allowedHosts` 时保留 `true` (#24589) (4ad9d18)"
-        },
-        {
-          "kind": "fix",
-          "text": "css: hit the same-dir fast path in rebaseUrls on Windows (#24510) (3a69deb)",
-          "text_zh": "css：在 Windows 上的 rebaseUrls 中点击相同目录快速路径 (#24510) (3a69deb)"
-        }
-      ],
-      "notes_excerpt": "## Bug Fixes\n- asset: cache built URLs by inlining policy (#24384) (e2abf05)\n- asset: check the loaded module when deciding whether to inline an entry asset (#24278) (46e06b1)\n- bundled-dev: don't lose an update when a page connects after it (#24560) (d36ac00)\n- config: preserve `true` when merging `preview.allowedHosts` (#24589) (4ad9d18)\n- css: hit the same-dir fast path in rebaseUrls on Windows (#24510) (3a69deb)\n- deps: update rolldown-related dependencies (#24590) (e4ab1de)\n- dev: don't inject `require()` into files without import or export (#24555) (e911e79)\n- dev: lower standard decorators by default (#24557) (f123b1d)\n- wasm: handle reserved export names (#24549) (52ae00d)\n## Code Refactoring\n- bundled-dev: remove client IDs from HMR (#24579) (290ee08)\n## Tests\n- build: fix flaky watch mode `closeBundle` test (#24574) (073b941)\n- resolve: cover link targets with 8.3 short names (#24256) (615bd3b)",
-      "recent_releases": [
-        {
-          "tag": "v8.4.6",
-          "version": "v8.4.6",
-          "published_at": "2026-12-24T05:12:18Z",
-          "url": "https://github.com/vitejs/vite/releases/tag/v8.4.6",
-          "bump_type": "patch",
-          "highlight_count": 5
-        },
-        {
-          "tag": "v8.4.5",
-          "version": "v8.4.5",
-          "published_at": "2026-12-21T08:22:18Z",
-          "url": "https://github.com/vitejs/vite/releases/tag/v8.4.5",
+          "tag": "n8n@3.7.5",
+          "version": "v3.7.5",
+          "published_at": "2026-12-23T09:36:22Z",
+          "url": "https://github.com/n8n-io/n8n/releases/tag/n8n%403.7.5",
           "bump_type": "patch",
           "highlight_count": 3
         },
         {
-          "tag": "v8.4.4",
-          "version": "v8.4.4",
-          "published_at": "2026-12-15T11:26:29Z",
-          "url": "https://github.com/vitejs/vite/releases/tag/v8.4.4",
+          "tag": "n8n@3.7.4",
+          "version": "v3.7.4",
+          "published_at": "2026-12-18T10:12:32Z",
+          "url": "https://github.com/n8n-io/n8n/releases/tag/n8n%403.7.4",
           "bump_type": "patch",
-          "highlight_count": 3
-        }
-      ],
-      "family": null,
-      "track": null
-    },
-    {
-      "id": "ollama",
-      "name": "Ollama",
-      "category": "ai",
-      "category_name": "AI 编码与 Agent",
-      "source_type": "github_release",
-      "repo": "ollama/ollama",
-      "repo_url": "https://github.com/ollama/ollama",
-      "docs_url": null,
-      "upgrade_cmd": "brew upgrade ollama",
-      "summary": "本地大语言模型与多模态模型运行时，开箱即用拉取并托管开源权重。",
-      "featured": true,
-      "tags": [
-        "Local LLM",
-        "Inference",
-        "Runtime"
-      ],
-      "stars": 191782,
-      "archived": false,
-      "latest_version": "v0.40.26",
-      "display_version": "v0.40.26",
-      "prev_version": "v0.40.25",
-      "bump_type": "patch",
-      "published_at": "2026-12-24T04:43:37Z",
-      "release_url": "https://github.com/ollama/ollama/releases/tag/v0.40.26",
-      "latest_prerelease": null,
-      "prerelease_url": null,
-      "freshness": "recent",
-      "has_breaking": false,
-      "highlights": [
-        {
-          "kind": "perf",
-          "text": "Faster responses in Claude Code on the MLX runner: the prompt cache is now kept when a client edits a reply before sending it back (#20855)",
-          "text_zh": "MLX 运行器上的 Claude Code 响应速度更快：当客户端在发回回复之前编辑回复时，现在会保留提示缓存 (#20855)"
-        },
-        {
-          "kind": "perf",
-          "text": "Faster streaming of long responses through the OpenAI-compatible Responses API (#20733)",
-          "text_zh": "通过 OpenAI 兼容的响应 API 更快地传输长响应 (#20733)"
-        },
-        {
-          "kind": "fix",
-          "text": "Fixed the macOS install script failing to launch Ollama on some systems (#16640)",
-          "text_zh": "修复了 macOS 安装脚本无法在某些系统上启动 Ollama 的问题 (#16640)"
-        },
-        {
-          "kind": "other",
-          "text": "More reliable tool calling with Muse Glimmer 1.0 and 1.5 (#20728, #20855)",
-          "text_zh": "使用 Muse Glimmer 1.0 和 1.5 进行更可靠的工具调用（#20728、#20855）"
-        },
-        {
-          "kind": "other",
-          "text": "`/v1/chat/completions` no longer returns an error when an earlier tool call has empty arguments (#20595)",
-          "text_zh": "当早期工具调用具有空参数时，“/v1/chat/completions”不再返回错误 (#20595)"
-        }
-      ],
-      "notes_excerpt": "## What's Changed\n- More reliable tool calling with Muse Glimmer 1.0 and 1.5 (#20728, #20855)\n- Faster responses in Claude Code on the MLX runner: the prompt cache is now kept when a client edits a reply before sending it back (#20855)\n- Faster streaming of long responses through the OpenAI-compatible Responses API (#20733)\n- `/v1/chat/completions` no longer returns an error when an earlier tool call has empty arguments (#20595)\n- Fixed the macOS install script failing to launch Ollama on some systems (#16640)\n- Clearer docs on cloud model authentication (#20763)",
-      "recent_releases": [
-        {
-          "tag": "v0.40.26",
-          "version": "v0.40.26",
-          "published_at": "2026-12-24T04:43:37Z",
-          "url": "https://github.com/ollama/ollama/releases/tag/v0.40.26",
-          "bump_type": "patch",
-          "highlight_count": 5
-        },
-        {
-          "tag": "v0.40.25",
-          "version": "v0.40.25",
-          "published_at": "2026-12-19T09:09:59Z",
-          "url": "https://github.com/ollama/ollama/releases/tag/v0.40.25",
-          "bump_type": "patch",
-          "highlight_count": 3
-        },
-        {
-          "tag": "v0.40.24",
-          "version": "v0.40.24",
-          "published_at": "2026-12-17T22:05:01Z",
-          "url": "https://github.com/ollama/ollama/releases/tag/v0.40.24",
-          "bump_type": "patch",
-          "highlight_count": 3
+          "highlight_count": 1
         }
       ],
       "family": null,
@@ -702,21 +793,21 @@
     {
       "id": "claude-code",
       "name": "Claude Code CLI",
-      "category": "ai",
-      "category_name": "AI 编码与 Agent",
+      "category": "agent",
+      "category_name": "AI 编程 Agent",
       "source_type": "github_release",
       "repo": "anthropics/claude-code",
       "repo_url": "https://github.com/anthropics/claude-code",
       "docs_url": null,
       "upgrade_cmd": "npm i -g @anthropic-ai/claude-code",
-      "summary": "Anthropic 官方终端编码 Agent，支持多文件编辑、Hooks、MCP 与插件生态。",
+      "summary": "Anthropic 官方终端编码 Agent，支持多文件编辑、Hooks、Skills 与插件生态。",
       "featured": true,
       "tags": [
         "Agent",
         "CLI",
         "Anthropic"
       ],
-      "stars": 160851,
+      "stars": 160861,
       "archived": false,
       "latest_version": "v2.1.358",
       "display_version": "v2.1.358",
@@ -770,8 +861,8 @@
       "name": "Antigravity Desktop",
       "family": "antigravity",
       "track": "app",
-      "category": "ai",
-      "category_name": "AI 编码与 Agent",
+      "category": "agent",
+      "category_name": "AI 编程 Agent",
       "source_type": "antigravity_app_changelog",
       "repo": null,
       "repo_url": null,
@@ -840,10 +931,96 @@
       ]
     },
     {
+      "id": "comfyui",
+      "name": "ComfyUI",
+      "category": "creative",
+      "category_name": "创作与编程新玩具",
+      "source_type": "github_release",
+      "repo": "comfyanonymous/ComfyUI",
+      "repo_url": "https://github.com/Comfy-Org/ComfyUI",
+      "docs_url": null,
+      "upgrade_cmd": "git pull && pip install -r requirements.txt",
+      "summary": "最强大的开源节点式 AI 生图与视频创作引擎，第一时间支持 Flux、Wan、Qwen-Image 等前沿模型。",
+      "featured": true,
+      "tags": [
+        "Image & Video",
+        "Node Graph",
+        "Creative"
+      ],
+      "stars": 153716,
+      "archived": false,
+      "latest_version": "v0.50.0",
+      "display_version": "v0.50.0",
+      "prev_version": "v0.49.0",
+      "bump_type": "minor",
+      "published_at": "2026-12-23T23:44:35Z",
+      "release_url": "https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.50.0",
+      "latest_prerelease": null,
+      "prerelease_url": null,
+      "freshness": "recent",
+      "has_breaking": false,
+      "highlights": [
+        {
+          "kind": "feat",
+          "text": "Support bundled DFlash M8/M16 decoding for Qwen (#18078)",
+          "text_zh": "支持 Qwen 的捆绑 DFlash M8/M16 解码 (#18078)"
+        },
+        {
+          "kind": "feat",
+          "text": "Support Kandinsky ImageSR 2.0 (CORE-742) (#18511)",
+          "text_zh": "支持康定斯基 ImageSR 2.0 (CORE-742) (#18511)"
+        },
+        {
+          "kind": "feat",
+          "text": "Add node to pass ACE Music audio codes to Yue2. (#18535)",
+          "text_zh": "添加节点以将 ACE Music 音频代码传递给 Yue2。 (#18535)"
+        },
+        {
+          "kind": "feat",
+          "text": "feat: Add ForecastCache (#18626)",
+          "text_zh": "壮举：添加 ForecastCache (#18626)"
+        },
+        {
+          "kind": "feat",
+          "text": "feat(llm): add Muse-Glimmer-1.5-30B native text encoder & generation support (#18589)",
+          "text_zh": "feat(llm)：添加 Muse-Glimmer-1.5-30B 本机文本编码器和生成支持 (#18589)"
+        }
+      ],
+      "notes_excerpt": "## What's Changed\n- Optimize resident quantized weights for GEMM (#17861)\n- Fix portable release CI. (#18461)\n- Update workflow templates to v0.11.136 (#18463)\n- Use comfy-kitchen mesh ops on HIP as well as CUDA (#17581)\n- Support bundled DFlash M8/M16 decoding for Qwen (#18078)\n- Switch BertTokenizer and ByT5Tokenizer to use tokenizers directly. (#18480)\n- Update workflow templates to v0.11.138 (#18479)\n- Support Kandinsky ImageSR 2.0 (CORE-742) (#18511)\n- Update workflow templates to v0.11.139 (#18516)\n- Set cudnn attention as the priority for SM90 and SM10X on windows. (#18527)\n- Add node to pass ACE Music audio codes to Yue2. (#18535)\n- Lower solid remesh VRAM (#18506)\n- Bump comfyui-frontend-package to 1.62.3 (#18485)\n- Remove transformers, use tokenizers directly instead. (#18481)\n- Fix issue with last commit. (#18556)\n- Update workflow templates to v0.11.142 (#18567)\n- Batch a whole tile row per decoder call for MiniMax H3 stills (#18572)\n- Fix lora training issues on some models. (#18576)\n- bump manager version to 4.7 (#18592)\n- Fallback to conv2d if possible. It's faster on AMD and some Nvidia GPUs. (#18594)\n- Speedup unit tests. (#18609)\n- Set default value to area for image scale to total pixels. (#18629)\n- Mark chat nodes experimental (#18631)\n- Warn once when an API route is used without the /api prefix (#18465)\n- Update comfy-kitchen version to 0.2.45 (#18635)\n- Update workflow templates to v0.11.144 and embedded docs to v0.5.21 (#18627)\n- feat: Add ForecastCache (#18626)\n- feat(llm): add Muse-Glimmer-1.5-30B native text encoder & generation support (#18589)\n- Update workflow templates to v0.11.145 (#18643)\n## Partner nodes changes\n- [Partner Nodes] feat(PixVerse): add PixVerse V7 nodes (#18464)\n- [Partner Nodes] feat(Google): add Nano Banana 3 masks and Upscale node (#18400)\n- [Partner Nodes] feat: add Recast Pro node (#18476)\n- [Partner Nodes] feat(Hi3D): add Hi3D 3.0 nodes (#18373)\n- [Partner Nodes] feat(VEED): add Fabric 2.0 node (#18477)\n- [Partner Nodes] feat(LTX): add Layout to Render and AlphaGen masks (#18478)\n- [Partner Nodes] fix(Tripo, Tencent): fill empty 3D model outputs (#18507)\n- [Partner Nodes] feat(ByteDance): add Seed3D 3.0 nodes (#18504)\n- [Partner Nodes] feat(Google): add Gemini Decision 2 model (#18515)\n- [Partner Nodes] feat(Quiver): add Arrow 2.5 models and Icon Set node (#18526)\n- [Partner Nodes] feat(Rodin): add…",
+      "recent_releases": [
+        {
+          "tag": "v0.50.0",
+          "version": "v0.50.0",
+          "published_at": "2026-12-23T23:44:35Z",
+          "url": "https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.50.0",
+          "bump_type": "minor",
+          "highlight_count": 5
+        },
+        {
+          "tag": "v0.49.0",
+          "version": "v0.49.0",
+          "published_at": "2026-12-15T01:20:26Z",
+          "url": "https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.49.0",
+          "bump_type": "minor",
+          "highlight_count": 3
+        },
+        {
+          "tag": "v0.48.0",
+          "version": "v0.48.0",
+          "published_at": "2026-12-09T20:37:32Z",
+          "url": "https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.48.0",
+          "bump_type": "minor",
+          "highlight_count": 3
+        }
+      ],
+      "family": null,
+      "track": null
+    },
+    {
       "id": "codex-cli",
       "name": "Codex CLI",
-      "category": "ai",
-      "category_name": "AI 编码与 Agent",
+      "category": "agent",
+      "category_name": "AI 编程 Agent",
       "source_type": "github_release",
       "repo": "openai/codex",
       "repo_url": "https://github.com/openai/codex",
@@ -854,10 +1031,9 @@
       "tags": [
         "Agent",
         "CLI",
-        "OpenAI",
-        "Rust"
+        "OpenAI"
       ],
-      "stars": 140518,
+      "stars": 140537,
       "archived": false,
       "latest_version": "rust-v0.180.0",
       "display_version": "v0.180.0",
@@ -927,469 +1103,84 @@
       "track": "cli"
     },
     {
-      "id": "flutter",
-      "name": "Flutter",
-      "category": "mobile",
-      "category_name": "移动端与客户端",
-      "source_type": "flutter_releases",
-      "repo": "flutter/flutter",
-      "repo_url": "https://github.com/flutter/flutter",
-      "docs_url": "https://docs.flutter.dev/release/release-notes",
-      "upgrade_cmd": "flutter upgrade",
-      "summary": "Google 跨端 UI 工具包，基于 Impeller 渲染引擎覆盖 iOS、Android、Web 与桌面端。",
-      "featured": false,
-      "tags": [
-        "Cross-Platform",
-        "Dart",
-        "Mobile"
-      ],
-      "stars": 181907,
-      "archived": false,
-      "latest_version": "3.50.4",
-      "display_version": "v3.50.4",
-      "prev_version": "v3.50.3",
-      "bump_type": "patch",
-      "published_at": "2026-12-21T22:03:50.646180Z",
-      "release_url": "https://docs.flutter.dev/release/release-notes",
-      "latest_prerelease": null,
-      "prerelease_url": null,
-      "freshness": "recent",
-      "has_breaking": false,
-      "highlights": [
-        {
-          "kind": "feat",
-          "text": "Flutter 3.50.4 stable channel release.",
-          "text_zh": "Flutter 3.50.4 稳定通道正式发布。"
-        },
-        {
-          "kind": "feat",
-          "text": "Bundled Dart SDK 3.14.4.",
-          "text_zh": "内置 Dart SDK 3.14.4。"
-        },
-        {
-          "kind": "other",
-          "text": "Compare commits from 3.50.3 to 3.50.4 on GitHub.",
-          "text_zh": "可在 GitHub 对比 3.50.3 → 3.50.4 的完整变更提交。"
-        }
-      ],
-      "notes_excerpt": "- Flutter 3.50.4 stable channel release.\n- Bundled Dart SDK 3.14.4.\n- Compare commits from 3.50.3 to 3.50.4 on GitHub.",
-      "recent_releases": [
-        {
-          "tag": "3.50.4",
-          "version": "v3.50.4",
-          "published_at": "2026-12-21T22:03:50.646180Z",
-          "url": "https://github.com/flutter/flutter/releases/tag/3.50.4",
-          "bump_type": "patch",
-          "highlight_count": 3
-        },
-        {
-          "tag": "3.50.3",
-          "version": "v3.50.3",
-          "published_at": "2026-12-10T23:33:48.000193Z",
-          "url": "https://github.com/flutter/flutter/releases/tag/3.50.3",
-          "bump_type": "patch",
-          "highlight_count": 1
-        },
-        {
-          "tag": "3.50.2",
-          "version": "v3.50.2",
-          "published_at": "2026-12-04T23:51:21.337989Z",
-          "url": "https://github.com/flutter/flutter/releases/tag/3.50.2",
-          "bump_type": "patch",
-          "highlight_count": 1
-        }
-      ],
-      "family": null,
-      "track": null
-    },
-    {
-      "id": "mcp-python-sdk",
-      "name": "MCP Python SDK",
-      "category": "ai",
-      "category_name": "AI 编码与 Agent",
+      "id": "open-webui",
+      "name": "Open WebUI",
+      "category": "client",
+      "category_name": "桌面与对话客户端",
       "source_type": "github_release",
-      "repo": "modelcontextprotocol/python-sdk",
-      "repo_url": "https://github.com/modelcontextprotocol/python-sdk",
+      "repo": "open-webui/open-webui",
+      "repo_url": "https://github.com/open-webui/open-webui",
       "docs_url": null,
-      "upgrade_cmd": "uv pip install -U mcp",
-      "summary": "Model Context Protocol 官方 Python SDK，覆盖 FastMCP、工具声明与传输协议。",
-      "featured": false,
-      "tags": [
-        "MCP",
-        "SDK",
-        "Python"
-      ],
-      "stars": 25315,
-      "archived": false,
-      "latest_version": "v2.4.1",
-      "display_version": "v2.4.1",
-      "prev_version": "v2.4.0",
-      "bump_type": "patch",
-      "published_at": "2026-12-21T13:12:47Z",
-      "release_url": "https://github.com/modelcontextprotocol/python-sdk/releases/tag/v2.4.1",
-      "latest_prerelease": null,
-      "prerelease_url": null,
-      "freshness": "recent",
-      "has_breaking": false,
-      "highlights": [
-        {
-          "kind": "other",
-          "text": "Decode `2026-07-28` Streamable HTTP bodies with `pydantic_core.from_json()` (#4170). Modern Streamable HTTP request decoding now matches the legacy transport by using `pydantic_core.from_json()`…",
-          "text_zh": "使用“pydantic_core.from_json()”解码“2026-07-28”可流式 HTTP 主体 (#4170)。现代流式 HTTP 请求解码现在通过使用“pydantic_core.from_json()”与传统传输相匹配..."
-        },
-        {
-          "kind": "other",
-          "text": "Bound `ElicitResult.content` multi-select lists at wire validation (#4173). Multi-select `list[str]` values in `ElicitResult.content` are now bounded to 1,000 items at the wire input layer via…",
-          "text_zh": "在线路验证时绑定 `ElicitResult.content` 多选列表 (#4173)。现在，“ElicitResult.content”中的多选“list[str]”值通过...限制为连线输入层的 1,000 个项目"
-        },
-        {
-          "kind": "other",
-          "text": "Truncate formatted log messages and disable keyword highlighting in `RichHandler` (#4166). `configure_logging()` now passes `keywords=[]` to `RichHandler` and formats messages with…",
-          "text_zh": "截断格式化日志消息并禁用“RichHandler”中的关键字突出显示 (#4166)。 `configure_logging()` 现在将 `keywords=[]` 传递给 `RichHandler` 并使用…格式化消息"
-        },
-        {
-          "kind": "other",
-          "text": "Clearer onboarding and v1/v2 guidance (#4168, #4169, #4177). Rewrote the README and home page introductions, explained how `MCPServer` relates to `FastMCP`, and added a FastAPI example, `fastmcp`…",
-          "text_zh": "更清晰的入门和 v1/v2 指南（#4168、#4169、#4177）。重写了 README 和主页介绍，解释了 `MCPServer` 与 `FastMCP` 的关系，并添加了一个 FastAPI 示例，`fastmcp`..."
-        }
-      ],
-      "notes_excerpt": "## Bounded JSON decoding, elicitation lists, and Rich logging\n`mcp` 2.4.1 tightens request parsing and logging bounds on the `2.x` line and refreshes the getting-started documentation.\n- Decode `2026-07-28` Streamable HTTP bodies with `pydantic_core.from_json()` (#4170). Modern Streamable HTTP request decoding now matches the legacy transport by using `pydantic_core.from_json()` instead of `json.loads()`, rejecting overly nested JSON before Pydantic model validation runs while preserving `recover_request_id()` on `PARSE_ERROR`.\n- Bound `ElicitResult.content` multi-select lists at wire validation (#4173). Multi-select `list[str]` values in `ElicitResult.content` are now bounded to 1,000 items at the wire input layer via `Annotated[list[str], Field(max_length=1000)]`.\n- Truncate formatted log messages and disable keyword highlighting in `RichHandler` (#4166). `configure_logging()` now passes `keywords=[]` to `RichHandler` and formats messages with `%(message).4096s` so oversized log lines cannot stall the event loop.\n## Documentation\n- Clearer onboarding and v1/v2 guidance (#4168, #4169, #4177). Rewrote the README and home page introductions, explained how `MCPServer` relates to `FastMCP`, and added a FastAPI example, `fastmcp` import error guidance, and missing class docstrings.",
-      "recent_releases": [
-        {
-          "tag": "v2.4.1",
-          "version": "v2.4.1",
-          "published_at": "2026-12-21T13:12:47Z",
-          "url": "https://github.com/modelcontextprotocol/python-sdk/releases/tag/v2.4.1",
-          "bump_type": "patch",
-          "highlight_count": 4
-        },
-        {
-          "tag": "v2.4.0",
-          "version": "v2.4.0",
-          "published_at": "2026-12-18T23:33:21Z",
-          "url": "https://github.com/modelcontextprotocol/python-sdk/releases/tag/v2.4.0",
-          "bump_type": "minor",
-          "highlight_count": 3
-        },
-        {
-          "tag": "v2.3.0",
-          "version": "v2.3.0",
-          "published_at": "2026-10-02T22:02:27Z",
-          "url": "https://github.com/modelcontextprotocol/python-sdk/releases/tag/v2.3.0",
-          "bump_type": "minor",
-          "highlight_count": 3
-        }
-      ],
-      "family": null,
-      "track": null
-    },
-    {
-      "id": "bun",
-      "name": "Bun",
-      "category": "infra",
-      "category_name": "系统与基建",
-      "source_type": "github_release",
-      "repo": "oven-sh/bun",
-      "repo_url": "https://github.com/oven-sh/bun",
-      "docs_url": null,
-      "upgrade_cmd": "bun upgrade",
-      "summary": "一体化高速 JavaScript/TypeScript 运行时、打包器、测试运行器与包管理器。",
-      "featured": false,
-      "tags": [
-        "Runtime",
-        "Bundler",
-        "Zig"
-      ],
-      "stars": 97638,
-      "archived": false,
-      "latest_version": "bun-v1.5.0",
-      "display_version": "v1.5.0",
-      "prev_version": "v1.4.5",
-      "bump_type": "minor",
-      "published_at": "2026-12-18T22:02:22Z",
-      "release_url": "https://github.com/oven-sh/bun/releases/tag/bun-v1.5.0",
-      "latest_prerelease": null,
-      "prerelease_url": null,
-      "freshness": "recent",
-      "has_breaking": false,
-      "highlights": [
-        {
-          "kind": "other",
-          "text": "To install Bun v1.5",
-          "text_zh": "安装 Bun v1.5"
-        },
-        {
-          "kind": "other",
-          "text": "To upgrade to Bun v1.5.0:",
-          "text_zh": "升级到 Bun v1.5.0："
-        },
-        {
-          "kind": "other",
-          "text": "Read the blog post:",
-          "text_zh": "阅读博客文章："
-        }
-      ],
-      "notes_excerpt": "To install Bun v1.5\nTo upgrade to Bun v1.5.0:\nRead the blog post:\n## Thank you\nBun is free, open source, and MIT-licensed. We receive a lot of contributions from the community, and we'd like to thank everyone who fixed a bug or contributed since Bun v1.4.",
-      "recent_releases": [
-        {
-          "tag": "bun-v1.5.0",
-          "version": "v1.5.0",
-          "published_at": "2026-12-18T22:02:22Z",
-          "url": "https://github.com/oven-sh/bun/releases/tag/bun-v1.5.0",
-          "bump_type": "minor",
-          "highlight_count": 3
-        },
-        {
-          "tag": "bun-v1.4.5",
-          "version": "v1.4.5",
-          "published_at": "2026-11-19T08:47:28Z",
-          "url": "https://github.com/oven-sh/bun/releases/tag/bun-v1.4.5",
-          "bump_type": "patch",
-          "highlight_count": 2
-        },
-        {
-          "tag": "bun-v1.4.4",
-          "version": "v1.4.4",
-          "published_at": "2026-10-22T10:11:32Z",
-          "url": "https://github.com/oven-sh/bun/releases/tag/bun-v1.4.4",
-          "bump_type": "patch",
-          "highlight_count": 2
-        }
-      ],
-      "family": null,
-      "track": null
-    },
-    {
-      "id": "playwright",
-      "name": "Playwright",
-      "category": "web",
-      "category_name": "前端与全栈",
-      "source_type": "github_release",
-      "repo": "microsoft/playwright",
-      "repo_url": "https://github.com/microsoft/playwright",
-      "docs_url": null,
-      "upgrade_cmd": "npm i -D @playwright/test@latest",
-      "summary": "跨浏览器端到端自动化与测试框架，支持 Chromium/WebKit/Firefox 与 Trace 调试。",
-      "featured": false,
-      "tags": [
-        "Testing",
-        "E2E",
-        "Browser"
-      ],
-      "stars": 103779,
-      "archived": false,
-      "latest_version": "v1.66.1",
-      "display_version": "v1.66.1",
-      "prev_version": "v1.66.0",
-      "bump_type": "patch",
-      "published_at": "2026-12-18T00:10:29Z",
-      "release_url": "https://github.com/microsoft/playwright/releases/tag/v1.66.1",
-      "latest_prerelease": null,
-      "prerelease_url": null,
-      "freshness": "recent",
-      "has_breaking": false,
-      "highlights": [
-        {
-          "kind": "fix",
-          "text": "#44630 [Bug]: WebKit on macOS: navigator.language doesn't match Accept-Language for some locales (ja-JP becomes ja)",
-          "text_zh": "#44630 [Bug]：macOS 上的 WebKit：navigator.language 与某些语言环境的 Accept-Language 不匹配（ja-JP 变为 ja）"
-        },
-        {
-          "kind": "fix",
-          "text": "#44707 feat(firefox): roll to r1587",
-          "text_zh": "＃44707壮举（firefox）：滚动到r1587"
-        },
-        {
-          "kind": "fix",
-          "text": "#44796 feat(firefox): roll to r1588",
-          "text_zh": "＃44796壮举（firefox）：滚动到r1588"
-        },
-        {
-          "kind": "fix",
-          "text": "#44837 feat(chromium): roll to 161.0.8219.4",
-          "text_zh": "＃44837壮举（铬）：滚动到161.0.8219.4"
-        },
-        {
-          "kind": "fix",
-          "text": "#44844 feat(firefox): roll to r1589",
-          "text_zh": "＃44844壮举（firefox）：滚动到r1589"
-        }
-      ],
-      "notes_excerpt": "## Bug Fixes\n- #44630 [Bug]: WebKit on macOS: navigator.language doesn't match Accept-Language for some locales (ja-JP becomes ja)\n- #44707 feat(firefox): roll to r1587\n- #44796 feat(firefox): roll to r1588\n- #44837 feat(chromium): roll to 161.0.8219.4\n- #44844 feat(firefox): roll to r1589\n- #44692 feat(webkit): roll to r2410\n- #44798 feat(webkit): roll to r2412\n- #44832 feat(webkit): roll to r2413\n- #44858 chore: roll Docker images to recent Node.js LTS version\n- #44635 chore(firefox): remove legacy downloads and utility principal escape hatches\n- #44672 chore(firefox): turn off Remote Settings with environment variables\n## Browser Versions\n- Chromium 161.0.8219.4\n- Mozilla Firefox 162.0.1",
-      "recent_releases": [
-        {
-          "tag": "v1.66.1",
-          "version": "v1.66.1",
-          "published_at": "2026-12-18T00:10:29Z",
-          "url": "https://github.com/microsoft/playwright/releases/tag/v1.66.1",
-          "bump_type": "patch",
-          "highlight_count": 5
-        },
-        {
-          "tag": "v1.66.0",
-          "version": "v1.66.0",
-          "published_at": "2026-12-10T20:33:27Z",
-          "url": "https://github.com/microsoft/playwright/releases/tag/v1.66.0",
-          "bump_type": "minor",
-          "highlight_count": 3
-        },
-        {
-          "tag": "v1.65.2",
-          "version": "v1.65.2",
-          "published_at": "2026-12-01T19:43:07Z",
-          "url": "https://github.com/microsoft/playwright/releases/tag/v1.65.2",
-          "bump_type": "patch",
-          "highlight_count": 1
-        }
-      ],
-      "family": null,
-      "track": null
-    },
-    {
-      "id": "uv",
-      "name": "uv",
-      "category": "infra",
-      "category_name": "系统与基建",
-      "source_type": "github_release",
-      "repo": "astral-sh/uv",
-      "repo_url": "https://github.com/astral-sh/uv",
-      "docs_url": null,
-      "upgrade_cmd": "uv self update",
-      "summary": "Astral 出品的 Rust 极速 Python 包管理与虚拟环境工具，一站替代 pip/venv/poetry。",
+      "upgrade_cmd": "docker pull ghcr.io/open-webui/open-webui:main",
+      "summary": "最流行的开源自托管 AI 对话工作台，完美适配本地模型与主流云端 API，支持 RAG 与插件。",
       "featured": true,
       "tags": [
-        "Python",
-        "Package Manager",
-        "Rust"
+        "Self-Hosted",
+        "WebUI",
+        "RAG"
       ],
-      "stars": 94021,
+      "stars": 162414,
       "archived": false,
-      "latest_version": "0.14.0",
-      "display_version": "v0.14.0",
-      "prev_version": "v0.13.17",
-      "bump_type": "minor",
-      "published_at": "2026-12-17T22:59:47Z",
-      "release_url": "https://github.com/astral-sh/uv/releases/tag/0.14.0",
-      "latest_prerelease": null,
-      "prerelease_url": null,
-      "freshness": "recent",
-      "has_breaking": true,
-      "highlights": [
-        {
-          "kind": "breaking",
-          "text": "Use content-addressed caching by default (astral-sh/uv#23819, astral-sh/uv#23948)",
-          "text_zh": "默认使用内容寻址缓存（astral-sh/uv#23819、astral-sh/uv#23948）"
-        },
-        {
-          "kind": "breaking",
-          "text": "Use system certificates by default on macOS and Windows (astral-sh/uv#23655)",
-          "text_zh": "在 macOS 和 Windows 上默认使用系统证书 (astral-sh/uv#23655)"
-        },
-        {
-          "kind": "breaking",
-          "text": "Enforce download size limits for package indexes (astral-sh/uv#23972, astral-sh/uv#23971)",
-          "text_zh": "强制执行包索引的下载大小限制（astral-sh/uv#23972、astral-sh/uv#23971）"
-        },
-        {
-          "kind": "breaking",
-          "text": "Honor build policy environment variables in `uv pip` (astral-sh/uv#23794)",
-          "text_zh": "尊重 `uv pip` 中的构建策略环境变量 (astral-sh/uv#23794)"
-        },
-        {
-          "kind": "breaking",
-          "text": "Combine per-package build restrictions (astral-sh/uv#23794, astral-sh/uv#24025)",
-          "text_zh": "结合每个包的构建限制（astral-sh/uv#23794、astral-sh/uv#24025）"
-        }
-      ],
-      "notes_excerpt": "## Release Notes\nReleased on 2026-12-17.\nAs uv matures, we're increasingly focused on making its behavior consistent and predictable. Since we released uv 0.13.0 in October, we've accumulated a number of changes that improve correctness, security, and reproducibility. With this release, we've also realized our long-standing goal of making uv's cache content-addressed, which provides significant space savings at scale.\nAs in previous releases, we've marked many of these changes as breaking out of an abundance of caution. We expect most users to be able to upgrade without making changes.\n## Breaking changes\n- Use content-addressed caching by default (astral-sh/uv#23819, astral-sh/uv#23948)\nPreviously, uv cached separate copies of the same wheel when installed from different indexes. Now, uv stores a single copy based on the wheel's contents. On filesystems that support hardlinks, uv can also share identical files across wheels, which can significantly reduce disk usage.\nYou don't need to clear your cache when upgrading. uv reuses existing entries as-is and only deduplicates newly cached wheels. You can still share the cache with older versions of uv.\nTo ensure that a wheel's contents can be identified unambiguously, uv now rejects wheels containing multiple entries for the same output path, even if their contents are identical. On case-insensitive filesystems, this includes files whose names differ only in case.\nYou cannot opt out of this check while ZIP validation is enabled. If you publish an affected wheel, remove or rename the conflicting entries and rebuild it. If a dependency is affected, please report it to the package maintainer and open an issue with the package name and version. To opt out temporarily, set `UV_INSECURE_NO_ZIP_VALIDATION=1`.\nThis stabilizes the `content-addressed-cache` preview feature.\n- Use system certificates by default on macOS and Windows (astral-sh/uv#23655)\nPreviously, uv used its bundled copy of Mozilla's root certificates by default on all platforms. On macOS and Windows, uv now uses the system certificate store and benefits from the operating system's checks for revoked certificates.\nThis improves uv's default security posture, e.g., when we removed an eMudhra root certificate in uv 0.13.4, you had to upgrade uv to pick up the change. Now, if a certificate authority is compromised, uv can stop trusting it as soon as your…",
-      "recent_releases": [
-        {
-          "tag": "0.14.0",
-          "version": "v0.14.0",
-          "published_at": "2026-12-17T22:59:47Z",
-          "url": "https://github.com/astral-sh/uv/releases/tag/0.14.0",
-          "bump_type": "minor",
-          "highlight_count": 5
-        },
-        {
-          "tag": "0.13.17",
-          "version": "v0.13.17",
-          "published_at": "2026-12-16T21:39:26Z",
-          "url": "https://github.com/astral-sh/uv/releases/tag/0.13.17",
-          "bump_type": "patch",
-          "highlight_count": 3
-        },
-        {
-          "tag": "0.13.16",
-          "version": "v0.13.16",
-          "published_at": "2026-12-16T03:51:36Z",
-          "url": "https://github.com/astral-sh/uv/releases/tag/0.13.16",
-          "bump_type": "patch",
-          "highlight_count": 3
-        }
-      ],
-      "family": null,
-      "track": null
-    },
-    {
-      "id": "typescript",
-      "name": "TypeScript",
-      "category": "web",
-      "category_name": "前端与全栈",
-      "source_type": "github_release",
-      "repo": "microsoft/TypeScript",
-      "repo_url": "https://github.com/microsoft/TypeScript",
-      "docs_url": null,
-      "upgrade_cmd": "npm i -D typescript@latest",
-      "summary": "JavaScript 静态类型超集与编译器，关注类型推断增强与原生编译提速。",
-      "featured": false,
-      "tags": [
-        "Language",
-        "Compiler",
-        "Types"
-      ],
-      "stars": 112258,
-      "archived": false,
-      "latest_version": "v7.1.2",
-      "display_version": "v7.1.2",
-      "prev_version": "v7.0.2",
+      "latest_version": "v0.14.3",
+      "display_version": "v0.14.3",
+      "prev_version": "v0.14.2",
       "bump_type": "patch",
-      "published_at": "2026-12-17T21:13:38Z",
-      "release_url": "https://github.com/microsoft/TypeScript/releases/tag/v7.1.2",
+      "published_at": "2026-12-18T17:17:32Z",
+      "release_url": "https://github.com/open-webui/open-webui/releases/tag/v0.14.3",
       "latest_prerelease": null,
       "prerelease_url": null,
       "freshness": "recent",
       "has_breaking": false,
       "highlights": [
         {
-          "kind": "other",
-          "text": "Downloads are available on npm.",
-          "text_zh": "可在 npm 上下载。"
+          "kind": "feat",
+          "text": "Chat controls. When the machine and working directory labels don’t fit beside the message box, you can find both controls in the “+” menu. Choosing a setting under Tool Permissions returns you to…",
+          "text_zh": "聊天控制。当机器和工作目录标签不适合消息框旁边时，您可以在“+”菜单中找到这两个控件。在“工具权限”下选择一个设置将使您返回..."
+        },
+        {
+          "kind": "feat",
+          "text": "Large canvas edits. The assistant can add or remove large groups of canvas elements more quickly while Open WebUI continues to handle other requests.",
+          "text_zh": "大画布编辑。助手可以更快地添加或删除大组画布元素，同时 Open WebUI 继续处理其他请求。"
+        },
+        {
+          "kind": "feat",
+          "text": "Accessibility improvements. Screen readers announce how long ago each sidebar chat was updated, distinguish note pages from their action buttons and identify new activity, unsaved changes and…",
+          "text_zh": "辅助功能改进。屏幕阅读器会宣布每个侧边栏聊天的更新时间，区分注释页面和操作按钮，并识别新活动、未保存的更改和……"
+        },
+        {
+          "kind": "feat",
+          "text": "General improvements. Various improvements were implemented across the application to enhance performance, stability, and security.",
+          "text_zh": "一般改进。整个应用程序实施了各种改进，以增强性能、稳定性和安全性。"
+        },
+        {
+          "kind": "feat",
+          "text": "Translation updates. Updated the Latin-script Uzbek translation.",
+          "text_zh": "翻译更新。更新了拉丁文乌兹别克语翻译。"
         }
       ],
-      "notes_excerpt": "Downloads are available on npm.",
+      "notes_excerpt": "## Added\n- Chat controls. When the machine and working directory labels don’t fit beside the message box, you can find both controls in the “+” menu. Choosing a setting under Tool Permissions returns you to that menu.\n- Large canvas edits. The assistant can add or remove large groups of canvas elements more quickly while Open WebUI continues to handle other requests.\n- Accessibility improvements. Screen readers announce how long ago each sidebar chat was updated, distinguish note pages from their action buttons and identify new activity, unsaved changes and loading states. Accessibility Mode keeps group message avatars from overlapping, enlarges the Back and Expand buttons in the automation editor and improves contrast for green and yellow text in light mode.\n- General improvements. Various improvements were implemented across the application to enhance performance, stability, and security.\n- Translation updates. Updated the Latin-script Uzbek translation.\n## Fixed\n- Security Advisory: This release contains security fixes. We strongly recommend updating all deployments as soon as possible to have the latest security fixes in place. These fixes are not listed in this changelog; we will publish the security advisories for them immediately following CVE assignment. Advisories\n- Streaming over HTTP. Replies stream as they arrive when you use Open WebUI over plain HTTP with WebSockets turned off. The page also stays connected when it falls back to HTTP polling. #36702, #36701\n- Returning to a chat. If your session expires while you have a chat open, signing back in returns you to that conversation. #36706, #36705\n- Quick page reloads. If you interrupt a session renewal by closing or reloading a tab, you stay signed in across tabs when Open WebUI loads again within 30 seconds. #36746, #36735\n- Sign-in across tabs. After you sign out and back in, other tabs in the same browser leave the sign-in page automatically. #36753, #36748\n- Blank pages over HTTP. When you use plain HTTP, closing or reloading a tab during session renewal no longer leaves new tabs blank for up to 15 seconds. #36704, #36703\n- Retrying SSO confirmation. If sign-in fails or you close the provider’s window, choose “Continue with SSO” again to confirm your identity without restarting the action. #36758, #36755\n- Markdown and code previews. The Preview tab now renders Markdown and highlights code…",
       "recent_releases": [
         {
-          "tag": "v7.1.2",
-          "version": "v7.1.2",
-          "published_at": "2026-12-17T21:13:38Z",
-          "url": "https://github.com/microsoft/TypeScript/releases/tag/v7.1.2",
+          "tag": "v0.14.3",
+          "version": "v0.14.3",
+          "published_at": "2026-12-18T17:17:32Z",
+          "url": "https://github.com/open-webui/open-webui/releases/tag/v0.14.3",
           "bump_type": "patch",
-          "highlight_count": 1
+          "highlight_count": 5
         },
         {
-          "tag": "v7.0.2",
-          "version": "v7.0.2",
-          "published_at": "2026-08-20T18:09:49Z",
-          "url": "https://github.com/microsoft/TypeScript/releases/tag/v7.0.2",
+          "tag": "v0.14.2",
+          "version": "v0.14.2",
+          "published_at": "2026-12-18T01:23:38Z",
+          "url": "https://github.com/open-webui/open-webui/releases/tag/v0.14.2",
           "bump_type": "patch",
-          "highlight_count": 1
+          "highlight_count": 3
         },
         {
-          "tag": "v6.0.3",
-          "version": "v6.0.3",
-          "published_at": "2026-04-16T23:43:08Z",
-          "url": "https://github.com/microsoft/TypeScript/releases/tag/v6.0.3",
+          "tag": "v0.14.1",
+          "version": "v0.14.1",
+          "published_at": "2026-12-17T09:10:47Z",
+          "url": "https://github.com/open-webui/open-webui/releases/tag/v0.14.1",
           "bump_type": "patch",
           "highlight_count": 3
         }
@@ -1400,21 +1191,21 @@
     {
       "id": "gemini-cli",
       "name": "Gemini CLI",
-      "category": "ai",
-      "category_name": "AI 编码与 Agent",
+      "category": "agent",
+      "category_name": "AI 编程 Agent",
       "source_type": "github_release",
       "repo": "google-gemini/gemini-cli",
       "repo_url": "https://github.com/google-gemini/gemini-cli",
       "docs_url": null,
       "upgrade_cmd": "npm i -g @google/gemini-cli",
-      "summary": "Google 官方开源终端 Agent，内置百万上下文、搜索工具链与 MCP 扩展能力。",
+      "summary": "Google 官方开源终端编码 Agent，内置百万上下文、搜索工具链与丰富扩展能力。",
       "featured": true,
       "tags": [
         "Agent",
         "CLI",
         "Google"
       ],
-      "stars": 110377,
+      "stars": 110380,
       "archived": false,
       "latest_version": "v0.74.1",
       "display_version": "v0.74.1",
@@ -1460,358 +1251,34 @@
           "highlight_count": 3
         }
       ],
-      "family": null,
-      "track": null
+      "family": "gemini",
+      "track": "cli"
     },
     {
-      "id": "mcp-typescript-sdk",
-      "name": "MCP TypeScript SDK",
-      "category": "ai",
-      "category_name": "AI 编码与 Agent",
+      "id": "cline",
+      "name": "Cline",
+      "category": "agent",
+      "category_name": "AI 编程 Agent",
       "source_type": "github_release",
-      "repo": "modelcontextprotocol/typescript-sdk",
-      "repo_url": "https://github.com/modelcontextprotocol/typescript-sdk",
+      "repo": "cline/cline",
+      "repo_url": "https://github.com/cline/cline",
       "docs_url": null,
-      "upgrade_cmd": "npm i @modelcontextprotocol/sdk@latest",
-      "summary": "Model Context Protocol 官方 TypeScript/Node.js SDK，用于构建 MCP Server 与 Client。",
+      "upgrade_cmd": "code --install-extension saoudrizwan.claude-dev",
+      "summary": "高人气开源 IDE 自主编程 Agent，支持终端执行、浏览器调试、Plan/Act 双模式与自定义模型。",
       "featured": true,
       "tags": [
-        "MCP",
-        "SDK",
-        "TypeScript"
+        "Agent",
+        "VS Code",
+        "Open Source"
       ],
-      "stars": 14021,
+      "stars": 72429,
       "archived": false,
-      "latest_version": "v2.6.0",
-      "display_version": "v2.6.0",
-      "prev_version": "v2.5.0",
-      "bump_type": "minor",
-      "published_at": "2026-12-17T19:00:23Z",
-      "release_url": "https://github.com/modelcontextprotocol/typescript-sdk/releases/tag/v2.6.0",
-      "latest_prerelease": null,
-      "prerelease_url": null,
-      "freshness": "recent",
-      "has_breaking": true,
-      "highlights": [
-        {
-          "kind": "breaking",
-          "text": "Skills: serve them with `extensions: [skills]`. `attach()` is deprecated. (#3066)",
-          "text_zh": "技能：为他们提供“扩展：[技能]”。 `attach()` 已被弃用。 (#3066)"
-        },
-        {
-          "kind": "feat",
-          "text": "Events (SEP-3415): subscribe to server events by polling, push or webhook. (#3209)",
-          "text_zh": "事件 (SEP-3415)：通过轮询、推送或 Webhook 订阅服务器事件。 (#3209)"
-        },
-        {
-          "kind": "feat",
-          "text": "Tasks: tools can return a task that the client polls. (#2782)",
-          "text_zh": "任务：工具可以返回客户端轮询的任务。 (#2782)"
-        }
-      ],
-      "notes_excerpt": "## New (experimental)\n- Events (SEP-3415): subscribe to server events by polling, push or webhook. (#3209)\n- Tasks: tools can return a task that the client polls. (#2782)\n- Skills: serve them with `extensions: [skills]`. `attach()` is deprecated. (#3066)\nSee the server, client and node changelogs for fixes and behaviour changes.",
-      "recent_releases": [
-        {
-          "tag": "v2.6.0",
-          "version": "v2.6.0",
-          "published_at": "2026-12-17T19:00:23Z",
-          "url": "https://github.com/modelcontextprotocol/typescript-sdk/releases/tag/v2.6.0",
-          "bump_type": "minor",
-          "highlight_count": 3
-        },
-        {
-          "tag": "v2.5.0",
-          "version": "v2.5.0",
-          "published_at": "2026-12-08T15:44:59Z",
-          "url": "https://github.com/modelcontextprotocol/typescript-sdk/releases/tag/v2.5.0",
-          "bump_type": "minor",
-          "highlight_count": 3
-        },
-        {
-          "tag": "v2.4.0",
-          "version": "v2.4.0",
-          "published_at": "2026-10-23T18:32:25Z",
-          "url": "https://github.com/modelcontextprotocol/typescript-sdk/releases/tag/v2.4.0",
-          "bump_type": "minor",
-          "highlight_count": 3
-        }
-      ],
-      "family": null,
-      "track": null
-    },
-    {
-      "id": "nodejs",
-      "name": "Node.js",
-      "category": "infra",
-      "category_name": "系统与基建",
-      "source_type": "github_release",
-      "repo": "nodejs/node",
-      "repo_url": "https://github.com/nodejs/node",
-      "docs_url": null,
-      "upgrade_cmd": "nvm install --lts",
-      "summary": "服务端与工具链核心 JavaScript 运行时，追踪 LTS 与 Current 线特性演进。",
-      "featured": true,
-      "tags": [
-        "Runtime",
-        "JavaScript",
-        "LTS"
-      ],
-      "stars": 122798,
-      "archived": false,
-      "latest_version": "v26.15.1",
-      "display_version": "v26.15.1",
-      "prev_version": "v26.15.0",
+      "latest_version": "v4.1.30",
+      "display_version": "v4.1.30",
+      "prev_version": "v4.1.29",
       "bump_type": "patch",
-      "published_at": "2026-12-17T15:17:57Z",
-      "release_url": "https://github.com/nodejs/node/releases/tag/v26.15.1",
-      "latest_prerelease": "v27.0.0-alpha.0.5.0",
-      "prerelease_url": "https://github.com/nodejs/node/releases/tag/v27.0.0-alpha.0.5.0",
-      "freshness": "recent",
-      "has_breaking": false,
-      "highlights": [
-        {
-          "kind": "other",
-          "text": "benchmark: throw on invalid type in fs and webstorage (Minho Yoo) #66647",
-          "text_zh": "基准测试：在 fs 和 webstorage 中抛出无效类型 (Minho Yoo) #66647"
-        },
-        {
-          "kind": "other",
-          "text": "buffer: use typed arrays for 64-bit BigInt accessors (Gürgün Dayıoğlu) #67549",
-          "text_zh": "buffer：对 64 位 BigInt 访问器使用类型化数组 (Gürgün Dayıoğlu) #67549"
-        },
-        {
-          "kind": "other",
-          "text": "buffer: share search range logic between indexOf implementations (James M Snell) #67495",
-          "text_zh": "buffer：在 indexOf 实现之间共享搜索范围逻辑 (James M Snell) #67495"
-        },
-        {
-          "kind": "other",
-          "text": "buffer: stop clamping indexOf byteOffset to int32 (Ved Chaudhari) #67009",
-          "text_zh": "缓冲区：停止将 indexOf byteOffset 钳位为 int32 (Ved Chaudhari) #67009"
-        },
-        {
-          "kind": "other",
-          "text": "build: keep PGO settings out of addon builds (Vladimir Morozov) #67638",
-          "text_zh": "构建：将 PGO 设置保留在插件构建之外 (Vladimir Morozov) #67638"
-        }
-      ],
-      "notes_excerpt": "## Commits\n- benchmark: throw on invalid type in fs and webstorage (Minho Yoo) #66647\n- buffer: use typed arrays for 64-bit BigInt accessors (Gürgün Dayıoğlu) #67549\n- buffer: share search range logic between indexOf implementations (James M Snell) #67495\n- buffer: stop clamping indexOf byteOffset to int32 (Ved Chaudhari) #67009\n- build: keep PGO settings out of addon builds (Vladimir Morozov) #67638\n- build: re-run configure to regenerate out/Makefile (Christian Aurich Zanettini Martins) #67534\n- build: trigger devcontainer build from daily (Ethan Arrowood) #67153\n- build: fix AIX shared library exports generation (Stewart X Addison) #67359\n- build: fix GCC warnings when building V8 with gnu++20 (Joyee Cheung) #67279\n- build,win: update WinGet configurations to Python 3.15 (Mike McCready) #67431\n- child_process: copy split permission flag values (RafaelGSS) #66725\n- crypto: deduplicate WebCrypto SPKI/PKCS#8 exporter lookup (James M Snell) #67495\n- crypto: share asymmetric WebCrypto key import logic (James M Snell) #67495\n- crypto: use const STACK_OF(SSL_CIPHER)* for SSL_get_ciphers (Lily Chen) #67443\n- deps: V8: cherry-pick c00d450dc609 (pthier) #68338\n- deps: update histogram to 0.12.1 (Node.js GitHub Bot) #66818\n- deps: update ada to 4.1.1 (Node.js GitHub Bot) #67624\n- deps: update googletest to e882c36410197464e3429546e6a7d5e217bde51e (Node.js GitHub Bot) #67477\n- deps: update inspector_protocol to c0045057ce801744c5e88596a2f1bab1802e (Node.js GitHub Bot) #66653\n- dgram: fix abort on negative zero buffer size (JuHyeong424) #67662\n- doc: run license-builder (github-actions[bot]) #67718\n- doc: fix http response.writeProcessing() description (Yuya Inoue) #67705\n- doc: document stream/iter iterator results and from() identity (James M Snell) #66504\n- doc: add verification steps of V8 major upgrades (Chengzhong Wu) #67559\n- doc: fix SEA implementation link in maintaining guide (Faris Basha TM) #67555\n- doc: clarify cumulative output limits for zlib streams (sophia) #67373\n- doc: fix http response.writeInformation() signature (Yuya Inoue) #67492\n- doc: swap `util.TextDecoder` and `util.TextEncoder` with globals (LiviaMedeiros) #67461\n- doc: use global `TextDecoder` and `TextEncoder` instead of `util` (LiviaMedeiros) #67461\n- doc,test: clarify http1 insecure validation (Ethan Arrowood) #67560\n- esm: avoid dictionary-mode objects in import() (Matteo Collina)…",
-      "recent_releases": [
-        {
-          "tag": "v26.15.1",
-          "version": "v26.15.1",
-          "published_at": "2026-12-17T15:17:57Z",
-          "url": "https://github.com/nodejs/node/releases/tag/v26.15.1",
-          "bump_type": "patch",
-          "highlight_count": 5
-        },
-        {
-          "tag": "v26.15.0",
-          "version": "v26.15.0",
-          "published_at": "2026-12-09T08:56:45Z",
-          "url": "https://github.com/nodejs/node/releases/tag/v26.15.0",
-          "bump_type": "minor",
-          "highlight_count": 3
-        },
-        {
-          "tag": "v26.14.0",
-          "version": "v26.14.0",
-          "published_at": "2026-11-30T23:07:33Z",
-          "url": "https://github.com/nodejs/node/releases/tag/v26.14.0",
-          "bump_type": "minor",
-          "highlight_count": 3
-        }
-      ],
-      "family": null,
-      "track": null
-    },
-    {
-      "id": "nextjs",
-      "name": "Next.js",
-      "category": "web",
-      "category_name": "前端与全栈",
-      "source_type": "github_release",
-      "repo": "vercel/next.js",
-      "repo_url": "https://github.com/vercel/next.js",
-      "docs_url": null,
-      "upgrade_cmd": "npm i next@latest react@latest react-dom@latest",
-      "summary": "React 全栈应用框架，持续演进 App Router、Turbopack 与服务端渲染能力。",
-      "featured": true,
-      "tags": [
-        "React",
-        "Fullstack",
-        "Turbopack"
-      ],
-      "stars": 144175,
-      "archived": false,
-      "latest_version": "v16.5.3",
-      "display_version": "v16.5.3",
-      "prev_version": "v16.5.2",
-      "bump_type": "patch",
-      "published_at": "2026-12-17T14:03:24Z",
-      "release_url": "https://github.com/vercel/next.js/releases/tag/v16.5.3",
-      "latest_prerelease": "v16.6.0-canary.39",
-      "prerelease_url": "https://github.com/vercel/next.js/releases/tag/v16.6.0-canary.39",
-      "freshness": "recent",
-      "has_breaking": false,
-      "highlights": [
-        {
-          "kind": "feat",
-          "text": "[lts-active] Make @next/mcp public again and re-enable its deploy tests (#103456)",
-          "text_zh": "[lts-active] 再次公开 @next/mcp 并重新启用其部署测试 (#103456)"
-        },
-        {
-          "kind": "other",
-          "text": "[lts-active] Docs: Turbopack migration guide for webpack config (#103422)",
-          "text_zh": "[lts-active] 文档：Webpack 配置的 Turbopack 迁移指南 (#103422)"
-        },
-        {
-          "kind": "other",
-          "text": "[lts-active] Run repeated-query-matchers duplicate-value cases in deploy mode (#103415)",
-          "text_zh": "[lts-active] 在部署模式下运行重复查询匹配器重复值案例 (#103415)"
-        }
-      ],
-      "notes_excerpt": "This release is backporting bug fixes. It does not include all pending features/changes on canary.\n## Core Changes\n- [lts-active] Make @next/mcp public again and re-enable its deploy tests (#103456)\n## Documentation Changes\n- [lts-active] Docs: Turbopack migration guide for webpack config (#103422)\n## Misc Changes\n- [lts-active] Run repeated-query-matchers duplicate-value cases in deploy mode (#103415)\n## Credits\nHuge thanks to @sokra, @andrewimm, and @jamiboym for helping!",
-      "recent_releases": [
-        {
-          "tag": "v16.5.3",
-          "version": "v16.5.3",
-          "published_at": "2026-12-17T14:03:24Z",
-          "url": "https://github.com/vercel/next.js/releases/tag/v16.5.3",
-          "bump_type": "patch",
-          "highlight_count": 3
-        },
-        {
-          "tag": "v16.5.2",
-          "version": "v16.5.2",
-          "published_at": "2026-12-15T21:23:41Z",
-          "url": "https://github.com/vercel/next.js/releases/tag/v16.5.2",
-          "bump_type": "patch",
-          "highlight_count": 3
-        },
-        {
-          "tag": "v16.5.1",
-          "version": "v16.5.1",
-          "published_at": "2026-12-10T14:06:53Z",
-          "url": "https://github.com/vercel/next.js/releases/tag/v16.5.1",
-          "bump_type": "patch",
-          "highlight_count": 3
-        }
-      ],
-      "family": null,
-      "track": null
-    },
-    {
-      "id": "swift",
-      "name": "Swift",
-      "category": "mobile",
-      "category_name": "移动端与客户端",
-      "source_type": "github_release",
-      "repo": "swiftlang/swift",
-      "repo_url": "https://github.com/swiftlang/swift",
-      "docs_url": null,
-      "upgrade_cmd": "swiftly update",
-      "summary": "Apple 与开源社区维护的系统级现代编程语言，聚焦并发安全、泛型与跨平台能力。",
-      "featured": true,
-      "tags": [
-        "Apple",
-        "iOS",
-        "Language"
-      ],
-      "stars": 70776,
-      "archived": false,
-      "latest_version": "swift-6.4.4-RELEASE",
-      "display_version": "v6.4.4",
-      "prev_version": "v6.4.3",
-      "bump_type": "patch",
-      "published_at": "2026-12-16T01:01:08Z",
-      "release_url": "https://github.com/swiftlang/swift/releases/tag/swift-6.4.4-RELEASE",
-      "latest_prerelease": null,
-      "prerelease_url": null,
-      "freshness": "recent",
-      "has_breaking": false,
-      "highlights": [
-        {
-          "kind": "other",
-          "text": "[6.4.x] LoopUnroll: create borrowed_from instructions for new guaranteed phis (#92230)",
-          "text_zh": "[6.4.x] LoopUnroll：为新的有保证的 phi 创建bored_from 指令 (#92230)"
-        },
-        {
-          "kind": "other",
-          "text": "[6.4] SILGen: initialize init-accessor-subsumed storage through its accessor cross-file (#92117)",
-          "text_zh": "[6.4] SILGen：通过访问器跨文件初始化 init-accessor-subsumed 存储 (#92117)"
-        },
-        {
-          "kind": "other",
-          "text": "Bump the Swift version to 6.4.4 (#92241)",
-          "text_zh": "将 Swift 版本提升至 6.4.4 (#92241)"
-        },
-        {
-          "kind": "other",
-          "text": "[6.4.x][Runtime] Add setters for the swift_willThrow hook slots. (#92246)",
-          "text_zh": "[6.4.x][运行时] 为 swift_willThrow 钩子槽添加设置器。 (#92246)"
-        },
-        {
-          "kind": "other",
-          "text": "[test] Filter out misc output in macro plugin tests (#92091) (#92249)",
-          "text_zh": "[测试] 过滤掉宏插件测试中的杂项输出 (#92091) (#92249)"
-        }
-      ],
-      "notes_excerpt": "## What's Changed\n- [6.4.x] LoopUnroll: create borrowed_from instructions for new guaranteed phis (#92230)\n- [6.4] SILGen: initialize init-accessor-subsumed storage through its accessor cross-file (#92117)\n- Bump the Swift version to 6.4.4 (#92241)\n- [6.4.x][Runtime] Add setters for the swift_willThrow hook slots. (#92246)\n- [test] Filter out misc output in macro plugin tests (#92091) (#92249)\n- Cherry pick fixes for xros test failures to 6.4.x (#92168)\n- [6.4.x] utils: update default NDK to r30 (#92258)\n- [6.4] Update update-checkout-config.json: add release/6.4.2 scheme (#92270)\n- IRGen: fix misaligned first captured key path argument (#92247) (#92349)\n- [6.4.x] ConstantCapturePropagation: use the thunk's substitutions for the forwarded callee (#92423)\n- IRGen: fix crash reflecting weak/unowned fields of noncopyable generics (#92441)\n- [6.4] Add proper availability for newly-introduced borrowing runtime functions (#92621)\n- [6.4.x] AliasAnalysis: consider global effects of a callee if an address is stored as a pointer to an indirect argument (#92630)\n- [6.4.x][RemoteInspection] Guard null children in DemanglingForTypeRef. (#92610)\n- [6.4.x] [AllocBoxToStack] Fix missing dealloc_stack for promoted weak capture boxes (#92706)\n- [6.4.x] [ARCOpts] Don't move retains past release stores (#92756)\n- [IRGenSIL][DebugInfo] Don't inherit debug location from previous block (#92642) (#92766)\n- [Backtracing] [Testing] Add extra debug logging for async bt tests (#92813)\n- [6.4.x] Disqualify non-trivial store to an alloc_stack as a safe instruction while hoisting array bounds checks (#92768)\n- [6.4.x] Treat yield as a deinit barrier (#92770)\n- [6.4.x] Fix side-effects for is_unique (#92771)\n- [6.4.x] SILMem2Reg: fix wrong single-block detection for alloc_stacks with store_borrow uses in other blocks (#92797)\n- [6.4.x] IRGen: pass a zero filename length to swift_isEscapingClosureAtFileLocation in optimized builds (#92802)\n- [6.4.x] DeinitDevirtualizer: don't decompose destroys into destroys of fields which are not ABI accessible (#92804)\n- [6.4.x] Allow mutate accessors to forward through InoutExpr (#92823)\n- [6.4] [Liveness analysis] inject_enum_addr initialises whole value for no-payload case (#92796)\n- [6.4.x] DCE: fix two ownership problems (#92973)\n- Update stdlib DocC curation for 6.4 symbols (cherry-pick from main to release/6.4.x). (#92858)\n- [6.4.x] IRGen: keep…",
-      "recent_releases": [
-        {
-          "tag": "swift-6.4.4-RELEASE",
-          "version": "v6.4.4",
-          "published_at": "2026-12-16T01:01:08Z",
-          "url": "https://github.com/swiftlang/swift/releases/tag/swift-6.4.4-RELEASE",
-          "bump_type": "patch",
-          "highlight_count": 5
-        },
-        {
-          "tag": "swift-6.4.3-RELEASE",
-          "version": "v6.4.3",
-          "published_at": "2026-11-20T19:07:12Z",
-          "url": "https://github.com/swiftlang/swift/releases/tag/swift-6.4.3-RELEASE",
-          "bump_type": "patch",
-          "highlight_count": 0
-        },
-        {
-          "tag": "swift-6.4.2-RELEASE",
-          "version": "v6.4.2",
-          "published_at": "2026-10-30T02:42:23Z",
-          "url": "https://github.com/swiftlang/swift/releases/tag/swift-6.4.2-RELEASE",
-          "bump_type": "patch",
-          "highlight_count": 0
-        }
-      ],
-      "family": null,
-      "track": null
-    },
-    {
-      "id": "react-native",
-      "name": "React Native",
-      "category": "mobile",
-      "category_name": "移动端与客户端",
-      "source_type": "github_release",
-      "repo": "facebook/react-native",
-      "repo_url": "https://github.com/react/react-native",
-      "docs_url": null,
-      "upgrade_cmd": "npx @react-native-community/cli upgrade",
-      "summary": "基于 React 的原生跨端移动框架，持续推进 New Architecture 与 Hermes 引擎优化。",
-      "featured": false,
-      "tags": [
-        "Cross-Platform",
-        "Mobile",
-        "React"
-      ],
-      "stars": 127263,
-      "archived": false,
-      "latest_version": "v0.89.1",
-      "display_version": "v0.89.1",
-      "prev_version": "v0.89.0",
-      "bump_type": "patch",
-      "published_at": "2026-12-15T13:50:27Z",
-      "release_url": "https://github.com/react/react-native/releases/tag/v0.89.1",
+      "published_at": "2026-12-16T20:55:44Z",
+      "release_url": "https://github.com/cline/cline/releases/tag/v4.1.30",
       "latest_prerelease": null,
       "prerelease_url": null,
       "freshness": "recent",
@@ -1819,149 +1286,47 @@
       "highlights": [
         {
           "kind": "fix",
-          "text": "Fix Fast Refresh losing hook signatures and non-exported components with Metro 0.83.2 and later (b591ab4a5e by @robhogan)",
-          "text_zh": "修复了 Metro 0.83.2 及更高版本中快速刷新丢失钩子签名和非导出组件的问题（b591ab4a5e by @robhogan）"
-        },
-        {
-          "kind": "fix",
-          "text": "VirtualizedList: `VirtualizedList` (and `FlatList`/`SectionList`) no longer calls `onLayout` with the layout of `ListEmptyComponent` (df5c1a1233 by @kagantemizkan)",
-          "text_zh": "VirtualizedList：“VirtualizedList”（和“FlatList”/“SectionList”）不再使用“ListEmptyComponent”布局调用“onLayout”（df5c1a1233 by @kagantemizkan）"
-        },
-        {
-          "kind": "fix",
-          "text": "Fix a crash loading cookies in apps that depend on OkHttp 5 (b0c9abbe12 by @ide)",
-          "text_zh": "修复依赖 OkHttp 5 的应用程序中加载 cookie 时崩溃的问题（b0c9abbe12 by @ide）"
-        },
-        {
-          "kind": "fix",
-          "text": "Fix the debugger staying connected through the previous Metro server after switching to another one (bee5288ea8 by @vonovak)",
-          "text_zh": "修复切换到另一台 Metro 服务器后调试器仍通过前一台 Metro 服务器保持连接的问题（bee5288ea8 by @vonovak）"
-        },
-        {
-          "kind": "other",
-          "text": "React Native DevTools: `InspectorNetworkReporter.reportRequestStart` overload to report redirects, for networking stacks that replace `NetworkingModule` (26b4897f61 by @huntie)",
-          "text_zh": "React Native DevTools：“InspectorNetworkReporter.reportRequestStart”重载用于报告重定向，用于替换“NetworkingModule”的网络堆栈（26b4897f61 by @huntie）"
+          "text": "Tidied the notice about Cline credits and ClinePass ending. The popup has a smaller title and even spacing, and the refund policy link is now a sentence in the body. The banner is one clickable…",
+          "text_zh": "整理了关于Cline积分和ClinePass结局的通知。弹出窗口的标题较小，间距均匀，退款政策链接现在是正文中的一个句子。横幅是一个可点击的…"
         }
       ],
-      "notes_excerpt": "## Added\n## Android specific\n- React Native DevTools: `InspectorNetworkReporter.reportRequestStart` overload to report redirects, for networking stacks that replace `NetworkingModule` (26b4897f61 by @huntie)\n## iOS specific\n- React Native DevTools: `RCTInspectorNetworkReporter` `maybeStoreResponseBody:body:` method, to store text response previews from Swift (1dacaec1f1 by @huntie)\n- React Native DevTools: `RCTInspectorNetworkReporter` method to report redirects, for networking stacks that replace `RCTNetworking` (e7ee65e14a by @huntie)\n## Changed\n- React Native DevTools: Upgrade `react-devtools-core` to 8.0.0 (48001cdb82 by @huntie)\n## iOS specific\n- ScrollView: Apply safe area content padding in the first frame a scroll view draws, not one frame later (37f43d75e2 by @huntie)\n- Strip local symbols from the Release prebuilt React and ReactNativeDependencies frameworks (60170266bb by @chrfalch)\n## Fixed\n- Fix Fast Refresh losing hook signatures and non-exported components with Metro 0.83.2 and later (b591ab4a5e by @robhogan)\n- VirtualizedList: `VirtualizedList` (and `FlatList`/`SectionList`) no longer calls `onLayout` with the layout of `ListEmptyComponent` (df5c1a1233 by @kagantemizkan)\n## Android specific\n- Close stale packager connections when the dev server changes (1df562ccad by @vonovak)\n- Fix a crash loading cookies in apps that depend on OkHttp 5 (b0c9abbe12 by @ide)\n- Fix the debugger staying connected through the previous Metro server after switching to another one (bee5288ea8 by @vonovak)\n## iOS specific\n- Preserve Mac Catalyst framework symlinks in the published prebuilt frameworks (74830437ae by @theeket)\n- Link `React-FabricImage` in `install_modules_dependencies`, so libraries that ship generated component code link with dynamic frameworks (f98910d35c by @gabrieldonadel)\n- Prebuilt headers package: keep the `animated/` and `mounting/stubs/` subfolders so their includes resolve, drop the private observer module headers and the Android-only textinput headers, and fix 6 headers that did not compile alone (0b3634296a by @chrfalch)\nReactNativeDependencies dSYMs:\nReactNative Core dSYMs:\nYou can file issues or pick requests against this release here.\nTo help you upgrade to this version, you can use the Upgrade Helper ⚛️.\nView the whole changelog in the CHANGELOG.md file.",
+      "notes_excerpt": "## Fixed\n- Tidied the notice about Cline credits and ClinePass ending. The popup has a smaller title and even spacing, and the refund policy link is now a sentence in the body. The banner is one clickable strip that links to the announcement.",
       "recent_releases": [
         {
-          "tag": "v0.89.1",
-          "version": "v0.89.1",
-          "published_at": "2026-12-15T13:50:27Z",
-          "url": "https://github.com/react/react-native/releases/tag/v0.89.1",
+          "tag": "v4.1.30",
+          "version": "v4.1.30",
+          "published_at": "2026-12-16T20:55:44Z",
+          "url": "https://github.com/cline/cline/releases/tag/v4.1.30",
           "bump_type": "patch",
-          "highlight_count": 5
-        },
-        {
-          "tag": "v0.89.0",
-          "version": "v0.89.0",
-          "published_at": "2026-12-09T17:27:36Z",
-          "url": "https://github.com/react/react-native/releases/tag/v0.89.0",
-          "bump_type": "minor",
-          "highlight_count": 3
-        },
-        {
-          "tag": "v0.88.2",
-          "version": "v0.88.2",
-          "published_at": "2026-12-07T16:29:30Z",
-          "url": "https://github.com/react/react-native/releases/tag/v0.88.2",
-          "bump_type": "patch",
-          "highlight_count": 3
-        }
-      ],
-      "family": null,
-      "track": null
-    },
-    {
-      "id": "xcode",
-      "name": "Xcode",
-      "category": "mobile",
-      "category_name": "移动端与客户端",
-      "source_type": "xcode_releases",
-      "repo": null,
-      "repo_url": "https://xcodereleases.com/",
-      "docs_url": "https://developer.apple.com/documentation/xcode-release-notes/xcode-27_3-release-notes",
-      "upgrade_cmd": "mas upgrade 497799835",
-      "summary": "Apple 官方 iOS / macOS / visionOS 集成开发环境，同步追踪正式版、SDK 与最新 Beta。",
-      "featured": true,
-      "tags": [
-        "Apple",
-        "iOS",
-        "macOS",
-        "IDE"
-      ],
-      "stars": 0,
-      "archived": false,
-      "latest_version": "Xcode 27.3",
-      "display_version": "v27.3",
-      "prev_version": "v27.2",
-      "bump_type": "minor",
-      "published_at": "2026-12-14T00:00:00Z",
-      "release_url": "https://developer.apple.com/documentation/xcode-release-notes/xcode-27_3-release-notes",
-      "latest_prerelease": null,
-      "prerelease_url": null,
-      "freshness": "month",
-      "has_breaking": false,
-      "highlights": [
-        {
-          "kind": "feat",
-          "text": "Xcode 27.3 stable release (Build 27C47).",
-          "text_zh": "Xcode 27.3 正式版发布（构建号 27C47）。"
-        },
-        {
-          "kind": "feat",
-          "text": "Bundled SDKs: iOS 27.3, macOS 27.3, visionOS 27.3, watchOS 27.3.",
-          "text_zh": "内置系统 SDK：iOS 27.3、macOS 27.3、visionOS 27.3、watchOS 27.3。"
-        },
-        {
-          "kind": "feat",
-          "text": "Ships with Swift 6.4.4 compiler toolchain.",
-          "text_zh": "内置 Swift 6.4.4 编译器工具链。"
-        },
-        {
-          "kind": "other",
-          "text": "Minimum host requirement: macOS 26.6 or later.",
-          "text_zh": "最低系统要求：macOS 26.6 及以上版本。"
-        }
-      ],
-      "notes_excerpt": "- Xcode 27.3 stable release (Build 27C47).\n- Bundled SDKs: iOS 27.3, macOS 27.3, visionOS 27.3, watchOS 27.3.\n- Ships with Swift 6.4.4 compiler toolchain.\n- Minimum host requirement: macOS 26.6 or later.",
-      "recent_releases": [
-        {
-          "tag": "Xcode-27.3",
-          "version": "v27.3",
-          "published_at": "2026-12-14T00:00:00Z",
-          "url": "https://developer.apple.com/documentation/xcode-release-notes/xcode-27_3-release-notes",
-          "bump_type": "minor",
-          "highlight_count": 4
-        },
-        {
-          "tag": "Xcode-27.2",
-          "version": "v27.2",
-          "published_at": "2026-10-29T00:00:00Z",
-          "url": "https://developer.apple.com/documentation/xcode-release-notes/xcode-27_2-release-notes",
-          "bump_type": "minor",
           "highlight_count": 1
         },
         {
-          "tag": "Xcode-27.1",
-          "version": "v27.1",
-          "published_at": "2026-10-15T00:00:00Z",
-          "url": "https://developer.apple.com/documentation/xcode-release-notes/xcode-27_1-release-notes",
-          "bump_type": "minor",
-          "highlight_count": 1
+          "tag": "v4.1.29",
+          "version": "v4.1.29",
+          "published_at": "2026-12-16T17:34:38Z",
+          "url": "https://github.com/cline/cline/releases/tag/v4.1.29",
+          "bump_type": "patch",
+          "highlight_count": 3
+        },
+        {
+          "tag": "v4.1.28",
+          "version": "v4.1.28",
+          "published_at": "2026-11-26T09:57:49Z",
+          "url": "https://github.com/cline/cline/releases/tag/v4.1.28",
+          "bump_type": "patch",
+          "highlight_count": 3
         }
       ],
-      "family": null,
-      "track": null
+      "family": "cline",
+      "track": "ide"
     },
     {
       "id": "codex-app",
       "name": "Codex Desktop",
       "family": "codex",
       "track": "app",
-      "category": "ai",
-      "category_name": "AI 编码与 Agent",
+      "category": "agent",
+      "category_name": "AI 编程 Agent",
       "source_type": "codex_app_changelog",
       "repo": null,
       "repo_url": null,
@@ -2045,396 +1410,275 @@
       ]
     },
     {
-      "id": "go",
-      "name": "Go",
-      "category": "infra",
-      "category_name": "系统与基建",
-      "source_type": "go_dl",
-      "repo": "golang/go",
-      "repo_url": "https://github.com/golang/go",
-      "docs_url": "https://go.dev/doc/devel/release",
-      "upgrade_cmd": "brew upgrade go",
-      "summary": "简洁高效的云原生与后端系统编程语言，聚焦并发运行时、标准库与工具链稳定性。",
+      "id": "browser-use",
+      "name": "Browser Use",
+      "category": "workflow",
+      "category_name": "自动化与个人 Agent",
+      "source_type": "github_release",
+      "repo": "browser-use/browser-use",
+      "repo_url": "https://github.com/browser-use/browser-use",
+      "docs_url": null,
+      "upgrade_cmd": "uv pip install -U browser-use",
+      "summary": "让 AI Agent 直接看懂并操作真实浏览器的爆款开源框架，适合网页自动化、调研与填表。",
       "featured": false,
       "tags": [
-        "Backend",
-        "Cloud",
-        "Systems"
+        "Browser Agent",
+        "Automation",
+        "Python"
       ],
-      "stars": 138719,
+      "stars": 124617,
       "archived": false,
-      "latest_version": "go1.27.5",
-      "display_version": "go1.27.5",
-      "prev_version": "go1.26.12",
+      "latest_version": "1.0.12",
+      "display_version": "v1.0.12",
+      "prev_version": "v1.0.11",
       "bump_type": "patch",
-      "published_at": "2026-12-08T16:43:44Z",
-      "release_url": "https://go.dev/doc/devel/release#go1.27.5",
+      "published_at": "2026-12-08T21:30:45Z",
+      "release_url": "https://github.com/browser-use/browser-use/releases/tag/1.0.12",
       "latest_prerelease": null,
       "prerelease_url": null,
       "freshness": "month",
       "has_breaking": false,
       "highlights": [
         {
-          "kind": "feat",
-          "text": "go1.27.5 official stable release (go1.27 series).",
-          "text_zh": "go1.27.5 官方稳定版发布（go1.27 分支系列）。"
+          "kind": "other",
+          "text": "The action highlight is drawn with the DevTools overlay, not an element injected into the page: pages and their scripts never see it (#6611).",
+          "text_zh": "操作突出显示是使用 DevTools 覆盖层绘制的，而不是注入到页面中的元素：页面及其脚本永远不会看到它（#6611）。"
         },
         {
           "kind": "other",
-          "text": "Parallel supported maintenance branch: go1.26.12.",
-          "text_zh": "并行维护的上一稳定分支：go1.26.12。"
+          "text": "browser-harness 0.1.16: CLI usage events carry sizes only, background-tab screenshots on cloud browsers, opt-in CDP deny list.",
+          "text_zh": "browser-harness 0.1.16：CLI 使用事件仅携带大小、云浏览器上的背景选项卡屏幕截图、选择加入 CDP 拒绝列表。"
         },
-        {
-          "kind": "fix",
-          "text": "Includes standard library, compiler, and runtime security/bug fixes — see go.dev release history.",
-          "text_zh": "包含标准库、编译器与运行时安全及缺陷修复，详情见 go.dev 官方发布记录。"
-        }
-      ],
-      "notes_excerpt": "- go1.27.5 official stable release (go1.27 series).\n- Parallel supported maintenance branch: go1.26.12.\n- Includes standard library, compiler, and runtime security/bug fixes — see go.dev release history.",
-      "recent_releases": [
-        {
-          "tag": "go1.27.5",
-          "version": "go1.27.5",
-          "published_at": "2026-12-08T16:43:44Z",
-          "url": "https://go.dev/doc/devel/release#go1.27.5",
-          "bump_type": "patch",
-          "highlight_count": 3
-        },
-        {
-          "tag": "go1.26.12",
-          "version": "go1.26.12",
-          "published_at": "2026-12-08T16:43:40Z",
-          "url": "https://go.dev/doc/devel/release#go1.26.12",
-          "bump_type": "patch",
-          "highlight_count": 1
-        }
-      ],
-      "family": null,
-      "track": null
-    },
-    {
-      "id": "kotlin",
-      "name": "Kotlin",
-      "category": "mobile",
-      "category_name": "移动端与客户端",
-      "source_type": "github_release",
-      "repo": "JetBrains/kotlin",
-      "repo_url": "https://github.com/JetBrains/kotlin",
-      "docs_url": null,
-      "upgrade_cmd": "brew upgrade kotlin",
-      "summary": "JetBrains 现代多平台语言，支撑 Android 首选开发体验与 Kotlin Multiplatform。",
-      "featured": false,
-      "tags": [
-        "Android",
-        "KMP",
-        "JVM"
-      ],
-      "stars": 53719,
-      "archived": false,
-      "latest_version": "v2.5.0",
-      "display_version": "v2.5.0",
-      "prev_version": "v2.4.21",
-      "bump_type": "minor",
-      "published_at": "2026-12-02T11:33:06Z",
-      "release_url": "https://github.com/JetBrains/kotlin/releases/tag/v2.5.0",
-      "latest_prerelease": "v2.5.20-Beta1",
-      "prerelease_url": "https://github.com/JetBrains/kotlin/releases/tag/v2.5.20-Beta1",
-      "freshness": "month",
-      "has_breaking": true,
-      "highlights": [
-        {
-          "kind": "breaking",
-          "text": "`KT-88443` Advance DeprecationLevel for PSI declarations deprecated in 2026.2 and earlier",
-          "text_zh": "`KT-88443` 2026.2 及更早版本已弃用的 PSI 声明的高级弃用级别"
-        },
-        {
-          "kind": "breaking",
-          "text": "`KT-81203` Get rid of deprecated usage at ClsClassFinder.isKotlinInternalCompiledFile",
-          "text_zh": "`KT-81203` 摆脱 ClsClassFinder.isKotlinInternalCompiledFile 中已弃用的用法"
-        },
-        {
-          "kind": "breaking",
-          "text": "`KT-88129` Advance `DeprecationLevel` for declarations deprecated in 2026.2 and earlier",
-          "text_zh": "`KT-88129` 提前 2026.2 及更早版本已弃用的声明的 `DeprecationLevel`"
-        },
-        {
-          "kind": "breaking",
-          "text": "`KT-90234` Compiler: don't report inline modifier is deprecated in combination with value",
-          "text_zh": "`KT-90234` 编译器：不报告内联修饰符与值结合已被弃用"
-        },
-        {
-          "kind": "breaking",
-          "text": "`KT-33232` DEPRECATED_JAVA_ANNOTATION: false positive for \"Deprecated\" annotation with \"forRemoval\" or \"since\" arguments",
-          "text_zh": "`KT-33232` DEPRECATED_JAVA_ANNOTATION：带有“forRemoval”或“since”参数的“已弃用”注释误报"
-        }
-      ],
-      "notes_excerpt": "## Changelog\n## Updated vulnerable third-party dependencies:\n- baseline-browser-mapping: 2.10.0 -> 2.11.27\n- browserslist: 4.28.1 -> 4.29.3\n- brace-expansion: 1.1.12 -> 1.1.18\n- brace-expansion: 2.0.2 -> 2.1.4\n- fast-uri: 3.1.0 -> 3.1.8\n- js-yaml: 4.1.1 -> 4.3.2\n- launch-editor: 2.13.1 -> 2.14.1\n- nanoid: 3.3.11 -> 3.3.18\n- socket.io-parser: 4.2.5 -> 4.2.7\n- webpack-dev-server: 5.2.3 -> 6.0.0\n- ws: 8.18.3/8.19.0 -> 8.20.1/8.21.0\n- GraalVM Community JDK 25.0.3 -> Oracle GraalVM JDK 25.0.5.1\n## Analysis API\n## Fixes\n- `KT-87460` Flaky (Embeddable)SwiftExport tests\n- `KT-60884` Analysis API: Improve standalone mode project model creation\n- `KT-61775` Analysis API: KtKClassAnnotationValue lacks complete type information\n- `KT-69055` Analysis API: Stabilize `KaScope`s\n- `KT-68884` Analysis API: Rename/deprecate/remove declarations as part of Stabilization\n- `KT-65215` Analysis API: Distinguish APIs for Analysis API users and platforms\n- `KT-68857` Analysis API: Refactor annotations\n- `KT-68341` Analysis API: Expanded function types from libraries don't have an abbreviated type\n- `KT-68462` Analysis API: Integrate `project-structure` module into `analysis-api` and `analysis-api-platform-interface`\n- `KT-67786` Analysis API: Implement improved `KtType` hierarchy and design\n- `KT-60484` Analysis API: add support for KtType pointers similar to KtSymbolPointer\n- `KT-65417` K2 IDE: KTOR false positive expect-actual matching error on enum class because of implicit clone() in non-JVM source sets\n- `KT-68896` Support VirtualFile binary dependency inputs to Analysis API modules\n- `KT-88945` Analysis API: annotation resolution drops a class id when a source annotation shadows a library one\n## Analysis API. FIR\n## Performance Improvements\n- `KT-60240` K2: optimize FirElementBuilder#getOrBuildFirForNonKtFileElement for `KtTypeReference` case\n- `KT-76375` ContextCollector: terminate search if no elements were found with a designation\n- `KT-86758` Don't require body resolution to obtain an explicit backing field\n- `KT-75496` Doesn't resolve the entire designation path to the body phase for diagnostics\n## Fixes\n- `KT-85627` AA: LLFlightRecorder initialization fails on runtimes without jdk.jfr\n- `KT-88111` K2: Analysis API: make FileStructure element computation fully lazy\n- `KT-85410` LLFirTypeTargetResolver: add more type guards\n- `KT-86185` Analysis API: Make…",
-      "recent_releases": [
-        {
-          "tag": "v2.5.0",
-          "version": "v2.5.0",
-          "published_at": "2026-12-02T11:33:06Z",
-          "url": "https://github.com/JetBrains/kotlin/releases/tag/v2.5.0",
-          "bump_type": "minor",
-          "highlight_count": 5
-        },
-        {
-          "tag": "v2.4.21",
-          "version": "v2.4.21",
-          "published_at": "2026-10-08T09:25:15Z",
-          "url": "https://github.com/JetBrains/kotlin/releases/tag/v2.4.21",
-          "bump_type": "patch",
-          "highlight_count": 3
-        },
-        {
-          "tag": "v2.4.20",
-          "version": "v2.4.20",
-          "published_at": "2026-09-07T10:31:56Z",
-          "url": "https://github.com/JetBrains/kotlin/releases/tag/v2.4.20",
-          "bump_type": "patch",
-          "highlight_count": 3
-        }
-      ],
-      "family": null,
-      "track": null
-    },
-    {
-      "id": "docker-compose",
-      "name": "Docker Compose",
-      "category": "infra",
-      "category_name": "系统与基建",
-      "source_type": "github_release",
-      "repo": "docker/compose",
-      "repo_url": "https://github.com/docker/compose",
-      "docs_url": null,
-      "upgrade_cmd": "brew upgrade docker-compose",
-      "summary": "多容器本地编排与研发环境管理工具，支持 Watch 热重载、OCI 工件与模型运行集成。",
-      "featured": false,
-      "tags": [
-        "Container",
-        "DevOps",
-        "Docker"
-      ],
-      "stars": 39633,
-      "archived": false,
-      "latest_version": "v5.8.1",
-      "display_version": "v5.8.1",
-      "prev_version": "v5.8.0",
-      "bump_type": "patch",
-      "published_at": "2026-11-27T13:24:04Z",
-      "release_url": "https://github.com/docker/compose/releases/tag/v5.8.1",
-      "latest_prerelease": null,
-      "prerelease_url": null,
-      "freshness": "quiet",
-      "has_breaking": false,
-      "highlights": [
-        {
-          "kind": "feat",
-          "text": "Feat(oci): directly load from cache if possible (#14466)",
-          "text_zh": "Feat(oci)：如果可能的话直接从缓存加载 (#14466)"
-        },
-        {
-          "kind": "feat",
-          "text": "Feat(api): Validate for the options of Logs, Events, Publish and Down (#14515)",
-          "text_zh": "Feat(api)：验证日志、事件、发布和关闭选项 (#14515)"
-        },
-        {
-          "kind": "fix",
-          "text": "Fix(up): wait for every replica in --wait and service_completed_successfully (#14523)",
-          "text_zh": "修复（向上）：等待 --wait 和 service_completed_successively 中的每个副本 (#14523)"
-        },
-        {
-          "kind": "fix",
-          "text": "Fix(watch): delete a large batch of synced paths in several execs (#14528)",
-          "text_zh": "修复（watch）：删除多个执行中的大量同步路径（＃14528）"
-        },
-        {
-          "kind": "fix",
-          "text": "Fix(hooks): stop or restart a container whose pre_stop hook cannot run (#14547)",
-          "text_zh": "修复（hooks）：停止或重新启动 pre_stop hook 无法运行的容器 (#14547)"
-        }
-      ],
-      "notes_excerpt": "## What's Changed\n## Improvements\n- Feat(oci): directly load from cache if possible (#14466)\n## Fixes\n- Fix(up): wait for every replica in --wait and service_completed_successfully (#14523)\n- Fix(watch): delete a large batch of synced paths in several execs (#14528)\n- Fix(hooks): stop or restart a container whose pre_stop hook cannot run (#14547)\n- Cli: one project-resolution story — single name precedence, no swallowed load error, strict service validation (#14151)\n- Fix(executor): run pre_stop hooks before the plan stops a container (#14477)\n- Fix(models): don't pull again a model written in short form (#14532)\n- Fix(jobs): treat an engine endpoint without HTTP/2 as jobs unsupported (#14559)\n- Fix(plan): run the pre_stop hooks before every stop the plan makes (#14555)\n## Internal\n- E2e: forward Docker TLS environment variables to the tests (#14524)\n- Ci: run the e2e suite nightly against the head of Moby and Buildx (#14548)\n- Ci: use the official zizmor action (#14556)\n- Refactor: give each component only the engine families it uses (#14534)\n- Feat(api): Validate for the options of Logs, Events, Publish and Down (#14515)\n## Dependencies",
-      "recent_releases": [
-        {
-          "tag": "v5.8.1",
-          "version": "v5.8.1",
-          "published_at": "2026-11-27T13:24:04Z",
-          "url": "https://github.com/docker/compose/releases/tag/v5.8.1",
-          "bump_type": "patch",
-          "highlight_count": 5
-        },
-        {
-          "tag": "v5.8.0",
-          "version": "v5.8.0",
-          "published_at": "2026-11-17T13:40:19Z",
-          "url": "https://github.com/docker/compose/releases/tag/v5.8.0",
-          "bump_type": "minor",
-          "highlight_count": 1
-        },
-        {
-          "tag": "v5.7.2",
-          "version": "v5.7.2",
-          "published_at": "2026-11-17T09:05:13Z",
-          "url": "https://github.com/docker/compose/releases/tag/v5.7.2",
-          "bump_type": "patch",
-          "highlight_count": 3
-        }
-      ],
-      "family": null,
-      "track": null
-    },
-    {
-      "id": "tailwindcss",
-      "name": "Tailwind CSS",
-      "category": "web",
-      "category_name": "前端与全栈",
-      "source_type": "github_release",
-      "repo": "tailwindlabs/tailwindcss",
-      "repo_url": "https://github.com/tailwindlabs/tailwindcss",
-      "docs_url": null,
-      "upgrade_cmd": "npm i -D tailwindcss@latest",
-      "summary": "高性能原子化 CSS 引擎，基于 Oxide 引擎与 CSS-first 配置体系构建现代界面。",
-      "featured": false,
-      "tags": [
-        "CSS",
-        "Design System",
-        "UI"
-      ],
-      "stars": 99335,
-      "archived": false,
-      "latest_version": "v4.3.5",
-      "display_version": "v4.3.5",
-      "prev_version": "v4.3.4",
-      "bump_type": "patch",
-      "published_at": "2026-11-06T15:05:05Z",
-      "release_url": "https://github.com/tailwindlabs/tailwindcss/releases/tag/v4.3.5",
-      "latest_prerelease": null,
-      "prerelease_url": null,
-      "freshness": "quiet",
-      "has_breaking": false,
-      "highlights": [
-        {
-          "kind": "fix",
-          "text": "Canonicalization: improve performance in projects with many functional variant values (e.g. a `matchVariant` plugin with thousands of values) (#20663)",
-          "text_zh": "规范化：提高具有许多功能变体值的项目的性能（例如具有数千个值的“matchVariant”插件）（＃20663）"
-        },
-        {
-          "kind": "fix",
-          "text": "Don't crash or create a fallback with the wrong color for a `color-mix(…)` without a color interpolation method (e.g. `color-mix(var(--color-red-500))` or `color-mix(currentcolor 50%, transparent)`)…",
-          "text_zh": "不要在没有颜色插值方法的情况下为“color-mix(…)”创建错误颜色的后备（例如“color-mix(var(--color-red-500))”或“color-mix(currentcolor 50%,透明)”）…"
-        },
-        {
-          "kind": "fix",
-          "text": "Ensure `@tailwindcss/oxide-wasm32-wasi` loads instead of hanging forever (e.g. with `NAPI_RS_FORCE_WASI=error` or in WebContainers) (#20667)",
-          "text_zh": "确保 `@tailwindcss/oxy-wasm32-wasi` 加载而不是永远挂起（例如使用 `NAPI_RS_FORCE_WASI=error` 或在 WebContainers 中）(#20667)"
-        },
-        {
-          "kind": "fix",
-          "text": "Remove `as: '*.css'` from the `@tailwindcss/turbopack` setup in its README, because it breaks CSS modules (#20660)",
-          "text_zh": "从 README 中的 `@tailwindcss/turbopack` 设置中删除 `as: '*.css'`，因为它会破坏 CSS 模块 (#20660)"
-        },
-        {
-          "kind": "fix",
-          "text": "Ignore `` between top-level rules in CSS instead of throwing or swallowing the next rule (e.g. `a { color: red } --> b { color: blue }`) (#20665)",
-          "text_zh": "忽略 CSS 中顶级规则之间的 `` 而不是抛出或吞下下一条规则（例如 `a { color: red } --> b { color: blue }`） (#20665)"
-        }
-      ],
-      "notes_excerpt": "## Fixed\n- Canonicalization: improve performance in projects with many functional variant values (e.g. a `matchVariant` plugin with thousands of values) (#20663)\n- Don't crash or create a fallback with the wrong color for a `color-mix(…)` without a color interpolation method (e.g. `color-mix(var(--color-red-500))` or `color-mix(currentcolor 50%, transparent)`) (#20658, #20666)\n- Ensure `@tailwindcss/oxide-wasm32-wasi` loads instead of hanging forever (e.g. with `NAPI_RS_FORCE_WASI=error` or in WebContainers) (#20667)\n- Remove `as: '*.css'` from the `@tailwindcss/turbopack` setup in its README, because it breaks CSS modules (#20660)\n- Ignore `` between top-level rules in CSS instead of throwing or swallowing the next rule (e.g. `a { color: red } --> b { color: blue }`) (#20665)\n- Ensure `@tailwindcss/oxide-wasm32-wasi` detects changed and new source files after the first scan (e.g. in WebContainers) (#20487)\n- Prevent type errors with `skipLibCheck: false` caused by imports of unshipped modules in the `@tailwindcss/node` type declarations (#20632)",
-      "recent_releases": [
-        {
-          "tag": "v4.3.5",
-          "version": "v4.3.5",
-          "published_at": "2026-11-06T15:05:05Z",
-          "url": "https://github.com/tailwindlabs/tailwindcss/releases/tag/v4.3.5",
-          "bump_type": "patch",
-          "highlight_count": 5
-        },
-        {
-          "tag": "v4.3.4",
-          "version": "v4.3.4",
-          "published_at": "2026-11-02T21:16:50Z",
-          "url": "https://github.com/tailwindlabs/tailwindcss/releases/tag/v4.3.4",
-          "bump_type": "patch",
-          "highlight_count": 3
-        },
-        {
-          "tag": "v4.3.3",
-          "version": "v4.3.3",
-          "published_at": "2026-07-16T11:55:08Z",
-          "url": "https://github.com/tailwindlabs/tailwindcss/releases/tag/v4.3.3",
-          "bump_type": "patch",
-          "highlight_count": 3
-        }
-      ],
-      "family": null,
-      "track": null
-    },
-    {
-      "id": "react",
-      "name": "React",
-      "category": "web",
-      "category_name": "前端与全栈",
-      "source_type": "github_release",
-      "repo": "facebook/react",
-      "repo_url": "https://github.com/react/react",
-      "docs_url": null,
-      "upgrade_cmd": "npm i react@latest react-dom@latest",
-      "summary": "主流声明式 UI 库，覆盖并发渲染、Server Components、Actions 与编译器演进。",
-      "featured": false,
-      "tags": [
-        "UI",
-        "Frontend",
-        "JavaScript"
-      ],
-      "stars": 251686,
-      "archived": false,
-      "latest_version": "v19.3.1",
-      "display_version": "v19.3.1",
-      "prev_version": "v19.3.0",
-      "bump_type": "patch",
-      "published_at": "2026-10-14T17:06:15Z",
-      "release_url": "https://github.com/react/react/releases/tag/v19.3.1",
-      "latest_prerelease": null,
-      "prerelease_url": null,
-      "freshness": "quiet",
-      "has_breaking": false,
-      "highlights": [
         {
           "kind": "other",
-          "text": "Improve transport protocol (#37845 by @unstubbable and @eps1lon)",
-          "text_zh": "改进传输协议（#37845 by @unstubbable 和 @eps1lon）"
-        }
-      ],
-      "notes_excerpt": "## React Server Components\n- Improve transport protocol (#37845 by @unstubbable and @eps1lon)",
-      "recent_releases": [
-        {
-          "tag": "v19.3.1",
-          "version": "v19.3.1",
-          "published_at": "2026-10-14T17:06:15Z",
-          "url": "https://github.com/react/react/releases/tag/v19.3.1",
-          "bump_type": "patch",
-          "highlight_count": 1
+          "text": "Bedrock strict-tool fix for OpenRouter models (#6600).",
+          "text_zh": "OpenRouter 模型的基岩严格工具修复 (#6600)。"
         },
         {
-          "tag": "v19.3.0",
-          "version": "v19.3.0",
-          "published_at": "2026-09-09T18:01:33Z",
-          "url": "https://github.com/react/react/releases/tag/v19.3.0",
-          "bump_type": "minor",
+          "kind": "other",
+          "text": "README, PyPI summary and MCP registry lead with the new positioning.",
+          "text_zh": "README、PyPI 摘要和 MCP 注册表引领新定位。"
+        }
+      ],
+      "notes_excerpt": "Stealth browser infrastructure for AI agents.\n- The action highlight is drawn with the DevTools overlay, not an element injected into the page: pages and their scripts never see it (#6611).\n- browser-harness 0.1.16: CLI usage events carry sizes only, background-tab screenshots on cloud browsers, opt-in CDP deny list.\n- Bedrock strict-tool fix for OpenRouter models (#6600).\n- README, PyPI summary and MCP registry lead with the new positioning.\nInstall: `pip install 'browser-use==1.0.12'`",
+      "recent_releases": [
+        {
+          "tag": "1.0.12",
+          "version": "v1.0.12",
+          "published_at": "2026-12-08T21:30:45Z",
+          "url": "https://github.com/browser-use/browser-use/releases/tag/1.0.12",
+          "bump_type": "patch",
+          "highlight_count": 4
+        },
+        {
+          "tag": "1.0.11",
+          "version": "v1.0.11",
+          "published_at": "2026-12-02T14:40:52Z",
+          "url": "https://github.com/browser-use/browser-use/releases/tag/1.0.11",
+          "bump_type": "patch",
           "highlight_count": 3
         },
         {
-          "tag": "v19.2.9",
-          "version": "v19.2.9",
-          "published_at": "2026-10-14T17:06:10Z",
-          "url": "https://github.com/react/react/releases/tag/v19.2.9",
+          "tag": "1.0.10",
+          "version": "v1.0.10",
+          "published_at": "2026-11-30T07:21:54Z",
+          "url": "https://github.com/browser-use/browser-use/releases/tag/1.0.10",
           "bump_type": "patch",
-          "highlight_count": 1
+          "highlight_count": 2
         }
       ],
       "family": null,
       "track": null
+    },
+    {
+      "id": "jan",
+      "name": "Jan",
+      "category": "client",
+      "category_name": "桌面与对话客户端",
+      "source_type": "github_release",
+      "repo": "menloresearch/jan",
+      "repo_url": "https://github.com/janhq/jan",
+      "docs_url": null,
+      "upgrade_cmd": "brew upgrade --cask jan",
+      "summary": "100% 本地优先的开源 ChatGPT 桌面替代品，一键下载运行开源模型并兼容云端 API。",
+      "featured": false,
+      "tags": [
+        "Local-First",
+        "Desktop",
+        "Privacy"
+      ],
+      "stars": 46942,
+      "archived": false,
+      "latest_version": "v0.8.8",
+      "display_version": "v0.8.8",
+      "prev_version": "v0.8.7",
+      "bump_type": "patch",
+      "published_at": "2026-10-28T03:31:54Z",
+      "release_url": "https://github.com/janhq/jan/releases/tag/v0.8.8",
+      "latest_prerelease": null,
+      "prerelease_url": null,
+      "freshness": "quiet",
+      "has_breaking": false,
+      "highlights": [
+        {
+          "kind": "fix",
+          "text": "Links in chat open in your browser. Links in model replies, tool results, model cards and release notes now always open in your system browser, never inside Jan's window. Links that aren't web or…",
+          "text_zh": "聊天中的链接会在浏览器中打开。模型回复、工具结果、模型卡和发行说明中的​​链接现在始终在系统浏览器中打开，而不是在 Jan 的窗口内打开。非网络链接或..."
+        },
+        {
+          "kind": "fix",
+          "text": "The local API server checks where browser requests come from. A web page can only call it if its origin is trusted: the same machine, Jan itself, or a host you list in Trusted Hosts. Requests…",
+          "text_zh": "本地 API 服务器检查浏览器请求来自何处。网页只能在其来源受信任的情况下调用它：同一台计算机、Jan 本身或您在“受信任的主机”中列出的主机。要求..."
+        },
+        {
+          "kind": "fix",
+          "text": "Server-side tool execution stays opt-in for every endpoint. Requests to the local API run MCP tools only when Settings > Local API Server allows server-side tool execution.",
+          "text_zh": "服务器端工具执行对于每个端点都是选择加入的。仅当设置 > 本地 API 服务器允许服务器端工具执行时，对本地 API 的请求才运行 MCP 工具。"
+        },
+        {
+          "kind": "fix",
+          "text": "Paths are checked before Jan reads or writes them. Thread and assistant ids, and the file operations extensions use, stay inside Jan's data folder.",
+          "text_zh": "在 Jan 读取或写入路径之前会检查路径。线程和助手 ID 以及文件操作扩展使用的 ID 保留在 Jan 的数据文件夹中。"
+        },
+        {
+          "kind": "fix",
+          "text": "The Claude Code integration writes your shell profile safely. Values are quoted, unusual variable names are refused, and Jan's lines are kept in one marked block that Reset removes completely…",
+          "text_zh": "Claude Code 集成可以安全地写入您的 shell 配置文件。值被引用，不寻常的变量名称被拒绝，Jan 的行被保留在一个标记块中，重置会完全删除......"
+        }
+      ],
+      "notes_excerpt": "## Jan v0.8.8: security fixes, llama.cpp 0.7.0, and Trusted Hosts for the local API\nA security update to v0.8.7. We recommend updating. Your data and settings carry over; a few behaviours change, listed under What you might notice.\n## Security\n- Links in chat open in your browser. Links in model replies, tool results, model cards and release notes now always open in your system browser, never inside Jan's window. Links that aren't web or email links are shown as plain text.\n- The local API server checks where browser requests come from. A web page can only call it if its origin is trusted: the same machine, Jan itself, or a host you list in Trusted Hosts. Requests without a browser origin (SDKs, scripts, curl, Claude Code) work as before.\n- Server-side tool execution stays opt-in for every endpoint. Requests to the local API run MCP tools only when Settings > Local API Server allows server-side tool execution.\n- Paths are checked before Jan reads or writes them. Thread and assistant ids, and the file operations extensions use, stay inside Jan's data folder.\n- The Claude Code integration writes your shell profile safely. Values are quoted, unusual variable names are refused, and Jan's lines are kept in one marked block that Reset removes completely without touching your own lines.\n- The agent's file tools no longer follow a link out of their workspace, and folders such as your home, credentials and startup folders can't be attached as writable.\n- Windows: Jan runs system tools from the Windows system folder, and sign-in links are opened without going through `cmd`.\n- MCP sign-in only uses web addresses (`http`/`https`) for its endpoints.\n## What you might notice\n- Trusted Hosts for browser-based clients. A web app on another machine (for example Open WebUI's direct connection) or a browser extension calling Jan's API needs its host added to Settings > Local API Server > Trusted Hosts. Entries can include a scheme, so `app://obsidian.md` works for Obsidian plugins (thanks to @SnowingFox, #8608). Pages without a normal origin (local files, sandboxed frames) can be allowed by listing `file://` or `null`.\n- The CORS switch now takes effect, and it starts on after updating. In earlier versions it was shown but had no effect.\n- Custom environment variables for Claude Code: keys that change how programs are found (`PATH`, `PATHEXT`, `SystemRoot`, `ComSpec`…",
+      "recent_releases": [
+        {
+          "tag": "v0.8.8",
+          "version": "v0.8.8",
+          "published_at": "2026-10-28T03:31:54Z",
+          "url": "https://github.com/janhq/jan/releases/tag/v0.8.8",
+          "bump_type": "patch",
+          "highlight_count": 5
+        },
+        {
+          "tag": "v0.8.7",
+          "version": "v0.8.7",
+          "published_at": "2026-10-20T04:33:57Z",
+          "url": "https://github.com/janhq/jan/releases/tag/v0.8.7",
+          "bump_type": "patch",
+          "highlight_count": 3
+        },
+        {
+          "tag": "v0.8.6",
+          "version": "v0.8.6",
+          "published_at": "2026-10-09T09:03:08Z",
+          "url": "https://github.com/janhq/jan/releases/tag/v0.8.6",
+          "bump_type": "patch",
+          "highlight_count": 3
+        }
+      ],
+      "family": null,
+      "track": null
+    }
+  ],
+  "trending_repos": [
+    {
+      "repo": "wrong-nebula/sculta",
+      "name": "sculta",
+      "description": "A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server",
+      "description_zh": "",
+      "stars": 41548,
+      "language": "Rust",
+      "created_at": "2026-12-02",
+      "pushed_at": "2026-12-29",
+      "url": "https://github.com/wrong-nebula/sculta",
+      "topics": [
+        "3d",
+        "3mf",
+        "ai-agents",
+        "cad"
+      ]
+    },
+    {
+      "repo": "kajisho5/ffmpeg-skill",
+      "name": "ffmpeg-skill",
+      "description": "Video editing for AI agents: say what should change, one call makes it with FFmpeg on your machine and checks the file. Captions, vertical, pauses out, loudness. For Claude Code, Cursor and Codex. No cloud, no API keys.",
+      "description_zh": "",
+      "stars": 19068,
+      "language": "Rust",
+      "created_at": "2026-09-03",
+      "pushed_at": "2026-12-29",
+      "url": "https://github.com/kajisho5/ffmpeg-skill",
+      "topics": [
+        "agent-skills",
+        "ai-agents",
+        "audio-processing",
+        "captions"
+      ]
+    },
+    {
+      "repo": "PopostAI/popost",
+      "name": "popost",
+      "description": "Remake viral videos and image posts with AI agents. Turn links from 10+ platforms, including TikTok, Instagram, and YouTube, into editable projects. 200+ templates and support for 20+ agents including Codex and Claude Co",
+      "description_zh": "",
+      "stars": 12714,
+      "language": "TypeScript",
+      "created_at": "2026-11-19",
+      "pushed_at": "2026-12-29",
+      "url": "https://github.com/PopostAI/popost",
+      "topics": [
+        "agent-skills",
+        "ai-agents",
+        "ai-video",
+        "carousel-generator"
+      ]
+    },
+    {
+      "repo": "wangzan101/Mika",
+      "name": "Mika",
+      "description": "An on-device AI agent for Android that operates apps and the web to get things done for you.",
+      "description_zh": "",
+      "stars": 12297,
+      "language": "Kotlin",
+      "created_at": "2026-10-29",
+      "pushed_at": "2026-12-29",
+      "url": "https://github.com/wangzan101/Mika",
+      "topics": [
+        "accessibility",
+        "ai-agent",
+        "android",
+        "automation"
+      ]
+    },
+    {
+      "repo": "openfilm/openfilm",
+      "name": "openfilm",
+      "description": "The open source AI video agent: turns any coding agent into a video agent, with editors to change anything it makes.",
+      "description_zh": "",
+      "stars": 11749,
+      "language": "JavaScript",
+      "created_at": "2026-10-04",
+      "pushed_at": "2026-12-29",
+      "url": "https://github.com/openfilm/openfilm",
+      "topics": [
+        "ai-video",
+        "claude-code",
+        "codex",
+        "coding-agents"
+      ]
+    },
+    {
+      "repo": "mdiri-ai/SoduWork",
+      "name": "SoduWork",
+      "description": "The AI-native engine for teams and their agents. Multi-harness, multi-agent, self-hosted.",
+      "description_zh": "",
+      "stars": 10363,
+      "language": "JavaScript",
+      "created_at": "2026-10-29",
+      "pushed_at": "2026-12-29",
+      "url": "https://github.com/mdiri-ai/SoduWork",
+      "topics": [
+        "agent-harness",
+        "agent-orchestration",
+        "agent-workflows",
+        "ai-agents"
+      ]
     }
   ]
 }

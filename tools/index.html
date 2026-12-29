@@ -52,56 +52,6 @@ permalink: /tools/
     </div>
   </header>
 
-  <section class="tools-telemetry" aria-label="工具矩阵概览">
-    <div class="telemetry-card telemetry-card--static">
-      <div class="telemetry-card__label">
-        <span class="material-symbols-rounded" aria-hidden="true">apps</span>
-        <span>工具矩阵总量</span>
-      </div>
-      <div class="telemetry-card__value">
-        <span>{{ tool_count }}</span>
-        <span class="telemetry-card__unit">个工具</span>
-      </div>
-      <div class="telemetry-card__sub">覆盖 {{ category_count }} 大常用场景</div>
-    </div>
-
-    <button type="button" class="telemetry-card telemetry-card--local" data-tool-local-toggle aria-pressed="false">
-      <div class="telemetry-card__label">
-        <span class="tools-pulse-dot tools-pulse-dot--sm" aria-hidden="true"></span>
-        <span>纯本地引擎</span>
-      </div>
-      <div class="telemetry-card__value">
-        <span>{{ local_count }}</span>
-        <span class="telemetry-card__unit">/ {{ tool_count }}</span>
-      </div>
-      <div class="telemetry-card__meter" aria-hidden="true">
-        <span class="telemetry-card__meter-fill" style="width: {{ local_pct }}%"></span>
-      </div>
-      <div class="telemetry-card__sub">{{ local_pct }}% 离线可用 · 点击仅看纯本地</div>
-    </button>
-
-    <button type="button" class="telemetry-card telemetry-card--featured" data-tool-featured-toggle aria-pressed="false">
-      <div class="telemetry-card__label">
-        <span class="material-symbols-rounded" aria-hidden="true">auto_awesome</span>
-        <span>高频精选推荐</span>
-      </div>
-      <div class="telemetry-card__value telemetry-card__value--accent">
-        <span>{{ featured_count }}</span>
-        <span class="telemetry-card__unit">款核心</span>
-      </div>
-      <div class="telemetry-card__sub">房贷、JSON、正则、番茄钟等 · 点击筛选</div>
-    </button>
-
-    <a class="telemetry-card telemetry-card--recent" href="#tools-catalog" data-tool-recent-card>
-      <div class="telemetry-card__label">
-        <span class="material-symbols-rounded" aria-hidden="true">history</span>
-        <span>最近使用</span>
-      </div>
-      <div class="telemetry-card__value telemetry-card__value--text" data-tool-recent-title>随开随用</div>
-      <div class="telemetry-card__sub" data-tool-recent-sub>打开任意工具后自动记录到本地</div>
-    </a>
-  </section>
-
   <section class="tools-recent-bar" data-tools-recent-bar hidden aria-label="最近使用的工具">
     <div class="tools-recent-bar__label">
       <span class="material-symbols-rounded" aria-hidden="true">history</span>
@@ -119,6 +69,10 @@ permalink: /tools/
 
     <div class="tools-controls">
       <p class="tools-filter-status" data-tool-filter-status aria-live="polite">显示全部 {{ tool_count }} 个工具</p>
+      <div class="tools-quick-toggles" role="group" aria-label="快捷筛选">
+        <button type="button" class="tools-quick-pill" data-tool-featured-toggle aria-pressed="false">精选 ({{ featured_count }})</button>
+        <button type="button" class="tools-quick-pill" data-tool-local-toggle aria-pressed="false">纯本地 ({{ local_count }})</button>
+      </div>
       <div class="tools-view-switch" role="group" aria-label="切换布局视图">
         <button type="button" class="is-active" data-tool-view="grid" aria-pressed="true" title="网格卡片视图">
           <span class="material-symbols-rounded" aria-hidden="true">grid_view</span>
@@ -168,4 +122,4 @@ permalink: /tools/
     <button type="button" data-tools-clear>清除筛选</button>
   </div>
 </section>
-<script src="{{ site.baseurl }}/assets/js/tools-hub.js"></script>
+<script src="{{ site.baseurl }}/assets/js/tools-hub.js?v={{ site.time | date: '%s' }}" defer></script>

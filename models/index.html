@@ -9,6 +9,7 @@ permalink: /models/
 {% assign provider_count = catalog.providers | size %}
 
 <section class="ai-hub" data-ai-catalog-app data-baseurl="{{ site.baseurl }}">
+  {% include ai-subnav.html %}
   <header class="ai-hero ai-hero--catalog">
     <div class="ai-hero__catalog-row">
       <div class="ai-hero__main">
@@ -16,17 +17,13 @@ permalink: /models/
           <span class="ai-live-dot" aria-hidden="true"></span>
           <span>MODEL ATLAS · 每日自动同步 · {{ catalog.updated_at | slice: 0, 10 }}</span>
         </div>
-        <h1>AI 模型图谱</h1>
-        <p>收录 {{ provider_count }} 大海内外一线原厂 {{ model_count }} 款在役主力模型。专注清晰的官方单价、上下文窗口、全模态能力与 API ID 速查，随时一键带入成本罗盘精算月账单。</p>
+        <h1>AI 模型与定价</h1>
+        <p>收录 {{ provider_count }} 大海内外一线原厂 {{ model_count }} 款在役主力模型。专注清晰的官方单价、上下文窗口、全模态能力与 API ID 速查，随时一键带入 API 算账精算月账单。</p>
         <div class="ai-hero__toolbar">
           <div class="ai-segmented" role="group" aria-label="计价币种">
             <button type="button" class="is-active" data-currency="CNY" aria-pressed="true">¥ 人民币</button>
             <button type="button" data-currency="USD" aria-pressed="false">$ 美元</button>
           </div>
-          <a class="button button--primary" href="{{ site.baseurl }}/models/cost/">
-            <span class="material-symbols-rounded" aria-hidden="true">calculate</span>
-            <span>打开成本罗盘</span>
-          </a>
           <span class="ai-fx-pill"><span class="material-symbols-rounded" aria-hidden="true">currency_exchange</span>1 USD = ¥{{ catalog.fx.usd_cny }}</span>
         </div>
       </div>
