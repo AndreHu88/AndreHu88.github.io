@@ -19,6 +19,12 @@
       measureShortcuts();
       if ('ResizeObserver' in window) new ResizeObserver(measureShortcuts).observe(shortcuts);
       else window.addEventListener('resize', measureShortcuts);
+      if (typeof shortcuts.querySelector === 'function' && shortcuts.scrollWidth > shortcuts.clientWidth) {
+        var activeShortcut = shortcuts.querySelector('[aria-current]');
+        if (activeShortcut && typeof activeShortcut.scrollIntoView === 'function') {
+          activeShortcut.scrollIntoView({ inline: 'center', block: 'nearest' });
+        }
+      }
     }
 
     if (!directory) return;

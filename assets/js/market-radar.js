@@ -54,6 +54,260 @@
     });
   }
 
+  function toFinite(val) {
+    if (val === null || val === undefined || val === '') return NaN;
+    var n = Number(val);
+    return Number.isFinite(n) ? n : NaN;
+  }
+
+  function classifyTempTone(score) {
+    var s = toFinite(score);
+    if (!Number.isFinite(s)) return 'mid';
+    if (s < 35) return 'cool';
+    if (s < 70) return 'mid';
+    if (s < 85) return 'warm';
+    return 'hot';
+  }
+
+  function mapBandKeyToTone(bandKey, score) {
+    if (bandKey === 'freezing' || bandKey === 'cool') return 'cool';
+    if (bandKey === 'mild') return 'mid';
+    if (bandKey === 'warm') return 'warm';
+    if (bandKey === 'hot') return 'hot';
+    return classifyTempTone(score);
+  }
+
+  function buildReadableTemperatureModel(snapshot) {
+    var t = (snapshot && snapshot.temperature) || {};
+    var series = (snapshot && snapshot.series) || {};
+    var comps = Array.isArray(t.components) ? t.components : [];
+    var score = toFinite(t.score);
+    var rawLabel = String(t.label || '');
+    var labelParts = rawLabel.split('·').map(function (p) { return p.trim(); }).filter(Boolean);
+    var actionTitle = labelParts.length > 1 ? labelParts[labelParts.length - 1] : rawLabel;
+
+    var items = comps.map(function (c) {
+      var rawCs = toFinite(c.score);
+      var cs = Number.isFinite(rawCs) ? clamp(rawCs, 0, 100) : 50;
+      var key = c.key || '';
+      var tone = classifyTempTone(cs);
+      var name = c.label || '';
+      var valueText = '';
+      var tag = '';
+      var meaning = '';
+
+      if (key === 'equity') {
+        var spVal = toFinite(series.SP500 && series.SP500.latest);
+        name = '美股位置';
+        valueText = Number.isFinite(spVal) ? ('标普 ' + formatNumber(spVal, 0)) : '标普 500';
+        tag = cs >= 75 ? '偏高位' : cs <= 30 ? '偏低位' : '温和区';
+        meaning = cs >= 75
+          ? '处近 3 年偏高位，追高性价比下降'
+          : cs <= 30
+            ? '处近 3 年偏低位，估值安全边际较足'
+            : '处近 3 年温和区间，整体估值居中';
+      } else if (key === 'volatility') {
+        var vixVal = toFinite(series.VIXCLS && series.VIXCLS.latest);
+        name = '恐慌情绪';
+        valueText = Number.isFinite(vixVal) ? ('VIX ' + vixVal.toFixed(1)) : 'VIX 指数';
+        tag = Number.isFinite(vixVal)
+          ? (vixVal < 16 ? '偏淡定' : vixVal > 25 ? '恐慌升' : '常态区')
+          : (cs >= 70 ? '偏淡定' : cs <= 35 ? '恐慌升' : '常态区');
+        meaning = Number.isFinite(vixVal)
+          ? (vixVal < 16 ? '波动平稳偏淡定，暂无恐慌抛压' : vixVal > 25 ? '恐慌情绪升温，短期易剧烈震荡' : '波动处于常态区间，情绪相对理性')
+          : (cs >= 70 ? '情绪偏松弛，暂无明显恐慌' : cs <= 35 ? '波动明显抬升，注意控制回撤' : '波动处于常态区间');
+      } else if (key === 'credit') {
+        var hyVal = toFinite(series.BAMLH0A0HYM2 && series.BAMLH0A0HYM2.latest);
+        name = '信用利差';
+        valueText = Number.isFinite(hyVal) ? ('利差 ' + hyVal.toFixed(2) + '%') : '高收益债利差';
+        // credit score = 100 - percentile_3y (low score = spread high vs 3y = tighter credit)
+        tag = cs <= 35 ? '较3年偏宽' : cs >= 70 ? '较3年偏窄' : '平稳区';
+        meaning = cs <= 35
+          ? (Number.isFinite(hyVal) && hyVal < 4.5
+            ? '利差高于近 3 年多数时候（绝对水平仍温和），风险补偿回升'
+            : '信用利差处近 3 年高位，市场趋于谨慎避险')
+          : cs >= 70
+            ? '信用利差处近 3 年低位，市场风险偏好较高、违约担忧轻'
+            : '信用利差处于近 3 年常规区间，融资环境整体平稳';
+      } else if (key === 'rate') {
+        var rVal = toFinite(series.DGS10 && series.DGS10.latest);
+        name = '资金成本';
+        valueText = Number.isFinite(rVal) ? ('10Y美债 ' + rVal.toFixed(2) + '%') : '10Y 美债';
+        tag = cs >= 75 ? '利率高位' : cs <= 30 ? '利率偏低' : '利率适中';
+        meaning = cs >= 75
+          ? '无风险利率处近 3 年高位，压制成长股估值'
+          : cs <= 30
+            ? '无风险利率处偏低位，对权益估值较友好'
+            : '利率处于温和区间，估值压力可控';
+      } else if (key === 'real_rate') {
+        var tipVal = toFinite(series.DFII10 && series.DFII10.latest);
+        name = '真实利率';
+        valueText = Number.isFinite(tipVal) ? ('TIPS ' + tipVal.toFixed(2) + '%') : '10Y TIPS';
+        tag = cs >= 75 ? '成本偏高' : cs <= 30 ? '成本偏低' : '中性水平';
+        meaning = cs >= 75
+          ? '扣通胀后利率仍高，压制黄金与长久期资产'
+          : cs <= 30
+            ? '真实利率偏低，利好黄金与成长资产'
+            : '真实资金成本适中，对大类资产影响中性';
+      }
+
+      return {
+        key: key,
+        name: name,
+        valueText: valueText,
+        tag: tag,
+        meaning: meaning,
+        weight: toFinite(c.weight) || 0,
+        score: Math.round(cs),
+        tone: tone
+      };
+    });
+
+    var pushes = items
+      .filter(function (x) { return x.score >= 70; })
+      .sort(function (a, b) { return b.score - a.score; });
+    var cools = items
+      .filter(function (x) { return x.score <= 35; })
+      .sort(function (a, b) { return a.score - b.score; });
+
+    var bandKey = String(t.band_key || 'mild');
+    return {
+      score: Number.isFinite(score) ? score : null,
+      tone: mapBandKeyToTone(bandKey, score),
+      bandKey: bandKey,
+      weather: String(t.weather || ''),
+      actionTitle: actionTitle,
+      summary: String(t.summary || ''),
+      items: items,
+      pushes: pushes,
+      cools: cools
+    };
+  }
+
+  function interpretMacroSignal(id, item) {
+    if (!item) return { subtitle: '', signal: '', tone: 'neutral' };
+    var latest = toFinite(item.latest);
+    var pct = toFinite(item.percentile_3y);
+    var fallbackTip = item.plain_tip || '暂无解读信号';
+
+    if (id === 'CN10Y') {
+      if (!Number.isFinite(pct)) return { subtitle: '国内无风险基准', signal: fallbackTip, tone: 'neutral' };
+      return {
+        subtitle: '国内无风险基准',
+        signal: pct <= 30
+          ? '利率处近 3 年低位，纯债/理财收益偏薄，高股息更吃香'
+          : pct >= 70
+            ? '利率处近 3 年偏高位，固收与国债配置性价比提升'
+            : '无风险利率处温和区间，股债性价比相对均衡',
+        tone: pct >= 70 ? 'good' : 'neutral'
+      };
+    }
+    if (id === 'DGS10') {
+      if (!Number.isFinite(pct)) return { subtitle: '全球定价之锚', signal: fallbackTip, tone: 'neutral' };
+      return {
+        subtitle: '全球定价之锚',
+        signal: pct >= 70
+          ? '处近 3 年高位，对全球高估值科技成长股有压制'
+          : pct <= 30
+            ? '处近 3 年低位，全球资金成本宽松、利好权益估值'
+            : '利率处近 3 年常态区间，对股市估值压力可控',
+        tone: pct >= 70 ? 'warn' : (pct <= 30 ? 'good' : 'neutral')
+      };
+    }
+    if (id === 'CN_US_SPREAD_10Y') {
+      if (!Number.isFinite(latest)) return { subtitle: '中债减美债利差', signal: fallbackTip, tone: 'neutral' };
+      return {
+        subtitle: '中债减美债利差',
+        signal: latest <= -2.5
+          ? '倒挂较深，人民币汇率与外资流向易受阶段性压制'
+          : latest < 0
+            ? '仍处倒挂区间，跨境资金对利差与汇差较敏感'
+            : '利差转正，人民币资产对跨境资金吸引力回升',
+        tone: latest <= -2.5 ? 'warn' : (latest >= 0 ? 'good' : 'neutral')
+      };
+    }
+    if (id === 'DEXCHUS') {
+      if (!Number.isFinite(pct)) return { subtitle: '1 美元兑人民币', signal: fallbackTip, tone: 'neutral' };
+      return {
+        subtitle: '1 美元兑人民币',
+        signal: pct <= 30
+          ? '处近 3 年偏低位，人民币相对偏强、换外币成本更省'
+          : pct >= 70
+            ? '处近 3 年偏高位，人民币偏弱、海外资产汇兑收益增厚'
+            : '汇率在近 3 年区间内平稳运行，换汇成本居中',
+        tone: pct <= 30 ? 'good' : (pct >= 70 ? 'warn' : 'neutral')
+      };
+    }
+    if (id === 'VIXCLS') {
+      if (!Number.isFinite(latest)) return { subtitle: '美股波动情绪', signal: fallbackTip, tone: 'neutral' };
+      return {
+        subtitle: '美股波动情绪',
+        signal: latest < 16
+          ? '情绪偏淡定（<16），市场暂无明显恐慌抛压'
+          : latest > 25
+            ? '恐慌明显升温（>25），短期波动放大、注意控回撤'
+            : '波动处于常态（16–25），市场情绪整体理性',
+        tone: latest < 16 ? 'good' : (latest > 25 ? 'warn' : 'neutral')
+      };
+    }
+    if (id === 'BAMLH0A0HYM2') {
+      if (!Number.isFinite(pct) && !Number.isFinite(latest)) {
+        return { subtitle: '企业发债风险溢价', signal: fallbackTip, tone: 'neutral' };
+      }
+      if (Number.isFinite(pct) && pct >= 70) {
+        return {
+          subtitle: '企业发债风险溢价',
+          signal: Number.isFinite(latest) && latest < 4.5
+            ? '处近 3 年相对高位（绝对水平仍温和），风险补偿边际抬升'
+            : '利差处近 3 年高位，信用收缩风险抬升、宜偏防御',
+          tone: Number.isFinite(latest) && latest >= 5.0 ? 'warn' : 'neutral'
+        };
+      }
+      if (Number.isFinite(pct) && pct <= 30) {
+        return {
+          subtitle: '企业发债风险溢价',
+          signal: '处近 3 年偏低位，企业融资顺畅、市场违约担忧很低',
+          tone: 'good'
+        };
+      }
+      return {
+        subtitle: '企业发债风险溢价',
+        signal: Number.isFinite(latest) && latest >= 5.0
+          ? '利差明显走宽，信用收缩风险抬升、宜偏防御'
+          : '信用利差处于常规区间，流动性整体平稳',
+        tone: Number.isFinite(latest) && latest >= 5.0 ? 'warn' : 'neutral'
+      };
+    }
+    return {
+      subtitle: item.market || '',
+      signal: fallbackTip,
+      tone: 'neutral'
+    };
+  }
+
+  function formatSyncTimeCN(isoStr) {
+    if (!isoStr) return '';
+    var dt = new Date(isoStr);
+    if (!Number.isFinite(dt.getTime())) return '';
+    try {
+      var parts = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Asia/Shanghai',
+        month: '2-digit',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false
+      }).formatToParts(dt);
+      var map = {};
+      parts.forEach(function (p) { map[p.type] = p.value; });
+      if (map.month && map.day && map.hour && map.minute) {
+        var hh = map.hour === '24' ? '00' : map.hour;
+        return map.month + '-' + map.day + ' ' + hh + ':' + map.minute;
+      }
+    } catch (e) {}
+    return '';
+  }
+
   function formatMarketBrief(snapshot) {
     if (!snapshot || !snapshot.series) return '';
     var lines = ['【市场速报 · ' + snapshot.as_of + '】'];
@@ -491,45 +745,104 @@
 
     function renderTemperature() {
       if (!tempEl || !snapshot.temperature) return;
-      var t = snapshot.temperature;
-      var score = Number(t.score);
-      var bandKey = escapeHtml(t.band_key || 'mild');
-      var comps = Array.isArray(t.components) ? t.components : [];
-      var digest = Array.isArray(snapshot.digest) ? snapshot.digest : [];
-      var compHtml = comps.map(function (c) {
-        var cs = clamp(Number(c.score) || 0, 0, 100);
-        var tone = cs <= 35 ? 'low' : cs >= 70 ? 'high' : 'mid';
-        return '<div class="mk-temp-comp">' +
+      var model = buildReadableTemperatureModel(snapshot);
+      var score = model.score;
+      var scorePos = Number.isFinite(score) ? clamp(score, 2, 98) : 50;
+      var isDesktop = typeof window === 'undefined' || window.innerWidth > 720;
+
+      var driverChips = [];
+      if (model.pushes.length) {
+        var pushText = model.pushes.slice(0, 2).map(function (x) { return x.name + ' ' + x.score + '°'; }).join('、');
+        if (model.pushes.length > 2) pushText += ' 等 ' + model.pushes.length + ' 项';
+        driverChips.push('<span class="mk-driver-chip mk-driver-chip--warm"><b>推高</b>' + escapeHtml(pushText) + '</span>');
+      }
+      if (model.cools.length) {
+        var coolText = model.cools.slice(0, 2).map(function (x) { return x.name + ' ' + x.score + '°'; }).join('、');
+        driverChips.push('<span class="mk-driver-chip mk-driver-chip--cool"><b>缓冲</b>' + escapeHtml(coolText) + '</span>');
+      }
+      if (!driverChips.length) {
+        driverChips.push('<span class="mk-driver-chip mk-driver-chip--mid"><b>均衡</b>各项因子均处于温和区间</span>');
+      }
+
+      var compHtml = model.items.map(function (c) {
+        return '<div class="mk-temp-comp" title="' + escapeHtml(c.name + '（' + c.valueText + '，权重 ' + c.weight + '%）：' + c.meaning) + '">' +
           '<div class="mk-temp-comp__row">' +
-            '<span>' + escapeHtml(c.label) + '</span>' +
-            '<b>' + cs.toFixed(0) + '° <small>(' + escapeHtml(c.weight) + '%)</small></b>' +
+            '<div class="mk-temp-comp__title">' +
+              '<strong>' + escapeHtml(c.name) + '</strong>' +
+              (c.valueText ? '<span class="mk-temp-comp__val">' + escapeHtml(c.valueText) + '</span>' : '') +
+            '</div>' +
+            '<div class="mk-bar-track mk-bar-track--thin"><i class="mk-bar-fill mk-bar-fill--' + c.tone + '" style="width:' + clamp(c.score, 3, 100) + '%"></i></div>' +
+            '<div class="mk-temp-comp__score mk-tone--' + c.tone + '">' +
+              '<b>' + c.score + '°</b>' +
+              '<small>' + escapeHtml(c.tag || ('占' + c.weight + '%')) + '</small>' +
+            '</div>' +
           '</div>' +
-          '<div class="mk-bar-track"><i class="mk-bar-fill mk-bar-fill--' + tone + '" style="width:' + clamp(cs, 3, 100) + '%"></i></div>' +
+          (c.meaning ? '<p class="mk-temp-comp__meaning">' + escapeHtml(c.meaning) + '</p>' : '') +
         '</div>';
       }).join('');
 
-      var digestHtml = digest.length
-        ? '<ul class="mk-temp-digest">' + digest.map(function (line) {
-            return '<li>' + escapeHtml(line) + '</li>';
-          }).join('') + '</ul>'
-        : '';
+      var detailsHtml =
+            '<details class="mk-temp-details" data-mk-temp-details' + (isDesktop ? ' open' : '') + '>' +
+              '<summary class="mk-temp-details__toggle">' +
+                '<span>查看 5 项大白话拆解</span>' +
+                '<span class="material-symbols-rounded" aria-hidden="true">expand_more</span>' +
+              '</summary>' +
+              '<div class="mk-temp-comps">' + compHtml + '</div>' +
+            '</details>';
 
       tempEl.innerHTML =
-        '<div class="mk-temp-card mk-temp-card--' + bandKey + '">' +
+        '<div class="mk-temp-card mk-temp-card--' + escapeHtml(model.bandKey) + '">' +
           '<div class="mk-temp-main">' +
-            '<div class="mk-temp-gauge">' +
-              '<span class="mk-temp-kicker">全市场综合温度</span>' +
+            '<div class="mk-temp-hero">' +
+              '<div class="mk-temp-hero__top">' +
+                '<span class="mk-temp-kicker">全市场综合温度</span>' +
+                '<span class="mk-temp-weather mk-temp-weather--' + model.tone + '">' + escapeHtml(model.weather) + '</span>' +
+              '</div>' +
               '<div class="mk-temp-score-row">' +
                 '<strong class="mk-temp-score">' + (Number.isFinite(score) ? score.toFixed(1) : '—') + '°</strong>' +
-                '<span class="mk-temp-weather">' + escapeHtml(t.weather || '') + '</span>' +
+                '<span class="mk-temp-score-note">0° 低估捡漏 · 100° 高热控仓</span>' +
               '</div>' +
-              '<p class="mk-temp-label">' + escapeHtml(t.label || '') + '</p>' +
+              '<div class="mk-temp-scale" role="img" aria-label="' + escapeHtml('市场综合温度 ' + (Number.isFinite(score) ? score.toFixed(1) + '度' : '未知') + '，处于0到100度区间') + '">' +
+                '<div class="mk-temp-scale__track">' +
+                  '<span class="mk-temp-scale__seg mk-temp-scale__seg--cool"></span>' +
+                  '<span class="mk-temp-scale__seg mk-temp-scale__seg--mid"></span>' +
+                  '<span class="mk-temp-scale__seg mk-temp-scale__seg--warm"></span>' +
+                  '<span class="mk-temp-scale__seg mk-temp-scale__seg--hot"></span>' +
+                  '<i class="mk-temp-scale__pin mk-tone-bg--' + model.tone + '" style="left:' + scorePos.toFixed(1) + '%"></i>' +
+                '</div>' +
+                '<div class="mk-temp-scale__ticks">' +
+                  '<span>0° 恐慌低估</span>' +
+                  '<span>50° 中性</span>' +
+                  '<span>100° 过热控仓</span>' +
+                '</div>' +
+              '</div>' +
             '</div>' +
-            '<p class="mk-temp-summary">' + escapeHtml(t.summary || '') + '</p>' +
+            '<div class="mk-temp-advice">' +
+              '<div class="mk-temp-advice__head"><span>操作参考</span><strong>' + escapeHtml(model.actionTitle) + '</strong></div>' +
+              '<p class="mk-temp-summary">' + escapeHtml(model.summary) + '</p>' +
+            '</div>' +
           '</div>' +
-          '<div class="mk-temp-comps">' + compHtml + '</div>' +
-        '</div>' +
-        digestHtml;
+          '<div class="mk-temp-breakdown">' +
+            '<div class="mk-temp-drivers">' +
+              '<span class="mk-temp-drivers__label">温度构成</span>' +
+              '<div class="mk-temp-drivers__chips">' + driverChips.join('') + '</div>' +
+            '</div>' +
+            detailsHtml +
+          '</div>' +
+        '</div>';
+
+      var detailsEl = tempEl.querySelector('[data-mk-temp-details]');
+      if (detailsEl && typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
+        var desktopMq = window.matchMedia('(min-width: 721px)');
+        var syncDetailsOpen = function (ev) {
+          detailsEl.open = Boolean(ev.matches);
+        };
+        if (typeof desktopMq.addEventListener === 'function') {
+          desktopMq.addEventListener('change', syncDetailsOpen);
+        } else if (typeof desktopMq.addListener === 'function') {
+          desktopMq.addListener(syncDetailsOpen);
+        }
+      }
     }
 
     function renderCoreGrid() {
@@ -681,6 +994,7 @@
         var item = snapshot.series[id];
         if (!item) return '';
         var zone = classifyPercentileZone(item.percentile_3y);
+        var info = interpretMacroSignal(id, item);
         var deltaText = item.change_mode === 'bp'
           ? (item.change_30d >= 0 ? '+' : '') + Math.round(item.change_30d * 100) + 'bp'
           : item.change_mode === 'pct'
@@ -688,15 +1002,21 @@
             : (item.change_30d >= 0 ? '+' : '') + item.change_30d.toFixed(1);
         var deltaVal = item.change_mode === 'pct' ? item.change_30d_pct : item.change_30d;
 
-        return '<button type="button" class="mk-anchor-card mk-anchor-card--compact" data-open-modal="' + escapeHtml(id) + '" title="' + escapeHtml(item.plain_tip || '点击查看高清历史曲线') + '">' +
+        return '<button type="button" class="mk-anchor-card" data-open-modal="' + escapeHtml(id) + '" title="' + escapeHtml(item.plain_tip || '点击查看 3 年历史曲线') + '">' +
           '<div class="mk-anchor-card__head">' +
-            '<strong>' + escapeHtml(item.short_name || item.name) + '</strong>' +
-            '<small class="' + dirClass(deltaVal) + '">' + escapeHtml(deltaText) + '</small>' +
+            '<div class="mk-anchor-card__title">' +
+              '<strong>' + escapeHtml(item.short_name || item.name) + '</strong>' +
+              (info.subtitle ? '<span class="mk-anchor-card__sub">' + escapeHtml(info.subtitle) + '</span>' : '') +
+            '</div>' +
+            '<small class="' + dirClass(deltaVal) + '">30日 ' + escapeHtml(deltaText) + '</small>' +
           '</div>' +
-          '<div class="mk-anchor-card__val">' + formatNumber(item.latest, item.decimals) +
-            (item.unit ? '<span class="mk-hero-card__unit">' + escapeHtml(item.unit.trim()) + '</span>' : '') +
+          '<div class="mk-anchor-card__val-row">' +
+            '<div class="mk-anchor-card__val">' + formatNumber(item.latest, item.decimals) +
+              (item.unit ? '<span class="mk-hero-card__unit">' + escapeHtml(item.unit.trim()) + '</span>' : '') +
+            '</div>' +
+            '<span class="mk-anchor-zone">' + escapeHtml(zone.label) + '</span>' +
           '</div>' +
-          '<div class="mk-anchor-card__meta"><span>' + escapeHtml(zone.label) + '</span><span>点看大图 ↗</span></div>' +
+          (info.signal ? '<p class="mk-anchor-card__signal mk-anchor-card__signal--' + info.tone + '">' + escapeHtml(info.signal) + '</p>' : '') +
         '</button>';
       }).join('');
 
@@ -728,25 +1048,36 @@
 
       var header = '<div class="mk-val-row mk-val-row--head">' +
         '<span>指数 / 代表 ETF</span>' +
-        '<span>状态</span>' +
-        thBtn('pe_pct', 'PE-TTM（历史分位）') +
-        thBtn('pb', 'PB') +
+        '<span>分位状态</span>' +
+        thBtn('pe_pct', '市盈率 PE（历史分位）') +
+        thBtn('pb', '市净率 PB') +
         thBtn('dividend', '股息率（分红）') +
-        thBtn('roe', 'ROE') +
+        thBtn('roe', '盈利 ROE') +
       '</div>';
 
       var rows = sorted.map(function (v) {
-        var eva = evaMeta[v.eva_type] || evaMeta.mid;
+        var pePct = toFinite(v.pe_percentile);
+        var hasPePct = Number.isFinite(pePct);
+        var derivedKey = hasPePct
+          ? (pePct < 30 ? 'low' : pePct >= 70 ? 'high' : 'mid')
+          : (v.eva_type || 'mid');
+        var eva = evaMeta[derivedKey] || evaMeta.mid;
+        var rawEva = evaMeta[v.eva_type] || eva;
+        var evaTip = !hasPePct
+          ? ('估值评级：' + eva.label)
+          : derivedKey !== v.eva_type
+            ? ('按 PE 历史分位（' + Math.round(pePct) + '%）归类为「' + eva.label + '」；蛋卷综合模型参考为「' + rawEva.label + '」')
+            : ('PE 历史分位 ' + Math.round(pePct) + '%，处于' + eva.label + '区间');
         var beatBond = v.dividend_yield > cn10y;
         var spreadBond = round2(v.dividend_yield - cn10y);
-        var pctTone = v.pe_percentile <= 30 ? 'low' : v.pe_percentile >= 75 ? 'high' : 'mid';
+        var pctTone = derivedKey;
 
         return '<div class="mk-val-row">' +
           '<div class="mk-val-name"><strong>' + escapeHtml(v.name) + '</strong><small>' + escapeHtml(v.market) + ' · ETF ' + escapeHtml(v.etf_code) + '</small></div>' +
-          '<div><span class="mk-eva ' + eva.cls + '">' + eva.label + '</span></div>' +
+          '<div><span class="mk-eva ' + eva.cls + '" title="' + escapeHtml(evaTip) + '">' + eva.label + '</span></div>' +
           '<div class="mk-val-pe">' +
-            '<div class="mk-val-pe__top"><strong>' + v.pe.toFixed(2) + '</strong><small>' + Math.round(v.pe_percentile) + '%分位</small></div>' +
-            '<div class="mk-bar-track"><i class="mk-bar-fill mk-bar-fill--' + pctTone + '" style="width:' + clamp(v.pe_percentile, 3, 100) + '%"></i></div>' +
+            '<div class="mk-val-pe__top"><strong>' + v.pe.toFixed(2) + '</strong><small>' + (hasPePct ? (Math.round(pePct) + '%分位') : '—') + '</small></div>' +
+            '<div class="mk-bar-track mk-bar-track--thin"><i class="mk-bar-fill mk-bar-fill--' + pctTone + '" style="width:' + (hasPePct ? clamp(pePct, 3, 100) : 0) + '%"></i></div>' +
           '</div>' +
           '<div class="mk-val-num" data-label="PB">' + v.pb.toFixed(2) + '</div>' +
           '<div class="mk-val-div' + (beatBond ? ' is-beat' : '') + '" data-label="股息率">' +
@@ -790,7 +1121,8 @@
         if (state.activeTab === 'macro' && cnMacro) {
           metaTextEl.textContent = '截至 ' + (cnMacro.as_of || '—') + ' · 央行 / 统计局 / 海关总署 · 月度自动同步';
         } else {
-          metaTextEl.textContent = '截至 ' + (snapshot.as_of || '—') + ' · 红涨绿跌 · 工作日早晚自动同步';
+          var syncClock = formatSyncTimeCN(snapshot.updated_at);
+          metaTextEl.textContent = '截至 ' + (snapshot.as_of || '—') + (syncClock ? (' · 同步 ' + syncClock) : '') + ' · 红涨绿跌 · 工作日早晚自动同步';
         }
       }
       if (pushUrl && window.history && typeof window.history.replaceState === 'function') {
@@ -899,7 +1231,11 @@
     parseInitialTab: parseInitialTab,
     computeAssetRangeScale: computeAssetRangeScale,
     classifyPercentileZone: classifyPercentileZone,
+    classifyTempTone: classifyTempTone,
+    buildReadableTemperatureModel: buildReadableTemperatureModel,
+    interpretMacroSignal: interpretMacroSignal,
     sortValuations: sortValuations,
+    formatSyncTimeCN: formatSyncTimeCN,
     formatMarketBrief: formatMarketBrief,
     medianValue: medianValue,
     alignSeriesByDate: alignSeriesByDate,

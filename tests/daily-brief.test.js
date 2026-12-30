@@ -239,6 +239,8 @@ test('escapeHtml and safeUrl sanitize untrusted strings and javascript URLs', ()
   assert.equal(brief.escapeHtml('<script>"\'&'), '&lt;script&gt;&quot;&#39;&amp;');
   assert.equal(brief.safeUrl('javascript:alert(1)'), '');
   assert.equal(brief.safeUrl('https://github.com/AndreHu88'), 'https://github.com/AndreHu88');
+  assert.equal(brief.formatSyncTimeCN('2026-12-29T18:10:43.566Z'), '12-30 02:10');
+  assert.equal(brief.formatSyncTimeCN(''), '');
 });
 
 test('daily brief page, styles, navigation, homepage digest, about, and search are wired cleanly', () => {
@@ -272,7 +274,11 @@ test('daily brief page, styles, navigation, homepage digest, about, and search a
   assert.ok(feedSnapshot.tech_ai_news.every((x) => !/<[a-z]/i.test(x.summary || '')), 'tech news summary must not contain HTML tags');
   assert.ok(Array.isArray(feedSnapshot.github_hot) && feedSnapshot.github_hot.length > 0);
   assert.ok(feedSnapshot.fx_board && Array.isArray(feedSnapshot.fx_board.items) && feedSnapshot.fx_board.items.length >= 4);
-  assert.match(readFile('.github/workflows/sync-daily-brief.yml'), /node scripts\/sync-daily-brief\.mjs/);
+  const briefWorkflow = readFile('.github/workflows/sync-daily-brief.yml');
+  assert.match(briefWorkflow, /node scripts\/sync-daily-brief\.mjs/);
+  assert.match(briefWorkflow, /43 21 \* \* \*/);
+  assert.match(briefWorkflow, /17 0 \* \* \*/);
+  assert.match(briefWorkflow, /17 10 \* \* \*/);
 
   assert.ok(readNavigation().some(item => item.name === '早报' && item.url === '/brief/'));
 

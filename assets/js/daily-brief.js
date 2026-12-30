@@ -93,6 +93,29 @@
     return Math.max(0, Math.round((refUtc - parsed.getTime()) / 86400000));
   }
 
+  function formatSyncTimeCN(isoStr) {
+    if (!isoStr) return '';
+    var dt = new Date(isoStr);
+    if (!Number.isFinite(dt.getTime())) return '';
+    try {
+      var parts = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Asia/Shanghai',
+        month: '2-digit',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false
+      }).formatToParts(dt);
+      var map = {};
+      parts.forEach(function (p) { map[p.type] = p.value; });
+      if (map.month && map.day && map.hour && map.minute) {
+        var hh = map.hour === '24' ? '00' : map.hour;
+        return map.month + '-' + map.day + ' ' + hh + ':' + map.minute;
+      }
+    } catch (e) {}
+    return '';
+  }
+
   function formatChineseDateLabel(dateStr) {
     if (!dateStr) return '暂无更新日期';
     var m = String(dateStr).match(/^(\d{4})-(\d{2})-(\d{2})$/);
@@ -1118,8 +1141,11 @@
       dateMetaEl.innerHTML = '<i class="' + dotCls + '" aria-hidden="true"></i><span>' + escapeHtml(edition.label + ' · 每日实时情报') + '</span>';
     }
 
-    if (feedTimeEl && feed.updated_at) {
-      feedTimeEl.textContent = '情报同步于 ' + String(feed.as_of || edition.date);
+    if (feedTimeEl && (feed.updated_at || feed.as_of)) {
+      var syncClock = formatSyncTimeCN(feed.updated_at);
+      feedTimeEl.textContent = syncClock
+        ? ('情报同步于 ' + syncClock)
+        : ('情报同步于 ' + String(feed.as_of || edition.date));
     }
 
     if (leadEl) {
@@ -1242,6 +1268,7 @@
     CARD_IDS: CARD_IDS,
     escapeHtml: escapeHtml,
     safeUrl: safeUrl,
+    formatSyncTimeCN: formatSyncTimeCN,
     computeFreshness: computeFreshness,
     computeBestT20Deals: computeBestT20Deals,
     pickTopJargon: pickTopJargon,

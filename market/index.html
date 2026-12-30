@@ -51,26 +51,15 @@ permalink: /market/
 
   <!-- ==================== 视图一：全球行情 ==================== -->
   <div class="mk-panel" data-mk-panel="global">
-    <!-- 首屏市场温度计与宏观速读 -->
+    <!-- 首屏紧凑市场温度计横带 -->
     <section class="mk-temp-panel" data-mk-temperature aria-label="市场温度计总览"></section>
 
-    <!-- 6 格宏观与风险晴雨表 -->
-    <section class="mk-block mk-block--first" aria-labelledby="mk-macro-title">
-      <div class="mk-block__head">
-        <div>
-          <h2 id="mk-macro-title">宏观与风险晴雨表</h2>
-          <p>中国 10Y 国债、美国 10Y 国债、中美利差、美元/人民币、VIX 恐慌指数与高收益债信用利差，先看清全球资金成本与风险情绪。</p>
-        </div>
-      </div>
-      <div class="mk-anchor-grid" data-mk-macro></div>
-    </section>
-
-    <!-- 6 大全球代表资产 3×2 大看板 -->
-    <section class="mk-block" aria-labelledby="mk-core-title">
+    <!-- 核心市场资产（首屏直出大盘走势） -->
+    <section class="mk-block mk-block--first" aria-labelledby="mk-core-title">
       <div class="mk-block__head">
         <div>
           <h2 id="mk-core-title">核心市场资产</h2>
-          <p>上证指数、恒生指数、标普 500、纳斯达克、现货黄金与 WTI 原油，悬停走势图实时查价，点击标题展开高清大图。</p>
+          <p>上证指数、恒生指数、标普 500、纳斯达克、现货黄金与 WTI 原油，点选卡片切换主图，悬停曲线逐日查价。</p>
         </div>
       </div>
       <div class="mk-core-grid" data-mk-core-grid aria-label="6 大核心市场指标"></div>
@@ -81,10 +70,21 @@ permalink: /market/
       <div class="mk-block__head">
         <div>
           <h2 id="mk-val-title">核心宽基 ETF 估值与分红</h2>
-          <p>每日同步 PE-TTM、历史估值分位、PB、股息率（分红率）与 ROE，点击表头即可升降序排序；股息率高于当前 10Y 中债（{{ mr.series.CN10Y.latest }}%）自动标注。</p>
+          <p>PE 分位越低越便宜，股息率高于当前 10Y 中债（{{ mr.series.CN10Y.latest }}%）自动标红，ROE 越高盈利越稳；点击表头可排序。</p>
         </div>
       </div>
       <div class="mk-val-table" data-mk-valuations></div>
+    </section>
+
+    <!-- 6 格宏观与风险晴雨表 -->
+    <section class="mk-block" aria-labelledby="mk-macro-title">
+      <div class="mk-block__head">
+        <div>
+          <h2 id="mk-macro-title">宏观与风险晴雨表</h2>
+          <p>中美 10Y 国债、利差、汇率、VIX 波动与企业信用利差，附实时白话解读，点击任意卡片展开 3 年走势。</p>
+        </div>
+      </div>
+      <div class="mk-anchor-grid" data-mk-macro></div>
     </section>
   </div>
 

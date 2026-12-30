@@ -662,17 +662,6 @@
   }
 }
 
-@media (max-width: 760px) {
-  .bf-bento--2,
-  .bf-bento--3,
-  .bf-bento--wide .bf-model-list,
-  .bf-macro-base-grid,
-  .bf-news-grid,
-  .bf-fx-board {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
 /* ==========================================================================
    Daily Intelligence Morning Edition — Live Ticker, Real News, HN, GitHub, FX
    ========================================================================== */
@@ -2064,15 +2053,70 @@
 @media (max-width: 920px) {
   .bf-bento,
   .bf-quickbar,
-  .bf-signals-grid {
+  .bf-signals-grid,
+  .bf-news-grid {
     grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
   }
 }
 
 @media (max-width: 720px) {
   .bf-terminal {
-    width: calc(100% - 32px);
-    padding: 24px 0 72px;
+    width: calc(100% - 28px);
+    padding: 20px 0 68px;
+  }
+  .bf-tabs {
+    flex-wrap: nowrap;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar { display: none; }
+  }
+  .bf-tab {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    padding: 0 13px;
+  }
+  .bf-bento--2,
+  .bf-bento--3,
+  .bf-bento--wide .bf-model-list,
+  .bf-macro-base-grid,
+  .bf-indie-mini-list,
+  .bf-freshness-grid,
+  .bf-jargon-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .bf-fx-board {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .bf-feed-card {
+    padding: 16px;
+    border-radius: 14px;
+  }
+  .bf-feed-card__head {
+    gap: 8px;
+    padding-bottom: 12px;
+  }
+  .bf-news-compact {
+    align-items: start;
+    padding: 10px 4px;
+    margin-inline: -4px;
+
+    strong {
+      white-space: normal;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      line-height: 1.48;
+    }
+
+    time {
+      padding-top: 2px;
+    }
   }
   .bf-asset-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2084,10 +2128,6 @@
     width: 46px;
     height: 18px;
   }
-  .bf-freshness-grid,
-  .bf-jargon-row {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }
 
 @media (max-width: 480px) {
@@ -2095,7 +2135,17 @@
     grid-template-columns: minmax(0, 1fr);
   }
   .bf-card {
-    padding: 18px;
+    padding: 16px;
+  }
+  .bf-val-mini {
+    gap: 6px;
+    padding: 9px 10px;
+  }
+}
+
+@media (max-width: 360px) {
+  .bf-fx-board {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

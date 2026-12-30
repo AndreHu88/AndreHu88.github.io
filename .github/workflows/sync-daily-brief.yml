@@ -2,10 +2,12 @@ name: Sync daily morning brief feed
 
 on:
   schedule:
-    # 07:30 Asia/Shanghai (23:30 UTC) — morning edition before work
-    - cron: '30 23 * * *'
-    # 18:30 Asia/Shanghai (10:30 UTC) — evening refresh after A/HK close
-    - cron: '30 10 * * *'
+    # 05:43 Asia/Shanghai (21:43 UTC) — early morning edition (buffers GitHub cron delay before commute)
+    - cron: '43 21 * * *'
+    # 08:17 Asia/Shanghai (00:17 UTC) — morning catch-up refresh
+    - cron: '17 0 * * *'
+    # 18:17 Asia/Shanghai (10:17 UTC) — evening refresh after A/HK close
+    - cron: '17 10 * * *'
   workflow_dispatch:
     inputs:
       force:

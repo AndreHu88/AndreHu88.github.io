@@ -2,10 +2,10 @@ name: Sync market thermometer & macro radar
 
 on:
   schedule:
-    # Weekdays at 22:30 UTC (06:30 Asia/Shanghai), after US close (equities, treasuries, oil, gold, FX)
-    - cron: '30 22 * * 1-5'
-    # Weekdays at 08:30 UTC (16:30 Asia/Shanghai), after A-share & HK close + CN10Y & ETF valuations
-    - cron: '30 8 * * 1-5'
+    # Weekdays at 21:47 UTC (05:47 Asia/Shanghai / 16:47 EST), after US close & settlement
+    - cron: '47 21 * * 1-5'
+    # Weekdays at 08:17 UTC (16:17 Asia/Shanghai), after A-share & HK close + CN10Y & ETF valuations
+    - cron: '17 8 * * 1-5'
   workflow_dispatch:
     inputs:
       force:

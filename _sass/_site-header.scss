@@ -267,8 +267,27 @@ html {
 
   .cockpit-bar {
     grid-column: 1 / -1;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 6px;
     min-height: 44px;
+    padding: 5px 2px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
     box-shadow: 0 -1px 0 var(--border);
+
+    &::-webkit-scrollbar { display: none; }
+  }
+
+  .cockpit-bar__item {
+    flex: 0 0 auto;
+    min-width: auto;
+    min-height: 32px;
+    padding: 0 12px;
+    font-size: 13.5px;
+    white-space: nowrap;
   }
 
   .cockpit-bar svg, .site-directory__caret { display: none; }
@@ -279,8 +298,6 @@ html {
 }
 
 @media (max-width: 700px) {
-  :root { --sticky-height: 89px; }
-
   .site-header__inner { width: calc(100% - 20px); }
   .site-header .brand { padding-left: 6px; }
   .site-directory__panel { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 14px 6px; row-gap: 12px; }
@@ -288,25 +305,6 @@ html {
     padding-inline: 8px;
     &:nth-child(odd) { border: none; }
     h2 { margin-bottom: 4px; font-size: 14px; }
-  }
-
-  .cockpit-bar {
-    justify-content: flex-start;
-    background: linear-gradient(var(--border), var(--border)) 0 44px / 100% 1px no-repeat;
-  }
-
-  .cockpit-bar__item {
-    flex: 1 0 25%;
-    padding-inline: 2px;
-    overflow-wrap: anywhere;
-    &[aria-current]::after { inset-inline: 23%; }
-  }
-
-  /* 第九项优先补到第二行，不改变第一行的顺序。 */
-  .cockpit-bar:has(> :nth-child(9)) .cockpit-bar__item:nth-child(n + 5),
-  .cockpit-bar:has(> :nth-child(10)) .cockpit-bar__item {
-    flex-basis: 20%;
-    font-size: clamp(12px, 3.8vw, 14px);
   }
 }
 

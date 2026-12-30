@@ -151,6 +151,7 @@ export const EXTERNAL_ASSETS = [
     decimals: 2,
     change_mode: 'pct',
     yahoo_symbol: '000001.SS',
+    tencent_symbol: 'sh000001',
     stooq_symbol: '^shc',
     plain_tip: 'A 股最具国民认知度的大盘风向标，直观反映主板整体水位与市场情绪。'
   },
@@ -165,6 +166,7 @@ export const EXTERNAL_ASSETS = [
     change_mode: 'pct',
     yahoo_symbol: '510300.SS',
     yahoo_fallback: 'ASHR',
+    tencent_symbol: 'sh510300',
     stooq_symbol: '000300.ss',
     plain_tip: '以 510300 追踪沪深两市 300 家核心蓝筹龙头，衡量国内主流核心资产冷暖。'
   },
@@ -178,6 +180,7 @@ export const EXTERNAL_ASSETS = [
     decimals: 2,
     change_mode: 'pct',
     yahoo_symbol: '^HSI',
+    tencent_symbol: 'hkHSI',
     stooq_symbol: '^hsi',
     plain_tip: '同时受国内基本面与海外美元流动性双重影响的离岸市场，弹性大、估值波动显著。',
     kb_title: '汇率与跨资产联动',
@@ -211,6 +214,28 @@ export function clamp(value, min, max) {
 
 export function formatIsoDate(date) {
   return date.toISOString().slice(0, 10);
+}
+
+export function formatDateInTimeZone(epochSec, timeZone, gmtOffsetSec = 0) {
+  const dt = new Date(epochSec * 1000);
+  if (timeZone) {
+    try {
+      const parts = new Intl.DateTimeFormat('en-CA', {
+        timeZone,
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit'
+      }).formatToParts(dt);
+      const map = Object.fromEntries(parts.map((p) => [p.type, p.value]));
+      if (map.year && map.month && map.day) {
+        return `${map.year}-${map.month}-${map.day}`;
+      }
+    } catch {
+      // Fallback to gmtOffsetSec below
+    }
+  }
+  const offset = Number.isFinite(gmtOffsetSec) ? gmtOffsetSec : 0;
+  return formatIsoDate(new Date((epochSec + offset) * 1000));
 }
 
 export function parseFredCsv(csvText) {
@@ -249,14 +274,56 @@ export function parseYahooChartJson(payload, startDateStr) {
   if (!result || !Array.isArray(result.timestamp)) return [];
   const closes = result.indicators && result.indicators.quote && result.indicators.quote[0] && result.indicators.quote[0].close;
   if (!Array.isArray(closes)) return [];
+  const meta = result.meta || {};
+  const tz = meta.exchangeTimezoneName;
+  const gmtOffset = Number.isFinite(meta.gmtoffset) ? meta.gmtoffset : 0;
   const points = [];
+  const validDates = new Set();
+  const rawBarDates = new Set();
   for (let i = 0; i < result.timestamp.length; i += 1) {
     const ts = result.timestamp[i];
+    if (!Number.isFinite(ts)) continue;
+    const dateStr = formatDateInTimeZone(ts, tz, gmtOffset);
+    rawBarDates.add(dateStr);
     const val = Number(closes[i]);
-    if (!Number.isFinite(ts) || !Number.isFinite(val) || val <= 0) continue;
-    const dateStr = formatIsoDate(new Date(ts * 1000));
+    if (!Number.isFinite(val) || val <= 0) continue;
     if (startDateStr && dateStr < startDateStr) continue;
     points.push([dateStr, val]);
+    validDates.add(dateStr);
+  }
+  const sorted = dedupeByDate(points);
+  const rmPrice = Number(meta.regularMarketPrice);
+  const rmTime = Number(meta.regularMarketTime);
+  if (Number.isFinite(rmPrice) && rmPrice > 0 && Number.isFinite(rmTime) && rmTime > 0) {
+    const rmDate = formatDateInTimeZone(rmTime, tz, gmtOffset);
+    const lastValidDate = sorted.length ? sorted[sorted.length - 1][0] : '';
+    if (
+      (!startDateStr || rmDate >= startDateStr) &&
+      !validDates.has(rmDate) &&
+      (rmDate > lastValidDate || rawBarDates.has(rmDate))
+    ) {
+      sorted.push([rmDate, rmPrice]);
+      return dedupeByDate(sorted);
+    }
+  }
+  return sorted;
+}
+
+export function parseTencentKlineJson(payload, symbol, startDateStr) {
+  const node = payload && payload.data && payload.data[symbol];
+  if (!node || typeof node !== 'object') return [];
+  const rows = Array.isArray(node.day) && node.day.length
+    ? node.day
+    : (Array.isArray(node.qfqday) ? node.qfqday : []);
+  const points = [];
+  for (let i = 0; i < rows.length; i += 1) {
+    const cols = rows[i];
+    if (!Array.isArray(cols) || cols.length < 3) continue;
+    const dateStr = String(cols[0] || '');
+    const closeVal = Number(cols[2]);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(dateStr) || !Number.isFinite(closeVal) || closeVal <= 0) continue;
+    if (startDateStr && dateStr < startDateStr) continue;
+    points.push([dateStr, closeVal]);
   }
   return dedupeByDate(points);
 }
@@ -539,8 +606,48 @@ async function fetchFredSeries(seriesId, startDateStr) {
   return points;
 }
 
+export function mergeSupplementalPoints(basePoints, extraPoints, maxOverlapDriftPct = 2) {
+  if (!Array.isArray(basePoints) || !basePoints.length) return dedupeByDate(extraPoints || []);
+  if (!Array.isArray(extraPoints) || !extraPoints.length) return dedupeByDate(basePoints);
+  const base = dedupeByDate(basePoints);
+  const extra = dedupeByDate(extraPoints);
+  const baseLatest = base[base.length - 1][0];
+  const newer = extra.filter(([d]) => d > baseLatest);
+  if (!newer.length) return base;
+
+  const baseMap = new Map(base);
+  let overlapChecked = false;
+  for (let i = extra.length - 1; i >= 0; i -= 1) {
+    const [d, extraVal] = extra[i];
+    if (baseMap.has(d)) {
+      const baseVal = baseMap.get(d);
+      if (baseVal > 0) {
+        const driftPct = Math.abs((extraVal - baseVal) / baseVal) * 100;
+        if (driftPct > maxOverlapDriftPct) {
+          return base;
+        }
+      }
+      overlapChecked = true;
+      break;
+    }
+  }
+  if (!overlapChecked) return base;
+  return dedupeByDate(base.concat(newer));
+}
+
+async function fetchTencentKline(symbol, startDateStr) {
+  const url = `https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=${encodeURIComponent(symbol)},day,,,800`;
+  const raw = await fetchTextWithTimeout(url, { Accept: 'application/json' });
+  const points = parseTencentKlineJson(JSON.parse(raw), symbol, startDateStr);
+  if (points.length < 20) {
+    throw new Error(`Tencent(${symbol}) too few points (${points.length})`);
+  }
+  return { points, source: `Tencent Finance (${symbol})` };
+}
+
 async function fetchExternalAsset(asset, startDateStr) {
   const errors = [];
+  let yahooResult = null;
   const yahooCandidates = [asset.yahoo_symbol, asset.yahoo_fallback].filter(Boolean);
   for (const sym of yahooCandidates) {
     try {
@@ -548,12 +655,36 @@ async function fetchExternalAsset(asset, startDateStr) {
       const raw = await fetchTextWithTimeout(yUrl, { Accept: 'application/json' });
       const points = parseYahooChartJson(JSON.parse(raw), startDateStr);
       if (points.length >= 20) {
-        return { points, source: `Yahoo Finance (${sym})` };
+        yahooResult = { points, source: `Yahoo Finance (${sym})` };
+        break;
       }
       errors.push(`Yahoo(${sym}) too few points (${points.length})`);
     } catch (err) {
       errors.push(`Yahoo(${sym}) failed: ${err.message}`);
     }
+  }
+
+  if (asset.tencent_symbol) {
+    const todayCN = formatDateInTimeZone(Math.floor(Date.now() / 1000), 'Asia/Shanghai', 28800);
+    const yahooLatest = yahooResult ? yahooResult.points[yahooResult.points.length - 1][0] : '';
+    if (!yahooResult || yahooLatest < todayCN) {
+      try {
+        const tencentResult = await fetchTencentKline(asset.tencent_symbol, startDateStr);
+        if (!yahooResult) {
+          return tencentResult;
+        }
+        const merged = mergeSupplementalPoints(yahooResult.points, tencentResult.points);
+        if (merged.length > yahooResult.points.length) {
+          return { points: merged, source: `${yahooResult.source} + Tencent` };
+        }
+      } catch (err) {
+        errors.push(`Tencent(${asset.tencent_symbol}) failed: ${err.message}`);
+      }
+    }
+  }
+
+  if (yahooResult) {
+    return yahooResult;
   }
 
   if (asset.stooq_symbol) {

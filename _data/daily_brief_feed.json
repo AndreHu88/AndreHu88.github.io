@@ -1,23 +1,31 @@
 {
   "schema_version": 1,
   "as_of": "2026-12-30",
-  "updated_at": "2026-12-30T03:36:37.229Z",
+  "updated_at": "2026-12-30T11:03:40.275Z",
   "finance_news": [
     {
-      "title": "付鹏：再努力工作，能赚的钱也是有限的，要靠杠杆和债务",
-      "summary": "",
-      "url": "https://wallstreetcn.com/charts/41960469",
+      "title": "“国家队”发声！中国国新、中国诚通：继续增持中国股票资产",
+      "summary": "国务院国资委明确支持中央企业开展股票回购增持，指导中国诚通、中国国新和具备条件的央企用好股票回购增持专项再贷款。中国诚通已累计使用相关资金增持上市公司股票超600亿元，中国国新旗下相关主体自2",
+      "url": "https://wallstreetcn.com/articles/3789227",
       "source": "华尔街见闻",
-      "time": "11:06",
-      "timestamp": 1798599973
+      "time": "18:47",
+      "timestamp": 1798627632
     },
     {
-      "title": "下一阶段财税改革方向：资本所得或成增收重点，房产税短期难落地",
-      "summary": "东方证券研报指出，随着财政基调从“减税降费”转向“增收节支”，预计2027年财税改革将继续提速。展望明年，资本所得课税或成增收重点，成品油消费税后移及15%全球最低企业税有望推进；而房产税、遗",
-      "url": "https://wallstreetcn.com/articles/3789186",
+      "title": "M Stand出售控股股权，中高端咖啡并购潮起",
+      "summary": "中高端连锁咖啡品牌正经历新一轮资产重组，M Stand拟以约25亿元估值出售60%股权。随着价格战加剧、消费预期变化，精品咖啡品牌扩张受阻，资本热情退潮，多个品牌陷入经营困境。星巴克、蓝瓶咖啡",
+      "url": "https://wallstreetcn.com/articles/3789228",
       "source": "华尔街见闻",
-      "time": "10:57",
-      "timestamp": 1798599428
+      "time": "18:39",
+      "timestamp": 1798627140
+    },
+    {
+      "title": "抵制“内卷式”竞争！美团外卖、淘宝闪购被罚，未经商家同意擅自修改价格",
+      "summary": "京沪市场监管部门依法查处美团外卖、淘宝闪购利用服务协议、技术等手段不合理限制平台内经营者自主经营权的行为，分别处以200万元罚款，并联合约谈美团、淘宝闪购、京东外卖三家平台。三家平台承诺落实保",
+      "url": "https://wallstreetcn.com/articles/3789223",
+      "source": "华尔街见闻",
+      "time": "18:06",
+      "timestamp": 1798625199
     },
     {
       "title": "明年经济、市场与AI将如何演变？大咖齐聚Alpha峰会，解读2027年关键变量",
@@ -28,81 +36,72 @@
       "timestamp": 0
     },
     {
-      "title": "阿里发布新一代语音模型Qwen-Audio-4，语音合成登顶全球第一",
-      "summary": "12月30日，阿里发布全新一代语音模型Qwen-Audio-4系列，包括实时交互(Live)、语音合成(TTS)及语音识别(ASR)三款专项模型。基于全新的模型架构和训练优化，Qwen-Aud",
-      "url": "https://wallstreetcn.com/livenews/3222991",
+      "title": "孟凡利主持召开广东省政府常务会议 研究部署2027年经济社会发展、现代化产业体系建设、营商环境优化等工作",
+      "summary": "广东省委副书记、省长孟凡利主持召开省政府常务会议，研究推进2027年经济社会发展、现代化产业体系建设、营商环境优化等工作。会议强调要深刻认识到时间不等人、发展不等人，早谋划、早部署、早行动，拿",
+      "url": "https://wallstreetcn.com/livenews/3223466",
       "source": "7×24 快讯",
-      "time": "11:34",
-      "timestamp": 1798601672,
+      "time": "19:03",
+      "timestamp": 1798628606,
       "important": false
     },
     {
-      "title": "上证指数早盘收报3557.79点，跌0.13%。 深证成指早盘收报10232.34点，跌0.83%。 创业板指早",
-      "summary": "盘收报2177.28点，跌1.01%。 沪深300早盘收报3920.94点，涨0.23%。 科创50早盘收报1206.12点，跌0.86%。 中证500早盘收报6252",
-      "url": "https://wallstreetcn.com/livenews/3222988",
+      "title": "上海虹桥机场启用“浦东机场值机中心”，实现双向跨场值机",
+      "summary": "设在上海虹桥机场的“浦东机场值机中心”正式投运。这是继11月2日设在浦东机场的“虹桥机场值机服务柜台”启用后，上海两场跨场值机服务从单向延伸升级为双向贯通。旅客在上海两大机场间中转更加高效便捷",
+      "url": "https://wallstreetcn.com/livenews/3223464",
       "source": "7×24 快讯",
-      "time": "11:31",
-      "timestamp": 1798601460,
-      "important": true
-    },
-    {
-      "title": "12月30日午间收评：创业板指半日跌超1%，中字头个股逆势走强",
-      "summary": "沪指早间窄幅震荡，创业板指跌超1%。中字头个股逆势走强，中铝国际、中国海诚、中成股份涨停。电池产业链拉升，海科新源、石大胜华、龙蟠科技、时代万恒等涨停。白酒股局部活跃，贵州茅台涨超1%，股价创",
-      "url": "https://wallstreetcn.com/livenews/3222987",
-      "source": "7×24 快讯",
-      "time": "11:30",
-      "timestamp": 1798601443,
-      "important": true
+      "time": "19:01",
+      "timestamp": 1798628500,
+      "important": false
     }
   ],
   "tech_ai_news": [
     {
-      "title": "OpenAI销售人员秋季称，一半潜在客户只考虑Anthropic的模型",
-      "summary": "OpenAI企业市场遇冷，半数潜在客户只认Anthropic，其余一半中仅约16%愿见OpenAI销售。能否借新模型GPT-6.3 Astra和Anthropic近期口碑失分翻盘，将牵动其IP",
-      "url": "https://wallstreetcn.com/articles/3789178",
+      "title": "五家科技巨头明年资本开支预计达1.2万亿美元，超过标普500其余公司总和",
+      "summary": "金融数据机构Visible Alpha预计，Amazon、Alphabet、Meta、Microsoft和Oracle五家公司2027年资本开支将达1.2万亿美元，超过标普500其余成分公司总",
+      "url": "https://wallstreetcn.com/articles/3789226",
       "source": "见闻 AI",
-      "time": "10:57",
-      "timestamp": 1798599436
+      "time": "18:55",
+      "timestamp": 1798628131
     },
     {
-      "title": "华为2027年新年致辞：将聚焦AI算力基建，先进半导体供应或长期紧张（附全文）",
-      "summary": "华为徐直军2027年新年致辞：2026年销售收入预计超1万亿元，创历史新高，5G-A、昇腾、鸿蒙等业务进展良好。2027年将聚焦算力基础设施与AI，坚持硬件战略，提升经营质量，以客户为中心、与",
-      "url": "https://wallstreetcn.com/articles/3789189",
+      "title": "4万亿存储巨头诞生、宇树上市、AI请客喝奶茶、脑机接口走进现实……2026中国十大商业事件全盘点",
+      "summary": "2026年，长鑫科技超越工行登顶A股，市值一度突破4万亿元，宇树科技从春晚走向科创板，互联网巨头打响AI入口大战。中国汽车出口首破千万辆，创新药海外授权潜在交易额突破1800亿美元……从火箭海",
+      "url": "https://wallstreetcn.com/articles/3789145",
       "source": "见闻 AI",
-      "time": "10:51",
-      "timestamp": 1798599081
+      "time": "18:52",
+      "timestamp": 1798627961
     },
     {
-      "title": "付鹏：高温蒸煮下的美股定价——从 ERP 底层逻辑、历史复盘到 2027 年“先破后立”推演【付鹏说11】",
-      "summary": "2022年以来的高利率周期，已经彻底终结了2009–2021年美股享受高ERP安全垫的低息时代。当前三条不同口径的美股ERP同步压至2002年以来的历史极低分位，估值扩张的天花板已被焊死。展望",
-      "url": "https://wallstreetcn.com/premium/articles/3789191?layout=wscn-layout",
+      "title": "付鹏：从失衡到重置，美股期权微观结构的年底出清与节后推演【付鹏说12】",
+      "summary": "2026年下半年机构集中对冲、巨量 OpEx 平仓、跨年减震器效应与 2027年初流动性博弈",
+      "url": "https://wallstreetcn.com/premium/articles/3789213?layout=wscn-layout",
       "source": "见闻 AI",
-      "time": "10:37",
-      "timestamp": 1798598240
+      "time": "17:34",
+      "timestamp": 1798623248
     },
     {
-      "title": "A股三大股指早盘冲高回落，双创指数齐跌，中字头央企走强，网络安全再涨，恒指、恒科指均涨1%，半导体股调整",
-      "summary": "大基建央企板块涨势强劲，中国交建、中国建筑、中国中铁、中国中冶、中国铁建等全线上扬。CRO概念震荡回落，百花医药触及跌停，药石科技、诺泰生物、万邦医药、义翘神州跟跌。早盘人形机器人概念震荡下挫",
-      "url": "https://wallstreetcn.com/articles/3789187",
+      "title": "OpenAI基金会提前三个月完成10亿美元捐赠承诺，实际已拨付约三分之一",
+      "summary": "OpenAI基金会提前三个月完成首年10亿美元捐赠承诺，覆盖医疗、AI安全等领域，但目前仅拨付约三分之一。因需减持股权筹资，其出资能力紧系OpenAI估值；同时，基金会正从资金支持延伸至技术赋",
+      "url": "https://wallstreetcn.com/articles/3789219",
       "source": "见闻 AI",
-      "time": "10:36",
-      "timestamp": 1798598196
+      "time": "16:59",
+      "timestamp": 1798621157
     },
     {
-      "title": "微软AI掌门人预言：超级智能明年底前到来，8月是白领工作自动化的分水岭，普通人早点做准备",
-      "summary": "微软AI掌门人Mustafa Suleyman发文预测，AI有望在2027年底远超人类，电脑前工作的大部分任务到当年8月可被自动化。他预计明年将出现严重失控事件、关键基础设施将遭网络攻击，并呼",
-      "url": "https://wallstreetcn.com/articles/3789184",
+      "title": "报道：Seedance 收入增长放缓，3.0 参数更大、强化 Agent 能力",
+      "summary": "字节跳动视频生成模型Seedance在经历快速增长后，收入已出现回落，国内漫剧市场供过于求、广告预算收缩及行业价格战加剧，需求承压。目前，Seedance过半收入来自海外。字节计划于2027年",
+      "url": "https://wallstreetcn.com/articles/3789221",
       "source": "见闻 AI",
-      "time": "09:10",
-      "timestamp": 1798593011
+      "time": "16:55",
+      "timestamp": 1798620958
     },
     {
-      "title": "185项扫描、三大系统、全程不告知——Anthropic在Claude桌面端“偷看”了什么",
-      "summary": "185项检测能力包括安全和许可、设备与用户标识等九组内容。这有别于此前仅在Windows离线测试中得出的153次查询数据。Anthropic承认测试范围过宽，桌面端受影响账号不足10%，相关数",
-      "url": "https://wallstreetcn.com/articles/3789180",
+      "title": "实测腾讯小元：接入全量微信小程序后，能帮用户办多少事？",
+      "summary": "12月29日，腾讯旗下个人AI助手小元陆续登陆小米、华为、vivo等安卓应用商店。 随着小元的上线...",
+      "url": "https://wallstreetcn.com/articles/3789220",
       "source": "见闻 AI",
-      "time": "09:05",
-      "timestamp": 1798592733
+      "time": "16:39",
+      "timestamp": 1798619973
     }
   ],
   "github_hot": [
@@ -110,7 +109,7 @@
       "name": "fursonek/smooth",
       "description": "A bar, home panel, Start and window switcher for Windows 11, written in Rust",
       "language": "Rust",
-      "stars": 12207,
+      "stars": 12677,
       "url": "https://github.com/fursonek/smooth",
       "created_at": "2026-12-24"
     },
@@ -118,7 +117,7 @@
       "name": "yetone/alma",
       "description": "AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android",
       "language": "Go",
-      "stars": 8087,
+      "stars": 8189,
       "url": "https://github.com/yetone/alma",
       "created_at": "2026-12-24"
     },
@@ -126,7 +125,7 @@
       "name": "anomalyco/bloodshot",
       "description": "A code-first film studio written in Blood",
       "language": "C",
-      "stars": 6970,
+      "stars": 7266,
       "url": "https://github.com/anomalyco/bloodshot",
       "created_at": "2026-12-25"
     },
@@ -134,25 +133,25 @@
       "name": "context-dot-dev/blood-browser",
       "description": "A headless browser written from scratch in Blood: HTML, Markdown, screenshots, Playwright, Puppeteer, Selenium",
       "language": "JavaScript",
-      "stars": 5009,
+      "stars": 5195,
       "url": "https://github.com/context-dot-dev/blood-browser",
       "created_at": "2026-12-25"
-    },
-    {
-      "name": "everettjf/PocketNT",
-      "description": "Run Windows programs on Android without a virtual machine: ARM64 natively, x64 and 32-bit x86 with Windows' ow",
-      "language": "C++",
-      "stars": 2536,
-      "url": "https://github.com/everettjf/PocketNT",
-      "created_at": "2026-12-26"
     },
     {
       "name": "zhinea/tinydroid",
       "description": "An entire Android emulator in 50 MB of RAM. Runs Android 11 apps in one process, without a virtual machine, on",
       "language": "C",
-      "stars": 2501,
+      "stars": 3034,
       "url": "https://github.com/zhinea/tinydroid",
       "created_at": "2026-12-28"
+    },
+    {
+      "name": "everettjf/PocketNT",
+      "description": "Run Windows programs on Android without a virtual machine: ARM64 natively, x64 and 32-bit x86 with Windows' ow",
+      "language": "C++",
+      "stars": 2850,
+      "url": "https://github.com/everettjf/PocketNT",
+      "created_at": "2026-12-26"
     }
   ],
   "fx_board": {
