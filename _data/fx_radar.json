@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "as_of": "2026-12-29",
-  "window_start": "2026-07-02",
+  "as_of": "2026-12-30",
+  "window_start": "2026-07-03",
   "window_days": 180,
   "trading_days": 128,
-  "updated_at": "2026-12-29T21:53:29.244Z",
+  "updated_at": "2026-12-30T21:34:35.142Z",
   "source": "ECB via Frankfurter",
   "source_url": "https://www.frankfurter.app/",
   "currencies": {
@@ -15,13 +15,13 @@
       "symbol": "$",
       "unit": 1,
       "unit_label": "1 USD",
-      "rate_cny": 6.6725755,
-      "display_rate": 6.6726,
-      "prev_display_rate": 6.6831,
+      "rate_cny": 6.66207417,
+      "display_rate": 6.6621,
+      "prev_display_rate": 6.6726,
       "change_1d_pct": -0.16,
-      "change_7d_pct": -0.51,
-      "change_30d_pct": 0.27,
-      "change_180d_pct": -1.72,
+      "change_7d_pct": -0.61,
+      "change_30d_pct": 0.14,
+      "change_180d_pct": -1.76,
       "min_180d": 6.6483,
       "min_180d_rate_cny": 6.64827033,
       "min_180d_date": "2026-11-02",
@@ -29,15 +29,11 @@
       "max_180d_rate_cny": 6.80024553,
       "max_180d_date": "2026-07-08",
       "median_180d": 6.7046,
-      "percentile": 16,
+      "percentile": 9,
       "signal_level": "low",
       "signal_label": "半年低位 · 适合购汇/续费",
       "points_count": 128,
       "history": [
-        [
-          "2026-07-02",
-          6.78901658
-        ],
         [
           "2026-07-03",
           6.78144654
@@ -545,6 +541,10 @@
         [
           "2026-12-29",
           6.6725755
+        ],
+        [
+          "2026-12-30",
+          6.66207417
         ]
       ]
     },
@@ -555,29 +555,25 @@
       "symbol": "₺",
       "unit": 100,
       "unit_label": "100 TRY",
-      "rate_cny": 0.12912014,
-      "display_rate": 12.912,
-      "prev_display_rate": 12.9396,
+      "rate_cny": 0.12885457,
+      "display_rate": 12.8855,
+      "prev_display_rate": 12.912,
       "change_1d_pct": -0.21,
-      "change_7d_pct": -0.92,
-      "change_30d_pct": -1.45,
-      "change_180d_pct": -11.19,
-      "min_180d": 12.912,
-      "min_180d_rate_cny": 0.12912014,
-      "min_180d_date": "2026-12-29",
-      "max_180d": 14.5391,
-      "max_180d_rate_cny": 0.14539128,
-      "max_180d_date": "2026-07-02",
-      "median_180d": 13.679,
+      "change_7d_pct": -1.07,
+      "change_30d_pct": -1.58,
+      "change_180d_pct": -11.07,
+      "min_180d": 12.8855,
+      "min_180d_rate_cny": 0.12885457,
+      "min_180d_date": "2026-12-30",
+      "max_180d": 14.5207,
+      "max_180d_rate_cny": 0.14520742,
+      "max_180d_date": "2026-07-06",
+      "median_180d": 13.6754,
       "percentile": 0,
       "signal_level": "low",
       "signal_label": "半年低位 · 适合购汇/续费",
       "points_count": 128,
       "history": [
-        [
-          "2026-07-02",
-          0.14539128
-        ],
         [
           "2026-07-03",
           0.14488794
@@ -1085,6 +1081,10 @@
         [
           "2026-12-29",
           0.12912014
+        ],
+        [
+          "2026-12-30",
+          0.12885457
         ]
       ]
     },
@@ -1095,13 +1095,13 @@
       "symbol": "¥",
       "unit": 100,
       "unit_label": "100 JPY",
-      "rate_cny": 0.04098807,
-      "display_rate": 4.0988,
-      "prev_display_rate": 4.1108,
-      "change_1d_pct": -0.29,
-      "change_7d_pct": -1.18,
-      "change_30d_pct": -1.73,
-      "change_180d_pct": -2.44,
+      "rate_cny": 0.04099054,
+      "display_rate": 4.0991,
+      "prev_display_rate": 4.0988,
+      "change_1d_pct": 0.01,
+      "change_7d_pct": -1.08,
+      "change_30d_pct": -1.64,
+      "change_180d_pct": -2.6,
       "min_180d": 4.0988,
       "min_180d_rate_cny": 0.04098807,
       "min_180d_date": "2026-12-29",
@@ -1114,10 +1114,6 @@
       "signal_label": "半年低位 · 适合购汇/续费",
       "points_count": 128,
       "history": [
-        [
-          "2026-07-02",
-          0.04201531
-        ],
         [
           "2026-07-03",
           0.04208261
@@ -1625,6 +1621,10 @@
         [
           "2026-12-29",
           0.04098807
+        ],
+        [
+          "2026-12-30",
+          0.04099054
         ]
       ]
     },
@@ -1635,29 +1635,25 @@
       "symbol": "Rp ",
       "unit": 10000,
       "unit_label": "10,000 IDR",
-      "rate_cny": 0.00036123,
-      "display_rate": 3.6123,
-      "prev_display_rate": 3.6226,
-      "change_1d_pct": -0.28,
-      "change_7d_pct": -0.73,
-      "change_30d_pct": -0.23,
-      "change_180d_pct": -4.11,
-      "min_180d": 3.6123,
-      "min_180d_rate_cny": 0.00036123,
-      "min_180d_date": "2026-12-29",
+      "rate_cny": 0.00036011,
+      "display_rate": 3.6011,
+      "prev_display_rate": 3.6123,
+      "change_1d_pct": -0.31,
+      "change_7d_pct": -1.01,
+      "change_30d_pct": -0.43,
+      "change_180d_pct": -4.61,
+      "min_180d": 3.6011,
+      "min_180d_rate_cny": 0.00036011,
+      "min_180d_date": "2026-12-30",
       "max_180d": 3.8383,
       "max_180d_rate_cny": 0.00038383,
       "max_180d_date": "2026-09-09",
-      "median_180d": 3.7428,
+      "median_180d": 3.7416,
       "percentile": 0,
       "signal_level": "low",
       "signal_label": "半年低位 · 适合购汇/续费",
       "points_count": 128,
       "history": [
-        [
-          "2026-07-02",
-          0.00037673
-        ],
         [
           "2026-07-03",
           0.00037751
@@ -2165,6 +2161,10 @@
         [
           "2026-12-29",
           0.00036123
+        ],
+        [
+          "2026-12-30",
+          0.00036011
         ]
       ]
     }
