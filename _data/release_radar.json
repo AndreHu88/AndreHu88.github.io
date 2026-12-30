@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T10:14:21.844Z",
-  "as_of": "2026-12-29",
+  "updated_at": "2026-12-30T07:55:13.103Z",
+  "as_of": "2026-12-30",
   "summary": {
     "total_tools": 19,
     "tracked_tools": 19,
-    "released_7d_count": 13,
+    "released_7d_count": 12,
     "released_30d_count": 18,
-    "breaking_count": 2,
+    "breaking_count": 1,
     "major_minor_count": 4,
-    "latest_tool_id": "opencode",
+    "latest_tool_id": "antigravity-cli",
     "category_counts": {
       "agent": 9,
       "client": 4,
@@ -49,6 +49,92 @@
   ],
   "tools": [
     {
+      "id": "antigravity-cli",
+      "name": "Antigravity CLI",
+      "category": "agent",
+      "category_name": "AI 编程 Agent",
+      "source_type": "github_release",
+      "repo": "google-antigravity/antigravity-cli",
+      "repo_url": "https://github.com/google-antigravity/antigravity-cli",
+      "docs_url": null,
+      "upgrade_cmd": "agy update",
+      "summary": "Google Antigravity 官方终端 CLI，支持远程代理会话、插件审计、自定义主题与本地 Web Hub。",
+      "featured": true,
+      "tags": [
+        "Agent",
+        "CLI",
+        "Google"
+      ],
+      "stars": 3968,
+      "archived": false,
+      "latest_version": "1.6.6",
+      "display_version": "v1.6.6",
+      "prev_version": "v1.6.5",
+      "bump_type": "patch",
+      "published_at": "2026-12-30T05:03:22Z",
+      "release_url": "https://github.com/google-antigravity/antigravity-cli/releases/tag/1.6.6",
+      "latest_prerelease": null,
+      "prerelease_url": null,
+      "freshness": "hot",
+      "has_breaking": false,
+      "highlights": [
+        {
+          "kind": "fix",
+          "text": "Fixed local workspaces opened through symlinks or Windows directory junctions being treated as outside the workspace, so in-workspace file writes in `accept-edits` and `auto` modes now auto-approve…",
+          "text_zh": "修复了通过符号链接或 Windows 目录连接打开的本地工作区被视为工作区外部的问题，因此工作区内文件以“接受编辑”和“自动”模式写入现在会自动批准..."
+        },
+        {
+          "kind": "fix",
+          "text": "Fixed streamed model responses with incrementally growing or overlapping citations keeping duplicate entries and inflating memory usage, latency, and saved response size. Overlapping or adjacent…",
+          "text_zh": "修复了带有增量增长或重叠引用的流式模型响应，从而保留重复条目并增加内存使用量、延迟和保存的响应大小。重叠或相邻..."
+        },
+        {
+          "kind": "fix",
+          "text": "Fixed unsandboxed plugin CLI commands on Windows stalling on a blocking local DNS TXT lookup when connecting to the local language server over `localhost`. Sign-in link requests for plugin CLIs that…",
+          "text_zh": "修复了通过“localhost”连接到本地语言服务器时 Windows 上的未沙盒插件 CLI 命令因阻止本地 DNS TXT 查找而停止的问题。插件 CLI 的登录链接请求..."
+        },
+        {
+          "kind": "fix",
+          "text": "Fixed a corrupted local conversation annotation file (such as null bytes or truncated text left by an unclean shutdown) permanently blocking conversation updates like renaming, pinning, archiving…",
+          "text_zh": "修复了损坏的本地对话注释文件（例如由于不干净的关闭而留下的空字节或截断文本）永久阻止对话更新，例如重命名、固定、存档......"
+        },
+        {
+          "kind": "fix",
+          "text": "Fixed a race in local conversations where automatic background title generation could overwrite a concurrent manual rename (such as via `/rename`, `/resume`, or Agent View) or save a title for a…",
+          "text_zh": "修复了本地对话中的一个竞争，其中自动后台标题生成可能会覆盖并发的手动重命名（例如通过“/rename”、“/resume”或代理视图）或保存标题......"
+        }
+      ],
+      "notes_excerpt": "- Changed terminal notifications (when `Notifications` is `on` in `/config`, still `off` by default) to wait for non-daemon background work before sending the ready alert, and to stop firing on auto-approved subagent steps, opening a panel, canceling, or switching conversations. Prompts behind an open panel now notify, and active-conversation subagent approvals alert even when the terminal is focused or lacks focus reporting.\n- Changed unauthenticated `-p` and `--input-format stream-json` runs to fail immediately by default with an error directing you to run `agy login` or `agy` (using the invoked command name) and retry, even on an interactive terminal. Previously they fell back to prompting for an OAuth authorization code on an attended terminal, which could bypass plan selection and clear an active saved sign-in token.\n- Improved interactive startup speed (especially on Linux) when a custom status line or terminal title script is configured and `Sandbox Mode` is off (without `--sandbox`) by deferring the OS sandbox availability check until after startup. Reported sandbox state is unchanged, and Auto mode still enforces sandboxing once active.\n- Improved error messages for unsupported-location model rejections to show `This feature is not available in your location.` instead of a generic or raw error, while keeping explicit server-provided display messages (on direct Vertex AI, rejections without a structured location reason keep the server's message). Location-ineligibility errors now stop without retrying, including mid-stream, and print mode marks them as non-retryable.\n- Improved Remote Control responsiveness over WebRTC on slow or congested connections by prioritizing small interactive requests (such as heartbeats and user actions) and active streams ahead of bulk background syncs (conversation lists, plugins, skills, and MCP server state), and by stopping canceled or timed-out outgoing writes right away instead of sending stale chunks. Bulk sync buffering is capped lower to keep headroom for interactive traffic, while non-WebRTC fallback connections keep their existing send ordering.\n- Fixed local workspaces opened through symlinks or Windows directory junctions being treated as outside the workspace, so in-workspace file writes in `accept-edits` and `auto` modes now auto-approve across interactive sessions, print mode, and `agy acp` (including…",
+      "recent_releases": [
+        {
+          "tag": "1.6.6",
+          "version": "v1.6.6",
+          "published_at": "2026-12-30T05:03:22Z",
+          "url": "https://github.com/google-antigravity/antigravity-cli/releases/tag/1.6.6",
+          "bump_type": "patch",
+          "highlight_count": 5
+        },
+        {
+          "tag": "1.6.5",
+          "version": "v1.6.5",
+          "published_at": "2026-12-29T03:24:10Z",
+          "url": "https://github.com/google-antigravity/antigravity-cli/releases/tag/1.6.5",
+          "bump_type": "patch",
+          "highlight_count": 3
+        },
+        {
+          "tag": "1.6.4",
+          "version": "v1.6.4",
+          "published_at": "2026-12-24T04:25:48Z",
+          "url": "https://github.com/google-antigravity/antigravity-cli/releases/tag/1.6.4",
+          "bump_type": "patch",
+          "highlight_count": 3
+        }
+      ],
+      "family": "antigravity",
+      "track": "cli"
+    },
+    {
       "id": "opencode",
       "name": "OpenCode",
       "category": "agent",
@@ -65,7 +151,7 @@
         "Open Source",
         "Multi-Model"
       ],
-      "stars": 237404,
+      "stars": 237759,
       "archived": false,
       "latest_version": "v2.7.0",
       "display_version": "v2.7.0",
@@ -81,7 +167,7 @@
         {
           "kind": "breaking",
           "text": "Added `/side` as an alias for `/btw`, and replaced the deprecated `model.dialog.usage` keybind (`ctrl+u`) with `/usage`. (#76909, #69819)",
-          "text_zh": null
+          "text_zh": "添加了“/side”作为“/btw”的别名，并用“/usage”替换了已弃用的“model.dialog.usage”键绑定（“ctrl+u”）。 （＃76909，＃69819）"
         },
         {
           "kind": "feat",
@@ -91,7 +177,7 @@
         {
           "kind": "feat",
           "text": "Web fetching moves into Code Mode: Replaced the standalone `webfetch` tool with `fetch()` inside Code Mode, still gated by the `webfetch` permission, and enabled `execute` on `explore` by default…",
-          "text_zh": null
+          "text_zh": "Web 获取进入代码模式：在代码模式中用“fetch()”替换了独立的“webfetch”工具，仍然由“webfetch”权限控制，并默认在“explore”上启用“execute”..."
         },
         {
           "kind": "feat",
@@ -151,7 +237,7 @@
         "Automation",
         "Gateway"
       ],
-      "stars": 397014,
+      "stars": 397069,
       "archived": false,
       "latest_version": "v2026.12.23",
       "display_version": "v2026.12.23",
@@ -221,92 +307,6 @@
       "track": null
     },
     {
-      "id": "antigravity-cli",
-      "name": "Antigravity CLI",
-      "category": "agent",
-      "category_name": "AI 编程 Agent",
-      "source_type": "github_release",
-      "repo": "google-antigravity/antigravity-cli",
-      "repo_url": "https://github.com/google-antigravity/antigravity-cli",
-      "docs_url": null,
-      "upgrade_cmd": "agy update",
-      "summary": "Google Antigravity 官方终端 CLI，支持远程代理会话、插件审计、自定义主题与本地 Web Hub。",
-      "featured": true,
-      "tags": [
-        "Agent",
-        "CLI",
-        "Google"
-      ],
-      "stars": 3952,
-      "archived": false,
-      "latest_version": "1.6.5",
-      "display_version": "v1.6.5",
-      "prev_version": "v1.6.4",
-      "bump_type": "patch",
-      "published_at": "2026-12-29T03:24:10Z",
-      "release_url": "https://github.com/google-antigravity/antigravity-cli/releases/tag/1.6.5",
-      "latest_prerelease": null,
-      "prerelease_url": null,
-      "freshness": "hot",
-      "has_breaking": true,
-      "highlights": [
-        {
-          "kind": "breaking",
-          "text": "Fixed headless `-p` and `--input-format stream-json` runs omitting the active project's permission rules from `-p \"/permissions\"` (showing an empty `project` scope) and skipping the startup warning…",
-          "text_zh": "修复了无头 `-p` 和 `--input-format stream-json` 运行时忽略 `-p \"/permissions\"` 中活动项目的权限规则（显示空的 `project` 范围）并跳过启动警告..."
-        },
-        {
-          "kind": "feat",
-          "text": "Added `model.quota_bucket` to the JSON passed to custom status line and terminal title scripts, reporting the key in `quota` for the tightest enabled bucket with a remaining fraction that governs…",
-          "text_zh": "在传递给自定义状态行和终端标题脚本的 JSON 中添加了“model.quota_bucket”，报告“quota”中最严格启用存储桶的密钥，以及管理…的剩余分数。"
-        },
-        {
-          "kind": "fix",
-          "text": "Fixed direct Gemini Developer API sessions (using `GEMINI_API_KEY` with `modelProvider: \"gemini\"`, Gemini API key sessions in `agy acp`, and `gemini-api://` model URLs) dropping prior-turn thinking…",
-          "text_zh": "修复了直接 Gemini 开发者 API 会话（使用“GEMINI_API_KEY”和“modelProvider：“gemini””、“agy acp”中的 Gemini API 密钥会话和“gemini-api://”模型 URL）放弃先行思维……"
-        },
-        {
-          "kind": "fix",
-          "text": "Fixed a race when multiple standalone CLI processes start at the same time and write cached MCP tool schemas and instructions, which could drop a server's instructions and force all of its…",
-          "text_zh": "修复了多个独立 CLI 进程同时启动并写入缓存的 MCP 工具模式和指令时的竞争，这可能会删除服务器的指令并强制其所有..."
-        },
-        {
-          "kind": "fix",
-          "text": "Fixed local MCP servers configured with a bare `agy-node` command (such as plugins written for the desktop app) failing to start in the standalone CLI when `agy-node` is not on `PATH`. On Linux…",
-          "text_zh": "修复了当“agy-node”不在“PATH”上时，使用裸“agy-node”命令（例如为桌面应用程序编写的插件）配置的本地 MCP 服务器无法在独立 CLI 中启动的问题。在 Linux 上..."
-        }
-      ],
-      "notes_excerpt": "- Added `model.quota_bucket` to the JSON passed to custom status line and terminal title scripts, reporting the key in `quota` for the tightest enabled bucket with a remaining fraction that governs the selected model so scripts can look up its quota directly (ties break by soonest future reset, and local Orchestrator resolves its planner model when applicable). The field is omitted before quota or model selection loads, for custom models, or when no matching bucket applies.\n- Changed `/swarm` worker briefs, tasks, and board posts to accept unquoted placeholder mentions (such as `@mention` or `@name`) instead of rejecting them, so messages using them in prose still go through. Unmatched bare `@mention` and `@name` in board posts now produce an unknown-member warning instead.\n- Improved streaming in `-p` and `--input-format stream-json` runs to emit in-progress response text as it arrives instead of pacing it through the interactive typing animation, so fast bursts appear sooner and in fewer small chunks in `text` and `stream-json` output.\n- Improved `/resume` scrolling and filtering responsiveness for large conversation histories in both flat and workspace-grouped views by reusing cached tab, group, and row lists instead of rebuilding and re-sorting them on every keystroke.\n- Fixed direct Gemini Developer API sessions (using `GEMINI_API_KEY` with `modelProvider: \"gemini\"`, Gemini API key sessions in `agy acp`, and `gemini-api://` model URLs) dropping prior-turn thinking on thinking-capable Gemini models when a turn's thought signature was attached only to a tool call or omitted. Prior-turn thinking is now sent back by default on those turns instead of only when a turn-level signature was present, while non-Gemini models and models with `supportsThinking` disabled still omit unsigned thinking.\n- Fixed a race when multiple standalone CLI processes start at the same time and write cached MCP tool schemas and instructions, which could drop a server's instructions and force all of its lazy-loaded tools to load eagerly for the rest of the session, pushing their schemas into the 20,000-token customization budget. Tool schemas and server instructions are now written atomically, which also prevents partial reads of server instructions.\n- Fixed local MCP servers configured with a bare `agy-node` command (such as plugins written for the desktop app) failing to start…",
-      "recent_releases": [
-        {
-          "tag": "1.6.5",
-          "version": "v1.6.5",
-          "published_at": "2026-12-29T03:24:10Z",
-          "url": "https://github.com/google-antigravity/antigravity-cli/releases/tag/1.6.5",
-          "bump_type": "patch",
-          "highlight_count": 5
-        },
-        {
-          "tag": "1.6.4",
-          "version": "v1.6.4",
-          "published_at": "2026-12-24T04:25:48Z",
-          "url": "https://github.com/google-antigravity/antigravity-cli/releases/tag/1.6.4",
-          "bump_type": "patch",
-          "highlight_count": 3
-        },
-        {
-          "tag": "1.6.3",
-          "version": "v1.6.3",
-          "published_at": "2026-12-23T04:03:42Z",
-          "url": "https://github.com/google-antigravity/antigravity-cli/releases/tag/1.6.3",
-          "bump_type": "patch",
-          "highlight_count": 3
-        }
-      ],
-      "family": "antigravity",
-      "track": "cli"
-    },
-    {
       "id": "claude-desktop",
       "name": "Claude Desktop",
       "family": "claude",
@@ -327,12 +327,12 @@
       ],
       "stars": null,
       "archived": false,
-      "latest_version": "v20.3155.2",
-      "display_version": "v20.3155.2",
-      "prev_version": "v20.3155.1",
+      "latest_version": "v20.10192.1",
+      "display_version": "v20.10192.1",
+      "prev_version": "v20.10192.0",
       "bump_type": "patch",
-      "published_at": "2026-12-28T00:00:00Z",
-      "release_url": "https://claude.com/docs/cowork/changelog#v20-3155-2",
+      "published_at": "2026-12-29T00:00:00Z",
+      "release_url": "https://claude.com/docs/cowork/changelog#v20-10192-1",
       "latest_prerelease": null,
       "prerelease_url": null,
       "freshness": "hot",
@@ -342,34 +342,39 @@
           "kind": "other",
           "text": "Bundled Claude Code version: 2.1.358. For administrators of SSH hosts: SSH helper version b1ed95ffed62b0c8bc4407649cafdd5df48a5df8. SSH host launcher contracts: 1 (sessions), 2 (plugin commands)…",
           "text_zh": "捆绑的克劳德代码版本：2.1.358。对于 SSH 主机的管理员：SSH 帮助程序版本 b1ed95ffed62b0c8bc4407649cafdd5df48a5df8。 SSH 主机启动器合约：1（会话）、2（插件命令）..."
+        },
+        {
+          "kind": "other",
+          "text": "This is an update to 20.10192.0. The notes of 20.10192.0 apply to it too.",
+          "text_zh": "这是 20.10192.0 的更新。 20.10192.0 的注释也适用于它。"
         }
       ],
-      "notes_excerpt": "- Bundled Claude Code version: 2.1.358. For administrators of SSH hosts: SSH helper version b1ed95ffed62b0c8bc4407649cafdd5df48a5df8. SSH host launcher contracts: 1 (sessions), 2 (plugin commands). This is an update to 20.3155.1. The notes of 20.3155.1 apply to it too.",
+      "notes_excerpt": "- Bundled Claude Code version: 2.1.358. For administrators of SSH hosts: SSH helper version b1ed95ffed62b0c8bc4407649cafdd5df48a5df8. SSH host launcher contracts: 1 (sessions), 2 (plugin commands). General\n- This is an update to 20.10192.0. The notes of 20.10192.0 apply to it too.",
       "recent_releases": [
+        {
+          "version": "v20.10192.1",
+          "tag": "v20.10192.1",
+          "published_at": "2026-12-29T00:00:00Z",
+          "url": "https://claude.com/docs/cowork/changelog#v20-10192-1",
+          "bump_type": "patch",
+          "has_breaking": false,
+          "highlight_count": 2
+        },
+        {
+          "version": "v20.10192.0",
+          "tag": "v20.10192.0",
+          "published_at": "2026-12-29T00:00:00Z",
+          "url": "https://claude.com/docs/cowork/changelog#v20-10192-0",
+          "bump_type": "minor",
+          "has_breaking": false,
+          "highlight_count": 3
+        },
         {
           "version": "v20.3155.2",
           "tag": "v20.3155.2",
           "published_at": "2026-12-28T00:00:00Z",
           "url": "https://claude.com/docs/cowork/changelog#v20-3155-2",
           "bump_type": "patch",
-          "has_breaking": false,
-          "highlight_count": 1
-        },
-        {
-          "version": "v20.3155.1",
-          "tag": "v20.3155.1",
-          "published_at": "2026-12-24T00:00:00Z",
-          "url": "https://claude.com/docs/cowork/changelog#v20-3155-1",
-          "bump_type": "patch",
-          "has_breaking": false,
-          "highlight_count": 3
-        },
-        {
-          "version": "v20.3155.0",
-          "tag": "v20.3155.0",
-          "published_at": "2026-12-24T00:00:00Z",
-          "url": "https://claude.com/docs/cowork/changelog#v20-3155-0",
-          "bump_type": "minor",
           "has_breaking": false,
           "highlight_count": 1
         }
@@ -392,7 +397,7 @@
         "Multi-Modal",
         "Workspace"
       ],
-      "stars": 87005,
+      "stars": 87016,
       "archived": false,
       "latest_version": "v2.3.12",
       "display_version": "v2.3.12",
@@ -400,8 +405,8 @@
       "bump_type": "patch",
       "published_at": "2026-12-26T04:31:02Z",
       "release_url": "https://github.com/lobehub/lobehub/releases/tag/v2.3.12",
-      "latest_prerelease": "v2.3.13-canary.4",
-      "prerelease_url": "https://github.com/lobehub/lobehub/releases/tag/v2.3.13-canary.4",
+      "latest_prerelease": "v2.3.13-canary.7",
+      "prerelease_url": "https://github.com/lobehub/lobehub/releases/tag/v2.3.13-canary.7",
       "freshness": "recent",
       "has_breaking": false,
       "highlights": [
@@ -478,7 +483,7 @@
         "Desktop",
         "Multi-Agent"
       ],
-      "stars": 116154,
+      "stars": 117520,
       "archived": false,
       "latest_version": "v0.1.18",
       "display_version": "v0.1.18",
@@ -486,8 +491,8 @@
       "bump_type": "patch",
       "published_at": "2026-12-26T00:39:33Z",
       "release_url": "https://github.com/pingdotgg/t3code/releases/tag/v0.1.18",
-      "latest_prerelease": "v0.1.19-nightly.2026122…",
-      "prerelease_url": "https://github.com/pingdotgg/t3code/releases/tag/v0.1.19-nightly.20261229.6965",
+      "latest_prerelease": "v0.1.19-nightly.2026123…",
+      "prerelease_url": "https://github.com/pingdotgg/t3code/releases/tag/v0.1.19-nightly.20261230.7005",
       "freshness": "recent",
       "has_breaking": false,
       "highlights": [
@@ -564,7 +569,7 @@
         "Multi-Model",
         "Knowledge Base"
       ],
-      "stars": 54930,
+      "stars": 54967,
       "archived": false,
       "latest_version": "v2.2.12",
       "display_version": "v2.2.12",
@@ -650,7 +655,7 @@
         "LLMOps",
         "RAG"
       ],
-      "stars": 163923,
+      "stars": 163969,
       "archived": false,
       "latest_version": "1.21.1",
       "display_version": "v1.21.1",
@@ -736,7 +741,7 @@
         "Automation",
         "Low-Code"
       ],
-      "stars": 215914,
+      "stars": 216012,
       "archived": false,
       "latest_version": "n8n@3.7.6",
       "display_version": "v3.7.6",
@@ -807,7 +812,7 @@
         "CLI",
         "Anthropic"
       ],
-      "stars": 160861,
+      "stars": 160953,
       "archived": false,
       "latest_version": "v2.1.358",
       "display_version": "v2.1.358",
@@ -947,7 +952,7 @@
         "Node Graph",
         "Creative"
       ],
-      "stars": 153716,
+      "stars": 153868,
       "archived": false,
       "latest_version": "v0.50.0",
       "display_version": "v0.50.0",
@@ -1033,7 +1038,7 @@
         "CLI",
         "OpenAI"
       ],
-      "stars": 140537,
+      "stars": 140655,
       "archived": false,
       "latest_version": "rust-v0.180.0",
       "display_version": "v0.180.0",
@@ -1119,7 +1124,7 @@
         "WebUI",
         "RAG"
       ],
-      "stars": 162414,
+      "stars": 162496,
       "archived": false,
       "latest_version": "v0.14.3",
       "display_version": "v0.14.3",
@@ -1205,7 +1210,7 @@
         "CLI",
         "Google"
       ],
-      "stars": 110380,
+      "stars": 110412,
       "archived": false,
       "latest_version": "v0.74.1",
       "display_version": "v0.74.1",
@@ -1271,7 +1276,7 @@
         "VS Code",
         "Open Source"
       ],
-      "stars": 72429,
+      "stars": 72444,
       "archived": false,
       "latest_version": "v4.1.30",
       "display_version": "v4.1.30",
@@ -1426,7 +1431,7 @@
         "Automation",
         "Python"
       ],
-      "stars": 124617,
+      "stars": 124673,
       "archived": false,
       "latest_version": "1.0.12",
       "display_version": "v1.0.12",
@@ -1507,7 +1512,7 @@
         "Desktop",
         "Privacy"
       ],
-      "stars": 46942,
+      "stars": 46954,
       "archived": false,
       "latest_version": "v0.8.8",
       "display_version": "v0.8.8",
@@ -1583,7 +1588,7 @@
       "name": "sculta",
       "description": "A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server",
       "description_zh": "",
-      "stars": 41548,
+      "stars": 42123,
       "language": "Rust",
       "created_at": "2026-12-02",
       "pushed_at": "2026-12-29",
@@ -1600,10 +1605,10 @@
       "name": "ffmpeg-skill",
       "description": "Video editing for AI agents: say what should change, one call makes it with FFmpeg on your machine and checks the file. Captions, vertical, pauses out, loudness. For Claude Code, Cursor and Codex. No cloud, no API keys.",
       "description_zh": "",
-      "stars": 19068,
+      "stars": 19205,
       "language": "Rust",
       "created_at": "2026-09-03",
-      "pushed_at": "2026-12-29",
+      "pushed_at": "2026-12-30",
       "url": "https://github.com/kajisho5/ffmpeg-skill",
       "topics": [
         "agent-skills",
@@ -1617,7 +1622,7 @@
       "name": "popost",
       "description": "Remake viral videos and image posts with AI agents. Turn links from 10+ platforms, including TikTok, Instagram, and YouTube, into editable projects. 200+ templates and support for 20+ agents including Codex and Claude Co",
       "description_zh": "",
-      "stars": 12714,
+      "stars": 13426,
       "language": "TypeScript",
       "created_at": "2026-11-19",
       "pushed_at": "2026-12-29",
@@ -1634,7 +1639,7 @@
       "name": "Mika",
       "description": "An on-device AI agent for Android that operates apps and the web to get things done for you.",
       "description_zh": "",
-      "stars": 12297,
+      "stars": 12339,
       "language": "Kotlin",
       "created_at": "2026-10-29",
       "pushed_at": "2026-12-29",
@@ -1651,10 +1656,10 @@
       "name": "openfilm",
       "description": "The open source AI video agent: turns any coding agent into a video agent, with editors to change anything it makes.",
       "description_zh": "",
-      "stars": 11749,
+      "stars": 12307,
       "language": "JavaScript",
       "created_at": "2026-10-04",
-      "pushed_at": "2026-12-29",
+      "pushed_at": "2026-12-30",
       "url": "https://github.com/openfilm/openfilm",
       "topics": [
         "ai-video",
@@ -1668,10 +1673,10 @@
       "name": "SoduWork",
       "description": "The AI-native engine for teams and their agents. Multi-harness, multi-agent, self-hosted.",
       "description_zh": "",
-      "stars": 10363,
+      "stars": 10365,
       "language": "JavaScript",
       "created_at": "2026-10-29",
-      "pushed_at": "2026-12-29",
+      "pushed_at": "2026-12-30",
       "url": "https://github.com/mdiri-ai/SoduWork",
       "topics": [
         "agent-harness",
