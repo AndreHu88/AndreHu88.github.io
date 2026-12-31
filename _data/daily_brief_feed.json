@@ -1,39 +1,39 @@
 {
   "schema_version": 1,
-  "as_of": "2026-12-31",
-  "updated_at": "2026-12-31T06:15:06.305Z",
+  "as_of": "2027-01-01",
+  "updated_at": "2026-12-31T17:54:58.869Z",
   "finance_news": [
     {
-      "title": "恐惧AI，科技富豪们都在建地堡",
-      "summary": "",
-      "url": "https://wallstreetcn.com/charts/41960479",
+      "title": "夯实中央银行法律基础，加快建设金融强国",
+      "summary": "更多消息，持续更新中",
+      "url": "https://wallstreetcn.com/articles/3789341",
       "source": "华尔街见闻",
-      "time": "14:02",
-      "timestamp": 1798696955
+      "time": "00:15",
+      "timestamp": 1798733754
     },
     {
-      "title": "布油一度涨3.5%！特朗普被曝考虑再次大规模打击伊朗",
-      "summary": "据报道，特朗普正考虑对伊朗发动新一轮大规模打击，政府官员已开会讨论选项，以色列军方高度戒备，但决定未定。此前有报道称，Axios称万斯与以方会晤讨论战事走向。布油一度涨3.5%破87美元。黄金",
-      "url": "https://wallstreetcn.com/articles/3789298",
+      "title": "押注下一代光刻机！三星拟2027年验证High-NA EUV，剑指2028年全球首家用于DRAM量产",
+      "summary": "据媒体报道，三星预计未来两年将追加采购2至3台高数值孔径极紫外（High-NA EUV）光刻机，耗资最高达1.65万亿韩元，竞争对手SK海力士也瞄准2028年导入量产。英特尔测试显示，该技术可",
+      "url": "https://wallstreetcn.com/articles/3789340",
       "source": "华尔街见闻",
-      "time": "13:31",
-      "timestamp": 1798695075
+      "time": "23:55",
+      "timestamp": 1798732509
     },
     {
-      "title": "2026年，以铜开始，以铜结束——完全超预期的铜关税",
-      "summary": "美国意外出台铜关税：2027年15%、2028年30%，分析认为这是结构性改变。阶梯税率意在激励贸易商继续囤铜，人为制造Comex Contango曲线，类似冷战时期金属囤积。此前对铜谨慎，如",
-      "url": "https://wallstreetcn.com/articles/3789297",
+      "title": "特朗普据报考虑再度大规模打击伊朗，油价飙升6%，美股美债跌幅扩大，纽约铜一度暴涨18%",
+      "summary": "油价飙升加剧市场对通胀和美联储进一步加息的担忧。美国2-5年期国债收益率涨幅扩大，刷新日高。纳斯达克100跌幅扩大至1.1%，刷新日低，成分股Anthropic跌5.9%，Medline跌4.",
+      "url": "https://wallstreetcn.com/articles/3789302",
       "source": "华尔街见闻",
-      "time": "13:09",
-      "timestamp": 1798693750
+      "time": "23:46",
+      "timestamp": 1798731999
     },
     {
-      "title": "腾讯发布新年全员信：所有核心业务站上AI前线，开启新一轮创业",
-      "summary": "腾讯提出三大方向：一是坚定发展AI新业务，从连接的普惠走向智能的普惠；二是让所有核心业务站在AI革命最前线，开启新一轮创业；三是以联合作战凝聚整体优势，让核心业务与AI新业务彼此赋能，推动整个",
-      "url": "https://wallstreetcn.com/articles/3789296",
+      "title": "A股年度图鉴：天量成交、上半年AI狂飙、下半年红利逆袭，“股王”21次易主、茅台笑到最后",
+      "summary": "2026年A股走出一场极致分化行情：全年成交额首次突破560万亿元，却有超八成个股下跌。AI赛道上演造富神话，年度牛股涨幅最高达259.87%，存储芯片、光模块却在冲高后大幅回撤；煤炭、银行和",
+      "url": "https://wallstreetcn.com/articles/3789337",
       "source": "华尔街见闻",
-      "time": "12:45",
-      "timestamp": 1798692351
+      "time": "22:14",
+      "timestamp": 1798726470
     },
     {
       "title": "明年经济、市场与AI将如何演变？大咖齐聚Alpha峰会，解读2027年关键变量",
@@ -44,23 +44,55 @@
       "timestamp": 0
     },
     {
-      "title": "集邦咨询：整体多晶硅价格仍将面临明稳暗跌风险",
-      "summary": "据集邦咨询，当前多晶硅库存维持在58万吨以上，供需过剩压力依然较大。本月国内多晶硅企业继续减产，预计全月产出9万吨以内，且多家多晶硅企业计划于1月进一步加大减产力度，部分厂商挺价意愿有所增强。",
-      "url": "https://wallstreetcn.com/livenews/3223947",
+      "title": "欧元/美元日内跌幅达0.5%，报1.0545。",
+      "summary": "",
+      "url": "https://wallstreetcn.com/livenews/3224477",
       "source": "7×24 快讯",
-      "time": "14:13",
-      "timestamp": 1798697633,
+      "time": "01:54",
+      "timestamp": 1798739688,
       "important": false
     }
   ],
   "tech_ai_news": [
     {
-      "title": "A股午后进一步拉升，沪指重新站上3600点，网络安全再爆发，铜金属大涨，银行逆势下跌",
-      "summary": "盘面上，个股呈现普涨态势，沪深京三市约4600股飘红，上午半天成交7910亿。沪深两市半日成交额7852亿，较上个交易日放量近200亿。板块方面，AI安全产业链全面爆发，题材炒作急剧升温。美国",
+      "title": "报道：英伟达拟投68亿美元支持三星电机建厂，加码AI芯片先进封装基板产能",
+      "summary": "据媒体报道，英伟达计划投入约9万亿韩元，支持三星电机在韩国世宗和釜山新建先进封装基板工厂，保障下一代GPU供应。英伟达此前表示，通过与三星电机、日本揖斐电和欣兴电子三家供应商合作，有望在三年内",
+      "url": "https://wallstreetcn.com/articles/3789339",
+      "source": "见闻 AI",
+      "time": "23:55",
+      "timestamp": 1798732517
+    },
+    {
+      "title": "光模块年末 “急单涨价”！四大核心零部件全面紧缺",
+      "summary": "光模块年末急单涨价，800G现货涨10%、1.6T涨25%至30%，但大客户合约价短期难上调。四大核心零部件全面紧缺：InP基板缺口约三分之二、价格升至2025年同期3.56倍，中高端激光器涨",
+      "url": "https://wallstreetcn.com/articles/3789319",
+      "source": "见闻 AI",
+      "time": "16:55",
+      "timestamp": 1798707357
+    },
+    {
+      "title": "A股2026收官！沪指守住3600点，红利下半年爆发，九阳股份等40股全年翻倍",
+      "summary": "今日盘面上，个股涨多跌少，沪深京三市超4700股飘红，今日成交1.32万亿。板块方面，AI安全产业链引爆概念板块炒作，午后资金力捧科创阵营。AI安全指数12月份大涨近五成闪耀全场。银行指数略有",
       "url": "https://wallstreetcn.com/articles/3789286",
       "source": "见闻 AI",
-      "time": "14:01",
-      "timestamp": 1798696904
+      "time": "16:24",
+      "timestamp": 1798705449
+    },
+    {
+      "title": "工信部提示风险：防范攻击篡改银企直联支付指令实施资金盗转",
+      "summary": "一是全面排查修复办公系统、财务系统、银企直联系统，以及Windows操作系统等基础软件安全漏洞。二是全面排查银企直联相关系统API接口鉴权和认证机制，确保使用强口令并定期轮换。三是全面收敛互联",
+      "url": "https://wallstreetcn.com/articles/3789312",
+      "source": "见闻 AI",
+      "time": "15:25",
+      "timestamp": 1798701943
+    },
+    {
+      "title": "SemiAnalysis 2027年展望：网络安全成AI算力新引擎，Anthropic市值冲刺4.75万亿美元，AI智能体拉动CPU需求",
+      "summary": "SemiAnalysis团队预测，网络安全已取代代码生成，成为企业AI支出的新增长阶梯，推动相关ARR达数十亿美元。随着头部实验室切断模型蒸馏，算力规模成为核心护城河。硬件端，AI智能体爆发正",
+      "url": "https://wallstreetcn.com/articles/3789307",
+      "source": "见闻 AI",
+      "time": "15:06",
+      "timestamp": 1798700803
     },
     {
       "title": "大摩点评12月FOMC纪要：通胀粘性担忧升温，料明年1月起连续加息",
@@ -69,38 +101,6 @@
       "source": "见闻 AI",
       "time": "12:25",
       "timestamp": 1798691140
-    },
-    {
-      "title": "付鹏：从失衡到重置，美股期权微观结构的年底出清与节后推演【付鹏说12】",
-      "summary": "2026年下半年机构集中对冲、巨量 OpEx 平仓、跨年减震器效应与 2027年初流动性博弈",
-      "url": "https://wallstreetcn.com/premium/articles/3789213?layout=wscn-layout",
-      "source": "见闻 AI",
-      "time": "11:37",
-      "timestamp": 1798688249
-    },
-    {
-      "title": "花旗2027网安七大预测：企业被迫交“AI税”，小众软件迎商业化爆发，高估值只是开始",
-      "summary": "AI让攻击变廉价、防御变昂贵！花旗预测：网安正成为绕不开的“AI税”，安全预算有望多年阶梯式跃升。预算重心从检测转向自动修复、AI代理管控与系统韧性、后量子迁移催生新金矿，证书管理、加密敏捷性",
-      "url": "https://wallstreetcn.com/articles/3789288",
-      "source": "见闻 AI",
-      "time": "11:16",
-      "timestamp": 1798686984
-    },
-    {
-      "title": "一边鼓吹AI美好未来，一边建设地堡应对末日！科技精英们在怕什么？",
-      "summary": "OpenAI Sam Altman在纳帕谷庄园的投入已超过3000万美元，加装太阳能微电网、备用发电机、深水井和疑似防辐射掩体。OpenAI称将其与AI末日挂钩只是猜测，但从扎克伯格到普通AI",
-      "url": "https://wallstreetcn.com/articles/3789284",
-      "source": "见闻 AI",
-      "time": "10:59",
-      "timestamp": 1798685945
-    },
-    {
-      "title": "3次加息依旧控不住！通胀考验韩国央行",
-      "summary": "韩国12月CPI同比涨2.9%，超预期2.7%，核心通胀升至3%，全年涨2.7%创2023年来新高。尽管央行年内已三次加息至3.25%，物价压力依然顽固，市场对进一步收紧政策预期活跃，韩国经济",
-      "url": "https://wallstreetcn.com/articles/3789274",
-      "source": "见闻 AI",
-      "time": "10:02",
-      "timestamp": 1798682529
     }
   ],
   "github_hot": [
@@ -108,7 +108,7 @@
       "name": "anomalyco/bloodshot",
       "description": "A code-first film studio written in Blood",
       "language": "C",
-      "stars": 7890,
+      "stars": 8310,
       "url": "https://github.com/anomalyco/bloodshot",
       "created_at": "2026-12-25"
     },
@@ -116,7 +116,7 @@
       "name": "context-dot-dev/blood-browser",
       "description": "A headless browser written from scratch in Blood: HTML, Markdown, screenshots, Playwright, Puppeteer, Selenium",
       "language": "JavaScript",
-      "stars": 5630,
+      "stars": 5821,
       "url": "https://github.com/context-dot-dev/blood-browser",
       "created_at": "2026-12-25"
     },
@@ -124,7 +124,7 @@
       "name": "zhinea/tinydroid",
       "description": "An entire Android emulator in 50 MB of RAM. Runs Android 11 apps in one process, without a virtual machine, on",
       "language": "Rust",
-      "stars": 3892,
+      "stars": 4275,
       "url": "https://github.com/zhinea/tinydroid",
       "created_at": "2026-12-28"
     },
@@ -132,68 +132,68 @@
       "name": "everettjf/PocketNT",
       "description": "Run Windows programs on Android without a virtual machine: ARM64 natively, x64 and 32-bit x86 with Windows' ow",
       "language": "C++",
-      "stars": 3576,
+      "stars": 4135,
       "url": "https://github.com/everettjf/PocketNT",
       "created_at": "2026-12-26"
-    },
-    {
-      "name": "NarYuki/Droidmony",
-      "description": "HarmonyOS as an ordinary app on arm64 Android phones: no VM, no root",
-      "language": "Kotlin",
-      "stars": 2868,
-      "url": "https://github.com/NarYuki/Droidmony",
-      "created_at": "2026-12-28"
     },
     {
       "name": "DeadInternetStudios/wet-pixels",
       "description": "Pixel art, solved. With dynamic lighting. An AI agent skill and Python toolkit for any game engine, with real-",
       "language": "Python",
-      "stars": 2640,
+      "stars": 3543,
       "url": "https://github.com/DeadInternetStudios/wet-pixels",
       "created_at": "2026-12-30"
+    },
+    {
+      "name": "NarYuki/Droidmony",
+      "description": "HarmonyOS as an ordinary app on arm64 Android phones: no VM, no root",
+      "language": "Kotlin",
+      "stars": 3195,
+      "url": "https://github.com/NarYuki/Droidmony",
+      "created_at": "2026-12-28"
     }
   ],
   "fx_board": {
-    "as_of": "2026-12-30",
+    "as_of": "2026-12-31",
     "items": [
       {
         "code": "USD",
         "name": "美元",
         "unit": 1,
         "unit_label": "1 USD",
-        "rate_cny": 6.6622,
-        "display_rate": "6.6622"
+        "rate_cny": 6.6667,
+        "display_rate": "6.6667"
       },
       {
         "code": "EUR",
         "name": "欧元",
         "unit": 1,
         "unit_label": "1 EUR",
-        "rate_cny": 7.0597,
-        "display_rate": "7.0597"
+        "rate_cny": 7.0567,
+        "display_rate": "7.0567"
       },
       {
         "code": "GBP",
         "name": "英镑",
         "unit": 1,
         "unit_label": "1 GBP",
-        "rate_cny": 8.4602,
-        "display_rate": "8.4602"
+        "rate_cny": 8.471,
+        "display_rate": "8.4710"
       },
       {
         "code": "HKD",
         "name": "港币",
         "unit": 1,
         "unit_label": "1 HKD",
-        "rate_cny": 0.8496,
-        "display_rate": "0.8496"
+        "rate_cny": 0.85,
+        "display_rate": "0.8500"
       },
       {
         "code": "JPY",
         "name": "日元",
         "unit": 100,
         "unit_label": "100 JPY",
-        "rate_cny": 4.099,
+        "rate_cny": 4.1,
         "display_rate": "4.10"
       },
       {
@@ -201,8 +201,8 @@
         "name": "里拉",
         "unit": 100,
         "unit_label": "100 TRY",
-        "rate_cny": 12.8854,
-        "display_rate": "12.89"
+        "rate_cny": 12.8604,
+        "display_rate": "12.86"
       }
     ]
   },
