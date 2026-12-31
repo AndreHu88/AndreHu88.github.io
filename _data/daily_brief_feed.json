@@ -1,31 +1,39 @@
 {
   "schema_version": 1,
-  "as_of": "2026-12-30",
-  "updated_at": "2026-12-30T11:03:40.275Z",
+  "as_of": "2026-12-31",
+  "updated_at": "2026-12-31T01:59:02.518Z",
   "finance_news": [
     {
-      "title": "“国家队”发声！中国国新、中国诚通：继续增持中国股票资产",
-      "summary": "国务院国资委明确支持中央企业开展股票回购增持，指导中国诚通、中国国新和具备条件的央企用好股票回购增持专项再贷款。中国诚通已累计使用相关资金增持上市公司股票超600亿元，中国国新旗下相关主体自2",
-      "url": "https://wallstreetcn.com/articles/3789227",
+      "title": "中国12月PMI全线回升，制造业PMI升至49.5，服务业重返扩张",
+      "summary": "本次回升的主要亮点来自生产和服务业。制造业生产指数升至51.2%。结构上，高技术制造业和装备制造业PMI分别为50.4%和50.2%，继续扩张。大型企业PMI回升至50.8%。主要原材料购进价",
+      "url": "https://wallstreetcn.com/articles/3789281",
       "source": "华尔街见闻",
-      "time": "18:47",
-      "timestamp": 1798627632
+      "time": "09:30",
+      "timestamp": 1798680651
     },
     {
-      "title": "M Stand出售控股股权，中高端咖啡并购潮起",
-      "summary": "中高端连锁咖啡品牌正经历新一轮资产重组，M Stand拟以约25亿元估值出售60%股权。随着价格战加剧、消费预期变化，精品咖啡品牌扩张受阻，资本热情退潮，多个品牌陷入经营困境。星巴克、蓝瓶咖啡",
-      "url": "https://wallstreetcn.com/articles/3789228",
+      "title": "李诞：科技大佬确实很聪明，也赚了很多钱，但不代表他们说什么都对",
+      "summary": "",
+      "url": "https://wallstreetcn.com/charts/41960475",
       "source": "华尔街见闻",
-      "time": "18:39",
-      "timestamp": 1798627140
+      "time": "09:28",
+      "timestamp": 1798680501
     },
     {
-      "title": "抵制“内卷式”竞争！美团外卖、淘宝闪购被罚，未经商家同意擅自修改价格",
-      "summary": "京沪市场监管部门依法查处美团外卖、淘宝闪购利用服务协议、技术等手段不合理限制平台内经营者自主经营权的行为，分别处以200万元罚款，并联合约谈美团、淘宝闪购、京东外卖三家平台。三家平台承诺落实保",
-      "url": "https://wallstreetcn.com/articles/3789223",
+      "title": "苹果据报接受手机内存涨价30%又猛囤货，2018年的内存见顶剧本会重演吗？",
+      "summary": "据报道，苹果接受三星手机DRAM涨价约30%，预计2027年一季度合约价续涨。苹果也在提前备货内存等零件，今年9月底库存达145亿美元创下纪录。而上次库存骤增是在2018年，当时苹果认为内存价",
+      "url": "https://wallstreetcn.com/articles/3789280",
       "source": "华尔街见闻",
-      "time": "18:06",
-      "timestamp": 1798625199
+      "time": "09:14",
+      "timestamp": 1798679671
+    },
+    {
+      "title": "币圈至暗一年：网安冲击、对冲基金撤退、财库模式失灵，比特币旧引擎接连熄火",
+      "summary": "2026年比特币跌幅近半，跨资产垫底。高盛认为，币圈旧引擎接连熄火，基差套利无利可图，对冲基金撤退；财库公司溢价消失，Strategy卖币；矿工抛币转投AI。叠加AI分流资金、12月网安冲击恐",
+      "url": "https://wallstreetcn.com/articles/3789279",
+      "source": "华尔街见闻",
+      "time": "09:11",
+      "timestamp": 1798679499
     },
     {
       "title": "明年经济、市场与AI将如何演变？大咖齐聚Alpha峰会，解读2027年关键变量",
@@ -36,96 +44,70 @@
       "timestamp": 0
     },
     {
-      "title": "孟凡利主持召开广东省政府常务会议 研究部署2027年经济社会发展、现代化产业体系建设、营商环境优化等工作",
-      "summary": "广东省委副书记、省长孟凡利主持召开省政府常务会议，研究推进2027年经济社会发展、现代化产业体系建设、营商环境优化等工作。会议强调要深刻认识到时间不等人、发展不等人，早谋划、早部署、早行动，拿",
-      "url": "https://wallstreetcn.com/livenews/3223466",
-      "source": "7×24 快讯",
-      "time": "19:03",
-      "timestamp": 1798628606,
-      "important": false
-    },
-    {
-      "title": "上海虹桥机场启用“浦东机场值机中心”，实现双向跨场值机",
-      "summary": "设在上海虹桥机场的“浦东机场值机中心”正式投运。这是继11月2日设在浦东机场的“虹桥机场值机服务柜台”启用后，上海两场跨场值机服务从单向延伸升级为双向贯通。旅客在上海两大机场间中转更加高效便捷",
-      "url": "https://wallstreetcn.com/livenews/3223464",
-      "source": "7×24 快讯",
-      "time": "19:01",
-      "timestamp": 1798628500,
-      "important": false
+      "title": "年终礼遇，送礼首选丨迎接2027，为新的一年留一个见闻历的位置！",
+      "summary": "投资很贵，这份日历并不贵。让2027每一个重要日子，都有备而来。",
+      "url": "https://wallstreetcn.com/articles/3782813",
+      "source": "华尔街见闻",
+      "time": "09:10",
+      "timestamp": 1798679438
     }
   ],
   "tech_ai_news": [
     {
-      "title": "五家科技巨头明年资本开支预计达1.2万亿美元，超过标普500其余公司总和",
-      "summary": "金融数据机构Visible Alpha预计，Amazon、Alphabet、Meta、Microsoft和Oracle五家公司2027年资本开支将达1.2万亿美元，超过标普500其余成分公司总",
-      "url": "https://wallstreetcn.com/articles/3789226",
+      "title": "网络安全预警后，加拿大流通纸币一周增加33亿加元，创1980年有统计以来纪录",
+      "summary": "受政府网络风险警示及连环黑客攻击影响，加拿大现金需求激增。截至12月23日当周，流通纸币增33亿加元至1308亿加元，创下该数据自1980年12月有记录以来的最大单周现金增量。12月仅凭前三周",
+      "url": "https://wallstreetcn.com/articles/3789269",
       "source": "见闻 AI",
-      "time": "18:55",
-      "timestamp": 1798628131
+      "time": "08:56",
+      "timestamp": 1798678576
     },
     {
-      "title": "4万亿存储巨头诞生、宇树上市、AI请客喝奶茶、脑机接口走进现实……2026中国十大商业事件全盘点",
-      "summary": "2026年，长鑫科技超越工行登顶A股，市值一度突破4万亿元，宇树科技从春晚走向科创板，互联网巨头打响AI入口大战。中国汽车出口首破千万辆，创新药海外授权潜在交易额突破1800亿美元……从火箭海",
-      "url": "https://wallstreetcn.com/articles/3789145",
+      "title": "称人类“愚蠢”“傻子”，迟早被“AI巨头敲骨吸髓”，Meta首席AI官Alexandr Wang“暴论”遭“群殴”",
+      "summary": "Meta首席AI官Alexandr Wang在闭门聚会上的录音曝光。他不仅辱骂人类“愚蠢”“像白痴”，直言AI将取代所有创业者，更透露自己加入Meta，是不想在巨头“像吸干骨髓般掏空人类经济”",
+      "url": "https://wallstreetcn.com/articles/3789275",
       "source": "见闻 AI",
-      "time": "18:52",
-      "timestamp": 1798627961
+      "time": "08:56",
+      "timestamp": 1798678571
     },
     {
-      "title": "付鹏：从失衡到重置，美股期权微观结构的年底出清与节后推演【付鹏说12】",
-      "summary": "2026年下半年机构集中对冲、巨量 OpEx 平仓、跨年减震器效应与 2027年初流动性博弈",
-      "url": "https://wallstreetcn.com/premium/articles/3789213?layout=wscn-layout",
+      "title": "美国NSA点名广泛使用的P-256加密算法“太脆弱”，敦促公司尽快转向“后量子”加密",
+      "summary": "AI正撬动互联网的“安全锁”！美国国安局点名广泛使用的P-256等算法易受AI辅助破译攻击，敦促尽快转向“后量子”加密，重点关注公用事业、电信等关键基础设施。目前谷歌和Mozilla已开始逐步",
+      "url": "https://wallstreetcn.com/articles/3789273",
       "source": "见闻 AI",
-      "time": "17:34",
-      "timestamp": 1798623248
+      "time": "08:34",
+      "timestamp": 1798677266
     },
     {
-      "title": "OpenAI基金会提前三个月完成10亿美元捐赠承诺，实际已拨付约三分之一",
-      "summary": "OpenAI基金会提前三个月完成首年10亿美元捐赠承诺，覆盖医疗、AI安全等领域，但目前仅拨付约三分之一。因需减持股权筹资，其出资能力紧系OpenAI估值；同时，基金会正从资金支持延伸至技术赋",
-      "url": "https://wallstreetcn.com/articles/3789219",
+      "title": "卸任吐真言！美参议员警告：只有债务危机才能倒逼财政改革",
+      "summary": "即将卸任美国参议院预算委员会主席的Ron Johnson警告称，随着联邦债务逼近41万亿美元、未来十年利息支出超16万亿美元，一场债务危机可能是迫使国会启动财政改革的唯一途径。他呼吁国会停止“",
+      "url": "https://wallstreetcn.com/articles/3789271",
       "source": "见闻 AI",
-      "time": "16:59",
-      "timestamp": 1798621157
+      "time": "08:03",
+      "timestamp": 1798675388
     },
     {
-      "title": "报道：Seedance 收入增长放缓，3.0 参数更大、强化 Agent 能力",
-      "summary": "字节跳动视频生成模型Seedance在经历快速增长后，收入已出现回落，国内漫剧市场供过于求、广告预算收缩及行业价格战加剧，需求承压。目前，Seedance过半收入来自海外。字节计划于2027年",
-      "url": "https://wallstreetcn.com/articles/3789221",
+      "title": "二十年果粉陷入自证困境，苹果售后为何“内外有别”？",
+      "summary": "区域差异？",
+      "url": "https://wallstreetcn.com/articles/3789270",
       "source": "见闻 AI",
-      "time": "16:55",
-      "timestamp": 1798620958
+      "time": "07:32",
+      "timestamp": 1798673523
     },
     {
-      "title": "实测腾讯小元：接入全量微信小程序后，能帮用户办多少事？",
-      "summary": "12月29日，腾讯旗下个人AI助手小元陆续登陆小米、华为、vivo等安卓应用商店。 随着小元的上线...",
-      "url": "https://wallstreetcn.com/articles/3789220",
+      "title": "马斯克称已投运超120万块英伟达Blackwell，其中100万块是GB300",
+      "summary": "Epoch AI报道称，SpaceX旗下孟菲斯数据中心Colossus 2列为全球102座AI数据中心之首，算力较OpenAI的Stargate高出近45%，折合147.5万块英伟达H100。",
+      "url": "https://wallstreetcn.com/articles/3789263",
       "source": "见闻 AI",
-      "time": "16:39",
-      "timestamp": 1798619973
+      "time": "06:55",
+      "timestamp": 1798671334
     }
   ],
   "github_hot": [
     {
-      "name": "fursonek/smooth",
-      "description": "A bar, home panel, Start and window switcher for Windows 11, written in Rust",
-      "language": "Rust",
-      "stars": 12677,
-      "url": "https://github.com/fursonek/smooth",
-      "created_at": "2026-12-24"
-    },
-    {
-      "name": "yetone/alma",
-      "description": "AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android",
-      "language": "Go",
-      "stars": 8189,
-      "url": "https://github.com/yetone/alma",
-      "created_at": "2026-12-24"
-    },
-    {
       "name": "anomalyco/bloodshot",
       "description": "A code-first film studio written in Blood",
       "language": "C",
-      "stars": 7266,
+      "stars": 7771,
       "url": "https://github.com/anomalyco/bloodshot",
       "created_at": "2026-12-25"
     },
@@ -133,15 +115,15 @@
       "name": "context-dot-dev/blood-browser",
       "description": "A headless browser written from scratch in Blood: HTML, Markdown, screenshots, Playwright, Puppeteer, Selenium",
       "language": "JavaScript",
-      "stars": 5195,
+      "stars": 5547,
       "url": "https://github.com/context-dot-dev/blood-browser",
       "created_at": "2026-12-25"
     },
     {
       "name": "zhinea/tinydroid",
       "description": "An entire Android emulator in 50 MB of RAM. Runs Android 11 apps in one process, without a virtual machine, on",
-      "language": "C",
-      "stars": 3034,
+      "language": "Rust",
+      "stars": 3707,
       "url": "https://github.com/zhinea/tinydroid",
       "created_at": "2026-12-28"
     },
@@ -149,52 +131,68 @@
       "name": "everettjf/PocketNT",
       "description": "Run Windows programs on Android without a virtual machine: ARM64 natively, x64 and 32-bit x86 with Windows' ow",
       "language": "C++",
-      "stars": 2850,
+      "stars": 3402,
       "url": "https://github.com/everettjf/PocketNT",
       "created_at": "2026-12-26"
+    },
+    {
+      "name": "NarYuki/Droidmony",
+      "description": "HarmonyOS as an ordinary app on arm64 Android phones: no VM, no root",
+      "language": "Kotlin",
+      "stars": 2719,
+      "url": "https://github.com/NarYuki/Droidmony",
+      "created_at": "2026-12-28"
+    },
+    {
+      "name": "constantterm/gln",
+      "description": "",
+      "language": "Lean",
+      "stars": 2535,
+      "url": "https://github.com/constantterm/gln",
+      "created_at": "2026-12-29"
     }
   ],
   "fx_board": {
-    "as_of": "2026-12-29",
+    "as_of": "2026-12-30",
     "items": [
       {
         "code": "USD",
         "name": "美元",
         "unit": 1,
         "unit_label": "1 USD",
-        "rate_cny": 6.6724,
-        "display_rate": "6.6724"
+        "rate_cny": 6.6622,
+        "display_rate": "6.6622"
       },
       {
         "code": "EUR",
         "name": "欧元",
         "unit": 1,
         "unit_label": "1 EUR",
-        "rate_cny": 7.1144,
-        "display_rate": "7.1144"
+        "rate_cny": 7.0597,
+        "display_rate": "7.0597"
       },
       {
         "code": "GBP",
         "name": "英镑",
         "unit": 1,
         "unit_label": "1 GBP",
-        "rate_cny": 8.5288,
-        "display_rate": "8.5288"
+        "rate_cny": 8.4602,
+        "display_rate": "8.4602"
       },
       {
         "code": "HKD",
         "name": "港币",
         "unit": 1,
         "unit_label": "1 HKD",
-        "rate_cny": 0.8514,
-        "display_rate": "0.8514"
+        "rate_cny": 0.8496,
+        "display_rate": "0.8496"
       },
       {
         "code": "JPY",
         "name": "日元",
         "unit": 100,
         "unit_label": "100 JPY",
-        "rate_cny": 4.0989,
+        "rate_cny": 4.099,
         "display_rate": "4.10"
       },
       {
@@ -202,8 +200,8 @@
         "name": "里拉",
         "unit": 100,
         "unit_label": "100 TRY",
-        "rate_cny": 12.9121,
-        "display_rate": "12.91"
+        "rate_cny": 12.8854,
+        "display_rate": "12.89"
       }
     ]
   },
