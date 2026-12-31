@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T07:55:13.103Z",
-  "as_of": "2026-12-30",
+  "updated_at": "2026-12-31T07:57:52.390Z",
+  "as_of": "2026-12-31",
   "summary": {
     "total_tools": 19,
     "tracked_tools": 19,
-    "released_7d_count": 12,
+    "released_7d_count": 9,
     "released_30d_count": 18,
-    "breaking_count": 1,
+    "breaking_count": 2,
     "major_minor_count": 4,
-    "latest_tool_id": "antigravity-cli",
+    "latest_tool_id": "openclaw",
     "category_counts": {
       "agent": 9,
       "client": 4,
@@ -49,6 +49,92 @@
   ],
   "tools": [
     {
+      "id": "openclaw",
+      "name": "OpenClaw",
+      "category": "workflow",
+      "category_name": "自动化与个人 Agent",
+      "source_type": "github_release",
+      "repo": "openclaw/openclaw",
+      "repo_url": "https://github.com/openclaw/openclaw",
+      "docs_url": null,
+      "upgrade_cmd": "npm i -g openclaw@latest",
+      "summary": "爆火的开源个人 AI 助理与跨通道 Agent 网关，可接入聊天软件、定时自动化与丰富技能。",
+      "featured": true,
+      "tags": [
+        "Personal Agent",
+        "Automation",
+        "Gateway"
+      ],
+      "stars": 397166,
+      "archived": false,
+      "latest_version": "v2026.12.24",
+      "display_version": "v2026.12.24",
+      "prev_version": "v2026.12.23",
+      "bump_type": "patch",
+      "published_at": "2026-12-31T04:12:57Z",
+      "release_url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.24",
+      "latest_prerelease": null,
+      "prerelease_url": null,
+      "freshness": "hot",
+      "has_breaking": true,
+      "highlights": [
+        {
+          "kind": "breaking",
+          "text": "`acp-session-sync-read` (removeAfter: 2026-12-31): Await readAcpSessionEntryAsync. Bundled consumers use the existing worker-backed reader; the released synchronous reader keeps its result contract…",
+          "text_zh": "`acp-session-sync-read` (removeAfter: 2026-12-31)：等待 readAcpSessionEntryAsync。捆绑消费者使用现有的由工人支持的阅读器；发布的同步读取器保持其结果契约......"
+        },
+        {
+          "kind": "breaking",
+          "text": "`agent-end-sync-side-effects` (removeAfter: 2026-12-31): Await runAgentEndSideEffectsAsync before releasing the turn lease. The released runAgentEndSideEffects helper retains its synchronous void…",
+          "text_zh": "`agent-end-sync-side-effects` (removeAfter: 2026-12-31)：在释放回合租约之前等待 runAgentEndSideEffectsAsync。发布的 runAgentEndSideEffects 帮助器保留其同步 void..."
+        },
+        {
+          "kind": "breaking",
+          "text": "`agent-harness-sync-tool-construction` (removeAfter: 2026-12-31): Await hostCapabilities.createToolSurfaceAsync, createOpenClawCodingToolsAsync, or createAgentHarnessToolSurfaceRuntimeAsync with the…",
+          "text_zh": "`agent-harness-sync-tool-construction` (removeAfter: 2026-12-31)：等待 hostCapability.createToolSurfaceAsync、createOpenClawCodingToolsAsync 或 createAgentHarnessToolSurfaceRuntimeAsync 与..."
+        },
+        {
+          "kind": "breaking",
+          "text": "`approval-event-sync-publication` (removeAfter: 2026-12-31): Await approvalEvents.publishRequestedAsync. The legacy publisher retains synchronous delivery counts for synchronous subscribers and…",
+          "text_zh": "`approval-event-sync-publication`（removeAfter：2026-12-31）：等待approvalEvents.publishRequestedAsync。传统发布者保留同步订阅者的同步传递计数并且......"
+        },
+        {
+          "kind": "breaking",
+          "text": "`approval-routing-sync-preparation` (removeAfter: 2026-12-31): Use the Async-suffixed approval factories and resolvers, then await their returned eligibility and routing callbacks. Reuse…",
+          "text_zh": "`approval-routing-sync-preparation` (removeAfter: 2026-12-31)：使用带有异步后缀的批准工厂和解析器，然后等待它们返回的资格和路由回调。重复利用…"
+        }
+      ],
+      "notes_excerpt": "## 2026.12.24\n## Highlights\n- If an upgrade fails, rolling back keeps your chats and restores `HEARTBEAT.md`. (#230670) (#214099) (Related #230341) Thanks @RomneyDa, @daniel-lxs, @BObereder, and @obviyus.\n- Knowledge page owners can compare saved versions and restore an earlier title and text without losing the version they replace. (#231471) Thanks @daniel-lxs.\n- When you ask for a plugin or skill, the agent shows an install card so you can review the installation before it starts. (#231503) Thanks @Patrick-Erichsen.\n- Connect your Telegram account to a new bot with a one-time link and choose whether the bot can see ordinary group messages. (#231839) (#231247) (#231321) (#231409) Thanks @obviyus.\n- On iPhone, change the model, effort or speed without losing your draft, or send a voice note straight from the recorder. (#209149) (#219909) (Related #229375, #219908) Thanks @vyctorbrzezowski.\n## Changes\n- Coordinators can start workers in a project. In `sessions_create`, replace `cwd` with `projectId` or omit it to use the destination defaults. Calls that still pass `cwd` are rejected. (#230914) (#231779) Thanks @daniel-lxs.\n- New remote access setups use OpenClaw ID v2. Administrators can set it up while signed in through Tailscale or Cloudflare Access. (#231390) (#231518) Thanks @jalehman.\n- Each participant in a shared chat can save and load their own Code Mode values. (#225149) Thanks @jalehman.\n- Open a Side chat draft immediately. OpenClaw copies the parent conversation only when you send the first message. (#230616) (#231496) Thanks @jalehman.\n- Find older conversations with partial words or typos in Command-K, filter sessions by device, and open the selected result with Enter on mobile. (#230233) (#230645) (#231805) (Related #230618) Thanks @daniel-lxs and @vyctorbrzezowski.\n- In the terminal, steer the current turn or queue messages, commands and shell lines while the agent works. (#229803) Thanks @VACInc.\n- Turn Tool Search on or off per agent and search for tools with Chinese terms. (#230727) (#230289) (Related #230252) Thanks @hannesrudolph, @hassanhaidry, @VACInc, and @liupeitao.\n- Use hosted web search on Anthropic Messages routes. (#230825) Thanks @Patrick-Erichsen.\n- Filter plugins by capability and check a plugin’s website, privacy policy and terms before installing. (#230904) (#230969) (#230954) (#231481) (Related #230892) Thanks…",
+      "recent_releases": [
+        {
+          "tag": "v2026.12.24",
+          "version": "v2026.12.24",
+          "published_at": "2026-12-31T04:12:57Z",
+          "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.24",
+          "bump_type": "patch",
+          "highlight_count": 5
+        },
+        {
+          "tag": "v2026.12.23",
+          "version": "v2026.12.23",
+          "published_at": "2026-12-29T06:20:53Z",
+          "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.23",
+          "bump_type": "patch",
+          "highlight_count": 3
+        },
+        {
+          "tag": "v2026.12.22",
+          "version": "v2026.12.22",
+          "published_at": "2026-12-28T05:32:38Z",
+          "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.22",
+          "bump_type": "patch",
+          "highlight_count": 3
+        }
+      ],
+      "family": null,
+      "track": null
+    },
+    {
       "id": "antigravity-cli",
       "name": "Antigravity CLI",
       "category": "agent",
@@ -65,54 +151,62 @@
         "CLI",
         "Google"
       ],
-      "stars": 3968,
+      "stars": 3979,
       "archived": false,
-      "latest_version": "1.6.6",
-      "display_version": "v1.6.6",
-      "prev_version": "v1.6.5",
+      "latest_version": "1.6.7",
+      "display_version": "v1.6.7",
+      "prev_version": "v1.6.6",
       "bump_type": "patch",
-      "published_at": "2026-12-30T05:03:22Z",
-      "release_url": "https://github.com/google-antigravity/antigravity-cli/releases/tag/1.6.6",
+      "published_at": "2026-12-31T03:16:12Z",
+      "release_url": "https://github.com/google-antigravity/antigravity-cli/releases/tag/1.6.7",
       "latest_prerelease": null,
       "prerelease_url": null,
       "freshness": "hot",
       "has_breaking": false,
       "highlights": [
         {
-          "kind": "fix",
-          "text": "Fixed local workspaces opened through symlinks or Windows directory junctions being treated as outside the workspace, so in-workspace file writes in `accept-edits` and `auto` modes now auto-approve…",
-          "text_zh": "修复了通过符号链接或 Windows 目录连接打开的本地工作区被视为工作区外部的问题，因此工作区内文件以“接受编辑”和“自动”模式写入现在会自动批准..."
+          "kind": "feat",
+          "text": "Added `--hidden` and `--agent` (comma-separated or repeatable) filters to `agy conversations clean` to delete root conversations hidden from the conversation list (such as workflow workers) or…",
+          "text_zh": "在“agy对话清理”中添加了“--hidden”和“--agent”（逗号分隔或可重复）过滤器，以删除隐藏在对话列表中的根对话（例如工作流程工作人员）或..."
+        },
+        {
+          "kind": "perf",
+          "text": "Improved memory usage and responsiveness when deleting closed local conversations (such as from `/resume`, Agent View, or the `--hub` Web UI) by reading only the metadata and subagent records needed…",
+          "text_zh": "通过仅读取所需的元数据和子代理记录，改进了删除关闭的本地对话（例如从“/resume”、代理视图或“--hub” Web UI）时的内存使用率和响应能力..."
         },
         {
           "kind": "fix",
-          "text": "Fixed streamed model responses with incrementally growing or overlapping citations keeping duplicate entries and inflating memory usage, latency, and saved response size. Overlapping or adjacent…",
-          "text_zh": "修复了带有增量增长或重叠引用的流式模型响应，从而保留重复条目并增加内存使用量、延迟和保存的响应大小。重叠或相邻..."
+          "text": "Fixed long conversations temporarily dropping later steps and local view state (such as expanded items, edit diffs, and pending prompts) when the update stream restarted or replayed over an older…",
+          "text_zh": "修复了当更新流重新启动或在旧版本上重播时，长时间对话会暂时删除后续步骤和本地视图状态（例如展开的项目、编辑差异和待处理提示）的问题。"
         },
         {
           "kind": "fix",
-          "text": "Fixed unsandboxed plugin CLI commands on Windows stalling on a blocking local DNS TXT lookup when connecting to the local language server over `localhost`. Sign-in link requests for plugin CLIs that…",
-          "text_zh": "修复了通过“localhost”连接到本地语言服务器时 Windows 上的未沙盒插件 CLI 命令因阻止本地 DNS TXT 查找而停止的问题。插件 CLI 的登录链接请求..."
+          "text": "Fixed `Ctrl+V` and `Alt+V` in the Windows prompt showing `No image or video found in the clipboard` instead of pasting plain text when a console (such as `conhost.exe`) forwards them directly with…",
+          "text_zh": "修复了 Windows 提示中的“Ctrl+V”和“Alt+V”显示“剪贴板中找不到图像或视频”，而不是当控制台（例如“conhost.exe”）直接转发它们时粘贴纯文本..."
         },
         {
           "kind": "fix",
-          "text": "Fixed a corrupted local conversation annotation file (such as null bytes or truncated text left by an unclean shutdown) permanently blocking conversation updates like renaming, pinning, archiving…",
-          "text_zh": "修复了损坏的本地对话注释文件（例如由于不干净的关闭而留下的空字节或截断文本）永久阻止对话更新，例如重命名、固定、存档......"
-        },
-        {
-          "kind": "fix",
-          "text": "Fixed a race in local conversations where automatic background title generation could overwrite a concurrent manual rename (such as via `/rename`, `/resume`, or Agent View) or save a title for a…",
-          "text_zh": "修复了本地对话中的一个竞争，其中自动后台标题生成可能会覆盖并发的手动重命名（例如通过“/rename”、“/resume”或代理视图）或保存标题......"
+          "text": "Fixed worktree cleanup when deleting a local conversation or killing a subagent, `/swarm` worker, or `run_workflow` agent following symlinks or Windows directory junctions inside conversation…",
+          "text_zh": "修复了删除本地对话或在对话内按照符号链接或 Windows 目录连接杀死子代理、“/swarm”工作程序或“run_workflow”代理时的工作树清理..."
         }
       ],
-      "notes_excerpt": "- Changed terminal notifications (when `Notifications` is `on` in `/config`, still `off` by default) to wait for non-daemon background work before sending the ready alert, and to stop firing on auto-approved subagent steps, opening a panel, canceling, or switching conversations. Prompts behind an open panel now notify, and active-conversation subagent approvals alert even when the terminal is focused or lacks focus reporting.\n- Changed unauthenticated `-p` and `--input-format stream-json` runs to fail immediately by default with an error directing you to run `agy login` or `agy` (using the invoked command name) and retry, even on an interactive terminal. Previously they fell back to prompting for an OAuth authorization code on an attended terminal, which could bypass plan selection and clear an active saved sign-in token.\n- Improved interactive startup speed (especially on Linux) when a custom status line or terminal title script is configured and `Sandbox Mode` is off (without `--sandbox`) by deferring the OS sandbox availability check until after startup. Reported sandbox state is unchanged, and Auto mode still enforces sandboxing once active.\n- Improved error messages for unsupported-location model rejections to show `This feature is not available in your location.` instead of a generic or raw error, while keeping explicit server-provided display messages (on direct Vertex AI, rejections without a structured location reason keep the server's message). Location-ineligibility errors now stop without retrying, including mid-stream, and print mode marks them as non-retryable.\n- Improved Remote Control responsiveness over WebRTC on slow or congested connections by prioritizing small interactive requests (such as heartbeats and user actions) and active streams ahead of bulk background syncs (conversation lists, plugins, skills, and MCP server state), and by stopping canceled or timed-out outgoing writes right away instead of sending stale chunks. Bulk sync buffering is capped lower to keep headroom for interactive traffic, while non-WebRTC fallback connections keep their existing send ordering.\n- Fixed local workspaces opened through symlinks or Windows directory junctions being treated as outside the workspace, so in-workspace file writes in `accept-edits` and `auto` modes now auto-approve across interactive sessions, print mode, and `agy acp` (including…",
+      "notes_excerpt": "- Added `--hidden` and `--agent` (comma-separated or repeatable) filters to `agy conversations clean` to delete root conversations hidden from the conversation list (such as workflow workers) or matching specific agent names, along with their subagents. Both combine with `--older-than`, `--keep-recent`, and `--min-size` (not explicit IDs), and skip subtrees that are pinned or starred or linked to a pinned or starred ancestor.\n- Changed `/swarm` to drop automatic low-quota warnings and stop instructing members to switch models on their own when quota or capacity runs out (previously it warned and told them to switch automatically, which could drain another quota pool). Members are now instructed to switch only when you ask or an active task skill explicitly says to, and otherwise report the exhausted model and wait; this is prompt-based rather than a hard block, `add` and `model` still refuse exhausted models unless AI credits cover quota, and older resumed swarms keep prior prompt text.\n- Changed the `swarm` tool's `models` action to list available models in your model picker's order instead of alphabetically, matching the order you see when choosing a model (falling back to alphabetical order when no picker list is available).\n- Changed filter-based `agy conversations clean` runs to skip conversations modified in the last 10 minutes by default, including linked parents or hidden workers (previously there was no minimum idle window; pass a shorter positive `--older-than` such as `1m` or explicit IDs to override). All `agy conversations clean` runs now also skip conversations marked active in the summary database (plus linked parents, spawners, and workers) or modified before deletion, and fail instead of proceeding if an existing summary database cannot be read.\n- Changed bare `Enter` in Vim Insert mode (with `Insert First` off) to insert a newline for prompt-taking slash commands (such as `/browser`, `/goal`, `/plan`, `/swarm`, and `/btw` with text) and multi-line slash input, and to complete exact dropdown matches with a trailing space (previously it submitted immediately). Single-line commands, bare `/btw`, `Insert First`, custom `Enter` submit bindings, Normal mode, and default mode still submit; whitespace after a slash command now hides the dropdown, and newlines hide ghost hints.\n- Changed tool-approval prompts (including subagent approvals and…",
       "recent_releases": [
+        {
+          "tag": "1.6.7",
+          "version": "v1.6.7",
+          "published_at": "2026-12-31T03:16:12Z",
+          "url": "https://github.com/google-antigravity/antigravity-cli/releases/tag/1.6.7",
+          "bump_type": "patch",
+          "highlight_count": 5
+        },
         {
           "tag": "1.6.6",
           "version": "v1.6.6",
           "published_at": "2026-12-30T05:03:22Z",
           "url": "https://github.com/google-antigravity/antigravity-cli/releases/tag/1.6.6",
           "bump_type": "patch",
-          "highlight_count": 5
+          "highlight_count": 3
         },
         {
           "tag": "1.6.5",
@@ -121,18 +215,76 @@
           "url": "https://github.com/google-antigravity/antigravity-cli/releases/tag/1.6.5",
           "bump_type": "patch",
           "highlight_count": 3
-        },
-        {
-          "tag": "1.6.4",
-          "version": "v1.6.4",
-          "published_at": "2026-12-24T04:25:48Z",
-          "url": "https://github.com/google-antigravity/antigravity-cli/releases/tag/1.6.4",
-          "bump_type": "patch",
-          "highlight_count": 3
         }
       ],
       "family": "antigravity",
       "track": "cli"
+    },
+    {
+      "id": "n8n",
+      "name": "n8n",
+      "category": "workflow",
+      "category_name": "自动化与个人 Agent",
+      "source_type": "github_release",
+      "repo": "n8n-io/n8n",
+      "repo_url": "https://github.com/n8n-io/n8n",
+      "docs_url": null,
+      "upgrade_cmd": "docker pull docker.n8n.io/n8nio/n8n:latest",
+      "summary": "开发者最爱的开源可视化工作流与 AI Agent 编排平台，内置 400+ 节点与代码扩展能力。",
+      "featured": true,
+      "tags": [
+        "Workflow",
+        "Automation",
+        "Low-Code"
+      ],
+      "stars": 216110,
+      "archived": false,
+      "latest_version": "n8n@3.7.8",
+      "display_version": "v3.7.8",
+      "prev_version": "v3.7.7",
+      "bump_type": "patch",
+      "published_at": "2026-12-30T14:05:25Z",
+      "release_url": "https://github.com/n8n-io/n8n/releases/tag/n8n%403.7.8",
+      "latest_prerelease": "v3.8.4",
+      "prerelease_url": "https://github.com/n8n-io/n8n/releases/tag/n8n%403.8.4",
+      "freshness": "hot",
+      "has_breaking": false,
+      "highlights": [
+        {
+          "kind": "fix",
+          "text": "core: Run Assistant agent tests when safe testing is off (#49015) (5a24683)",
+          "text_zh": "核心：在安全测试关闭时运行助理代理测试 (#49015) (5a24683)"
+        }
+      ],
+      "notes_excerpt": "## 3.7.8 (2026-12-30)\n## Bug Fixes\n- core: Run Assistant agent tests when safe testing is off (#49015) (5a24683)",
+      "recent_releases": [
+        {
+          "tag": "n8n@3.7.8",
+          "version": "v3.7.8",
+          "published_at": "2026-12-30T14:05:25Z",
+          "url": "https://github.com/n8n-io/n8n/releases/tag/n8n%403.7.8",
+          "bump_type": "patch",
+          "highlight_count": 1
+        },
+        {
+          "tag": "n8n@3.7.7",
+          "version": "v3.7.7",
+          "published_at": "2026-12-30T08:29:15Z",
+          "url": "https://github.com/n8n-io/n8n/releases/tag/n8n%403.7.7",
+          "bump_type": "patch",
+          "highlight_count": 1
+        },
+        {
+          "tag": "n8n@3.7.6",
+          "version": "v3.7.6",
+          "published_at": "2026-12-24T08:27:21Z",
+          "url": "https://github.com/n8n-io/n8n/releases/tag/n8n%403.7.6",
+          "bump_type": "patch",
+          "highlight_count": 2
+        }
+      ],
+      "family": null,
+      "track": null
     },
     {
       "id": "opencode",
@@ -151,7 +303,7 @@
         "Open Source",
         "Multi-Model"
       ],
-      "stars": 237759,
+      "stars": 238118,
       "archived": false,
       "latest_version": "v2.7.0",
       "display_version": "v2.7.0",
@@ -219,92 +371,6 @@
       ],
       "family": "opencode",
       "track": "cli"
-    },
-    {
-      "id": "openclaw",
-      "name": "OpenClaw",
-      "category": "workflow",
-      "category_name": "自动化与个人 Agent",
-      "source_type": "github_release",
-      "repo": "openclaw/openclaw",
-      "repo_url": "https://github.com/openclaw/openclaw",
-      "docs_url": null,
-      "upgrade_cmd": "npm i -g openclaw@latest",
-      "summary": "爆火的开源个人 AI 助理与跨通道 Agent 网关，可接入聊天软件、定时自动化与丰富技能。",
-      "featured": true,
-      "tags": [
-        "Personal Agent",
-        "Automation",
-        "Gateway"
-      ],
-      "stars": 397069,
-      "archived": false,
-      "latest_version": "v2026.12.23",
-      "display_version": "v2026.12.23",
-      "prev_version": "v2026.12.22",
-      "bump_type": "patch",
-      "published_at": "2026-12-29T06:20:53Z",
-      "release_url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.23",
-      "latest_prerelease": null,
-      "prerelease_url": null,
-      "freshness": "hot",
-      "has_breaking": false,
-      "highlights": [
-        {
-          "kind": "other",
-          "text": "Release notes — formatted for people.",
-          "text_zh": "版本说明 — 针对用户进行格式化。"
-        },
-        {
-          "kind": "other",
-          "text": "Changelog — plain Markdown for AI agents and tools.",
-          "text_zh": "变更日志 - AI 代理和工具的纯 Markdown。"
-        },
-        {
-          "kind": "other",
-          "text": "npm package: https://www.npmjs.com/package/openclaw/v/2026.12.23",
-          "text_zh": "npm 包：https://www.npmjs.com/package/openclaw/v/2026.12.23"
-        },
-        {
-          "kind": "other",
-          "text": "registry tarball: https://registry.npmjs.org/openclaw/-/openclaw-2026.12.23.tgz",
-          "text_zh": "注册表压缩包：https://registry.npmjs.org/openclaw/-/openclaw-2026.12.23.tgz"
-        },
-        {
-          "kind": "other",
-          "text": "integrity: `sha512-pe7nYzwt6gX6HQkdnpGkoNvZHdKCOkT8RFunWt+8f1MReLhNHRLS9pnDCDddYovMa8p2Hbl/WqSrpLoZb9uARA==`",
-          "text_zh": "完整性：`sha512-pe7nYzwt6gX6HQkdnpGkoNvZHdKCOkT8RFunWt+8f1MReLhNHRLS9pnDCDddYovMa8p2Hbl/WqSrpLoZb9uARA==`"
-        }
-      ],
-      "notes_excerpt": "## OpenClaw v2026.12.23\n209 commits · 183 pull requests · 69 contributors\n## Changes included in this release\nThe release notes and changelog contain the same content, presented in two formats:\n- Release notes — formatted for people.\n- Changelog — plain Markdown for AI agents and tools.\nComplete contribution record\n## Thanks\n@a9ia @alexph-dev @Alix-007 @amittell @anmol0b @bautrey @begcdn @Bharani-o7 @bondskin @bpdulog @brandon-julio-t @caibinice @ceckert @ceo633 @chelsealong @Cyb3rb1ade @daniel-lxs @demerzel-ops @devluketaylor @dfmore @dkrichun @eappel @eleqtrizit @etzelm @garrytan @gloss-dandelion-cult @holgergruenhagen @ibnaleem @igs-rogenlo @indra622 @jalehman @jjjhenriksen @kitiyeung @kk7a7kk-ui @krishna-bairagi @lazyboy1234 @leappower @Leon-SK668 @lumpinif @m4rs1l @Marvinthebored @mcdax @obviyus @pei711 @Quarks07 @rgoza1996 @RomneyDa @Saharory @saybil-lab @scribe-dandelion-cult @Sedrak-Hovhannisyan @stealthybear @sukhdeepjohar @sunlit-deng @SunnyShu0925 @thatsrue @TheAngryPit @TrueHOOHA @VACInc @vincentkoc @vinny4820 @vovarbv @vyctorbrzezowski @wangmiao0668000666 @wenwen-666 @WG-Mojo @yetval @Yolo521-bot @zeyadsobh\n## Release verification\n- npm package: https://www.npmjs.com/package/openclaw/v/2026.12.23\n- registry tarball: https://registry.npmjs.org/openclaw/-/openclaw-2026.12.23.tgz\n- integrity: `sha512-pe7nYzwt6gX6HQkdnpGkoNvZHdKCOkT8RFunWt+8f1MReLhNHRLS9pnDCDddYovMa8p2Hbl/WqSrpLoZb9uARA==`\n- release SHA: `f21b3e01ff2dac6ced8f08fdf6cff23bbc95c108`\n- full release CI report: https://github.com/openclaw/releases/blob/main/evidence/2026.12.23/release-evidence.md\n- release publish: https://github.com/openclaw/openclaw/actions/runs/52446157474\n- npm preflight: https://github.com/openclaw/openclaw/actions/runs/52281396083\n- full release validation: https://github.com/openclaw/openclaw/actions/runs/52405636478\n- plugin npm publish: https://github.com/openclaw/openclaw/actions/runs/52451794461\n- ClawHub registry update: independent publication; see the release publish run summary for its status.\n- OpenClaw npm publish: https://github.com/openclaw/openclaw/actions/runs/52453788692\n- npm Telegram beta E2E: not supplied\n- Android APK: skipped — Android releases are independent of Gateway releases.",
-      "recent_releases": [
-        {
-          "tag": "v2026.12.23",
-          "version": "v2026.12.23",
-          "published_at": "2026-12-29T06:20:53Z",
-          "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.23",
-          "bump_type": "patch",
-          "highlight_count": 5
-        },
-        {
-          "tag": "v2026.12.22",
-          "version": "v2026.12.22",
-          "published_at": "2026-12-28T05:32:38Z",
-          "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.22",
-          "bump_type": "patch",
-          "highlight_count": 3
-        },
-        {
-          "tag": "v2026.12.21",
-          "version": "v2026.12.21",
-          "published_at": "2026-12-25T23:17:27Z",
-          "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.21",
-          "bump_type": "patch",
-          "highlight_count": 3
-        }
-      ],
-      "family": null,
-      "track": null
     },
     {
       "id": "claude-desktop",
@@ -397,7 +463,7 @@
         "Multi-Modal",
         "Workspace"
       ],
-      "stars": 87016,
+      "stars": 87027,
       "archived": false,
       "latest_version": "v2.3.12",
       "display_version": "v2.3.12",
@@ -405,8 +471,8 @@
       "bump_type": "patch",
       "published_at": "2026-12-26T04:31:02Z",
       "release_url": "https://github.com/lobehub/lobehub/releases/tag/v2.3.12",
-      "latest_prerelease": "v2.3.13-canary.7",
-      "prerelease_url": "https://github.com/lobehub/lobehub/releases/tag/v2.3.13-canary.7",
+      "latest_prerelease": "v2.3.13-canary.9",
+      "prerelease_url": "https://github.com/lobehub/lobehub/releases/tag/v2.3.13-canary.9",
       "freshness": "recent",
       "has_breaking": false,
       "highlights": [
@@ -483,7 +549,7 @@
         "Desktop",
         "Multi-Agent"
       ],
-      "stars": 117520,
+      "stars": 118790,
       "archived": false,
       "latest_version": "v0.1.18",
       "display_version": "v0.1.18",
@@ -492,7 +558,7 @@
       "published_at": "2026-12-26T00:39:33Z",
       "release_url": "https://github.com/pingdotgg/t3code/releases/tag/v0.1.18",
       "latest_prerelease": "v0.1.19-nightly.2026123…",
-      "prerelease_url": "https://github.com/pingdotgg/t3code/releases/tag/v0.1.19-nightly.20261230.7005",
+      "prerelease_url": "https://github.com/pingdotgg/t3code/releases/tag/v0.1.19-nightly.20261231.7058",
       "freshness": "recent",
       "has_breaking": false,
       "highlights": [
@@ -569,7 +635,7 @@
         "Multi-Model",
         "Knowledge Base"
       ],
-      "stars": 54967,
+      "stars": 54995,
       "archived": false,
       "latest_version": "v2.2.12",
       "display_version": "v2.2.12",
@@ -655,7 +721,7 @@
         "LLMOps",
         "RAG"
       ],
-      "stars": 163969,
+      "stars": 164022,
       "archived": false,
       "latest_version": "1.21.1",
       "display_version": "v1.21.1",
@@ -725,77 +791,6 @@
       "track": null
     },
     {
-      "id": "n8n",
-      "name": "n8n",
-      "category": "workflow",
-      "category_name": "自动化与个人 Agent",
-      "source_type": "github_release",
-      "repo": "n8n-io/n8n",
-      "repo_url": "https://github.com/n8n-io/n8n",
-      "docs_url": null,
-      "upgrade_cmd": "docker pull docker.n8n.io/n8nio/n8n:latest",
-      "summary": "开发者最爱的开源可视化工作流与 AI Agent 编排平台，内置 400+ 节点与代码扩展能力。",
-      "featured": true,
-      "tags": [
-        "Workflow",
-        "Automation",
-        "Low-Code"
-      ],
-      "stars": 216012,
-      "archived": false,
-      "latest_version": "n8n@3.7.6",
-      "display_version": "v3.7.6",
-      "prev_version": "v3.7.5",
-      "bump_type": "patch",
-      "published_at": "2026-12-24T08:27:21Z",
-      "release_url": "https://github.com/n8n-io/n8n/releases/tag/n8n%403.7.6",
-      "latest_prerelease": null,
-      "prerelease_url": null,
-      "freshness": "recent",
-      "has_breaking": false,
-      "highlights": [
-        {
-          "kind": "fix",
-          "text": "core: Name the n8n version when a promotion branch has no manifest.json (#48495) (5436579)",
-          "text_zh": "core: 当升级分支没有manifest.json时命名n8n版本 (#48495) (5436579)"
-        },
-        {
-          "kind": "fix",
-          "text": "core: Remove SSO project access when the project roles claim is missing (#48595) (d93aecb)",
-          "text_zh": "核心：当项目角色声明缺失时删除 SSO 项目访问权限 (#48595) (d93aecb)"
-        }
-      ],
-      "notes_excerpt": "## 3.7.6 (2026-12-24)\n## Bug Fixes\n- core: Name the n8n version when a promotion branch has no manifest.json (#48495) (5436579)\n- core: Remove SSO project access when the project roles claim is missing (#48595) (d93aecb)",
-      "recent_releases": [
-        {
-          "tag": "n8n@3.7.6",
-          "version": "v3.7.6",
-          "published_at": "2026-12-24T08:27:21Z",
-          "url": "https://github.com/n8n-io/n8n/releases/tag/n8n%403.7.6",
-          "bump_type": "patch",
-          "highlight_count": 2
-        },
-        {
-          "tag": "n8n@3.7.5",
-          "version": "v3.7.5",
-          "published_at": "2026-12-23T09:36:22Z",
-          "url": "https://github.com/n8n-io/n8n/releases/tag/n8n%403.7.5",
-          "bump_type": "patch",
-          "highlight_count": 3
-        },
-        {
-          "tag": "n8n@3.7.4",
-          "version": "v3.7.4",
-          "published_at": "2026-12-18T10:12:32Z",
-          "url": "https://github.com/n8n-io/n8n/releases/tag/n8n%403.7.4",
-          "bump_type": "patch",
-          "highlight_count": 1
-        }
-      ],
-      "family": null,
-      "track": null
-    },
-    {
       "id": "claude-code",
       "name": "Claude Code CLI",
       "category": "agent",
@@ -812,7 +807,7 @@
         "CLI",
         "Anthropic"
       ],
-      "stars": 160953,
+      "stars": 161049,
       "archived": false,
       "latest_version": "v2.1.358",
       "display_version": "v2.1.358",
@@ -952,7 +947,7 @@
         "Node Graph",
         "Creative"
       ],
-      "stars": 153868,
+      "stars": 154049,
       "archived": false,
       "latest_version": "v0.50.0",
       "display_version": "v0.50.0",
@@ -1038,7 +1033,7 @@
         "CLI",
         "OpenAI"
       ],
-      "stars": 140655,
+      "stars": 140779,
       "archived": false,
       "latest_version": "rust-v0.180.0",
       "display_version": "v0.180.0",
@@ -1124,7 +1119,7 @@
         "WebUI",
         "RAG"
       ],
-      "stars": 162496,
+      "stars": 162572,
       "archived": false,
       "latest_version": "v0.14.3",
       "display_version": "v0.14.3",
@@ -1210,7 +1205,7 @@
         "CLI",
         "Google"
       ],
-      "stars": 110412,
+      "stars": 110471,
       "archived": false,
       "latest_version": "v0.74.1",
       "display_version": "v0.74.1",
@@ -1218,8 +1213,8 @@
       "bump_type": "patch",
       "published_at": "2026-12-17T20:49:21Z",
       "release_url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.74.1",
-      "latest_prerelease": "v0.76.0-nightly.2026121…",
-      "prerelease_url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.76.0-nightly.20261218.gd2cc59adf",
+      "latest_prerelease": "v0.76.0-nightly.2026123…",
+      "prerelease_url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.76.0-nightly.20261230.g4b0312ccb",
       "freshness": "recent",
       "has_breaking": false,
       "highlights": [
@@ -1276,7 +1271,7 @@
         "VS Code",
         "Open Source"
       ],
-      "stars": 72444,
+      "stars": 72462,
       "archived": false,
       "latest_version": "v4.1.30",
       "display_version": "v4.1.30",
@@ -1286,7 +1281,7 @@
       "release_url": "https://github.com/cline/cline/releases/tag/v4.1.30",
       "latest_prerelease": null,
       "prerelease_url": null,
-      "freshness": "recent",
+      "freshness": "month",
       "has_breaking": false,
       "highlights": [
         {
@@ -1431,7 +1426,7 @@
         "Automation",
         "Python"
       ],
-      "stars": 124673,
+      "stars": 124742,
       "archived": false,
       "latest_version": "1.0.12",
       "display_version": "v1.0.12",
@@ -1512,7 +1507,7 @@
         "Desktop",
         "Privacy"
       ],
-      "stars": 46954,
+      "stars": 46981,
       "archived": false,
       "latest_version": "v0.8.8",
       "display_version": "v0.8.8",
@@ -1588,7 +1583,7 @@
       "name": "sculta",
       "description": "A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server",
       "description_zh": "",
-      "stars": 42123,
+      "stars": 42776,
       "language": "Rust",
       "created_at": "2026-12-02",
       "pushed_at": "2026-12-29",
@@ -1605,10 +1600,10 @@
       "name": "ffmpeg-skill",
       "description": "Video editing for AI agents: say what should change, one call makes it with FFmpeg on your machine and checks the file. Captions, vertical, pauses out, loudness. For Claude Code, Cursor and Codex. No cloud, no API keys.",
       "description_zh": "",
-      "stars": 19205,
+      "stars": 19443,
       "language": "Rust",
       "created_at": "2026-09-03",
-      "pushed_at": "2026-12-30",
+      "pushed_at": "2026-12-31",
       "url": "https://github.com/kajisho5/ffmpeg-skill",
       "topics": [
         "agent-skills",
@@ -1622,10 +1617,10 @@
       "name": "popost",
       "description": "Remake viral videos and image posts with AI agents. Turn links from 10+ platforms, including TikTok, Instagram, and YouTube, into editable projects. 200+ templates and support for 20+ agents including Codex and Claude Co",
       "description_zh": "",
-      "stars": 13426,
+      "stars": 13803,
       "language": "TypeScript",
       "created_at": "2026-11-19",
-      "pushed_at": "2026-12-29",
+      "pushed_at": "2026-12-31",
       "url": "https://github.com/PopostAI/popost",
       "topics": [
         "agent-skills",
@@ -1635,11 +1630,28 @@
       ]
     },
     {
+      "repo": "openfilm/openfilm",
+      "name": "openfilm",
+      "description": "The open source AI video agent: turns any coding agent into a video agent, with editors to change anything it makes.",
+      "description_zh": "",
+      "stars": 12644,
+      "language": "JavaScript",
+      "created_at": "2026-10-04",
+      "pushed_at": "2026-12-31",
+      "url": "https://github.com/openfilm/openfilm",
+      "topics": [
+        "ai-video",
+        "claude-code",
+        "codex",
+        "coding-agents"
+      ]
+    },
+    {
       "repo": "wangzan101/Mika",
       "name": "Mika",
       "description": "An on-device AI agent for Android that operates apps and the web to get things done for you.",
       "description_zh": "",
-      "stars": 12339,
+      "stars": 12375,
       "language": "Kotlin",
       "created_at": "2026-10-29",
       "pushed_at": "2026-12-29",
@@ -1652,37 +1664,20 @@
       ]
     },
     {
-      "repo": "openfilm/openfilm",
-      "name": "openfilm",
-      "description": "The open source AI video agent: turns any coding agent into a video agent, with editors to change anything it makes.",
+      "repo": "kaankiziltug/logo-design-skill",
+      "name": "logo-design-skill",
+      "description": "A comprehensive logo-design skill for Claude, Gemini CLI, Codex and other AI agents: principles, process, SVG craft, testing tools and a 1,400+ logo reference library.",
       "description_zh": "",
-      "stars": 12307,
-      "language": "JavaScript",
-      "created_at": "2026-10-04",
-      "pushed_at": "2026-12-30",
-      "url": "https://github.com/openfilm/openfilm",
+      "stars": 10447,
+      "language": "HTML",
+      "created_at": "2026-09-26",
+      "pushed_at": "2026-12-07",
+      "url": "https://github.com/kaankiziltug/logo-design-skill",
       "topics": [
-        "ai-video",
-        "claude-code",
-        "codex",
-        "coding-agents"
-      ]
-    },
-    {
-      "repo": "mdiri-ai/SoduWork",
-      "name": "SoduWork",
-      "description": "The AI-native engine for teams and their agents. Multi-harness, multi-agent, self-hosted.",
-      "description_zh": "",
-      "stars": 10365,
-      "language": "JavaScript",
-      "created_at": "2026-10-29",
-      "pushed_at": "2026-12-30",
-      "url": "https://github.com/mdiri-ai/SoduWork",
-      "topics": [
-        "agent-harness",
-        "agent-orchestration",
-        "agent-workflows",
-        "ai-agents"
+        "agent-skills",
+        "branding",
+        "claude",
+        "claude-skills"
       ]
     }
   ]
