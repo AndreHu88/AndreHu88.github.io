@@ -1,39 +1,39 @@
 {
   "schema_version": 1,
   "as_of": "2026-12-31",
-  "updated_at": "2026-12-31T01:59:02.518Z",
+  "updated_at": "2026-12-31T06:15:06.305Z",
   "finance_news": [
     {
-      "title": "中国12月PMI全线回升，制造业PMI升至49.5，服务业重返扩张",
-      "summary": "本次回升的主要亮点来自生产和服务业。制造业生产指数升至51.2%。结构上，高技术制造业和装备制造业PMI分别为50.4%和50.2%，继续扩张。大型企业PMI回升至50.8%。主要原材料购进价",
-      "url": "https://wallstreetcn.com/articles/3789281",
-      "source": "华尔街见闻",
-      "time": "09:30",
-      "timestamp": 1798680651
-    },
-    {
-      "title": "李诞：科技大佬确实很聪明，也赚了很多钱，但不代表他们说什么都对",
+      "title": "恐惧AI，科技富豪们都在建地堡",
       "summary": "",
-      "url": "https://wallstreetcn.com/charts/41960475",
+      "url": "https://wallstreetcn.com/charts/41960479",
       "source": "华尔街见闻",
-      "time": "09:28",
-      "timestamp": 1798680501
+      "time": "14:02",
+      "timestamp": 1798696955
     },
     {
-      "title": "苹果据报接受手机内存涨价30%又猛囤货，2018年的内存见顶剧本会重演吗？",
-      "summary": "据报道，苹果接受三星手机DRAM涨价约30%，预计2027年一季度合约价续涨。苹果也在提前备货内存等零件，今年9月底库存达145亿美元创下纪录。而上次库存骤增是在2018年，当时苹果认为内存价",
-      "url": "https://wallstreetcn.com/articles/3789280",
+      "title": "布油一度涨3.5%！特朗普被曝考虑再次大规模打击伊朗",
+      "summary": "据报道，特朗普正考虑对伊朗发动新一轮大规模打击，政府官员已开会讨论选项，以色列军方高度戒备，但决定未定。此前有报道称，Axios称万斯与以方会晤讨论战事走向。布油一度涨3.5%破87美元。黄金",
+      "url": "https://wallstreetcn.com/articles/3789298",
       "source": "华尔街见闻",
-      "time": "09:14",
-      "timestamp": 1798679671
+      "time": "13:31",
+      "timestamp": 1798695075
     },
     {
-      "title": "币圈至暗一年：网安冲击、对冲基金撤退、财库模式失灵，比特币旧引擎接连熄火",
-      "summary": "2026年比特币跌幅近半，跨资产垫底。高盛认为，币圈旧引擎接连熄火，基差套利无利可图，对冲基金撤退；财库公司溢价消失，Strategy卖币；矿工抛币转投AI。叠加AI分流资金、12月网安冲击恐",
-      "url": "https://wallstreetcn.com/articles/3789279",
+      "title": "2026年，以铜开始，以铜结束——完全超预期的铜关税",
+      "summary": "美国意外出台铜关税：2027年15%、2028年30%，分析认为这是结构性改变。阶梯税率意在激励贸易商继续囤铜，人为制造Comex Contango曲线，类似冷战时期金属囤积。此前对铜谨慎，如",
+      "url": "https://wallstreetcn.com/articles/3789297",
       "source": "华尔街见闻",
-      "time": "09:11",
-      "timestamp": 1798679499
+      "time": "13:09",
+      "timestamp": 1798693750
+    },
+    {
+      "title": "腾讯发布新年全员信：所有核心业务站上AI前线，开启新一轮创业",
+      "summary": "腾讯提出三大方向：一是坚定发展AI新业务，从连接的普惠走向智能的普惠；二是让所有核心业务站在AI革命最前线，开启新一轮创业；三是以联合作战凝聚整体优势，让核心业务与AI新业务彼此赋能，推动整个",
+      "url": "https://wallstreetcn.com/articles/3789296",
+      "source": "华尔街见闻",
+      "time": "12:45",
+      "timestamp": 1798692351
     },
     {
       "title": "明年经济、市场与AI将如何演变？大咖齐聚Alpha峰会，解读2027年关键变量",
@@ -44,62 +44,63 @@
       "timestamp": 0
     },
     {
-      "title": "年终礼遇，送礼首选丨迎接2027，为新的一年留一个见闻历的位置！",
-      "summary": "投资很贵，这份日历并不贵。让2027每一个重要日子，都有备而来。",
-      "url": "https://wallstreetcn.com/articles/3782813",
-      "source": "华尔街见闻",
-      "time": "09:10",
-      "timestamp": 1798679438
+      "title": "集邦咨询：整体多晶硅价格仍将面临明稳暗跌风险",
+      "summary": "据集邦咨询，当前多晶硅库存维持在58万吨以上，供需过剩压力依然较大。本月国内多晶硅企业继续减产，预计全月产出9万吨以内，且多家多晶硅企业计划于1月进一步加大减产力度，部分厂商挺价意愿有所增强。",
+      "url": "https://wallstreetcn.com/livenews/3223947",
+      "source": "7×24 快讯",
+      "time": "14:13",
+      "timestamp": 1798697633,
+      "important": false
     }
   ],
   "tech_ai_news": [
     {
-      "title": "网络安全预警后，加拿大流通纸币一周增加33亿加元，创1980年有统计以来纪录",
-      "summary": "受政府网络风险警示及连环黑客攻击影响，加拿大现金需求激增。截至12月23日当周，流通纸币增33亿加元至1308亿加元，创下该数据自1980年12月有记录以来的最大单周现金增量。12月仅凭前三周",
-      "url": "https://wallstreetcn.com/articles/3789269",
+      "title": "A股午后进一步拉升，沪指重新站上3600点，网络安全再爆发，铜金属大涨，银行逆势下跌",
+      "summary": "盘面上，个股呈现普涨态势，沪深京三市约4600股飘红，上午半天成交7910亿。沪深两市半日成交额7852亿，较上个交易日放量近200亿。板块方面，AI安全产业链全面爆发，题材炒作急剧升温。美国",
+      "url": "https://wallstreetcn.com/articles/3789286",
       "source": "见闻 AI",
-      "time": "08:56",
-      "timestamp": 1798678576
+      "time": "14:01",
+      "timestamp": 1798696904
     },
     {
-      "title": "称人类“愚蠢”“傻子”，迟早被“AI巨头敲骨吸髓”，Meta首席AI官Alexandr Wang“暴论”遭“群殴”",
-      "summary": "Meta首席AI官Alexandr Wang在闭门聚会上的录音曝光。他不仅辱骂人类“愚蠢”“像白痴”，直言AI将取代所有创业者，更透露自己加入Meta，是不想在巨头“像吸干骨髓般掏空人类经济”",
-      "url": "https://wallstreetcn.com/articles/3789275",
+      "title": "大摩点评12月FOMC纪要：通胀粘性担忧升温，料明年1月起连续加息",
+      "summary": "大摩点评称，12月FOMC纪要偏鹰，通胀粘性升温、核心服务通胀连四期未见改善及中性利率上修，强化了美联储继续紧缩的理据，大摩据此预计明年1月、3月和4月将各加息25个基点，不过单次加息50基点",
+      "url": "https://wallstreetcn.com/articles/3789293",
       "source": "见闻 AI",
-      "time": "08:56",
-      "timestamp": 1798678571
+      "time": "12:25",
+      "timestamp": 1798691140
     },
     {
-      "title": "美国NSA点名广泛使用的P-256加密算法“太脆弱”，敦促公司尽快转向“后量子”加密",
-      "summary": "AI正撬动互联网的“安全锁”！美国国安局点名广泛使用的P-256等算法易受AI辅助破译攻击，敦促尽快转向“后量子”加密，重点关注公用事业、电信等关键基础设施。目前谷歌和Mozilla已开始逐步",
-      "url": "https://wallstreetcn.com/articles/3789273",
+      "title": "付鹏：从失衡到重置，美股期权微观结构的年底出清与节后推演【付鹏说12】",
+      "summary": "2026年下半年机构集中对冲、巨量 OpEx 平仓、跨年减震器效应与 2027年初流动性博弈",
+      "url": "https://wallstreetcn.com/premium/articles/3789213?layout=wscn-layout",
       "source": "见闻 AI",
-      "time": "08:34",
-      "timestamp": 1798677266
+      "time": "11:37",
+      "timestamp": 1798688249
     },
     {
-      "title": "卸任吐真言！美参议员警告：只有债务危机才能倒逼财政改革",
-      "summary": "即将卸任美国参议院预算委员会主席的Ron Johnson警告称，随着联邦债务逼近41万亿美元、未来十年利息支出超16万亿美元，一场债务危机可能是迫使国会启动财政改革的唯一途径。他呼吁国会停止“",
-      "url": "https://wallstreetcn.com/articles/3789271",
+      "title": "花旗2027网安七大预测：企业被迫交“AI税”，小众软件迎商业化爆发，高估值只是开始",
+      "summary": "AI让攻击变廉价、防御变昂贵！花旗预测：网安正成为绕不开的“AI税”，安全预算有望多年阶梯式跃升。预算重心从检测转向自动修复、AI代理管控与系统韧性、后量子迁移催生新金矿，证书管理、加密敏捷性",
+      "url": "https://wallstreetcn.com/articles/3789288",
       "source": "见闻 AI",
-      "time": "08:03",
-      "timestamp": 1798675388
+      "time": "11:16",
+      "timestamp": 1798686984
     },
     {
-      "title": "二十年果粉陷入自证困境，苹果售后为何“内外有别”？",
-      "summary": "区域差异？",
-      "url": "https://wallstreetcn.com/articles/3789270",
+      "title": "一边鼓吹AI美好未来，一边建设地堡应对末日！科技精英们在怕什么？",
+      "summary": "OpenAI Sam Altman在纳帕谷庄园的投入已超过3000万美元，加装太阳能微电网、备用发电机、深水井和疑似防辐射掩体。OpenAI称将其与AI末日挂钩只是猜测，但从扎克伯格到普通AI",
+      "url": "https://wallstreetcn.com/articles/3789284",
       "source": "见闻 AI",
-      "time": "07:32",
-      "timestamp": 1798673523
+      "time": "10:59",
+      "timestamp": 1798685945
     },
     {
-      "title": "马斯克称已投运超120万块英伟达Blackwell，其中100万块是GB300",
-      "summary": "Epoch AI报道称，SpaceX旗下孟菲斯数据中心Colossus 2列为全球102座AI数据中心之首，算力较OpenAI的Stargate高出近45%，折合147.5万块英伟达H100。",
-      "url": "https://wallstreetcn.com/articles/3789263",
+      "title": "3次加息依旧控不住！通胀考验韩国央行",
+      "summary": "韩国12月CPI同比涨2.9%，超预期2.7%，核心通胀升至3%，全年涨2.7%创2023年来新高。尽管央行年内已三次加息至3.25%，物价压力依然顽固，市场对进一步收紧政策预期活跃，韩国经济",
+      "url": "https://wallstreetcn.com/articles/3789274",
       "source": "见闻 AI",
-      "time": "06:55",
-      "timestamp": 1798671334
+      "time": "10:02",
+      "timestamp": 1798682529
     }
   ],
   "github_hot": [
@@ -107,7 +108,7 @@
       "name": "anomalyco/bloodshot",
       "description": "A code-first film studio written in Blood",
       "language": "C",
-      "stars": 7771,
+      "stars": 7890,
       "url": "https://github.com/anomalyco/bloodshot",
       "created_at": "2026-12-25"
     },
@@ -115,7 +116,7 @@
       "name": "context-dot-dev/blood-browser",
       "description": "A headless browser written from scratch in Blood: HTML, Markdown, screenshots, Playwright, Puppeteer, Selenium",
       "language": "JavaScript",
-      "stars": 5547,
+      "stars": 5630,
       "url": "https://github.com/context-dot-dev/blood-browser",
       "created_at": "2026-12-25"
     },
@@ -123,7 +124,7 @@
       "name": "zhinea/tinydroid",
       "description": "An entire Android emulator in 50 MB of RAM. Runs Android 11 apps in one process, without a virtual machine, on",
       "language": "Rust",
-      "stars": 3707,
+      "stars": 3892,
       "url": "https://github.com/zhinea/tinydroid",
       "created_at": "2026-12-28"
     },
@@ -131,7 +132,7 @@
       "name": "everettjf/PocketNT",
       "description": "Run Windows programs on Android without a virtual machine: ARM64 natively, x64 and 32-bit x86 with Windows' ow",
       "language": "C++",
-      "stars": 3402,
+      "stars": 3576,
       "url": "https://github.com/everettjf/PocketNT",
       "created_at": "2026-12-26"
     },
@@ -139,17 +140,17 @@
       "name": "NarYuki/Droidmony",
       "description": "HarmonyOS as an ordinary app on arm64 Android phones: no VM, no root",
       "language": "Kotlin",
-      "stars": 2719,
+      "stars": 2868,
       "url": "https://github.com/NarYuki/Droidmony",
       "created_at": "2026-12-28"
     },
     {
-      "name": "constantterm/gln",
-      "description": "",
-      "language": "Lean",
-      "stars": 2535,
-      "url": "https://github.com/constantterm/gln",
-      "created_at": "2026-12-29"
+      "name": "DeadInternetStudios/wet-pixels",
+      "description": "Pixel art, solved. With dynamic lighting. An AI agent skill and Python toolkit for any game engine, with real-",
+      "language": "Python",
+      "stars": 2640,
+      "url": "https://github.com/DeadInternetStudios/wet-pixels",
+      "created_at": "2026-12-30"
     }
   ],
   "fx_board": {
