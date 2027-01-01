@@ -2,6 +2,11 @@
 {% assign fx = site.data.fx_radar %}
 {% assign hr = site.data.housing_radar %}
 {% assign df = site.data.daily_brief_feed %}
+{% assign fx_usd = fx.currencies.USD %}
+{% assign feed_fx_items = df.fx_board.items %}
+{% assign feed_usd = feed_fx_items | where: "code", "USD" | first %}
+{% assign feed_eur = feed_fx_items | where: "code", "EUR" | first %}
+{% assign feed_jpy = feed_fx_items | where: "code", "JPY" | first %}
 <section class="home-brief section-shell" data-home-brief aria-labelledby="home-brief-title">
   <div class="home-brief__cover">
     <div class="home-brief__masthead">
@@ -14,7 +19,7 @@
         </div>
         <div class="home-brief__headline-row">
           <a class="home-brief__title-link" href="{{ site.baseurl }}/brief/"><h1 id="home-brief-title">最新早报</h1></a>
-          <span class="home-brief__sub">每日脉搏速览</span>
+          <span class="home-brief__sub">今日脉搏驾驶舱</span>
         </div>
       </div>
       <div class="home-brief__links">
@@ -27,39 +32,83 @@
       </div>
     </div>
   </div>
-  <div class="home-brief__stories">
-    <a class="home-brief__story home-brief__story--market" href="{{ site.baseurl }}/market/" data-signal="sig-market">
-      <div class="home-brief__story-head">
-        <span class="home-brief__story-label"><i aria-hidden="true"></i>市场行情</span>
-        <time>{{ market.as_of | escape }}</time>
-      </div>
-      <h2>{% if market.temperature.score %}市场温度 {{ market.temperature.score | round: 1 }}° · {{ market.temperature.weather | escape }}{% else %}暂无数据{% endif %}</h2>
-      <p>{% if market.series.SSEC and market.series.AU9999 %}沪指 {{ market.series.SSEC.latest | round: 0 }} · 国内金 {{ market.series.AU9999.latest | round: 1 }} 元/克{% else %}{{ market.temperature.summary | escape }}{% endif %}</p>
-    </a>
-    <a class="home-brief__story home-brief__story--ai" href="{{ site.baseurl }}/brief/" data-signal="sig-ai">
-      <div class="home-brief__story-head">
-        <span class="home-brief__story-label"><i aria-hidden="true"></i>今日要闻</span>
-        <time>{{ df.as_of | default: market.as_of | escape }}</time>
-      </div>
-      <h2>{{ df.finance_news[0].title | default: df.tech_ai_news[0].title | default: "暂无数据" | escape }}</h2>
-      <p>{{ df.tech_ai_news[0].title | default: "进入早报查看过去 24 小时财经与前沿要闻" | escape }}</p>
-    </a>
-    <a class="home-brief__story home-brief__story--fx" href="{{ site.baseurl }}/models/subscriptions/" data-signal="sig-fx">
-      <div class="home-brief__story-head">
-        <span class="home-brief__story-label"><i aria-hidden="true"></i>全球汇率</span>
-        <time>{{ fx.as_of | escape }}</time>
-      </div>
-      <h2>{% if fx.currencies.USD.display_rate %}1 美元兑换 {{ fx.currencies.USD.display_rate | escape }} 元人民币{% else %}暂无数据{% endif %}</h2>
-      <p>追踪美元、欧元、日元、港币等六大货币换汇与跨境水位</p>
-    </a>
-    <a class="home-brief__story home-brief__story--builders" href="{{ site.baseurl }}/housing/" data-signal="sig-housing">
-      <div class="home-brief__story-head">
-        <span class="home-brief__story-label"><i aria-hidden="true"></i>城市房价</span>
-        <time>{{ hr.as_of | escape }}</time>
-      </div>
-      <h2>二手房涨 {{ hr.summary.secondhand.mom_up }} / 跌 {{ hr.summary.secondhand.mom_down }} 城</h2>
-      <p>一线环比 {{ hr.summary.secondhand.tiers.tier1.avg_mom }}% · 查 70 城 15 年走势与 LPR</p>
-    </a>
+
+  <div class="home-brief__bento">
+    <!-- 左主卡：今日要闻速览（严格绑定 daily_brief_feed，直出 3 条核心头条） -->
+    <div class="home-brief__story home-brief__story--ai home-brief__story--news-lead" data-signal="sig-ai">
+      <a class="home-brief__story-main" href="{{ site.baseurl }}/brief/">
+        <div class="home-brief__story-head">
+          <span class="home-brief__story-label"><i aria-hidden="true"></i>今日要闻</span>
+          <time datetime="{{ df.as_of | escape }}">{{ df.as_of | default: market.as_of | escape }}</time>
+        </div>
+        <h2>{{ df.finance_news[0].title | default: df.tech_ai_news[0].title | default: "暂无数据" | escape }}</h2>
+        <p>{{ df.tech_ai_news[0].title | default: "进入早报查看过去 24 小时财经与前沿要闻" | escape }}</p>
+      </a>
+      <ul class="home-brief__news-list" aria-label="更多今日精选要闻">
+        {% if df.finance_news[1] %}
+        <li>
+          <a href="{{ site.baseurl }}/brief/#bf-news">
+            <span class="home-brief__news-tag home-brief__news-tag--fin">财经</span>
+            <span class="home-brief__news-title">{{ df.finance_news[1].title | escape }}</span>
+            {% if df.finance_news[1].time != "" %}<span class="home-brief__news-time">{{ df.finance_news[1].time | escape }}</span>{% endif %}
+          </a>
+        </li>
+        {% endif %}
+        {% if df.tech_ai_news[1] %}
+        <li>
+          <a href="{{ site.baseurl }}/brief/#bf-news">
+            <span class="home-brief__news-tag home-brief__news-tag--ai">AI</span>
+            <span class="home-brief__news-title">{{ df.tech_ai_news[1].title | escape }}</span>
+            {% if df.tech_ai_news[1].time != "" %}<span class="home-brief__news-time">{{ df.tech_ai_news[1].time | escape }}</span>{% endif %}
+          </a>
+        </li>
+        {% endif %}
+        {% if df.finance_news[2] %}
+        <li>
+          <a href="{{ site.baseurl }}/brief/#bf-news">
+            <span class="home-brief__news-tag home-brief__news-tag--fin">快讯</span>
+            <span class="home-brief__news-title">{{ df.finance_news[2].title | escape }}</span>
+            {% if df.finance_news[2].time != "" %}<span class="home-brief__news-time">{{ df.finance_news[2].time | escape }}</span>{% endif %}
+          </a>
+        </li>
+        {% endif %}
+      </ul>
+    </div>
+
+    <!-- 右侧 3 张核心指标卡 -->
+    <div class="home-brief__metrics">
+      <a class="home-brief__story home-brief__story--market" href="{{ site.baseurl }}/market/" data-signal="sig-market">
+        <div class="home-brief__story-head">
+          <span class="home-brief__story-label"><i aria-hidden="true"></i>市场行情</span>
+          <time datetime="{{ market.as_of | escape }}">{{ market.as_of | escape }}</time>
+        </div>
+        <h2>{% if market.temperature.score %}市场温度 {{ market.temperature.score | round: 1 }}° · {{ market.temperature.weather | escape }}{% else %}暂无数据{% endif %}</h2>
+        <p>{% if market.series.SSEC and market.series.AU9999 %}沪指 {{ market.series.SSEC.latest | round: 0 }} · 国内金 {{ market.series.AU9999.latest | round: 1 }} 元/克{% else %}{{ market.temperature.summary | escape }}{% endif %}</p>
+        {% if market.temperature.score %}
+        <div class="home-brief__meter" aria-hidden="true">
+          <span style="width: {{ market.temperature.score | round: 0 }}%"></span>
+        </div>
+        {% endif %}
+      </a>
+
+      <a class="home-brief__story home-brief__story--fx" href="{{ site.baseurl }}/models/subscriptions/" data-signal="sig-fx">
+        <div class="home-brief__story-head">
+          <span class="home-brief__story-label"><i aria-hidden="true"></i>全球汇率</span>
+          <time datetime="{{ fx.as_of | escape }}">{{ fx.as_of | escape }}</time>
+        </div>
+        <h2>{% if fx_usd.display_rate %}1 USD = {{ fx_usd.display_rate | escape }} CNY{% elsif feed_usd.display_rate %}1 USD = {{ feed_usd.display_rate | escape }} CNY{% else %}暂无数据{% endif %}</h2>
+        <p>{% if feed_eur and feed_jpy %}欧元 {{ feed_eur.display_rate | escape }} · 百日元 {{ feed_jpy.display_rate | escape }} · 查看跨区水位{% else %}追踪美元、欧元、日元、港币换汇与跨境水位{% endif %}</p>
+      </a>
+
+      <a class="home-brief__story home-brief__story--builders" href="{{ site.baseurl }}/housing/" data-signal="sig-housing">
+        <div class="home-brief__story-head">
+          <span class="home-brief__story-label"><i aria-hidden="true"></i>城市房价</span>
+          <time datetime="{{ hr.as_of | escape }}">{{ hr.as_of | escape }} 月度</time>
+        </div>
+        <h2>二手房涨 {{ hr.summary.secondhand.mom_up }} / 跌 {{ hr.summary.secondhand.mom_down }} 城</h2>
+        <p>一线环比 {{ hr.summary.secondhand.tiers.tier1.avg_mom }}% · 查 70 城 15 年走势与 LPR</p>
+      </a>
+    </div>
   </div>
 </section>
 {% include brief-data.html summary=true %}

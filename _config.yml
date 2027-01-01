@@ -23,62 +23,96 @@ navigation:
     url: /
     group: 雷达
     pin: 1
+    icon: space_dashboard
+    desc: 全景工作台与今日脉搏
   - name: 早报
     url: /brief/
     group: 雷达
     pin: 2
+    icon: wb_sunny
+    desc: 财经要闻、行情与全球汇率
   - name: 市场看板
     url: /market/
     group: 雷达
     pin: 3
+    icon: monitoring
+    desc: 中美股债、黄金与宽基估值
   - name: 70城房价
     url: /housing/
     group: 雷达
     pin: 4
+    icon: location_city
+    desc: 15年全周期对比与 LPR
   - name: 人口看板
     url: /population/
     group: 雷达
     pin: 5
+    icon: groups
+    desc: 新生儿、31省与36城流入
   - name: 掘金
     url: /indie/
     group: 雷达
+    icon: radar
+    desc: 全球独立产品与热议项目
   - name: AI 专区
     url: /models/
     group: AI 专区
     pin: 6
+    icon: hub
+    desc: 主流大模型定价与能力图谱
   - name: AI 订阅
     url: /models/subscriptions/
     group: AI 专区
+    icon: currency_exchange
+    desc: 跨区汇率与月费比价
   - name: 成本罗盘
     url: /models/cost/
     group: AI 专区
+    icon: calculate
+    desc: Token 用量与缓存账单测算
   - name: Skill 广场
     url: /skills/
     group: AI 专区
+    icon: extension
+    desc: 实用 AI 扩展技能活跃榜
   - name: 工具动态
     url: /releases/
     group: AI 专区
+    icon: update
+    desc: 30 款 AI 工具版本雷达
   - name: 黑话辞典
     url: /models/jargon/
     group: AI 专区
+    icon: local_fire_department
+    desc: 用人话拆解高频 AI 术语
   - name: 工具
     url: /tools/
     group: 开发资源
     pin: 7
+    icon: build
+    desc: 56 款零依赖纯前端工具
   - name: 文章归档
     url: /archive/
     group: 阅读与站点
     collection: posts
+    icon: article
+    desc: 长期写作与技术随笔沉淀
   - name: 知识库
     url: /topics/
     group: 阅读与站点
     collection: library
+    icon: menu_book
+    desc: 系统化领域卡片与检查单
   - name: 全部标签
     url: /tags/
     group: 阅读与站点
+    icon: sell
+    desc: 按主题快速检索全站内容
   - name: 关于
     url: /about/
     group: 阅读与站点
+    icon: person
+    desc: Jack Lab 与站点能力地图
 
 # 每页的文章数
 paginate: 6

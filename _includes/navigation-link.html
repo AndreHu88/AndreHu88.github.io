@@ -1,4 +1,12 @@
-<a{% if include.shortcut %} class="cockpit-bar__item"{% endif %} href="{{ site.baseurl }}{{ include.item.url | escape }}"
+<a{% if include.shortcut %} class="cockpit-bar__item"{% else %} class="site-directory__item"{% endif %} href="{{ site.baseurl }}{{ include.item.url | escape }}"
   {%- if include.item.url == current_item.url %} aria-current="{% if include.item.url == page.url %}page{% else %}location{% endif %}"{% elsif include.shortcut and include.item.url == '/models/' and current_item and current_item.group == 'AI 专区' %} aria-current="location"{% endif %}>
-  {{- include.item.name | escape -}}
+  {%- if include.shortcut -%}
+    {{- include.item.name | escape -}}
+  {%- else -%}
+    {%- if include.item.icon -%}<span class="site-directory__item-icon material-symbols-rounded" aria-hidden="true">{{ include.item.icon | escape }}</span>{%- endif -%}
+    <span class="site-directory__item-body">
+      <span class="site-directory__item-name">{{ include.item.name | escape }}</span>
+      {%- if include.item.desc -%}<span class="site-directory__item-desc">{{ include.item.desc | escape }}</span>{%- endif -%}
+    </span>
+  {%- endif -%}
 </a>

@@ -17,114 +17,87 @@ description: Jack Lab 个人数字工作台：每日早报、全球市场、70�
 {% assign rising_skill = site.data.skills | where: "id", skills.summary.top_rising_id | first %}
 {% assign growth = skills.repos[rising_skill.id].stars_7d_delta %}
 
-<!-- 快捷展示区：四大王牌看板（由 _data/home_featured.yml 驱动，随时上架新项目） -->
+<!-- 核心观察 · 王牌看板（合并原「快捷展示」与「投资与城市」，彻底去重，由 _data/home_featured.yml 驱动随时扩展） -->
 <section class="home-workbench section-shell" id="home-featured" aria-labelledby="wb-featured-title">
   <div class="section-heading">
-    <h2 id="wb-featured-title">快捷展示 · 王牌看板</h2>
-    <a href="{{ site.baseurl }}/about/">关于与全部入口 →</a>
+    <div class="section-heading__group">
+      <h2 id="wb-featured-title">王牌看板 · 投资与城市</h2>
+      <span class="section-heading__sub">每日/月度自动同步的长期周期雷达</span>
+    </div>
+    <a href="{{ site.baseurl }}/about/">全部入口地图 →</a>
   </div>
   <div class="home-featured-grid">
     {% for item in site.data.home_featured %}
       {% assign live_val = "" %}
+      {% assign card_time = "" %}
       {% if item.metric_key == "brief_news" and df.as_of %}
         {% assign live_val = "已同步 · " | append: df.as_of %}
+        {% assign card_time = df.as_of %}
       {% elsif item.metric_key == "market_temp" and mr.temperature.score %}
         {% assign live_val = mr.temperature.score | round: 1 | append: "° · " | append: mr.temperature.weather %}
+        {% assign card_time = mr.as_of %}
       {% elsif item.metric_key == "housing_mom" and hr.summary.secondhand %}
         {% assign live_val = "二手涨 " | append: hr.summary.secondhand.mom_up | append: " / 跌 " | append: hr.summary.secondhand.mom_down | append: " 城" %}
+        {% assign card_time = hr.as_of %}
       {% elsif item.metric_key == "pop_births" and pp.national.latest_births %}
         {% assign live_val = "全国新生 " | append: pp.national.latest_births | append: " 万" %}
+        {% assign card_time = pp.as_of %}
       {% endif %}
-      <a class="home-featured-card home-featured-card--{{ item.tone | default: 'indigo' | escape }}" href="{{ site.baseurl }}{{ item.url | escape }}">
-        <div class="home-featured-card__top">
-          <span class="home-featured-card__icon material-symbols-rounded" aria-hidden="true">{{ item.icon | default: "auto_awesome" }}</span>
-          <span class="home-featured-card__badge">{{ item.badge | escape }}</span>
-          <span class="home-featured-card__arrow" aria-hidden="true">↗</span>
+      <article class="home-featured-card home-featured-card--{{ item.tone | default: 'indigo' | escape }}">
+        <a class="home-featured-card__link" href="{{ site.baseurl }}{{ item.url | escape }}">
+          <div class="home-featured-card__top">
+            <span class="home-featured-card__icon material-symbols-rounded" aria-hidden="true">{{ item.icon | default: "auto_awesome" }}</span>
+            <span class="home-featured-card__badge">{{ item.badge | escape }}</span>
+            {% if card_time != "" %}<time class="home-featured-card__time">{{ card_time | escape }}</time>{% endif %}
+            <span class="home-featured-card__arrow" aria-hidden="true">↗</span>
+          </div>
+          <h3>{{ item.title | escape }}</h3>
+          <p>{{ item.tagline | escape }}</p>
+          <div class="home-featured-card__foot">
+            <span class="home-featured-card__tag">{{ item.tag | escape }}</span>
+            {% if live_val != "" %}<strong class="home-featured-card__metric">{{ live_val | escape }}</strong>{% endif %}
+          </div>
+        </a>
+        {% if item.id == "daily-brief" %}
+        <div class="home-chip-strip">
+          <a href="{{ site.baseurl }}/brief/#bf-news">财经头条</a>
+          <a href="{{ site.baseurl }}/brief/#bf-news">AI 要闻</a>
+          <a href="{{ site.baseurl }}/brief/#bf-fx">六大汇率</a>
         </div>
-        <h3>{{ item.title | escape }}</h3>
-        <p>{{ item.tagline | escape }}</p>
-        <div class="home-featured-card__foot">
-          <span class="home-featured-card__tag">{{ item.tag | escape }}</span>
-          {% if live_val != "" %}<strong class="home-featured-card__metric">{{ live_val | escape }}</strong>{% endif %}
+        {% elsif item.id == "market-radar" %}
+        <div class="home-chip-strip">
+          <a href="{{ site.baseurl }}/market/#mk-macro-title">中美 10Y</a>
+          <a href="{{ site.baseurl }}/market/#mk-cn-macro-title">M1/M2·通胀</a>
+          <a href="{{ site.baseurl }}/market/#mk-core-title">大类资产</a>
+          <a href="{{ site.baseurl }}/market/#mk-val-title">宽基估值</a>
         </div>
-      </a>
+        {% elsif item.id == "housing-cycle" %}
+        <div class="home-chip-strip" data-home-housing-chips>
+          <a href="{{ site.baseurl }}/housing/?tab=lpr">LPR 利率</a>
+          <a href="{{ site.baseurl }}/housing/?city=北京">北京</a>
+          <a href="{{ site.baseurl }}/housing/?city=上海">上海</a>
+          <a href="{{ site.baseurl }}/housing/?city=深圳">深圳</a>
+        </div>
+        {% elsif item.id == "population-hub" %}
+        <div class="home-chip-strip" data-home-pop-chips>
+          <a href="{{ site.baseurl }}/population/?tab=births">新生儿</a>
+          <a href="{{ site.baseurl }}/population/?tab=provinces">31省人口</a>
+          <a href="{{ site.baseurl }}/population/?tab=cities">36城人口</a>
+          <a href="{{ site.baseurl }}/population/?tab=cities&city=深圳">深圳</a>
+        </div>
+        {% endif %}
+      </article>
     {% endfor %}
-  </div>
-</section>
-
-<!-- 功能区 1：投资与城市观察 -->
-<section class="home-workbench section-shell" aria-labelledby="wb-macro-title">
-  <div class="section-heading">
-    <h2 id="wb-macro-title">投资与城市</h2>
-    <a href="{{ site.baseurl }}/brief/">完整早报 →</a>
-  </div>
-  <div class="home-macro-grid">
-    <article class="home-bento-card">
-      <a class="home-bento-card__top" href="{{ site.baseurl }}/market/">
-        <span class="home-bento-card__icon material-symbols-rounded" aria-hidden="true">monitoring</span>
-        <div class="home-bento-card__title">
-          <h3>市场看板</h3>
-          <time>{{ mr.as_of | escape }}</time>
-        </div>
-        <span class="home-bento-card__arrow" aria-hidden="true">↗</span>
-      </a>
-      <p class="home-bento-card__summary">
-        {% if mr.temperature.score %}市场温度 <strong>{{ mr.temperature.score | round: 1 }}°</strong>（{{ mr.temperature.weather | escape }}），追踪中美股债、国际/国内黄金与宽基 ETF 估值分红。{% else %}全球核心资产与宽基估值。{% endif %}
-      </p>
-      <div class="home-chip-strip">
-        <a href="{{ site.baseurl }}/market/#mk-macro-title">中美 10Y·汇率</a>
-        <a href="{{ site.baseurl }}/market/#mk-cn-macro-title">M1/M2·通胀</a>
-        <a href="{{ site.baseurl }}/market/#mk-core-title">大类资产</a>
-        <a href="{{ site.baseurl }}/market/#mk-val-title">宽基估值</a>
-      </div>
-    </article>
-
-    <article class="home-bento-card">
-      <a class="home-bento-card__top" href="{{ site.baseurl }}/housing/">
-        <span class="home-bento-card__icon home-bento-card__icon--warm material-symbols-rounded" aria-hidden="true">location_city</span>
-        <div class="home-bento-card__title">
-          <h3>70城房价</h3>
-          <time>{{ hr.as_of | escape }}</time>
-        </div>
-        <span class="home-bento-card__arrow" aria-hidden="true">↗</span>
-      </a>
-      <p class="home-bento-card__summary">
-        一手新房环比涨 <strong>{{ hr.summary.new_home.mom_up }}</strong> / 跌 <strong>{{ hr.summary.new_home.mom_down }}</strong> 城；支持单城 15 年全周期自选区间、一手/二手切换与体感换算。
-      </p>
-      <div class="home-chip-strip" data-home-housing-chips>
-        <a href="{{ site.baseurl }}/housing/?tab=lpr">LPR 利率</a>
-        <a href="{{ site.baseurl }}/housing/?city=北京">北京</a>
-        <a href="{{ site.baseurl }}/housing/?city=上海">上海</a>
-        <a href="{{ site.baseurl }}/housing/?city=深圳">深圳</a>
-      </div>
-    </article>
-
-    <article class="home-bento-card">
-      <a class="home-bento-card__top" href="{{ site.baseurl }}/population/">
-        <span class="home-bento-card__icon home-bento-card__icon--emerald material-symbols-rounded" aria-hidden="true">groups</span>
-        <div class="home-bento-card__title">
-          <h3>人口看板</h3>
-          <time>{{ pp.as_of | escape }}</time>
-        </div>
-        <span class="home-bento-card__arrow" aria-hidden="true">↗</span>
-      </a>
-      <p class="home-bento-card__summary">
-        全国新生 <strong>{{ pp.national.latest_births }}</strong> 万（结婚 {{ pp.national.latest_marriages }} 万对）；31 省双轮扩容 <strong>{{ pp.summary.quadrant_counts.dual_growth }}</strong> 省，36 城正增长 <strong>{{ cp.summary.growing_count }}</strong> 城。
-      </p>
-      <div class="home-chip-strip" data-home-pop-chips>
-        <a href="{{ site.baseurl }}/population/?tab=births">新生儿</a>
-        <a href="{{ site.baseurl }}/population/?tab=provinces">31省人口</a>
-        <a href="{{ site.baseurl }}/population/?tab=cities">36城人口</a>
-        <a href="{{ site.baseurl }}/population/?tab=cities&city=深圳">深圳</a>
-      </div>
-    </article>
   </div>
 </section>
 
 <!-- 功能区 2：生活与理财实用工具（主推 6 款日常高频工具） -->
 <section class="home-workbench section-shell" aria-labelledby="home-tools-title" data-reveal>
   <div class="section-heading">
-    <h2 id="home-tools-title">实用工具箱</h2>
+    <div class="section-heading__group">
+      <h2 id="home-tools-title">实用工具箱</h2>
+      <span class="section-heading__sub">开箱即用的零依赖纯前端效率小工具</span>
+    </div>
     <a href="{{ site.baseurl }}/tools/">全部 {{ site.data.tools | size }} 款工具 →</a>
   </div>
   <div class="home-tools__grid">
@@ -146,11 +119,14 @@ description: Jack Lab 个人数字工作台：每日早报、全球市场、70�
   </div>
 </section>
 
-<!-- 功能区 3：AI 与新事物（次级紧凑入口，去圈层术语） -->
+<!-- 功能区 3：AI 实验室与新事物 -->
 <section class="home-workbench section-shell" id="home-ai" aria-labelledby="home-ai-title">
   <div class="section-heading">
-    <h2 id="home-ai-title">AI 与新事物</h2>
-    <a href="{{ site.baseurl }}/models/">模型图谱 →</a>
+    <div class="section-heading__group">
+      <h2 id="home-ai-title">AI 实验室与新事物</h2>
+      <span class="section-heading__sub">模型定价、订阅汇率、工具更新与全球创意</span>
+    </div>
+    <a href="{{ site.baseurl }}/models/">进入 AI 专区 →</a>
   </div>
   <div class="home-ai-grid home-ai-grid--7">
     <a class="home-ai-tile home-ai-tile--lead" href="{{ site.baseurl }}/models/">

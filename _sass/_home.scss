@@ -1,28 +1,48 @@
-// 个人数字工作台 Bento 首页样式（分页继续使用全局 article-grid）
+// 个人数字工作台 Bento 首页样式（暖调质感风 Craft / Arc）
 
 .home-workbench,
 .home-quiet-reading {
   .section-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px 20px;
     margin-bottom: 16px;
     padding-bottom: 0;
     border: 0;
+  }
+
+  .section-heading__group {
+    display: flex;
+    flex-wrap: wrap;
     align-items: baseline;
+    gap: 4px 12px;
+    min-width: 0;
   }
 
   .section-heading h2 {
-    font-family: var(--serif);
+    margin: 0;
+    font-family: var(--display);
     font-size: 20px;
     font-weight: 700;
-    letter-spacing: -.015em;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+  }
+
+  .section-heading__sub {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 400;
   }
 
   .section-heading > a {
+    flex: none;
     border: 0;
     background: none;
     padding: 4px 0;
     color: var(--ink-soft);
     font-size: 13px;
-    font-weight: 500;
+    font-weight: 600;
     transition: color .18s ease;
 
     &:hover { color: var(--accent); }
@@ -30,33 +50,23 @@
 }
 
 // =========================================================
-// 1. 顶部工作台头栏 + 4 格实时早报脉搏
+// 1. 顶部工作台头栏 + 非对称今日脉搏驾驶舱 Bento
 // =========================================================
 .home-brief.section-shell {
-  margin-top: clamp(18px, 2.2vw, 30px);
+  margin-top: clamp(18px, 2.2vw, 28px);
   border: 1px solid var(--border);
-  border-radius: 18px;
+  border-radius: 22px;
   background: var(--surface);
-  box-shadow: 0 1px 2px rgba(15, 23, 42, .03), 0 14px 36px -24px rgba(15, 23, 42, .13);
+  box-shadow: var(--studio-elev-1);
   overflow: hidden;
   overflow-wrap: anywhere;
 }
 
-[data-theme="dark"] .home-brief.section-shell {
-  box-shadow: 0 1px 2px rgba(0, 0, 0, .25), 0 18px 42px -26px rgba(0, 0, 0, .55);
-}
-
 .home-brief__cover {
-  padding: 22px 28px 20px;
+  padding: 22px 26px 20px;
   border-bottom: 1px solid var(--border);
   background:
-    radial-gradient(620px 220px at 96% -10%, rgba(36, 99, 235, .07), transparent 68%),
-    var(--surface);
-}
-
-[data-theme="dark"] .home-brief__cover {
-  background:
-    radial-gradient(620px 220px at 96% -10%, rgba(96, 165, 250, .11), transparent 68%),
+    radial-gradient(520px 200px at 96% -20%, var(--studio-glow-1), transparent 70%),
     var(--surface);
 }
 
@@ -78,12 +88,12 @@
   min-width: 0;
 
   h1 {
-    margin: 5px 0 0;
-    font-family: var(--serif);
-    font-size: clamp(26px, 2.3vw, 32px);
+    margin: 4px 0 0;
+    font-family: var(--display);
+    font-size: clamp(24px, 2.2vw, 30px);
     font-weight: 700;
-    line-height: 1.2;
-    letter-spacing: .02em;
+    line-height: 1.18;
+    letter-spacing: -0.03em;
     color: var(--ink);
     transition: color .15s ease;
   }
@@ -110,7 +120,7 @@
   display: flex;
   align-items: baseline;
   gap: 10px;
-  margin-top: 4px;
+  margin-top: 3px;
 }
 
 .home-brief__sub {
@@ -123,8 +133,8 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--success);
-  box-shadow: 0 0 0 3px var(--success-soft);
+  background: var(--tone-emerald, var(--success));
+  box-shadow: 0 0 0 3px var(--tone-emerald-soft, var(--success-soft));
   flex: none;
 }
 
@@ -145,14 +155,14 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  min-height: 38px;
-  padding: 0 12px;
+  min-height: 40px;
+  padding: 0 14px;
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: 12px;
   background: var(--surface-subtle);
   color: var(--ink-soft);
   font-size: 13px;
-  transition: border-color .15s ease, color .15s ease, background .15s ease;
+  transition: border-color .16s ease, color .16s ease, background .16s ease;
 
   .material-symbols-rounded { font-size: 17px; }
 
@@ -160,7 +170,7 @@
     margin-left: 8px;
     padding: 1px 6px;
     border: 1px solid var(--border);
-    border-radius: 5px;
+    border-radius: 6px;
     background: var(--surface);
     font-family: var(--mono);
     font-size: 11px;
@@ -170,6 +180,7 @@
   &:hover {
     border-color: var(--border-strong);
     color: var(--ink);
+    background: var(--surface);
   }
 }
 
@@ -177,16 +188,16 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  min-height: 38px;
-  padding: 0 16px;
-  border-radius: 10px;
+  min-height: 40px;
+  padding: 0 18px;
+  border-radius: 12px;
   font-size: 13px;
   font-weight: 600;
   color: var(--cta-ink);
   background: var(--cta-bg);
   border: 1px solid transparent;
   box-shadow: var(--cta-shadow);
-  transition: background .16s ease, transform .16s ease;
+  transition: background .16s ease, transform .16s ease, box-shadow .16s ease;
 
   &:hover {
     color: var(--cta-ink);
@@ -195,30 +206,45 @@
   }
 }
 
-.home-brief__stories {
+// 非对称 Bento 主体：左要闻主卡 + 右 3 指标卡
+.home-brief__bento {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.25fr);
   gap: 1px;
   background: var(--border);
+  min-width: 0;
+}
+
+.home-brief__metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--border);
+  min-width: 0;
 }
 
 .home-brief__story {
   display: flex;
   flex-direction: column;
-  padding: 16px 20px 18px;
+  justify-content: space-between;
+  min-width: 0;
+  max-width: 100%;
+  padding: 18px 22px 20px;
   background: var(--surface);
   transition: background .16s ease;
 
   &:hover {
-    background: color-mix(in srgb, var(--surface) 58%, var(--surface-subtle));
+    background: color-mix(in srgb, var(--surface) 64%, var(--surface-subtle));
     h2 { color: var(--accent); }
   }
 
   h2 {
-    margin: 7px 0 4px;
-    font-size: 15px;
-    font-weight: 650;
-    line-height: 1.4;
+    margin: 9px 0 6px;
+    font-family: var(--display);
+    font-size: 16.5px;
+    font-weight: 700;
+    line-height: 1.38;
+    letter-spacing: -0.02em;
     color: var(--ink);
     transition: color .16s ease;
   }
@@ -227,11 +253,132 @@
     margin: 0;
     color: var(--ink-soft);
     font-size: 12.5px;
-    line-height: 1.55;
+    line-height: 1.58;
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
+  }
+}
+
+.home-brief__story--market {
+  grid-column: span 2;
+
+  h2 {
+    font-size: 19px;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.home-brief__story--fx h2,
+.home-brief__story--builders h2 {
+  font-family: var(--mono);
+  font-size: 16px;
+  letter-spacing: -0.03em;
+}
+
+.home-brief__story--news-lead {
+  padding: 20px 24px 18px;
+  gap: 14px;
+
+  &:hover {
+    background: var(--surface);
+    h2 { color: var(--ink); }
+  }
+}
+
+.home-brief__story-main {
+  display: block;
+
+  &:hover h2 { color: var(--accent); }
+
+  h2 {
+    font-size: 18px;
+    line-height: 1.4;
+    margin: 10px 0 6px;
+  }
+}
+
+.home-brief__news-list {
+  list-style: none;
+  margin: 0;
+  padding: 12px 0 0;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+
+  li {
+    min-width: 0;
+  }
+
+  li a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    padding: 5px 8px;
+    margin-inline: -8px;
+    border-radius: 9px;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    transition: background .15s ease, color .15s ease;
+
+    &:hover {
+      background: var(--surface-subtle);
+      color: var(--ink);
+    }
+  }
+}
+
+.home-brief__news-tag {
+  flex: none;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.home-brief__news-tag--fin {
+  background: var(--surface-subtle);
+  color: var(--ink-soft);
+}
+
+.home-brief__news-tag--ai {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.home-brief__news-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+.home-brief__news-time {
+  flex: none;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 11px;
+}
+
+.home-brief__meter {
+  margin-top: 12px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--surface-subtle);
+  overflow: hidden;
+
+  span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #60A5FA 0%, #2563EB 100%);
   }
 }
 
@@ -242,9 +389,13 @@
   gap: 8px;
 
   time {
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--surface-subtle);
     color: var(--muted);
     font-family: var(--mono);
-    font-size: 11.5px;
+    font-size: 11px;
+    font-weight: 500;
   }
 }
 
@@ -257,53 +408,66 @@
   color: var(--ink-soft);
 
   i {
-    width: 6px;
-    height: 6px;
+    width: 7px;
+    height: 7px;
     border-radius: 50%;
     flex: none;
   }
 }
 
-.home-brief__story--market .home-brief__story-label i { background: var(--success); }
+.home-brief__story--market .home-brief__story-label i { background: var(--accent); opacity: 0.65; }
 .home-brief__story--ai .home-brief__story-label i { background: var(--accent); }
-.home-brief__story--fx .home-brief__story-label i { background: var(--warning); }
-.home-brief__story--builders .home-brief__story-label i { background: #7C3AED; }
-[data-theme="dark"] .home-brief__story--builders .home-brief__story-label i { background: #A78BFA; }
+.home-brief__story--fx .home-brief__story-label i { background: var(--muted); opacity: 0.55; }
+.home-brief__story--builders .home-brief__story-label i { background: var(--muted); opacity: 0.55; }
 
 // =========================================================
-// 1.5 快捷展示区：精选造物与有趣实验
+// 2. 王牌看板 · 投资与城市（合并去重，每卡含指标与快捷胶囊）
 // =========================================================
+.home-workbench {
+  padding-top: 32px;
+}
+
 .home-featured-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
+  gap: 15px;
 }
 
 .home-featured-card {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  justify-content: space-between;
+  gap: 12px;
   min-width: 0;
   padding: 18px 18px 16px;
   border: 1px solid var(--border);
-  border-radius: 15px;
+  border-radius: 18px;
   background: var(--surface);
+  box-shadow: var(--studio-elev-1);
   transition: border-color .18s ease, transform .18s ease, box-shadow .18s ease;
 
   &:hover {
     border-color: var(--border-strong);
     transform: translateY(-2px);
-    box-shadow: 0 12px 28px -22px rgba(15, 23, 42, .22);
-
-    h3 { color: var(--accent); }
+    box-shadow: var(--studio-elev-hover);
   }
+}
+
+.home-featured-card__link {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+
+  &:hover h3 { color: var(--accent); }
 
   h3 {
     margin: 2px 0 0;
-    font-family: var(--serif);
+    font-family: var(--display);
     font-size: 16.5px;
     font-weight: 700;
     line-height: 1.3;
+    letter-spacing: -0.02em;
     color: var(--ink);
     transition: color .15s ease;
   }
@@ -313,7 +477,7 @@
     flex: 1;
     color: var(--ink-soft);
     font-size: 12.5px;
-    line-height: 1.58;
+    line-height: 1.6;
     display: -webkit-box;
     -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
@@ -331,20 +495,18 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
   background: var(--accent-soft);
   color: var(--accent);
-  font-size: 18px;
+  font-size: 19px;
 }
 
-.home-featured-card--coral .home-featured-card__icon { background: rgba(225, 29, 72, .10); color: #E11D48; }
-.home-featured-card--amber .home-featured-card__icon { background: var(--warning-soft); color: var(--warning); }
-.home-featured-card--indigo .home-featured-card__icon { background: rgba(79, 70, 229, .10); color: #4F46E5; }
-.home-featured-card--emerald .home-featured-card__icon { background: var(--success-soft); color: var(--success); }
-[data-theme="dark"] .home-featured-card--coral .home-featured-card__icon { background: rgba(251, 113, 133, .14); color: #FB7185; }
-[data-theme="dark"] .home-featured-card--indigo .home-featured-card__icon { background: rgba(129, 140, 248, .15); color: #818CF8; }
+.home-featured-card--coral .home-featured-card__icon { background: var(--tone-coral-soft); color: var(--tone-coral); }
+.home-featured-card--amber .home-featured-card__icon { background: var(--tone-amber-soft); color: var(--tone-amber); }
+.home-featured-card--indigo .home-featured-card__icon { background: var(--accent-soft); color: var(--accent); }
+.home-featured-card--emerald .home-featured-card__icon { background: var(--tone-emerald-soft); color: var(--tone-emerald); }
 
 .home-featured-card__badge {
   padding: 2px 8px;
@@ -353,6 +515,12 @@
   color: var(--ink-soft);
   font-size: 11px;
   font-weight: 600;
+}
+
+.home-featured-card__time {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 11px;
 }
 
 .home-featured-card__arrow {
@@ -366,8 +534,7 @@
   align-items: baseline;
   justify-content: space-between;
   gap: 8px;
-  padding-top: 10px;
-  border-top: 1px solid var(--border);
+  padding-top: 8px;
 }
 
 .home-featured-card__tag {
@@ -377,109 +544,10 @@
 
 .home-featured-card__metric {
   font-family: var(--mono);
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--ink);
   white-space: nowrap;
-}
-
-// =========================================================
-// 2. 工作台区块：宏观与城市（3 列 Bento 核心卡）
-// =========================================================
-.home-workbench {
-  padding-top: 30px;
-}
-
-.home-macro-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-}
-
-.home-bento-card {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 14px;
-  padding: 20px;
-  border: 1px solid var(--border);
-  border-radius: 15px;
-  background: var(--surface);
-  transition: border-color .18s ease, box-shadow .18s ease;
-
-  &:hover {
-    border-color: var(--border-strong);
-    box-shadow: 0 10px 26px -20px rgba(15, 23, 42, .16);
-  }
-}
-
-.home-bento-card__top {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-
-  &:hover h3 { color: var(--accent); }
-}
-
-.home-bento-card__icon.material-symbols-rounded {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 10px;
-  background: var(--accent-soft);
-  color: var(--accent);
-  font-size: 20px;
-  line-height: 1;
-  overflow: hidden;
-  white-space: nowrap;
-}
-
-.home-bento-card__icon--warm.material-symbols-rounded {
-  background: var(--warning-soft);
-  color: var(--warning);
-}
-
-.home-bento-card__icon--emerald.material-symbols-rounded {
-  background: var(--success-soft);
-  color: var(--success);
-}
-
-.home-bento-card__title {
-  min-width: 0;
-  flex: 1;
-
-  h3 {
-    margin: 0;
-    font-family: var(--serif);
-    font-size: 17px;
-    font-weight: 700;
-    line-height: 1.3;
-    transition: color .15s ease;
-  }
-
-  time {
-    display: block;
-    margin-top: 2px;
-    color: var(--muted);
-    font-family: var(--mono);
-    font-size: 11.5px;
-  }
-}
-
-.home-bento-card__arrow {
-  color: var(--muted);
-  font-size: 15px;
-}
-
-.home-bento-card__summary {
-  margin: 0;
-  color: var(--ink-soft);
-  font-size: 13.5px;
-  line-height: 1.6;
-
-  strong { color: var(--ink); font-family: var(--mono); }
 }
 
 .home-chip-strip {
@@ -492,12 +560,12 @@
   a {
     display: inline-flex;
     align-items: center;
-    padding: 4px 10px;
+    padding: 3px 9px;
     border: 1px solid var(--border);
     border-radius: 999px;
     background: var(--surface-subtle);
     color: var(--ink-soft);
-    font-size: 12px;
+    font-size: 11.5px;
     font-weight: 500;
     transition: border-color .15s ease, color .15s ease, background .15s ease;
 
@@ -510,12 +578,87 @@
 }
 
 // =========================================================
-// 3. AI 与开发效率（3x2 紧凑功能瓷砖）
+// 3. 实用工具（Craft 风格温润磁贴）
+// =========================================================
+.home-tools__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.home-tool-tile {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 13px;
+  align-items: start;
+  padding: 15px 16px;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  transition: border-color .16s ease, transform .16s ease, box-shadow .16s ease;
+
+  &:hover {
+    border-color: var(--border-strong);
+    transform: translateY(-2px);
+    box-shadow: var(--studio-elev-1);
+
+    h3 { color: var(--accent); }
+    .home-tool-tile__icon.material-symbols-rounded {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+  }
+}
+
+.home-tool-tile__icon.material-symbols-rounded {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  background: var(--surface-subtle);
+  color: var(--ink-soft);
+  font-size: 20px;
+  line-height: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  transition: background .16s ease, color .16s ease;
+}
+
+.home-tool-tile__body {
+  min-width: 0;
+
+  h3 {
+    margin: 1px 0 4px;
+    font-family: var(--display);
+    font-size: 14.5px;
+    font-weight: 650;
+    line-height: 1.35;
+    color: var(--ink);
+    transition: color .15s ease;
+  }
+
+  p {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 12.5px;
+    line-height: 1.55;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+// =========================================================
+// 4. AI 实验室与新事物（1 主 + 6 次 Bento 网格）
 // =========================================================
 .home-ai-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
+  gap: 13px;
 }
 
 .home-ai-grid--7 {
@@ -524,34 +667,40 @@
 
 .home-ai-tile--lead {
   grid-column: span 2;
+  background:
+    radial-gradient(360px 140px at 98% -10%, var(--tone-violet-soft), transparent 72%),
+    var(--surface);
 }
 
 .home-ai-tile {
   display: grid;
-  grid-template-columns: 36px minmax(0, 1fr);
+  grid-template-columns: 38px minmax(0, 1fr);
   gap: 12px;
   align-items: start;
-  padding: 15px 16px;
+  padding: 16px 17px;
   border: 1px solid var(--border);
-  border-radius: 13px;
+  border-radius: 15px;
   background: var(--surface);
-  transition: border-color .16s ease, transform .16s ease;
+  box-shadow: var(--shadow-sm);
+  transition: border-color .16s ease, transform .16s ease, box-shadow .16s ease;
 
   &:hover {
     border-color: var(--border-strong);
-    transform: translateY(-1px);
+    transform: translateY(-2px);
+    box-shadow: var(--studio-elev-1);
 
-    h3 { color: var(--accent); }
+    h3 { color: var(--tone-violet, var(--accent)); }
     .home-ai-tile__icon.material-symbols-rounded {
-      background: var(--accent);
-      color: var(--cta-ink);
+      background: var(--tone-violet, var(--accent));
+      color: #FFFFFF;
     }
   }
 
   h3 {
     margin: 1px 0 4px;
+    font-family: var(--display);
     font-size: 15px;
-    font-weight: 600;
+    font-weight: 650;
     line-height: 1.35;
     color: var(--ink);
     transition: color .15s ease;
@@ -573,59 +722,11 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 9px;
-  background: var(--accent-soft);
-  color: var(--accent);
-  font-size: 18px;
-  line-height: 1;
-  overflow: hidden;
-  white-space: nowrap;
-  transition: background .16s ease, color .16s ease;
-}
-
-// =========================================================
-// 4. 实用工具（横向工具砖）
-// =========================================================
-.home-tools__grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.home-tool-tile {
-  display: grid;
-  grid-template-columns: 38px minmax(0, 1fr);
-  gap: 13px;
-  align-items: start;
-  padding: 14px 16px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--surface);
-  transition: border-color .16s ease, transform .16s ease;
-
-  &:hover {
-    border-color: var(--border-strong);
-    transform: translateY(-1px);
-
-    h3 { color: var(--accent); }
-    .home-tool-tile__icon.material-symbols-rounded {
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-  }
-}
-
-.home-tool-tile__icon.material-symbols-rounded {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
   width: 38px;
   height: 38px;
-  border-radius: 10px;
-  background: var(--surface-subtle);
-  color: var(--ink-soft);
+  border-radius: 11px;
+  background: var(--tone-violet-soft, var(--accent-soft));
+  color: var(--tone-violet, var(--accent));
   font-size: 19px;
   line-height: 1;
   overflow: hidden;
@@ -633,38 +734,15 @@
   transition: background .16s ease, color .16s ease;
 }
 
-.home-tool-tile__body {
-  min-width: 0;
-
-  h3 {
-    margin: 1px 0 4px;
-    font-size: 14.5px;
-    font-weight: 600;
-    line-height: 1.35;
-    color: var(--ink);
-  }
-
-  p {
-    margin: 0;
-    color: var(--ink-soft);
-    font-size: 12.5px;
-    line-height: 1.55;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-}
-
 // =========================================================
-// 5. 底部轻量阅读角（低存在感收尾）
+// 5. 底部轻量阅读角（温润收尾）
 // =========================================================
 .home-quiet-reading {
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
   gap: 32px;
-  margin-top: 34px;
-  padding: 26px 0 60px;
+  margin-top: 36px;
+  padding: 28px 0 64px;
   border-top: 1px solid var(--border);
 }
 
@@ -676,6 +754,7 @@
 .home-quiet-list {
   display: flex;
   flex-direction: column;
+  gap: 4px;
 }
 
 .home-quiet-item {
@@ -683,9 +762,9 @@
   align-items: baseline;
   justify-content: space-between;
   gap: 16px;
-  padding: 10px 8px;
-  margin-inline: -8px;
-  border-radius: 8px;
+  padding: 11px 12px;
+  margin-inline: -12px;
+  border-radius: 11px;
   color: var(--ink-soft);
   font-size: 14px;
   transition: background .15s ease, color .15s ease;
@@ -695,6 +774,7 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+    font-weight: 500;
   }
 
   time {
@@ -707,6 +787,7 @@
   &:hover {
     background: var(--surface);
     color: var(--accent);
+    box-shadow: var(--shadow-sm);
   }
 }
 
@@ -718,15 +799,16 @@
   a {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    padding: 7px 12px;
+    gap: 7px;
+    padding: 8px 13px;
     border: 1px solid var(--border);
-    border-radius: 10px;
+    border-radius: 12px;
     background: var(--surface);
     color: var(--ink-soft);
     font-size: 13px;
     font-weight: 500;
-    transition: border-color .15s ease, color .15s ease, background .15s ease;
+    box-shadow: var(--shadow-sm);
+    transition: border-color .15s ease, color .15s ease, background .15s ease, transform .15s ease;
 
     .material-symbols-rounded {
       font-size: 16px;
@@ -739,6 +821,7 @@
       border-color: color-mix(in srgb, var(--accent) 32%, transparent);
       background: var(--accent-soft);
       color: var(--accent);
+      transform: translateY(-1px);
     }
   }
 }
@@ -746,24 +829,24 @@
 // =========================================================
 // 响应式适配
 // =========================================================
-@media (max-width: 1024px) {
-  .home-brief__stories { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 1080px) {
+  .home-brief__bento { grid-template-columns: minmax(0, 1fr); }
   .home-featured-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .home-macro-grid { grid-template-columns: 1fr; }
   .home-ai-grid, .home-ai-grid--7, .home-tools__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .home-ai-tile--lead { grid-column: span 2; }
-  .home-quiet-reading { grid-template-columns: 1fr; gap: 24px; }
+  .home-quiet-reading { grid-template-columns: minmax(0, 1fr); gap: 24px; }
 }
 
 @media (max-width: 680px) {
-  .home-brief.section-shell { margin-top: 14px; border-radius: 14px; }
+  .home-brief.section-shell { margin-top: 14px; border-radius: 16px; }
   .home-brief__cover { padding: 16px 18px; }
   .home-brief__links { width: 100%; }
   .home-search-pill { flex: 1; kbd { display: none; } }
-  .home-brief__stories { grid-template-columns: 1fr; }
-  .home-brief__story { padding: 13px 18px; p { -webkit-line-clamp: 1; } }
-  .home-featured-grid { grid-template-columns: 1fr; }
-  .home-ai-grid, .home-ai-grid--7, .home-tools__grid { grid-template-columns: 1fr; }
+  .home-brief__metrics { grid-template-columns: minmax(0, 1fr); }
+  .home-brief__story--market { grid-column: span 1; }
+  .home-brief__story { padding: 15px 18px; }
+  .home-featured-grid { grid-template-columns: minmax(0, 1fr); }
+  .home-ai-grid, .home-ai-grid--7, .home-tools__grid { grid-template-columns: minmax(0, 1fr); }
   .home-ai-tile--lead { grid-column: span 1; }
   .home-quiet-reading { padding: 20px 0 44px; }
 }
