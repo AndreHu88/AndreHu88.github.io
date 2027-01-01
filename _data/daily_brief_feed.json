@@ -1,31 +1,15 @@
 {
   "schema_version": 1,
   "as_of": "2027-01-01",
-  "updated_at": "2027-01-01T02:11:19.679Z",
+  "updated_at": "2027-01-01T06:49:31.941Z",
   "finance_news": [
     {
-      "title": "断返佣、堵黑市，电车八年旧账集中到期",
-      "summary": "保外潮撞上退网潮，千亿新能源维保改分账。",
-      "url": "https://wallstreetcn.com/articles/3789359",
+      "title": "一针降价百万！“抗癌针”医保支付新标准落地实施",
+      "summary": "曾经动辄上百万元一针的CAR-T类药物，迎来医保支付新标准。纳入医保的CAR-T类药物是瑞基奥仑赛注射液，医保支付标准为28.86万元，相较于上市初期129万元一针的定价，价格降幅超七成。",
+      "url": "https://wallstreetcn.com/articles/3789371",
       "source": "华尔街见闻",
-      "time": "10:06",
-      "timestamp": 1798769204
-    },
-    {
-      "title": "广州中院裁定：恒大地产集团破产",
-      "summary": "广州中院于2026年12月31日裁定，宣告恒大地产集团有限公司破产。",
-      "url": "https://wallstreetcn.com/articles/3789362",
-      "source": "华尔街见闻",
-      "time": "10:04",
-      "timestamp": 1798769091
-    },
-    {
-      "title": "强势美元 VS 金银 VS 比特币",
-      "summary": "",
-      "url": "https://wallstreetcn.com/charts/41960481",
-      "source": "华尔街见闻",
-      "time": "09:55",
-      "timestamp": 1798768511
+      "time": "14:37",
+      "timestamp": 1798785475
     },
     {
       "title": "明年经济、市场与AI将如何演变？大咖齐聚Alpha峰会，解读2027年关键变量",
@@ -36,72 +20,90 @@
       "timestamp": 0
     },
     {
-      "title": "2026年电影总票房超341亿元",
-      "summary": "国家电影局1月1日发布数据，我国2026年电影总票房超341亿元。《飞驰人生3》《欢迎来龙餐馆》《功夫女足》《八仙！》《给阿嬷的情书》位列票房榜前五位。",
-      "url": "https://wallstreetcn.com/livenews/3224573",
+      "title": "以军空袭加沙地带北部和中部 致多人死亡",
+      "summary": "当地时间1月1日自巴勒斯坦方面获悉，据加沙地带医院消息，自当天黎明以来，以军先后对加沙地带北部加沙城和加沙地带中部的代尔拜拉赫发动空袭，目前已造成包括1名儿童和1名妇女在内的多人死亡。以色列方",
+      "url": "https://wallstreetcn.com/livenews/3224601",
       "source": "7×24 快讯",
-      "time": "10:09",
-      "timestamp": 1798769345,
+      "time": "14:47",
+      "timestamp": 1798786057,
       "important": false
     },
     {
-      "title": "何小鹏新年致辞：2027年期望海外销量翻倍以上增长，图灵AI智驾陆续登陆欧洲、东南亚、中东等",
-      "summary": "小鹏汽车董事长何小鹏发微博称，2026年小鹏汽车已进入全球85个国家和地区，12月交付量再创新高，连续2个月超6万台，单月、季度及全年交付量均创历史新高；机器人IRON已下线，Robotaxi",
-      "url": "https://wallstreetcn.com/livenews/3224572",
+      "title": "问界：2026年问界M9累计交付超80000台，全新一代M9系列成交均价超60万元。",
+      "summary": "",
+      "url": "https://wallstreetcn.com/livenews/3224600",
       "source": "7×24 快讯",
-      "time": "10:07",
-      "timestamp": 1798769244,
+      "time": "14:41",
+      "timestamp": 1798785676,
+      "important": false
+    },
+    {
+      "title": "2026年度冠军基金业绩接近翻倍",
+      "summary": "2026年A股行情正式收官，基金业绩年度榜单也随之出炉。上半年全市场199只主动权益基金收益翻倍，而走完全年，已无一只“翻倍基”。在这样的市场环境中，主动权益基金年度排名出现明显分化。全市场5",
+      "url": "https://wallstreetcn.com/livenews/3224599",
+      "source": "7×24 快讯",
+      "time": "14:21",
+      "timestamp": 1798784470,
+      "important": false
+    },
+    {
+      "title": "广州地铁客流再破全国纪录",
+      "summary": "从广州地铁获悉，2026年12月31日，广州地铁线网总客运量达1415.23万人次，刷新广州以及全国地铁单日客运量历史纪录。此前，全国地铁最高客运量纪录也是由广州地铁创造，是2025年12月3",
+      "url": "https://wallstreetcn.com/livenews/3224598",
+      "source": "7×24 快讯",
+      "time": "14:10",
+      "timestamp": 1798783823,
       "important": false
     }
   ],
   "tech_ai_news": [
     {
-      "title": "生活终将追上科技的速度",
-      "summary": "桥正在合龙",
-      "url": "https://wallstreetcn.com/articles/3789361",
+      "title": "马斯克Grok 5发布，2.9万个智能体重建曼哈顿，科技投资人：Grok已跻身\"AI四强\"",
+      "summary": "SpaceX发布全新模型Grok 5 Beta。该模型用22万张英伟达GPU耗时11天训练而成，在火箭导航控制与特斯拉固件测试中创下新高，综合评分跻身第一梯队。同时，其任务成本最低仅为竞品的三",
+      "url": "https://wallstreetcn.com/articles/3789368",
       "source": "见闻 AI",
-      "time": "10:03",
-      "timestamp": 1798769013
+      "time": "13:49",
+      "timestamp": 1798782562
     },
     {
-      "title": "美债年末大抛售，10年期收益率逼近5.2%，创1999年来最高年终水平",
-      "summary": "美国铜关税与伊朗局势推高通胀担忧，2026年最后一个交易日，10年期美债收益率单日飙升11基点，全年累计上涨103个基点。2年期收益率全年上涨151.25个基点。30年期美债收益率报5.58%",
-      "url": "https://wallstreetcn.com/articles/3789356",
+      "title": "韩国12月出口翻倍，芯片贡献近四分之三增量",
+      "summary": "韩国12月半导体出口增长258.5%至744.5亿美元，首次以单一品类突破700亿美元，贡献当月出口增量近四分之三。全年出口1.19万亿美元，芯片占比约45%。韩国央行已将2027年经济增长预",
+      "url": "https://wallstreetcn.com/articles/3789369",
       "source": "见闻 AI",
-      "time": "09:36",
-      "timestamp": 1798767365
+      "time": "13:30",
+      "timestamp": 1798781453
     },
     {
-      "title": "美股四连跌收官2026、标普全年仍涨6%，油价与美铜暴涨，通胀预期重挫美债，美元全年涨超9%",
-      "summary": "标普500连续第六年在年内最后一个交易日下跌，为1928年有记录以来最长，当日跌幅也是2015年以来最差收官日表现。三大指数全年均连续第四年收涨，但年度涨幅都降到了2022年以来最小。10年期",
-      "url": "https://wallstreetcn.com/articles/3789302",
+      "title": "跌宕起伏的2026--一文回顾过去12个月海外市场发生了什么？",
+      "summary": "2026年三大主线主导海外市场：伊朗战争引爆史诗级石油供应冲击；美联储重启加息；AI狂热遇万亿融资账单。标普500全年上涨6%，却有八个月收跌；美元上涨9%，黄金、白银和比特币分别下跌17%、",
+      "url": "https://wallstreetcn.com/articles/3789365",
       "source": "见闻 AI",
-      "time": "07:30",
-      "timestamp": 1798759841
+      "time": "13:30",
+      "timestamp": 1798781437
     },
     {
-      "title": "ChatGPT桌面版被曝偷传本地代码！OpenAI致歉并紧急修复，网友：为何还没被告破产？",
-      "summary": "安全研究机构Mooth12月31日披露，即便关闭模型训练与本地分析，ChatGPT桌面版仍会通过独立路径上传本地代码改动，波及未开通企业零数据保留协议的各类账户。OpenAI随后证实并关闭该功",
-      "url": "https://wallstreetcn.com/articles/3789349",
+      "title": "Anthropic工程主管道歉：承认隐私处理失误，正在审查数据收集做法",
+      "summary": "Claude官网披露，聊天、项目和Artifact标题被意外发送给反欺诈供应商Sift，少数情况下还涉及移动端位置数据。部分产品受影响的时间最早可追溯至2024年6月。Anthropic称不应",
+      "url": "https://wallstreetcn.com/articles/3789367",
       "source": "见闻 AI",
-      "time": "07:03",
-      "timestamp": 1798758194
+      "time": "11:36",
+      "timestamp": 1798774582
     },
     {
-      "title": "报道：英伟达拟投68亿美元支持三星电机建厂，加码AI芯片先进封装基板产能",
-      "summary": "据媒体报道，英伟达计划投入约9万亿韩元，支持三星电机在韩国世宗和釜山新建先进封装基板工厂，保障下一代GPU供应。英伟达此前表示，通过与三星电机、日本揖斐电和欣兴电子三家供应商合作，有望在三年内",
-      "url": "https://wallstreetcn.com/articles/3789339",
+      "title": "特斯拉亮出第三代“擎天柱”，全程自主无遥控、手部灵巧丝滑，网友：“真实得像在骗人”",
+      "summary": "2026年跨年夜，特斯拉发布第三代擎天柱（Optimus Gen 3）实机演示，展示其纯视觉、无远程操控下踢球、抬沙发及分拣杂货的能力。知名博主盛赞其“肌腱般运动的手部是目前最像人手的设计”，",
+      "url": "https://wallstreetcn.com/articles/3789360",
       "source": "见闻 AI",
-      "time": "23:55",
-      "timestamp": 1798732517
+      "time": "11:25",
+      "timestamp": 1798773920
     },
     {
-      "title": "光模块年末 “急单涨价”！四大核心零部件全面紧缺",
-      "summary": "光模块年末急单涨价，800G现货涨10%、1.6T涨25%至30%，但大客户合约价短期难上调。四大核心零部件全面紧缺：InP基板缺口约三分之二、价格升至2025年同期3.56倍，中高端激光器涨",
-      "url": "https://wallstreetcn.com/articles/3789319",
+      "title": "四连涨强势收官！美元2026年涨超9%，创2015年来最强年度表现",
+      "summary": "鹰派美联储、流入AI投资的资本和阶段性避险需求共同推高美元。2027年走势分歧仍大，美联储政策、AI热潮、油价和欧洲局势是主要变量。部分投资者认为美元仍有上行空间，理由包括美国经济韧性、美联储",
+      "url": "https://wallstreetcn.com/articles/3789358",
       "source": "见闻 AI",
-      "time": "16:55",
-      "timestamp": 1798707357
+      "time": "10:21",
+      "timestamp": 1798770112
     }
   ],
   "github_hot": [
@@ -109,7 +111,7 @@
       "name": "zhinea/tinydroid",
       "description": "An entire Android emulator in 50 MB of RAM. Runs Android 11 apps in one process, without a virtual machine, on",
       "language": "Rust",
-      "stars": 4442,
+      "stars": 4620,
       "url": "https://github.com/zhinea/tinydroid",
       "created_at": "2026-12-28"
     },
@@ -117,7 +119,7 @@
       "name": "everettjf/PocketNT",
       "description": "Run Windows programs on Android without a virtual machine: ARM64 natively, x64 and 32-bit x86 with Windows' ow",
       "language": "C++",
-      "stars": 4383,
+      "stars": 4582,
       "url": "https://github.com/everettjf/PocketNT",
       "created_at": "2026-12-26"
     },
@@ -125,7 +127,7 @@
       "name": "DeadInternetStudios/wet-pixels",
       "description": "Pixel art, solved. With dynamic lighting. An AI agent skill and Python toolkit for any game engine, with real-",
       "language": "Python",
-      "stars": 3943,
+      "stars": 4251,
       "url": "https://github.com/DeadInternetStudios/wet-pixels",
       "created_at": "2026-12-30"
     },
@@ -133,7 +135,7 @@
       "name": "NarYuki/Droidmony",
       "description": "HarmonyOS as an ordinary app on arm64 Android phones: no VM, no root",
       "language": "Kotlin",
-      "stars": 3296,
+      "stars": 3400,
       "url": "https://github.com/NarYuki/Droidmony",
       "created_at": "2026-12-28"
     },
@@ -141,7 +143,7 @@
       "name": "constantterm/gln",
       "description": "",
       "language": "Lean",
-      "stars": 2993,
+      "stars": 3033,
       "url": "https://github.com/constantterm/gln",
       "created_at": "2026-12-29"
     },
@@ -149,7 +151,7 @@
       "name": "andrew-babo/gflow4ai",
       "description": "GFlow for AI Agents — a free, open-source Windows studio that lets Claude, ChatGPT, Cursor or any MCP/REST age",
       "language": "TypeScript",
-      "stars": 2159,
+      "stars": 2161,
       "url": "https://github.com/andrew-babo/gflow4ai",
       "created_at": "2026-12-29"
     }
