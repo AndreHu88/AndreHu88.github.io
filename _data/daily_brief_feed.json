@@ -1,39 +1,31 @@
 {
   "schema_version": 1,
   "as_of": "2027-01-01",
-  "updated_at": "2026-12-31T17:54:58.869Z",
+  "updated_at": "2027-01-01T02:11:19.679Z",
   "finance_news": [
     {
-      "title": "夯实中央银行法律基础，加快建设金融强国",
-      "summary": "更多消息，持续更新中",
-      "url": "https://wallstreetcn.com/articles/3789341",
+      "title": "断返佣、堵黑市，电车八年旧账集中到期",
+      "summary": "保外潮撞上退网潮，千亿新能源维保改分账。",
+      "url": "https://wallstreetcn.com/articles/3789359",
       "source": "华尔街见闻",
-      "time": "00:15",
-      "timestamp": 1798733754
+      "time": "10:06",
+      "timestamp": 1798769204
     },
     {
-      "title": "押注下一代光刻机！三星拟2027年验证High-NA EUV，剑指2028年全球首家用于DRAM量产",
-      "summary": "据媒体报道，三星预计未来两年将追加采购2至3台高数值孔径极紫外（High-NA EUV）光刻机，耗资最高达1.65万亿韩元，竞争对手SK海力士也瞄准2028年导入量产。英特尔测试显示，该技术可",
-      "url": "https://wallstreetcn.com/articles/3789340",
+      "title": "广州中院裁定：恒大地产集团破产",
+      "summary": "广州中院于2026年12月31日裁定，宣告恒大地产集团有限公司破产。",
+      "url": "https://wallstreetcn.com/articles/3789362",
       "source": "华尔街见闻",
-      "time": "23:55",
-      "timestamp": 1798732509
+      "time": "10:04",
+      "timestamp": 1798769091
     },
     {
-      "title": "特朗普据报考虑再度大规模打击伊朗，油价飙升6%，美股美债跌幅扩大，纽约铜一度暴涨18%",
-      "summary": "油价飙升加剧市场对通胀和美联储进一步加息的担忧。美国2-5年期国债收益率涨幅扩大，刷新日高。纳斯达克100跌幅扩大至1.1%，刷新日低，成分股Anthropic跌5.9%，Medline跌4.",
-      "url": "https://wallstreetcn.com/articles/3789302",
+      "title": "强势美元 VS 金银 VS 比特币",
+      "summary": "",
+      "url": "https://wallstreetcn.com/charts/41960481",
       "source": "华尔街见闻",
-      "time": "23:46",
-      "timestamp": 1798731999
-    },
-    {
-      "title": "A股年度图鉴：天量成交、上半年AI狂飙、下半年红利逆袭，“股王”21次易主、茅台笑到最后",
-      "summary": "2026年A股走出一场极致分化行情：全年成交额首次突破560万亿元，却有超八成个股下跌。AI赛道上演造富神话，年度牛股涨幅最高达259.87%，存储芯片、光模块却在冲高后大幅回撤；煤炭、银行和",
-      "url": "https://wallstreetcn.com/articles/3789337",
-      "source": "华尔街见闻",
-      "time": "22:14",
-      "timestamp": 1798726470
+      "time": "09:55",
+      "timestamp": 1798768511
     },
     {
       "title": "明年经济、市场与AI将如何演变？大咖齐聚Alpha峰会，解读2027年关键变量",
@@ -44,16 +36,57 @@
       "timestamp": 0
     },
     {
-      "title": "欧元/美元日内跌幅达0.5%，报1.0545。",
-      "summary": "",
-      "url": "https://wallstreetcn.com/livenews/3224477",
+      "title": "2026年电影总票房超341亿元",
+      "summary": "国家电影局1月1日发布数据，我国2026年电影总票房超341亿元。《飞驰人生3》《欢迎来龙餐馆》《功夫女足》《八仙！》《给阿嬷的情书》位列票房榜前五位。",
+      "url": "https://wallstreetcn.com/livenews/3224573",
       "source": "7×24 快讯",
-      "time": "01:54",
-      "timestamp": 1798739688,
+      "time": "10:09",
+      "timestamp": 1798769345,
+      "important": false
+    },
+    {
+      "title": "何小鹏新年致辞：2027年期望海外销量翻倍以上增长，图灵AI智驾陆续登陆欧洲、东南亚、中东等",
+      "summary": "小鹏汽车董事长何小鹏发微博称，2026年小鹏汽车已进入全球85个国家和地区，12月交付量再创新高，连续2个月超6万台，单月、季度及全年交付量均创历史新高；机器人IRON已下线，Robotaxi",
+      "url": "https://wallstreetcn.com/livenews/3224572",
+      "source": "7×24 快讯",
+      "time": "10:07",
+      "timestamp": 1798769244,
       "important": false
     }
   ],
   "tech_ai_news": [
+    {
+      "title": "生活终将追上科技的速度",
+      "summary": "桥正在合龙",
+      "url": "https://wallstreetcn.com/articles/3789361",
+      "source": "见闻 AI",
+      "time": "10:03",
+      "timestamp": 1798769013
+    },
+    {
+      "title": "美债年末大抛售，10年期收益率逼近5.2%，创1999年来最高年终水平",
+      "summary": "美国铜关税与伊朗局势推高通胀担忧，2026年最后一个交易日，10年期美债收益率单日飙升11基点，全年累计上涨103个基点。2年期收益率全年上涨151.25个基点。30年期美债收益率报5.58%",
+      "url": "https://wallstreetcn.com/articles/3789356",
+      "source": "见闻 AI",
+      "time": "09:36",
+      "timestamp": 1798767365
+    },
+    {
+      "title": "美股四连跌收官2026、标普全年仍涨6%，油价与美铜暴涨，通胀预期重挫美债，美元全年涨超9%",
+      "summary": "标普500连续第六年在年内最后一个交易日下跌，为1928年有记录以来最长，当日跌幅也是2015年以来最差收官日表现。三大指数全年均连续第四年收涨，但年度涨幅都降到了2022年以来最小。10年期",
+      "url": "https://wallstreetcn.com/articles/3789302",
+      "source": "见闻 AI",
+      "time": "07:30",
+      "timestamp": 1798759841
+    },
+    {
+      "title": "ChatGPT桌面版被曝偷传本地代码！OpenAI致歉并紧急修复，网友：为何还没被告破产？",
+      "summary": "安全研究机构Mooth12月31日披露，即便关闭模型训练与本地分析，ChatGPT桌面版仍会通过独立路径上传本地代码改动，波及未开通企业零数据保留协议的各类账户。OpenAI随后证实并关闭该功",
+      "url": "https://wallstreetcn.com/articles/3789349",
+      "source": "见闻 AI",
+      "time": "07:03",
+      "timestamp": 1798758194
+    },
     {
       "title": "报道：英伟达拟投68亿美元支持三星电机建厂，加码AI芯片先进封装基板产能",
       "summary": "据媒体报道，英伟达计划投入约9万亿韩元，支持三星电机在韩国世宗和釜山新建先进封装基板工厂，保障下一代GPU供应。英伟达此前表示，通过与三星电机、日本揖斐电和欣兴电子三家供应商合作，有望在三年内",
@@ -69,62 +102,14 @@
       "source": "见闻 AI",
       "time": "16:55",
       "timestamp": 1798707357
-    },
-    {
-      "title": "A股2026收官！沪指守住3600点，红利下半年爆发，九阳股份等40股全年翻倍",
-      "summary": "今日盘面上，个股涨多跌少，沪深京三市超4700股飘红，今日成交1.32万亿。板块方面，AI安全产业链引爆概念板块炒作，午后资金力捧科创阵营。AI安全指数12月份大涨近五成闪耀全场。银行指数略有",
-      "url": "https://wallstreetcn.com/articles/3789286",
-      "source": "见闻 AI",
-      "time": "16:24",
-      "timestamp": 1798705449
-    },
-    {
-      "title": "工信部提示风险：防范攻击篡改银企直联支付指令实施资金盗转",
-      "summary": "一是全面排查修复办公系统、财务系统、银企直联系统，以及Windows操作系统等基础软件安全漏洞。二是全面排查银企直联相关系统API接口鉴权和认证机制，确保使用强口令并定期轮换。三是全面收敛互联",
-      "url": "https://wallstreetcn.com/articles/3789312",
-      "source": "见闻 AI",
-      "time": "15:25",
-      "timestamp": 1798701943
-    },
-    {
-      "title": "SemiAnalysis 2027年展望：网络安全成AI算力新引擎，Anthropic市值冲刺4.75万亿美元，AI智能体拉动CPU需求",
-      "summary": "SemiAnalysis团队预测，网络安全已取代代码生成，成为企业AI支出的新增长阶梯，推动相关ARR达数十亿美元。随着头部实验室切断模型蒸馏，算力规模成为核心护城河。硬件端，AI智能体爆发正",
-      "url": "https://wallstreetcn.com/articles/3789307",
-      "source": "见闻 AI",
-      "time": "15:06",
-      "timestamp": 1798700803
-    },
-    {
-      "title": "大摩点评12月FOMC纪要：通胀粘性担忧升温，料明年1月起连续加息",
-      "summary": "大摩点评称，12月FOMC纪要偏鹰，通胀粘性升温、核心服务通胀连四期未见改善及中性利率上修，强化了美联储继续紧缩的理据，大摩据此预计明年1月、3月和4月将各加息25个基点，不过单次加息50基点",
-      "url": "https://wallstreetcn.com/articles/3789293",
-      "source": "见闻 AI",
-      "time": "12:25",
-      "timestamp": 1798691140
     }
   ],
   "github_hot": [
     {
-      "name": "anomalyco/bloodshot",
-      "description": "A code-first film studio written in Blood",
-      "language": "C",
-      "stars": 8310,
-      "url": "https://github.com/anomalyco/bloodshot",
-      "created_at": "2026-12-25"
-    },
-    {
-      "name": "context-dot-dev/blood-browser",
-      "description": "A headless browser written from scratch in Blood: HTML, Markdown, screenshots, Playwright, Puppeteer, Selenium",
-      "language": "JavaScript",
-      "stars": 5821,
-      "url": "https://github.com/context-dot-dev/blood-browser",
-      "created_at": "2026-12-25"
-    },
-    {
       "name": "zhinea/tinydroid",
       "description": "An entire Android emulator in 50 MB of RAM. Runs Android 11 apps in one process, without a virtual machine, on",
       "language": "Rust",
-      "stars": 4275,
+      "stars": 4442,
       "url": "https://github.com/zhinea/tinydroid",
       "created_at": "2026-12-28"
     },
@@ -132,7 +117,7 @@
       "name": "everettjf/PocketNT",
       "description": "Run Windows programs on Android without a virtual machine: ARM64 natively, x64 and 32-bit x86 with Windows' ow",
       "language": "C++",
-      "stars": 4135,
+      "stars": 4383,
       "url": "https://github.com/everettjf/PocketNT",
       "created_at": "2026-12-26"
     },
@@ -140,7 +125,7 @@
       "name": "DeadInternetStudios/wet-pixels",
       "description": "Pixel art, solved. With dynamic lighting. An AI agent skill and Python toolkit for any game engine, with real-",
       "language": "Python",
-      "stars": 3543,
+      "stars": 3943,
       "url": "https://github.com/DeadInternetStudios/wet-pixels",
       "created_at": "2026-12-30"
     },
@@ -148,9 +133,25 @@
       "name": "NarYuki/Droidmony",
       "description": "HarmonyOS as an ordinary app on arm64 Android phones: no VM, no root",
       "language": "Kotlin",
-      "stars": 3195,
+      "stars": 3296,
       "url": "https://github.com/NarYuki/Droidmony",
       "created_at": "2026-12-28"
+    },
+    {
+      "name": "constantterm/gln",
+      "description": "",
+      "language": "Lean",
+      "stars": 2993,
+      "url": "https://github.com/constantterm/gln",
+      "created_at": "2026-12-29"
+    },
+    {
+      "name": "andrew-babo/gflow4ai",
+      "description": "GFlow for AI Agents — a free, open-source Windows studio that lets Claude, ChatGPT, Cursor or any MCP/REST age",
+      "language": "TypeScript",
+      "stars": 2159,
+      "url": "https://github.com/andrew-babo/gflow4ai",
+      "created_at": "2026-12-29"
     }
   ],
   "fx_board": {
