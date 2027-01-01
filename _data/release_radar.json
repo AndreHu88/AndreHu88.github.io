@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T07:57:52.390Z",
-  "as_of": "2026-12-31",
+  "updated_at": "2027-01-01T08:21:36.153Z",
+  "as_of": "2027-01-01",
   "summary": {
     "total_tools": 19,
     "tracked_tools": 19,
-    "released_7d_count": 9,
+    "released_7d_count": 8,
     "released_30d_count": 18,
     "breaking_count": 2,
-    "major_minor_count": 4,
+    "major_minor_count": 5,
     "latest_tool_id": "openclaw",
     "category_counts": {
       "agent": 9,
@@ -65,14 +65,14 @@
         "Automation",
         "Gateway"
       ],
-      "stars": 397166,
+      "stars": 397225,
       "archived": false,
-      "latest_version": "v2026.12.24",
-      "display_version": "v2026.12.24",
-      "prev_version": "v2026.12.23",
+      "latest_version": "v2026.12.26",
+      "display_version": "v2026.12.26",
+      "prev_version": "v2026.12.25",
       "bump_type": "patch",
-      "published_at": "2026-12-31T04:12:57Z",
-      "release_url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.24",
+      "published_at": "2027-01-01T05:54:53Z",
+      "release_url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.26",
       "latest_prerelease": null,
       "prerelease_url": null,
       "freshness": "hot",
@@ -80,55 +80,121 @@
       "highlights": [
         {
           "kind": "breaking",
-          "text": "`acp-session-sync-read` (removeAfter: 2026-12-31): Await readAcpSessionEntryAsync. Bundled consumers use the existing worker-backed reader; the released synchronous reader keeps its result contract…",
-          "text_zh": "`acp-session-sync-read` (removeAfter: 2026-12-31)：等待 readAcpSessionEntryAsync。捆绑消费者使用现有的由工人支持的阅读器；发布的同步读取器保持其结果契约......"
+          "text": "`acp-session-sync-read` (2026-12-31): Await readAcpSessionEntryAsync. Migration guide.",
+          "text_zh": "`acp-session-sync-read` (2026-12-31)：等待 readAcpSessionEntryAsync。迁移指南。"
         },
         {
           "kind": "breaking",
-          "text": "`agent-end-sync-side-effects` (removeAfter: 2026-12-31): Await runAgentEndSideEffectsAsync before releasing the turn lease. The released runAgentEndSideEffects helper retains its synchronous void…",
-          "text_zh": "`agent-end-sync-side-effects` (removeAfter: 2026-12-31)：在释放回合租约之前等待 runAgentEndSideEffectsAsync。发布的 runAgentEndSideEffects 帮助器保留其同步 void..."
+          "text": "`agent-end-sync-side-effects` (2026-12-31): Await runAgentEndSideEffectsAsync before releasing the turn lease. Migration guide.",
+          "text_zh": "`agent-end-sync-side-effects` (2026-12-31)：在释放轮次租约之前等待 runAgentEndSideEffectsAsync。迁移指南。"
         },
         {
           "kind": "breaking",
-          "text": "`agent-harness-sync-tool-construction` (removeAfter: 2026-12-31): Await hostCapabilities.createToolSurfaceAsync, createOpenClawCodingToolsAsync, or createAgentHarnessToolSurfaceRuntimeAsync with the…",
-          "text_zh": "`agent-harness-sync-tool-construction` (removeAfter: 2026-12-31)：等待 hostCapability.createToolSurfaceAsync、createOpenClawCodingToolsAsync 或 createAgentHarnessToolSurfaceRuntimeAsync 与..."
+          "text": "`agent-harness-sync-tool-construction` (2026-12-31): Await hostCapabilities.createToolSurfaceAsync, createOpenClawCodingToolsAsync, or createAgentHarnessToolSurfaceRuntimeAsync with the existing…",
+          "text_zh": "`agent-harness-sync-tool-construction` (2026-12-31)：等待与现有..."
         },
         {
           "kind": "breaking",
-          "text": "`approval-event-sync-publication` (removeAfter: 2026-12-31): Await approvalEvents.publishRequestedAsync. The legacy publisher retains synchronous delivery counts for synchronous subscribers and…",
-          "text_zh": "`approval-event-sync-publication`（removeAfter：2026-12-31）：等待approvalEvents.publishRequestedAsync。传统发布者保留同步订阅者的同步传递计数并且......"
+          "text": "`approval-event-sync-publication` (2026-12-31): Await approvalEvents.publishRequestedAsync. Migration guide.",
+          "text_zh": "`approval-event-sync-publication` (2026-12-31)：等待approvalEvents.publishRequestedAsync。迁移指南。"
         },
         {
           "kind": "breaking",
-          "text": "`approval-routing-sync-preparation` (removeAfter: 2026-12-31): Use the Async-suffixed approval factories and resolvers, then await their returned eligibility and routing callbacks. Reuse…",
-          "text_zh": "`approval-routing-sync-preparation` (removeAfter: 2026-12-31)：使用带有异步后缀的批准工厂和解析器，然后等待它们返回的资格和路由回调。重复利用…"
+          "text": "`approval-routing-sync-preparation` (2026-12-31): Use the Async-suffixed approval factories and resolvers, then await their returned eligibility and routing callbacks. Migration guide.",
+          "text_zh": "`approval-routing-sync-preparation` (2026-12-31)：使用带有异步后缀的批准工厂和解析器，然后等待它们返回的资格和路由回调。迁移指南。"
         }
       ],
-      "notes_excerpt": "## 2026.12.24\n## Highlights\n- If an upgrade fails, rolling back keeps your chats and restores `HEARTBEAT.md`. (#230670) (#214099) (Related #230341) Thanks @RomneyDa, @daniel-lxs, @BObereder, and @obviyus.\n- Knowledge page owners can compare saved versions and restore an earlier title and text without losing the version they replace. (#231471) Thanks @daniel-lxs.\n- When you ask for a plugin or skill, the agent shows an install card so you can review the installation before it starts. (#231503) Thanks @Patrick-Erichsen.\n- Connect your Telegram account to a new bot with a one-time link and choose whether the bot can see ordinary group messages. (#231839) (#231247) (#231321) (#231409) Thanks @obviyus.\n- On iPhone, change the model, effort or speed without losing your draft, or send a voice note straight from the recorder. (#209149) (#219909) (Related #229375, #219908) Thanks @vyctorbrzezowski.\n## Changes\n- Coordinators can start workers in a project. In `sessions_create`, replace `cwd` with `projectId` or omit it to use the destination defaults. Calls that still pass `cwd` are rejected. (#230914) (#231779) Thanks @daniel-lxs.\n- New remote access setups use OpenClaw ID v2. Administrators can set it up while signed in through Tailscale or Cloudflare Access. (#231390) (#231518) Thanks @jalehman.\n- Each participant in a shared chat can save and load their own Code Mode values. (#225149) Thanks @jalehman.\n- Open a Side chat draft immediately. OpenClaw copies the parent conversation only when you send the first message. (#230616) (#231496) Thanks @jalehman.\n- Find older conversations with partial words or typos in Command-K, filter sessions by device, and open the selected result with Enter on mobile. (#230233) (#230645) (#231805) (Related #230618) Thanks @daniel-lxs and @vyctorbrzezowski.\n- In the terminal, steer the current turn or queue messages, commands and shell lines while the agent works. (#229803) Thanks @VACInc.\n- Turn Tool Search on or off per agent and search for tools with Chinese terms. (#230727) (#230289) (Related #230252) Thanks @hannesrudolph, @hassanhaidry, @VACInc, and @liupeitao.\n- Use hosted web search on Anthropic Messages routes. (#230825) Thanks @Patrick-Erichsen.\n- Filter plugins by capability and check a plugin’s website, privacy policy and terms before installing. (#230904) (#230969) (#230954) (#231481) (Related #230892) Thanks…",
+      "notes_excerpt": "## OpenClaw v2026.12.26\n106 commits · 98 pull requests · 73 contributors\n## Changes included in this release\nThe release notes and changelog contain the same content, presented in two formats:\n- Release notes — formatted for people.\n- Changelog — plain Markdown for AI agents and tools.\nComplete contribution record\n## Upcoming deprecations\nPlugin authors: the dates below are compatibility deadlines, not a list of removals in this patch. Migrate affected integrations before upgrading to a release that removes these APIs.\n- `acp-session-sync-read` (2026-12-31): Await readAcpSessionEntryAsync. Migration guide.\n- `agent-end-sync-side-effects` (2026-12-31): Await runAgentEndSideEffectsAsync before releasing the turn lease. Migration guide.\n- `agent-harness-sync-tool-construction` (2026-12-31): Await hostCapabilities.createToolSurfaceAsync, createOpenClawCodingToolsAsync, or createAgentHarnessToolSurfaceRuntimeAsync with the existing arguments. Migration guide.\n- `approval-event-sync-publication` (2026-12-31): Await approvalEvents.publishRequestedAsync. Migration guide.\n- `approval-routing-sync-preparation` (2026-12-31): Use the Async-suffixed approval factories and resolvers, then await their returned eligibility and routing callbacks. Migration guide.\n- `auth-profile-sync-operations` (2026-12-31): Await the Async-suffixed auth-store, snapshot-publication, AuthStorage, profile-upsert, provider-availability, profile-metadata, model-auth, model-header, provider-selection, and TTS methods. Migration guide.\n- `channel-inbound-sync-envelope-timestamps` (2026-12-31): Await readSessionUpdatedAtAsync, createChannelInboundEnvelopeBuilderAsync, or resolveInboundSessionEnvelopeContextAsync at each message's formatting boundary. Migration guide.\n- `channel-pairing-sync-allowlist` (2026-12-31): Await readChannelAllowFromStore from channel-pairing. Migration guide.\n- `channel-policy-sync-preparation` (2026-12-31): Await resolveCommandAuthorizationAsync, resolveStoredModelOverrideAsync, resolveCommandArgMenuAsync, inspectConversationBindingAsync, and loadExecApprovalsReadOnlyAsync. Migration guide.\n- `codex-transcript-sync-validation` (2026-12-31): Await readCodexSessionContextProjection for retained worker projection and final validation. Migration guide.\n- `conversation-binding-sync-mutations` (2026-12-31): Await getSessionBindingService().bind, unbind…",
       "recent_releases": [
+        {
+          "tag": "v2026.12.26",
+          "version": "v2026.12.26",
+          "published_at": "2027-01-01T05:54:53Z",
+          "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.26",
+          "bump_type": "patch",
+          "highlight_count": 5
+        },
+        {
+          "tag": "v2026.12.25",
+          "version": "v2026.12.25",
+          "published_at": "2026-12-31T12:40:34Z",
+          "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.25",
+          "bump_type": "patch",
+          "highlight_count": 3
+        },
         {
           "tag": "v2026.12.24",
           "version": "v2026.12.24",
           "published_at": "2026-12-31T04:12:57Z",
           "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.24",
           "bump_type": "patch",
-          "highlight_count": 5
+          "highlight_count": 3
+        }
+      ],
+      "family": null,
+      "track": null
+    },
+    {
+      "id": "n8n",
+      "name": "n8n",
+      "category": "workflow",
+      "category_name": "自动化与个人 Agent",
+      "source_type": "github_release",
+      "repo": "n8n-io/n8n",
+      "repo_url": "https://github.com/n8n-io/n8n",
+      "docs_url": null,
+      "upgrade_cmd": "docker pull docker.n8n.io/n8nio/n8n:latest",
+      "summary": "开发者最爱的开源可视化工作流与 AI Agent 编排平台，内置 400+ 节点与代码扩展能力。",
+      "featured": true,
+      "tags": [
+        "Workflow",
+        "Automation",
+        "Low-Code"
+      ],
+      "stars": 216181,
+      "archived": false,
+      "latest_version": "n8n@3.7.9",
+      "display_version": "v3.7.9",
+      "prev_version": "v3.7.8",
+      "bump_type": "patch",
+      "published_at": "2026-12-31T08:22:33Z",
+      "release_url": "https://github.com/n8n-io/n8n/releases/tag/n8n%403.7.9",
+      "latest_prerelease": null,
+      "prerelease_url": null,
+      "freshness": "hot",
+      "has_breaking": false,
+      "highlights": [
+        {
+          "kind": "fix",
+          "text": "API, core: Handle executions whose stored data is missing (#49027) (a91de76)",
+          "text_zh": "API，核心：处理存储数据丢失的执行 (#49027) (a91de76)"
+        }
+      ],
+      "notes_excerpt": "## 3.7.9 (2026-12-31)\n## Bug Fixes\n- API, core: Handle executions whose stored data is missing (#49027) (a91de76)",
+      "recent_releases": [
+        {
+          "tag": "n8n@3.7.9",
+          "version": "v3.7.9",
+          "published_at": "2026-12-31T08:22:33Z",
+          "url": "https://github.com/n8n-io/n8n/releases/tag/n8n%403.7.9",
+          "bump_type": "patch",
+          "highlight_count": 1
         },
         {
-          "tag": "v2026.12.23",
-          "version": "v2026.12.23",
-          "published_at": "2026-12-29T06:20:53Z",
-          "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.23",
+          "tag": "n8n@3.7.8",
+          "version": "v3.7.8",
+          "published_at": "2026-12-30T14:05:25Z",
+          "url": "https://github.com/n8n-io/n8n/releases/tag/n8n%403.7.8",
           "bump_type": "patch",
-          "highlight_count": 3
+          "highlight_count": 1
         },
         {
-          "tag": "v2026.12.22",
-          "version": "v2026.12.22",
-          "published_at": "2026-12-28T05:32:38Z",
-          "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.22",
+          "tag": "n8n@3.7.7",
+          "version": "v3.7.7",
+          "published_at": "2026-12-30T08:29:15Z",
+          "url": "https://github.com/n8n-io/n8n/releases/tag/n8n%403.7.7",
           "bump_type": "patch",
-          "highlight_count": 3
+          "highlight_count": 1
         }
       ],
       "family": null,
@@ -151,7 +217,7 @@
         "CLI",
         "Google"
       ],
-      "stars": 3979,
+      "stars": 3993,
       "archived": false,
       "latest_version": "1.6.7",
       "display_version": "v1.6.7",
@@ -221,70 +287,93 @@
       "track": "cli"
     },
     {
-      "id": "n8n",
-      "name": "n8n",
-      "category": "workflow",
-      "category_name": "自动化与个人 Agent",
-      "source_type": "github_release",
-      "repo": "n8n-io/n8n",
-      "repo_url": "https://github.com/n8n-io/n8n",
-      "docs_url": null,
-      "upgrade_cmd": "docker pull docker.n8n.io/n8nio/n8n:latest",
-      "summary": "开发者最爱的开源可视化工作流与 AI Agent 编排平台，内置 400+ 节点与代码扩展能力。",
+      "id": "claude-desktop",
+      "name": "Claude Desktop",
+      "family": "claude",
+      "track": "app",
+      "category": "agent",
+      "category_name": "AI 编程 Agent",
+      "source_type": "claude_desktop_changelog",
+      "repo": null,
+      "repo_url": null,
+      "docs_url": "https://claude.com/docs/cowork/changelog",
+      "upgrade_cmd": "Claude Desktop 应用内自动更新 / claude.com/download",
+      "summary": "Anthropic 官方桌面应用（内置 Claude Code 标签页与 Cowork），支持多会话并行、Diff 审阅与本地预览。",
       "featured": true,
       "tags": [
-        "Workflow",
-        "Automation",
-        "Low-Code"
+        "Desktop App",
+        "Agent",
+        "Anthropic"
       ],
-      "stars": 216110,
+      "stars": null,
       "archived": false,
-      "latest_version": "n8n@3.7.8",
-      "display_version": "v3.7.8",
-      "prev_version": "v3.7.7",
-      "bump_type": "patch",
-      "published_at": "2026-12-30T14:05:25Z",
-      "release_url": "https://github.com/n8n-io/n8n/releases/tag/n8n%403.7.8",
-      "latest_prerelease": "v3.8.4",
-      "prerelease_url": "https://github.com/n8n-io/n8n/releases/tag/n8n%403.8.4",
+      "latest_version": "v20.12914.0",
+      "display_version": "v20.12914.0",
+      "prev_version": "v20.10192.1",
+      "bump_type": "minor",
+      "published_at": "2026-12-31T00:00:00Z",
+      "release_url": "https://claude.com/docs/cowork/changelog#v20-12914-0",
+      "latest_prerelease": null,
+      "prerelease_url": null,
       "freshness": "hot",
       "has_breaking": false,
       "highlights": [
         {
           "kind": "fix",
-          "text": "core: Run Assistant agent tests when safe testing is off (#49015) (5a24683)",
-          "text_zh": "核心：在安全测试关闭时运行助理代理测试 (#49015) (5a24683)"
+          "text": "Fixed some crashes on Windows when the computer is short of memory.",
+          "text_zh": "修复了当计算机内存不足时 Windows 上的一些崩溃问题。"
+        },
+        {
+          "kind": "fix",
+          "text": "Fixed some websites crashing each time they loaded in the built-in browser.",
+          "text_zh": "修复了一些网站每次在内置浏览器中加载时崩溃的问题。"
+        },
+        {
+          "kind": "fix",
+          "text": "Fixed many regressions where one column repeats others, such as an intercept beside a column for each region, coming out wildly wrong without an error when Claude used numpy in tasks on your…",
+          "text_zh": "修复了许多回归，其中一列重复其他列，例如每个区域的列旁边的截距，当 Claude 在您的任务中使用 numpy 时，结果完全错误而没有错误......"
+        },
+        {
+          "kind": "fix",
+          "text": "Fixed most cases of messages in a task on your computer getting lost when you pressed Stop before Claude had read them, or when the app crashed soon after you sent them.",
+          "text_zh": "修复了大多数情况下，当您在克劳德阅读邮件之前按下“停止”按钮时，或者当您发送邮件后应用程序崩溃时，计算机上的任务中的邮件会丢失的情况。"
+        },
+        {
+          "kind": "fix",
+          "text": "Fixed most cases of tasks on Windows losing a file that was only in the cloud, such as in OneDrive, or that was on a network drive when the connection dropped during a save.",
+          "text_zh": "修复了 Windows 上的任务丢失仅在云中（例如 OneDrive 中）或在保存过程中连接断开时位于网络驱动器上的文件的大多数情况。"
         }
       ],
-      "notes_excerpt": "## 3.7.8 (2026-12-30)\n## Bug Fixes\n- core: Run Assistant agent tests when safe testing is off (#49015) (5a24683)",
+      "notes_excerpt": "- Bundled Claude Code version: 2.1.358. For administrators of SSH hosts: SSH helper version b1ed95ffed62b0c8bc4407649cafdd5df48a5df8. SSH host launcher contracts: 1 (sessions), 2 (plugin commands). General\n- Fixed some crashes on Windows when the computer is short of memory.\n- Fixed some websites crashing each time they loaded in the built-in browser.\n- Improved Claude Desktop on some Windows 10 computers with repeated blue screens: after 2 with stop code PAGE FAULT IN NONPAGED AREA within an hour, Claude starts in another way for 90 days, which may avoid a known cause. The Code tab’s terminal and ! commands don’t work then.\n- Fixed many regressions where one column repeats others, such as an intercept beside a column for each region, coming out wildly wrong without an error when Claude used numpy in tasks on your computer, most often on a Mac. Some still can, so check such results, also earlier ones, in another way.\n- Fixed most cases of messages in a task on your computer getting lost when you pressed Stop before Claude had read them, or when the app crashed soon after you sent them.\n- Fixed most cases of tasks on Windows losing a file that was only in the cloud, such as in OneDrive, or that was on a network drive when the connection dropped during a save.\n- Fixed most cases of Claude removing Git’s record of a worktree that another app, such as Claude Code, had made for a repository in a connected folder. Unfinished files there could be lost.\n- Fixed Claude refusing a folder that you pick on a network drive when the drive drops for a moment.\n- Fixed dictation hearing nothing when a MacBook’s lid is closed and another microphone, such as a display’s, is connected.\n- Fixed saving a folder’s instructions also replacing your personal instructions for all projects if you had typed there by mistake. Claude Desktop now asks before a save removes most of them.\n- Fixed most cases of files that you attached in cloud and SSH sessions getting lost when the app reloads or crashes before you send your message.",
       "recent_releases": [
         {
-          "tag": "n8n@3.7.8",
-          "version": "v3.7.8",
-          "published_at": "2026-12-30T14:05:25Z",
-          "url": "https://github.com/n8n-io/n8n/releases/tag/n8n%403.7.8",
-          "bump_type": "patch",
-          "highlight_count": 1
+          "version": "v20.12914.0",
+          "tag": "v20.12914.0",
+          "published_at": "2026-12-31T00:00:00Z",
+          "url": "https://claude.com/docs/cowork/changelog#v20-12914-0",
+          "bump_type": "minor",
+          "has_breaking": false,
+          "highlight_count": 5
         },
         {
-          "tag": "n8n@3.7.7",
-          "version": "v3.7.7",
-          "published_at": "2026-12-30T08:29:15Z",
-          "url": "https://github.com/n8n-io/n8n/releases/tag/n8n%403.7.7",
+          "version": "v20.10192.1",
+          "tag": "v20.10192.1",
+          "published_at": "2026-12-29T00:00:00Z",
+          "url": "https://claude.com/docs/cowork/changelog#v20-10192-1",
           "bump_type": "patch",
-          "highlight_count": 1
-        },
-        {
-          "tag": "n8n@3.7.6",
-          "version": "v3.7.6",
-          "published_at": "2026-12-24T08:27:21Z",
-          "url": "https://github.com/n8n-io/n8n/releases/tag/n8n%403.7.6",
-          "bump_type": "patch",
+          "has_breaking": false,
           "highlight_count": 2
+        },
+        {
+          "version": "v20.10192.0",
+          "tag": "v20.10192.0",
+          "published_at": "2026-12-29T00:00:00Z",
+          "url": "https://claude.com/docs/cowork/changelog#v20-10192-0",
+          "bump_type": "minor",
+          "has_breaking": false,
+          "highlight_count": 3
         }
-      ],
-      "family": null,
-      "track": null
+      ]
     },
     {
       "id": "opencode",
@@ -303,7 +392,7 @@
         "Open Source",
         "Multi-Model"
       ],
-      "stars": 238118,
+      "stars": 238421,
       "archived": false,
       "latest_version": "v2.7.0",
       "display_version": "v2.7.0",
@@ -373,80 +462,6 @@
       "track": "cli"
     },
     {
-      "id": "claude-desktop",
-      "name": "Claude Desktop",
-      "family": "claude",
-      "track": "app",
-      "category": "agent",
-      "category_name": "AI 编程 Agent",
-      "source_type": "claude_desktop_changelog",
-      "repo": null,
-      "repo_url": null,
-      "docs_url": "https://claude.com/docs/cowork/changelog",
-      "upgrade_cmd": "Claude Desktop 应用内自动更新 / claude.com/download",
-      "summary": "Anthropic 官方桌面应用（内置 Claude Code 标签页与 Cowork），支持多会话并行、Diff 审阅与本地预览。",
-      "featured": true,
-      "tags": [
-        "Desktop App",
-        "Agent",
-        "Anthropic"
-      ],
-      "stars": null,
-      "archived": false,
-      "latest_version": "v20.10192.1",
-      "display_version": "v20.10192.1",
-      "prev_version": "v20.10192.0",
-      "bump_type": "patch",
-      "published_at": "2026-12-29T00:00:00Z",
-      "release_url": "https://claude.com/docs/cowork/changelog#v20-10192-1",
-      "latest_prerelease": null,
-      "prerelease_url": null,
-      "freshness": "hot",
-      "has_breaking": false,
-      "highlights": [
-        {
-          "kind": "other",
-          "text": "Bundled Claude Code version: 2.1.358. For administrators of SSH hosts: SSH helper version b1ed95ffed62b0c8bc4407649cafdd5df48a5df8. SSH host launcher contracts: 1 (sessions), 2 (plugin commands)…",
-          "text_zh": "捆绑的克劳德代码版本：2.1.358。对于 SSH 主机的管理员：SSH 帮助程序版本 b1ed95ffed62b0c8bc4407649cafdd5df48a5df8。 SSH 主机启动器合约：1（会话）、2（插件命令）..."
-        },
-        {
-          "kind": "other",
-          "text": "This is an update to 20.10192.0. The notes of 20.10192.0 apply to it too.",
-          "text_zh": "这是 20.10192.0 的更新。 20.10192.0 的注释也适用于它。"
-        }
-      ],
-      "notes_excerpt": "- Bundled Claude Code version: 2.1.358. For administrators of SSH hosts: SSH helper version b1ed95ffed62b0c8bc4407649cafdd5df48a5df8. SSH host launcher contracts: 1 (sessions), 2 (plugin commands). General\n- This is an update to 20.10192.0. The notes of 20.10192.0 apply to it too.",
-      "recent_releases": [
-        {
-          "version": "v20.10192.1",
-          "tag": "v20.10192.1",
-          "published_at": "2026-12-29T00:00:00Z",
-          "url": "https://claude.com/docs/cowork/changelog#v20-10192-1",
-          "bump_type": "patch",
-          "has_breaking": false,
-          "highlight_count": 2
-        },
-        {
-          "version": "v20.10192.0",
-          "tag": "v20.10192.0",
-          "published_at": "2026-12-29T00:00:00Z",
-          "url": "https://claude.com/docs/cowork/changelog#v20-10192-0",
-          "bump_type": "minor",
-          "has_breaking": false,
-          "highlight_count": 3
-        },
-        {
-          "version": "v20.3155.2",
-          "tag": "v20.3155.2",
-          "published_at": "2026-12-28T00:00:00Z",
-          "url": "https://claude.com/docs/cowork/changelog#v20-3155-2",
-          "bump_type": "patch",
-          "has_breaking": false,
-          "highlight_count": 1
-        }
-      ]
-    },
-    {
       "id": "lobehub",
       "name": "LobeChat",
       "category": "client",
@@ -463,7 +478,7 @@
         "Multi-Modal",
         "Workspace"
       ],
-      "stars": 87027,
+      "stars": 87040,
       "archived": false,
       "latest_version": "v2.3.12",
       "display_version": "v2.3.12",
@@ -471,8 +486,8 @@
       "bump_type": "patch",
       "published_at": "2026-12-26T04:31:02Z",
       "release_url": "https://github.com/lobehub/lobehub/releases/tag/v2.3.12",
-      "latest_prerelease": "v2.3.13-canary.9",
-      "prerelease_url": "https://github.com/lobehub/lobehub/releases/tag/v2.3.13-canary.9",
+      "latest_prerelease": "v2.3.13-canary.14",
+      "prerelease_url": "https://github.com/lobehub/lobehub/releases/tag/v2.3.13-canary.14",
       "freshness": "recent",
       "has_breaking": false,
       "highlights": [
@@ -549,7 +564,7 @@
         "Desktop",
         "Multi-Agent"
       ],
-      "stars": 118790,
+      "stars": 119790,
       "archived": false,
       "latest_version": "v0.1.18",
       "display_version": "v0.1.18",
@@ -557,8 +572,8 @@
       "bump_type": "patch",
       "published_at": "2026-12-26T00:39:33Z",
       "release_url": "https://github.com/pingdotgg/t3code/releases/tag/v0.1.18",
-      "latest_prerelease": "v0.1.19-nightly.2026123…",
-      "prerelease_url": "https://github.com/pingdotgg/t3code/releases/tag/v0.1.19-nightly.20261231.7058",
+      "latest_prerelease": "v0.1.19-nightly.2027010…",
+      "prerelease_url": "https://github.com/pingdotgg/t3code/releases/tag/v0.1.19-nightly.20270101.7111",
       "freshness": "recent",
       "has_breaking": false,
       "highlights": [
@@ -635,7 +650,7 @@
         "Multi-Model",
         "Knowledge Base"
       ],
-      "stars": 54995,
+      "stars": 55037,
       "archived": false,
       "latest_version": "v2.2.12",
       "display_version": "v2.2.12",
@@ -721,7 +736,7 @@
         "LLMOps",
         "RAG"
       ],
-      "stars": 164022,
+      "stars": 164062,
       "archived": false,
       "latest_version": "1.21.1",
       "display_version": "v1.21.1",
@@ -807,7 +822,7 @@
         "CLI",
         "Anthropic"
       ],
-      "stars": 161049,
+      "stars": 161155,
       "archived": false,
       "latest_version": "v2.1.358",
       "display_version": "v2.1.358",
@@ -947,7 +962,7 @@
         "Node Graph",
         "Creative"
       ],
-      "stars": 154049,
+      "stars": 154172,
       "archived": false,
       "latest_version": "v0.50.0",
       "display_version": "v0.50.0",
@@ -1033,7 +1048,7 @@
         "CLI",
         "OpenAI"
       ],
-      "stars": 140779,
+      "stars": 140904,
       "archived": false,
       "latest_version": "rust-v0.180.0",
       "display_version": "v0.180.0",
@@ -1119,7 +1134,7 @@
         "WebUI",
         "RAG"
       ],
-      "stars": 162572,
+      "stars": 162635,
       "archived": false,
       "latest_version": "v0.14.3",
       "display_version": "v0.14.3",
@@ -1205,7 +1220,7 @@
         "CLI",
         "Google"
       ],
-      "stars": 110471,
+      "stars": 110502,
       "archived": false,
       "latest_version": "v0.74.1",
       "display_version": "v0.74.1",
@@ -1213,9 +1228,9 @@
       "bump_type": "patch",
       "published_at": "2026-12-17T20:49:21Z",
       "release_url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.74.1",
-      "latest_prerelease": "v0.76.0-nightly.2026123…",
-      "prerelease_url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.76.0-nightly.20261230.g4b0312ccb",
-      "freshness": "recent",
+      "latest_prerelease": "v0.76.0-nightly.2027010…",
+      "prerelease_url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.76.0-nightly.20270101.g4b0312ccb",
+      "freshness": "month",
       "has_breaking": false,
       "highlights": [
         {
@@ -1271,7 +1286,7 @@
         "VS Code",
         "Open Source"
       ],
-      "stars": 72462,
+      "stars": 72480,
       "archived": false,
       "latest_version": "v4.1.30",
       "display_version": "v4.1.30",
@@ -1426,7 +1441,7 @@
         "Automation",
         "Python"
       ],
-      "stars": 124742,
+      "stars": 124786,
       "archived": false,
       "latest_version": "1.0.12",
       "display_version": "v1.0.12",
@@ -1507,7 +1522,7 @@
         "Desktop",
         "Privacy"
       ],
-      "stars": 46981,
+      "stars": 47005,
       "archived": false,
       "latest_version": "v0.8.8",
       "display_version": "v0.8.8",
@@ -1583,7 +1598,7 @@
       "name": "sculta",
       "description": "A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server",
       "description_zh": "",
-      "stars": 42776,
+      "stars": 43257,
       "language": "Rust",
       "created_at": "2026-12-02",
       "pushed_at": "2026-12-29",
@@ -1600,10 +1615,10 @@
       "name": "ffmpeg-skill",
       "description": "Video editing for AI agents: say what should change, one call makes it with FFmpeg on your machine and checks the file. Captions, vertical, pauses out, loudness. For Claude Code, Cursor and Codex. No cloud, no API keys.",
       "description_zh": "",
-      "stars": 19443,
+      "stars": 19894,
       "language": "Rust",
       "created_at": "2026-09-03",
-      "pushed_at": "2026-12-31",
+      "pushed_at": "2027-01-01",
       "url": "https://github.com/kajisho5/ffmpeg-skill",
       "topics": [
         "agent-skills",
@@ -1617,7 +1632,7 @@
       "name": "popost",
       "description": "Remake viral videos and image posts with AI agents. Turn links from 10+ platforms, including TikTok, Instagram, and YouTube, into editable projects. 200+ templates and support for 20+ agents including Codex and Claude Co",
       "description_zh": "",
-      "stars": 13803,
+      "stars": 14135,
       "language": "TypeScript",
       "created_at": "2026-11-19",
       "pushed_at": "2026-12-31",
@@ -1634,10 +1649,10 @@
       "name": "openfilm",
       "description": "The open source AI video agent: turns any coding agent into a video agent, with editors to change anything it makes.",
       "description_zh": "",
-      "stars": 12644,
+      "stars": 12852,
       "language": "JavaScript",
       "created_at": "2026-10-04",
-      "pushed_at": "2026-12-31",
+      "pushed_at": "2027-01-01",
       "url": "https://github.com/openfilm/openfilm",
       "topics": [
         "ai-video",
@@ -1651,10 +1666,10 @@
       "name": "Mika",
       "description": "An on-device AI agent for Android that operates apps and the web to get things done for you.",
       "description_zh": "",
-      "stars": 12375,
+      "stars": 12395,
       "language": "Kotlin",
       "created_at": "2026-10-29",
-      "pushed_at": "2026-12-29",
+      "pushed_at": "2027-01-01",
       "url": "https://github.com/wangzan101/Mika",
       "topics": [
         "accessibility",
@@ -1668,7 +1683,7 @@
       "name": "logo-design-skill",
       "description": "A comprehensive logo-design skill for Claude, Gemini CLI, Codex and other AI agents: principles, process, SVG craft, testing tools and a 1,400+ logo reference library.",
       "description_zh": "",
-      "stars": 10447,
+      "stars": 10538,
       "language": "HTML",
       "created_at": "2026-09-26",
       "pushed_at": "2026-12-07",
