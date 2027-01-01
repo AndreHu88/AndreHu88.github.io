@@ -8,19 +8,25 @@
   padding: 44px 0 92px;
 }
 
-/* 1. Editorial Hero */
+/* 1. Warm Craft Hero */
 .ab-hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 32px 48px;
-  padding-bottom: 42px;
-  border-bottom: 1px solid var(--border);
+  padding: 32px 34px;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background:
+    radial-gradient(520px 220px at 96% -10%, var(--studio-glow-1), transparent 68%),
+    radial-gradient(420px 180px at 4% 110%, var(--studio-glow-2), transparent 72%),
+    var(--surface);
+  box-shadow: var(--studio-elev-1);
 }
 
 .ab-eyebrow {
   margin: 0 0 12px;
-  color: var(--accent);
+  color: var(--tone-coral, var(--accent));
   font-family: var(--mono);
   font-size: 12px;
   font-weight: 600;
@@ -29,11 +35,11 @@
 
 .ab-hero h1 {
   margin: 0;
-  font-family: var(--serif);
-  font-size: clamp(30px, 3.8vw, 44px);
+  font-family: var(--display);
+  font-size: clamp(28px, 3.6vw, 42px);
   font-weight: 700;
   line-height: 1.18;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.03em;
   color: var(--ink);
 }
 
@@ -116,7 +122,7 @@
 
   h2 {
     margin: 0;
-    font-family: var(--serif);
+    font-family: var(--display);
     font-size: 21px;
     font-weight: 700;
     letter-spacing: -0.015em;

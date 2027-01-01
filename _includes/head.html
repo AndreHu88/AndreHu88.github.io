@@ -7,7 +7,7 @@
   <title>{% if head_tool %}{{ head_tool.title }} – {% elsif page.title %}{{ page.title }} – {% endif %}{{ site.name }} – {{ site.description }}</title>
 
   {% include meta.html %}
-  <meta name="theme-color" content="#F8F9FB">
+  <meta name="theme-color" content="#F5F6F8">
   <script>
     (function () {
       var theme;
@@ -16,7 +16,7 @@
         theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
       }
       document.documentElement.dataset.theme = theme;
-      document.querySelector('meta[name="theme-color"]').setAttribute('content', theme === 'dark' ? '#0B0F17' : '#F8F9FB');
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', theme === 'dark' ? '#0F1014' : '#F5F6F8');
     })();
   </script>
   {% unless page.local_only %}{% include fonts.html %}{% endunless %}

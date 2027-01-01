@@ -75,7 +75,7 @@
         button.setAttribute('aria-pressed', String(theme === 'dark'));
       });
       var themeColor = document.querySelector('meta[name="theme-color"]');
-      if (themeColor) themeColor.setAttribute('content', theme === 'dark' ? '#0B0F17' : '#F8F9FB');
+      if (themeColor) themeColor.setAttribute('content', theme === 'dark' ? '#0F1014' : '#F5F6F8');
     }
 
     applyTheme(preference || (systemTheme.matches ? 'dark' : 'light'));

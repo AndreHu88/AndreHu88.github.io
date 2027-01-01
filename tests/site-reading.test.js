@@ -115,10 +115,10 @@ function loadPage(options = {}) {
 test('theme bootstrap honors saved preference and applies the matching browser color', () => {
   const page = loadPage({ bootstrap: true, preference: 'dark' });
   assert.equal(page.root.dataset.theme, 'dark');
-  assert.equal(page.meta.attributes.content, '#0B0F17');
+  assert.equal(page.meta.attributes.content, '#0F1014');
   const light = loadPage({ bootstrap: true, preference: 'light', dark: true });
   assert.equal(light.root.dataset.theme, 'light');
-  assert.equal(light.meta.attributes.content, '#F8F9FB');
+  assert.equal(light.meta.attributes.content, '#F5F6F8');
 });
 
 test('bootstrap and deferred theme setup agree when storage is invalid or inaccessible', () => {
@@ -133,7 +133,7 @@ test('theme controls stay synchronized, persist the choice, and override system 
   const page = loadPage();
   page.buttons[0].dispatch('click');
   assert.equal(page.storage.getItem('theme'), 'dark');
-  assert.equal(page.meta.attributes.content, '#0B0F17');
+  assert.equal(page.meta.attributes.content, '#0F1014');
   page.buttons.forEach((button) => {
     assert.equal(button.attributes['aria-pressed'], 'true');
   });

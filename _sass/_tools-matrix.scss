@@ -9,38 +9,38 @@
 .tools-hub.tools-matrix,
 .tool-page.tool-workbench {
   position: relative;
-  --matrix-grid-dot: rgba(15, 23, 42, 0.085);
-  --matrix-glow: rgba(36, 99, 235, 0.10);
-  --matrix-card-bg: rgba(255, 255, 255, 0.88);
-  --matrix-card-border: rgba(15, 23, 42, 0.10);
-  --matrix-card-border-hover: rgba(15, 23, 42, 0.28);
-  --matrix-spotlight: rgba(36, 99, 235, 0.11);
-  --matrix-pill-bg: rgba(15, 23, 42, 0.045);
-  --matrix-pill-border: rgba(15, 23, 42, 0.09);
-  --matrix-emerald: #059669;
-  --matrix-emerald-soft: rgba(5, 150, 105, 0.12);
-  --matrix-emerald-border: rgba(5, 150, 105, 0.32);
-  --matrix-amber: #D97706;
-  --matrix-amber-soft: rgba(217, 119, 6, 0.11);
-  --matrix-amber-border: rgba(217, 119, 6, 0.28);
+  --matrix-grid-dot: rgba(17, 24, 39, 0.065);
+  --matrix-glow: rgba(37, 99, 235, 0.08);
+  --matrix-card-bg: var(--surface);
+  --matrix-card-border: var(--border);
+  --matrix-card-border-hover: rgba(37, 99, 235, 0.28);
+  --matrix-spotlight: var(--accent-soft, rgba(37, 99, 235, 0.09));
+  --matrix-pill-bg: var(--surface-subtle);
+  --matrix-pill-border: var(--border);
+  --matrix-emerald: var(--tone-emerald, #0F766E);
+  --matrix-emerald-soft: var(--tone-emerald-soft, rgba(15, 118, 110, 0.08));
+  --matrix-emerald-border: rgba(15, 118, 110, 0.26);
+  --matrix-amber: var(--tone-amber, #B45309);
+  --matrix-amber-soft: var(--tone-amber-soft, rgba(180, 83, 9, 0.08));
+  --matrix-amber-border: rgba(180, 83, 9, 0.24);
 }
 
 [data-theme="dark"] .tools-hub.tools-matrix,
 [data-theme="dark"] .tool-page.tool-workbench {
-  --matrix-grid-dot: rgba(148, 163, 184, 0.14);
-  --matrix-glow: rgba(56, 189, 248, 0.14);
-  --matrix-card-bg: rgba(18, 24, 38, 0.78);
-  --matrix-card-border: rgba(241, 245, 249, 0.10);
-  --matrix-card-border-hover: rgba(148, 163, 184, 0.36);
-  --matrix-spotlight: rgba(96, 165, 250, 0.16);
-  --matrix-pill-bg: rgba(241, 245, 249, 0.055);
-  --matrix-pill-border: rgba(241, 245, 249, 0.11);
-  --matrix-emerald: #34D399;
-  --matrix-emerald-soft: rgba(52, 211, 153, 0.14);
-  --matrix-emerald-border: rgba(52, 211, 153, 0.36);
-  --matrix-amber: #FBBF24;
-  --matrix-amber-soft: rgba(251, 191, 36, 0.13);
-  --matrix-amber-border: rgba(251, 191, 36, 0.30);
+  --matrix-grid-dot: rgba(255, 255, 255, 0.08);
+  --matrix-glow: rgba(59, 130, 246, 0.11);
+  --matrix-card-bg: var(--surface);
+  --matrix-card-border: var(--border);
+  --matrix-card-border-hover: rgba(96, 165, 250, 0.34);
+  --matrix-spotlight: rgba(96, 165, 250, 0.12);
+  --matrix-pill-bg: var(--surface-subtle);
+  --matrix-pill-border: var(--border);
+  --matrix-emerald: var(--tone-emerald, #34D399);
+  --matrix-emerald-soft: var(--tone-emerald-soft, rgba(52, 211, 153, 0.12));
+  --matrix-emerald-border: rgba(52, 211, 153, 0.30);
+  --matrix-amber: var(--tone-amber, #FBBF24);
+  --matrix-amber-soft: var(--tone-amber-soft, rgba(251, 191, 36, 0.12));
+  --matrix-amber-border: rgba(251, 191, 36, 0.28);
 }
 
 /* 顶部点阵径向光晕背景（与 /skills/ 同源） */

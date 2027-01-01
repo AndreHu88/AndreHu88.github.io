@@ -5,49 +5,60 @@
 .bf-terminal {
   width: min(1120px, calc(100% - 56px));
   margin: 0 auto;
-  padding: 36px 0 96px;
+  padding: 32px 0 96px;
   --bf-up: #DC2626;
-  --bf-down: #059669;
-  --bf-good: #059669;
-  --bf-good-soft: rgba(5, 150, 105, 0.10);
-  --bf-amber: #C27803;
-  --bf-amber-soft: rgba(217, 119, 6, 0.10);
-  --bf-coral: #E11D48;
-  --bf-coral-soft: rgba(225, 29, 72, 0.09);
-  --bf-indigo: #4F46E5;
-  --bf-indigo-soft: rgba(79, 70, 229, 0.09);
-  --bf-sky: #0284C7;
-  --bf-sky-soft: rgba(2, 132, 199, 0.09);
-  --bf-tile-bg: color-mix(in srgb, var(--surface-subtle) 72%, var(--surface));
+  --bf-down: #0D9488;
+  --bf-good: var(--tone-emerald, #0D9488);
+  --bf-good-soft: var(--tone-emerald-soft, rgba(13, 148, 136, 0.10));
+  --bf-amber: var(--tone-amber, #D97706);
+  --bf-amber-soft: var(--tone-amber-soft, rgba(217, 119, 6, 0.11));
+  --bf-coral: var(--tone-coral, #E05A47);
+  --bf-coral-soft: var(--tone-coral-soft, rgba(224, 90, 71, 0.10));
+  --bf-indigo: var(--tone-violet, #7C3AED);
+  --bf-indigo-soft: var(--tone-violet-soft, rgba(124, 58, 237, 0.10));
+  --bf-sky: var(--accent, #2563EB);
+  --bf-sky-soft: var(--accent-soft, rgba(37, 99, 235, 0.09));
+  --bf-tile-bg: color-mix(in srgb, var(--surface-subtle) 70%, var(--surface));
 }
 
 [data-theme="dark"] .bf-terminal {
   --bf-up: #F87171;
-  --bf-down: #34D399;
-  --bf-good: #34D399;
-  --bf-good-soft: rgba(52, 211, 153, 0.14);
-  --bf-amber: #FBBF24;
-  --bf-amber-soft: rgba(251, 191, 36, 0.14);
-  --bf-coral: #FB7185;
-  --bf-coral-soft: rgba(251, 113, 133, 0.14);
-  --bf-indigo: #818CF8;
-  --bf-indigo-soft: rgba(129, 140, 248, 0.15);
-  --bf-sky: #38BDF8;
-  --bf-sky-soft: rgba(56, 189, 248, 0.14);
-  --bf-tile-bg: rgba(255, 255, 255, 0.035);
+  --bf-down: #2DD4BF;
+  --bf-good: var(--tone-emerald, #2DD4BF);
+  --bf-good-soft: var(--tone-emerald-soft, rgba(45, 212, 191, 0.14));
+  --bf-amber: var(--tone-amber, #FBBF24);
+  --bf-amber-soft: var(--tone-amber-soft, rgba(251, 191, 36, 0.14));
+  --bf-coral: var(--tone-coral, #F87171);
+  --bf-coral-soft: var(--tone-coral-soft, rgba(248, 113, 113, 0.14));
+  --bf-indigo: var(--tone-violet, #A78BFA);
+  --bf-indigo-soft: var(--tone-violet-soft, rgba(167, 139, 250, 0.15));
+  --bf-sky: var(--accent, #60A5FA);
+  --bf-sky-soft: var(--accent-soft, rgba(96, 165, 250, 0.14));
+  --bf-tile-bg: rgba(245, 242, 236, 0.04);
 }
 
 .bf-terminal [hidden] {
   display: none !important;
 }
 
-/* 1. Editorial Masthead */
+/* 1. Warm Craft Masthead */
 .bf-masthead {
   display: flex;
   flex-direction: column;
   gap: 20px;
-  padding-bottom: 18px;
-  border-bottom: 1px solid var(--border);
+  padding: 24px 26px 22px;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background:
+    radial-gradient(520px 200px at 96% -12%, var(--studio-glow-1), transparent 68%),
+    radial-gradient(420px 180px at 4% 115%, var(--studio-glow-3), transparent 72%),
+    var(--surface);
+  box-shadow: var(--studio-elev-1);
+
+  h1, h2 {
+    font-family: var(--display);
+    letter-spacing: -0.028em;
+  }
 }
 
 .bf-masthead__top {
@@ -96,7 +107,7 @@
 
 .bf-masthead h1 {
   margin: 0;
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: clamp(32px, 3.6vw, 42px);
   line-height: 1.15;
   letter-spacing: -0.02em;
@@ -357,7 +368,7 @@
 
 .bf-block__head h2 {
   margin: 0;
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: 20px;
   font-weight: 700;
   letter-spacing: -0.01em;
@@ -912,7 +923,7 @@
 
   h3 {
     margin: 0;
-    font-family: var(--serif);
+    font-family: var(--display);
     font-size: 17px;
     font-weight: 700;
     color: var(--ink);
@@ -1831,7 +1842,7 @@
 
 .bf-jargon-lead h4 {
   margin: 0 0 7px;
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: 16.5px;
   line-height: 1.35;
 }
