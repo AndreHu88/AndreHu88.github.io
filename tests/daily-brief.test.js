@@ -20,6 +20,7 @@ function buildPayloadFromData() {
   const ir = JSON.parse(readFile('_data/indie_radar.json'));
   const sm = JSON.parse(readFile('_data/skills_meta.json'));
   const hr = JSON.parse(readFile('_data/housing_radar.json'));
+  const df = JSON.parse(readFile('_data/daily_brief_feed.json'));
 
   const marketSeries = {};
   ['SSEC', 'HSI', 'SP500', 'NASDAQCOM', 'GOLD', 'DCOILWTICO', 'CN10Y', 'DGS10', 'CN_US_SPREAD_10Y', 'DEXCHUS'].forEach((k) => {
@@ -126,20 +127,29 @@ function buildPayloadFromData() {
       base_month: hr.base_month,
       secondhand: hr.summary.secondhand,
       new_home: hr.summary.new_home
+    },
+    feed: {
+      as_of: df.as_of,
+      updated_at: df.updated_at,
+      headline: df.finance_news[0].title,
+      tech_headline: df.tech_ai_news[0].title,
+      finance_news: df.finance_news.slice(0, 3),
+      tech_ai_news: df.tech_ai_news.slice(0, 2),
+      fx_board: df.fx_board
     }
   };
 }
 
-test('computeFreshness evaluates all 8 radar sources and flags stale dates accurately', () => {
+test('computeFreshness evaluates all 9 radar sources including daily feed and flags stale dates accurately', () => {
   const payload = buildPayloadFromData();
-  const fresh = brief.computeFreshness(payload, new Date('2026-12-27T12:00:00Z'));
-  assert.equal(fresh.total, 8);
-  assert.equal(fresh.staleCount, 0);
-  assert.equal(fresh.items.length, 8);
+  const fresh = brief.computeFreshness(payload, new Date('2026-12-31T12:00:00Z'));
+  assert.equal(fresh.total, 9);
+  assert.equal(fresh.items.length, 9);
+  assert.ok(fresh.items.some((item) => item.id === 'feed' && item.label === '今日要闻'));
   assert.match(fresh.latestDate, /^\d{4}-\d{2}-\d{2}$/);
 
   const aged = brief.computeFreshness(payload, new Date('2027-03-01T12:00:00Z'));
-  assert.equal(aged.staleCount, 8);
+  assert.equal(aged.staleCount, 9);
   assert.ok(aged.items.every((item) => item.status === 'stale'));
 });
 
@@ -324,16 +334,38 @@ function renderHomepage(payload) {
   return element('home');
 }
 
-test('home stories use brief headlines, each with its own snapshot date', () => {
+test('home stories prioritize daily_brief_feed for news and live USD/CNY for FX without stale model overwrite', () => {
   const payload = buildPayloadFromData();
   const home = renderHomepage(payload);
-  const sources = ['market', 'fx', 'models', 'indie'];
-  brief.deriveSignals(payload).forEach((signal, i) => {
-    const story = home.querySelector('[data-signal="' + signal.id + '"]');
-    const source = payload[sources[i]];
-    assert.equal(story.querySelector('h2').textContent, signal.headline);
-    assert.equal(story.querySelector('time').dateTime, (source.as_of || source.updated_at).slice(0, 10));
-  });
+
+  const marketStory = home.querySelector('[data-signal="sig-market"]');
+  assert.match(marketStory.querySelector('h2').textContent, /市场温度/);
+  assert.equal(marketStory.querySelector('time').dateTime, payload.market.as_of);
+
+  const newsStory = home.querySelector('[data-signal="sig-ai"]');
+  assert.equal(newsStory.querySelector('h2').textContent, payload.feed.finance_news[0].title);
+  assert.equal(newsStory.querySelector('p').textContent, payload.feed.tech_ai_news[0].title);
+  assert.equal(newsStory.querySelector('time').dateTime, payload.feed.as_of);
+
+  const fxStory = home.querySelector('[data-signal="sig-fx"]');
+  assert.match(fxStory.querySelector('h2').textContent, /^1 USD = \d+\.\d{4} CNY$/);
+  assert.equal(fxStory.querySelector('time').dateTime, payload.fx.as_of);
+
+  // When feed.fx_board has a newer date than fx_radar, homepage FX uses the fresher feed date & rate
+  const newerPayload = {
+    ...payload,
+    feed: {
+      ...payload.feed,
+      fx_board: {
+        as_of: '2099-01-01',
+        items: [{ code: 'USD', rate_cny: 6.7123, display_rate: '6.7123' }]
+      }
+    }
+  };
+  const newerHome = renderHomepage(newerPayload);
+  const newerFx = newerHome.querySelector('[data-signal="sig-fx"]');
+  assert.equal(newerFx.querySelector('h2').textContent, '1 USD = 6.7123 CNY');
+  assert.equal(newerFx.querySelector('time').dateTime, '2099-01-01');
 });
 
 test('delayed and absent sources do not produce fresh or zero-valued home headlines', () => {

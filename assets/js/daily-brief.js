@@ -128,6 +128,7 @@
   function computeFreshness(payload, now) {
     var ref = now instanceof Date ? now : (payload && payload.generated_at ? new Date(payload.generated_at) : new Date());
     var specs = [
+      { id: 'feed', label: '今日要闻', date: extractDateStr(payload && payload.feed && (payload.feed.as_of || payload.feed.updated_at)), cadence: '每日四更', staleAfter: 2, href: '/brief/' },
       { id: 'market', label: '市场', date: extractDateStr(payload && payload.market && (payload.market.as_of || payload.market.updated_at)), cadence: '工作日', staleAfter: 4, href: '/market/' },
       { id: 'fx', label: '外区汇率', date: extractDateStr(payload && payload.fx && (payload.fx.as_of || payload.fx.updated_at)), cadence: '工作日', staleAfter: 4, href: '/models/subscriptions/' },
       { id: 'housing', label: '70城房价', date: extractDateStr(payload && payload.housing && (payload.housing.updated_at || (payload.housing.as_of ? payload.housing.as_of + '-15' : ''))), cadence: '月度', staleAfter: 45, href: '/housing/' },
@@ -857,30 +858,81 @@
     var bySignal = { 'sig-market': sources.market, 'sig-fx': sources.fx, 'sig-ai': sources.models, 'sig-builders': sources.indie };
     var marketSeries = (payload && payload.market && payload.market.series) || {};
     var feed = (payload && payload.feed) || {};
+    var fxCurrencies = (payload && payload.fx && payload.fx.currencies) || {};
+    var feedFxBoard = feed.fx_board || {};
+    var feedFxItems = Array.isArray(feedFxBoard.items) ? feedFxBoard.items : [];
+    var feedUsd = feedFxItems.find(function (x) { return x && x.code === 'USD'; });
+    var hasFeedNews = Boolean(
+      (Array.isArray(feed.finance_news) && feed.finance_news.length > 0) ||
+      (Array.isArray(feed.tech_ai_news) && feed.tech_ai_news.length > 0) ||
+      feed.headline
+    );
+
     deriveSignals(payload).forEach(function (signal) {
       var story = root.querySelector('[data-signal="' + signal.id + '"]');
       if (!story) return;
       var source = bySignal[signal.id];
       var time = story.querySelector('time');
-      var date = signal.changeDate || extractDateStr(source.date);
-      if (!date) {
-        time.textContent = '日期未知';
-      } else {
-        time.dateTime = date;
-        time.textContent = date.slice(0, 4) === freshness.latestDate.slice(0, 4)
-          ? date.slice(5).replace('-', '.') : date;
-      }
+      var date = signal.changeDate || extractDateStr(source && source.date);
       var headline = signal.headline;
       var detail = signal.detail;
-      if (signal.id === 'sig-market' && marketSeries.SSEC && marketSeries.AU9999 && Number.isFinite(Number(marketSeries.AU9999.latest))) {
-        detail = '沪指 ' + Number(marketSeries.SSEC.latest).toFixed(0) + '（' + formatSignedPct(marketSeries.SSEC.change_1d_pct, 2) + '）· 国内金 ' + Number(marketSeries.AU9999.latest).toFixed(1) + ' 元/克';
-      } else if (signal.id === 'sig-ai' && feed.headline && !signal.changeDate && headline.indexOf('暂无数据') === -1) {
-        detail = '今日热点：' + feed.headline;
-      } else if (signal.id === 'sig-fx' && marketSeries.DEXCHUS && Number.isFinite(Number(marketSeries.DEXCHUS.latest))) {
-        detail = '美元/人民币 ' + Number(marketSeries.DEXCHUS.latest).toFixed(4) + ' · 查看六大货币换汇与跨境水位';
+
+      if (signal.id === 'sig-market') {
+        if (marketSeries.SSEC && marketSeries.AU9999 && Number.isFinite(Number(marketSeries.AU9999.latest))) {
+          detail = '沪指 ' + Number(marketSeries.SSEC.latest).toFixed(0) + '（' + formatSignedPct(marketSeries.SSEC.change_1d_pct, 2) + '）· 国内金 ' + Number(marketSeries.AU9999.latest).toFixed(1) + ' 元/克';
+        }
+      } else if (signal.id === 'sig-ai' && hasFeedNews) {
+        // 首页「今日要闻」严格绑定 daily_brief_feed，不被旧 AI 模型日期覆写
+        date = extractDateStr(feed.as_of || feed.updated_at) || date;
+        var topFin = Array.isArray(feed.finance_news) && feed.finance_news[0];
+        var topTech = Array.isArray(feed.tech_ai_news) && feed.tech_ai_news[0];
+        headline = (topFin && topFin.title) || feed.headline || (topTech && topTech.title) || headline;
+        detail = (topTech && topTech.title) || feed.tech_headline || '进入早报查看过去 24 小时财经与前沿要闻';
+      } else if (signal.id === 'sig-fx') {
+        var fxRadarDate = extractDateStr(sources.fx && sources.fx.date);
+        var feedFxDate = extractDateStr(feedFxBoard.as_of);
+        var useFeedFx = Boolean(feedUsd && feedFxDate && (!fxRadarDate || feedFxDate > fxRadarDate));
+        var usdRate = useFeedFx
+          ? Number(feedUsd.rate_cny || feedUsd.display_rate)
+          : Number(fxCurrencies.USD && (fxCurrencies.USD.display_rate || fxCurrencies.USD.rate_cny));
+        if (!Number.isFinite(usdRate) && marketSeries.DEXCHUS && Number.isFinite(Number(marketSeries.DEXCHUS.latest))) {
+          usdRate = Number(marketSeries.DEXCHUS.latest);
+        }
+        if (useFeedFx) {
+          date = feedFxDate;
+        } else if (fxRadarDate) {
+          date = fxRadarDate;
+        }
+        if (Number.isFinite(usdRate) && usdRate > 0) {
+          headline = '1 USD = ' + usdRate.toFixed(4) + ' CNY';
+          var usdChg = fxCurrencies.USD && Number.isFinite(Number(fxCurrencies.USD.change_1d_pct))
+            ? '（日 ' + formatSignedPct(fxCurrencies.USD.change_1d_pct, 2) + '）'
+            : '';
+          var lowHint = signal.tone === 'opportunity' && signal.detail ? ' · ' + signal.detail : ' · 六大货币与跨区订阅水位';
+          detail = '美元参考汇价' + usdChg + lowHint;
+        }
       }
-      story.querySelector('h2').textContent = headline;
-      story.querySelector('p').textContent = detail;
+
+      if (time) {
+        if (!date) {
+          time.textContent = '日期未知';
+        } else {
+          time.dateTime = date;
+          var shortDate = date.slice(0, 4) === freshness.latestDate.slice(0, 4)
+            ? date.slice(5).replace('-', '.') : date;
+          if (signal.id === 'sig-ai' && hasFeedNews && feed.updated_at) {
+            var syncHm = formatSyncTimeCN(feed.updated_at);
+            time.textContent = syncHm ? syncHm.replace('-', '.') : shortDate;
+          } else {
+            time.textContent = shortDate;
+          }
+        }
+      }
+
+      var h2 = story.querySelector('h2');
+      var p = story.querySelector('p');
+      if (h2) h2.textContent = headline;
+      if (p) p.textContent = detail;
     });
   }
 

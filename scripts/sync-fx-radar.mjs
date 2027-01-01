@@ -50,6 +50,8 @@ export const TARGET_CURRENCIES = [
 
 export const WINDOW_DAYS = 180;
 const FRANKFURTER_BASE_URL = 'https://api.frankfurter.dev/v1';
+const OPEN_ER_API_URL = 'https://open.er-api.com/v6/latest/CNY';
+const REQUEST_TIMEOUT_MS = 10000;
 
 function round(value, decimals = 4) {
   const factor = 10 ** decimals;
@@ -171,12 +173,22 @@ export function summarizeCurrencySeries(meta, history) {
   };
 }
 
-export function buildFxSnapshot(rawSeries, now = new Date()) {
+export function buildFxSnapshot(rawSeries, now = new Date(), liveRates = null) {
   const rateMap = rawSeries && rawSeries.rates ? rawSeries.rates : {};
   const dates = Object.keys(rateMap).sort();
   if (dates.length < 5) {
     throw new Error(`Insufficient ECB trading days returned: ${dates.length}`);
   }
+
+  const latestEcbDate = dates[dates.length - 1];
+  const useLiveOverlay = Boolean(
+    liveRates &&
+    typeof liveRates.date === 'string' &&
+    /^\d{4}-\d{2}-\d{2}$/.test(liveRates.date) &&
+    liveRates.date >= latestEcbDate &&
+    liveRates.rates &&
+    TARGET_CURRENCIES.every((meta) => Number.isFinite(Number(liveRates.rates[meta.code])) && Number(liveRates.rates[meta.code]) > 0)
+  );
 
   const currencies = {};
   TARGET_CURRENCIES.forEach((meta) => {
@@ -187,21 +199,69 @@ export function buildFxSnapshot(rawSeries, now = new Date()) {
         series.push([date, rate]);
       }
     });
+    if (useLiveOverlay) {
+      const liveCnyPerTarget = Number(liveRates.rates[meta.code]);
+      if (series.length && series[series.length - 1][0] === liveRates.date) {
+        series[series.length - 1] = [liveRates.date, liveCnyPerTarget];
+      } else {
+        series.push([liveRates.date, liveCnyPerTarget]);
+      }
+    }
     currencies[meta.code] = summarizeCurrencySeries(meta, series);
   });
 
-  const asOf = dates[dates.length - 1];
+  const asOf = useLiveOverlay ? liveRates.date : latestEcbDate;
+  const tradingDays = useLiveOverlay && liveRates.date > latestEcbDate ? dates.length + 1 : dates.length;
   return {
     schema_version: 1,
     as_of: asOf,
     window_start: dates[0],
     window_days: WINDOW_DAYS,
-    trading_days: dates.length,
+    trading_days: tradingDays,
     updated_at: now.toISOString(),
-    source: 'ECB via Frankfurter',
+    source: useLiveOverlay ? 'ECB + Open ER-API' : 'ECB via Frankfurter',
     source_url: 'https://www.frankfurter.app/',
     currencies
   };
+}
+
+export function parseOpenErApiRates(payload) {
+  if (!payload || payload.result !== 'success' || !payload.rates) return null;
+  const unix = Number(payload.time_last_update_unix);
+  const dt = Number.isFinite(unix) && unix > 0 ? new Date(unix * 1000) : new Date();
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Shanghai',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit'
+  }).formatToParts(dt);
+  const map = Object.fromEntries(parts.map((p) => [p.type, p.value]));
+  const date = `${map.year}-${map.month}-${map.day}`;
+
+  const rates = {};
+  for (const meta of TARGET_CURRENCIES) {
+    const perCny = Number(payload.rates[meta.code]);
+    if (!Number.isFinite(perCny) || perCny <= 0) return null;
+    rates[meta.code] = 1 / perCny;
+  }
+  return { date, rates };
+}
+
+export async function fetchLiveFxRates(fetchImpl = globalThis.fetch) {
+  try {
+    const response = await fetchImpl(OPEN_ER_API_URL, {
+      headers: {
+        accept: 'application/json',
+        'user-agent': 'sohod-blog-fx-radar/1.0'
+      },
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS)
+    });
+    if (!response.ok) return null;
+    const payload = await response.json();
+    return parseOpenErApiRates(payload);
+  } catch {
+    return null;
+  }
 }
 
 export function shouldPersistFxSnapshot(prevSnapshot, nextSnapshot, force = false) {
@@ -240,7 +300,7 @@ export async function fetchFrankfurterSeries(now = new Date(), fetchImpl = globa
   return response.json();
 }
 
-export async function syncFxRadar({ force = false, outputPath = OUTPUT_PATH } = {}) {
+export async function syncFxRadar({ force = false, offline = false, outputPath = OUTPUT_PATH } = {}) {
   let prevSnapshot = null;
   if (fs.existsSync(outputPath)) {
     try {
@@ -250,9 +310,27 @@ export async function syncFxRadar({ force = false, outputPath = OUTPUT_PATH } = 
     }
   }
 
+  if (offline) {
+    if (!prevSnapshot) {
+      throw new Error('Offline mode requires an existing _data/fx_radar.json snapshot');
+    }
+    return {
+      persisted: false,
+      reason: 'offline',
+      asOf: prevSnapshot.as_of,
+      tradingDays: prevSnapshot.trading_days,
+      rates: Object.fromEntries(
+        TARGET_CURRENCIES.map((meta) => [meta.code, prevSnapshot.currencies[meta.code].display_rate])
+      )
+    };
+  }
+
   const now = new Date();
-  const rawSeries = await fetchFrankfurterSeries(now);
-  const nextSnapshot = buildFxSnapshot(rawSeries, now);
+  const [rawSeries, liveRates] = await Promise.all([
+    fetchFrankfurterSeries(now),
+    fetchLiveFxRates()
+  ]);
+  const nextSnapshot = buildFxSnapshot(rawSeries, now, liveRates);
   const decision = shouldPersistFxSnapshot(prevSnapshot, nextSnapshot, force);
 
   if (decision.persist) {
@@ -273,7 +351,8 @@ export async function syncFxRadar({ force = false, outputPath = OUTPUT_PATH } = 
 
 if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
   const force = process.argv.includes('--force');
-  syncFxRadar({ force })
+  const offline = process.argv.includes('--offline');
+  syncFxRadar({ force, offline })
     .then((summary) => {
       console.log(
         `[sync-fx-radar] persisted=${summary.persisted} reason=${summary.reason} as_of=${summary.asOf} days=${summary.tradingDays} USD=${summary.rates.USD} TRY100=${summary.rates.TRY} JPY100=${summary.rates.JPY} IDR10K=${summary.rates.IDR}`

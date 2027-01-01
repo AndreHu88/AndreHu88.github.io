@@ -322,8 +322,30 @@
   }{% if include.summary %},
   "feed": {
     "as_of": {{ df.as_of | jsonify }},
+    "updated_at": {{ df.updated_at | jsonify }},
     "headline": {{ df.finance_news[0].title | default: df.tech_ai_news[0].title | jsonify }},
-    "tech_headline": {{ df.tech_ai_news[0].title | jsonify }}
+    "tech_headline": {{ df.tech_ai_news[0].title | jsonify }},
+    "finance_news": [
+      {% for item in df.finance_news limit: 3 %}
+        {% unless forloop.first %},{% endunless %}{
+          "title": {{ item.title | jsonify }},
+          "url": {{ item.url | jsonify }},
+          "source": {{ item.source | jsonify }},
+          "time": {{ item.time | jsonify }}
+        }
+      {% endfor %}
+    ],
+    "tech_ai_news": [
+      {% for item in df.tech_ai_news limit: 2 %}
+        {% unless forloop.first %},{% endunless %}{
+          "title": {{ item.title | jsonify }},
+          "url": {{ item.url | jsonify }},
+          "source": {{ item.source | jsonify }},
+          "time": {{ item.time | jsonify }}
+        }
+      {% endfor %}
+    ],
+    "fx_board": {{ df.fx_board | jsonify }}
   }{% else %},
   "feed": {
     "as_of": {{ df.as_of | jsonify }},

@@ -190,6 +190,17 @@ export function parseGithubRepos(payload, limit = 6) {
   return out;
 }
 
+export function parseOpenErApiFx(payload) {
+  if (!payload || payload.result !== 'success' || !payload.rates) {
+    return { as_of: '', items: [] };
+  }
+  const unix = Number(payload.time_last_update_unix);
+  const dt = Number.isFinite(unix) && unix > 0 ? new Date(unix * 1000) : new Date();
+  const asOf = formatShanghaiDate(dt);
+  const parsed = parseFrankfurterFx({ date: asOf, rates: payload.rates });
+  return { ...parsed, source: 'Open ER-API' };
+}
+
 export function parseFrankfurterFx(payload) {
   const rates = payload?.rates || {};
   const specs = [
@@ -261,13 +272,14 @@ export async function syncDailyBrief({ force = false, offline = false } = {}) {
   if (!offline) {
     const since7d = new Date(now.getTime() - 7 * 86400000).toISOString().slice(0, 10);
 
-    const [wscnArtRes, wscnLiveRes, wscnTechRes, wscnAiRes, itHomeRes, ghRes, fxRes] = await Promise.allSettled([
+    const [wscnArtRes, wscnLiveRes, wscnTechRes, wscnAiRes, itHomeRes, ghRes, erApiRes, fxRes] = await Promise.allSettled([
       fetchText('https://api-one-wscn.awtmt.com/apiv1/content/information-flow?channel=global&accept=article&limit=14', { Accept: 'application/json' }).then(JSON.parse),
       fetchText('https://api-one-wscn.awtmt.com/apiv1/content/lives?channel=global-channel&client=pc&limit=15', { Accept: 'application/json' }).then(JSON.parse),
       fetchText('https://api-one-wscn.awtmt.com/apiv1/content/information-flow?channel=technology&accept=article&limit=10', { Accept: 'application/json' }).then(JSON.parse),
       fetchText('https://api-one-wscn.awtmt.com/apiv1/content/information-flow?channel=ai&accept=article&limit=10', { Accept: 'application/json' }).then(JSON.parse),
       fetchText('https://www.ithome.com/rss/'),
       fetchText(`https://api.github.com/search/repositories?q=created:>${since7d}&sort=stars&order=desc&per_page=8`, { Accept: 'application/vnd.github+json' }).then(JSON.parse),
+      fetchText('https://open.er-api.com/v6/latest/CNY', { Accept: 'application/json' }).then(JSON.parse),
       fetchText('https://api.frankfurter.app/latest?from=CNY&to=USD,EUR,GBP,HKD,JPY,TRY', { Accept: 'application/json' }).then(JSON.parse)
     ]);
 
@@ -324,11 +336,23 @@ export async function syncDailyBrief({ force = false, offline = false } = {}) {
       warnings.push(`GH: ${ghRes.reason?.message}`);
     }
 
-    if (fxRes.status === 'fulfilled') {
-      const parsed = parseFrankfurterFx(fxRes.value);
-      if (parsed.items.length >= 4) fxBoard = parsed;
+    let liveFxUpdated = false;
+    if (erApiRes.status === 'fulfilled') {
+      const parsedLive = parseOpenErApiFx(erApiRes.value);
+      if (parsedLive.items.length >= 4) {
+        fxBoard = parsedLive;
+        liveFxUpdated = true;
+      }
     } else {
-      warnings.push(`FX: ${fxRes.reason?.message}`);
+      warnings.push(`ER_API: ${erApiRes.reason?.message}`);
+    }
+    if (!liveFxUpdated) {
+      if (fxRes.status === 'fulfilled') {
+        const parsed = parseFrankfurterFx(fxRes.value);
+        if (parsed.items.length >= 4) fxBoard = parsed;
+      } else {
+        warnings.push(`FX: ${fxRes.reason?.message}`);
+      }
     }
   } else if (!existing) {
     throw new Error('Offline mode requires an existing _data/daily_brief_feed.json snapshot');

@@ -6,6 +6,8 @@ on:
     - cron: '43 21 * * *'
     # 08:17 Asia/Shanghai (00:17 UTC) — morning catch-up refresh
     - cron: '17 0 * * *'
+    # 12:30 Asia/Shanghai (04:30 UTC) — midday refresh
+    - cron: '30 4 * * *'
     # 18:17 Asia/Shanghai (10:17 UTC) — evening refresh after A/HK close
     - cron: '17 10 * * *'
   workflow_dispatch:

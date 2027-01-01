@@ -2,7 +2,9 @@ name: Sync FX & AI subscriptions radar
 
 on:
   schedule:
-    # Weekdays at 15:30 UTC (23:30 Asia/Shanghai), shortly after ECB daily reference rates publish
+    # Weekdays at 01:15 UTC (09:15 Asia/Shanghai) — morning live FX refresh
+    - cron: '15 1 * * 1-5'
+    # Weekdays at 15:30 UTC (23:30 Asia/Shanghai) — shortly after ECB daily reference rates publish
     - cron: '30 15 * * 1-5'
   workflow_dispatch:
     inputs:

@@ -60,6 +60,29 @@ test('sync-fx-radar computes accurate cross rates, percentiles, and persistence 
   assert.equal(shouldPersistFxSnapshot(baseSnap, baseSnap, false).persist, false);
   assert.equal(shouldPersistFxSnapshot(baseSnap, { ...baseSnap, as_of: '2026-12-25' }, false).persist, true);
   assert.equal(shouldPersistFxSnapshot(baseSnap, baseSnap, true).persist, true);
+
+  // Dual-source live overlay merges newer trading day cleanly and recalculates 180d bounds
+  const { buildFxSnapshot, parseOpenErApiRates } = await loadSyncModule();
+  const parsedLive = parseOpenErApiRates({
+    result: 'success',
+    time_last_update_unix: Date.parse('2026-12-31T04:00:00Z') / 1000,
+    rates: { USD: 1 / 6.70, TRY: 1 / 0.13, JPY: 1 / 0.041, IDR: 1 / 0.00036 }
+  });
+  assert.equal(parsedLive.date, '2026-12-31');
+  const rawSeries = {
+    rates: {
+      '2026-12-24': { CNY: 7.20, USD: 1.08, TRY: 55, JPY: 175, IDR: 20000 },
+      '2026-12-25': { CNY: 7.21, USD: 1.08, TRY: 55, JPY: 175, IDR: 20000 },
+      '2026-12-28': { CNY: 7.22, USD: 1.08, TRY: 55, JPY: 175, IDR: 20000 },
+      '2026-12-29': { CNY: 7.23, USD: 1.08, TRY: 55, JPY: 175, IDR: 20000 },
+      '2026-12-30': { CNY: 7.24, USD: 1.08, TRY: 55, JPY: 175, IDR: 20000 }
+    }
+  };
+  const merged = buildFxSnapshot(rawSeries, new Date('2026-12-31T05:00:00Z'), parsedLive);
+  assert.equal(merged.as_of, '2026-12-31');
+  assert.equal(merged.source, 'ECB + Open ER-API');
+  assert.equal(merged.trading_days, 6);
+  assert.ok(merged.currencies.USD.min_180d <= merged.currencies.USD.display_rate && merged.currencies.USD.display_rate <= merged.currencies.USD.max_180d);
 });
 
 test('fx-radar frontend engine accurately computes monthly/yearly subscription costs and wallet totals', () => {
