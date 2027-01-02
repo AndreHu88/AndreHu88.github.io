@@ -73,6 +73,7 @@ permalink: /about/
           <a href="/market/"><div><strong>市场看板</strong><small>温度计、中美股债与宽基估值</small></div><span aria-hidden="true">→</span></a>
           <a href="/housing/"><div><strong>70城房价</strong><small>15 年全周期走势与 LPR</small></div><span aria-hidden="true">→</span></a>
           <a href="/population/"><div><strong>人口看板</strong><small>新生儿、31 省与 36 城趋势</small></div><span aria-hidden="true">→</span></a>
+          <a href="/travel/"><div><strong>拼假旅行雷达</strong><small>2027 拼假攻略与 10 国汇率分位</small></div><span aria-hidden="true">→</span></a>
         </nav>
       </div>
 

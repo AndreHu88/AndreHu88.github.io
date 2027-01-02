@@ -1,0 +1,834 @@
+// 2027 拼假 & 全球汇率旅行雷达（复用全局苹果白 + 青春电光蓝 Token）
+
+.tr-page.section-shell {
+  padding: clamp(20px, 2.5vw, 34px) 0 76px;
+}
+
+.tr-hero {
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background:
+    radial-gradient(540px 220px at 96% -18%, var(--studio-glow-1), transparent 70%),
+    var(--surface);
+  box-shadow: var(--studio-elev-1);
+  overflow: hidden;
+}
+
+.tr-hero__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px 24px;
+  padding: 24px 28px 22px;
+  border-bottom: 1px solid var(--border);
+
+  h1 {
+    margin: 6px 0 6px;
+    font-family: var(--display);
+    font-size: clamp(24px, 2.6vw, 32px);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+    color: var(--ink);
+  }
+}
+
+.tr-hero__kicker {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink-soft);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.tr-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--success);
+  box-shadow: 0 0 0 3px var(--success-soft);
+}
+
+.tr-hero__lead {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.tr-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.tr-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  border: 1px solid transparent;
+  transition: transform .16s ease, background .16s ease, border-color .16s ease, color .16s ease;
+
+  .material-symbols-rounded { font-size: 18px; }
+}
+
+.tr-btn--primary {
+  background: var(--cta-bg);
+  color: var(--cta-ink);
+  box-shadow: var(--cta-shadow);
+
+  &:hover {
+    background: var(--cta-hover);
+    color: var(--cta-ink);
+    transform: translateY(-1px);
+  }
+}
+
+.tr-btn--ghost {
+  background: var(--surface);
+  border-color: var(--border-strong);
+  color: var(--ink);
+
+  &:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+}
+
+.tr-hero__cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  gap: 1px;
+  background: var(--border);
+}
+
+.tr-hero-card {
+  padding: 20px 26px 22px;
+  background: var(--surface);
+  min-width: 0;
+
+  h2 {
+    margin: 8px 0 6px;
+    font-family: var(--display);
+    font-size: clamp(19px, 1.9vw, 24px);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+  }
+
+  p {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 13.5px;
+    line-height: 1.55;
+  }
+}
+
+.tr-hero-card__label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.tr-deals-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.tr-deal-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-subtle);
+  font-size: 13px;
+  transition: border-color .15s ease, background .15s ease;
+
+  &:hover {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+}
+
+.tr-deal-chip__flag { font-size: 16px; flex: none; }
+.tr-deal-chip__name { font-weight: 600; color: var(--ink); min-width: 64px; }
+.tr-deal-chip__rate { font-family: var(--mono); font-size: 12.5px; color: var(--ink-soft); flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tr-deal-chip__badge {
+  flex: none;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--surface);
+  color: var(--ink-soft);
+
+  &.is-low { background: var(--success-soft); color: var(--success); }
+  &.is-high { background: var(--warning-soft); color: var(--warning); }
+}
+
+// 通用区块标题
+.tr-section {
+  margin-top: 34px;
+}
+
+.tr-section__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 20px;
+  margin-bottom: 16px;
+
+  h2 {
+    margin: 0;
+    font-family: var(--display);
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+  }
+}
+
+.tr-section__sub {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.tr-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--ink-soft);
+
+  span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+}
+
+.tr-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  display: inline-block;
+}
+
+.tr-dot--official { background: var(--accent); }
+.tr-dot--leave { background: var(--accent-soft); border: 1.5px dashed var(--accent); }
+.tr-dot--weekend { background: var(--surface-subtle); border: 1px solid var(--border-strong); }
+.tr-dot--makeup { background: var(--warning-soft); border: 1px solid var(--warning); }
+
+// 年假模拟器控制栏
+.tr-planner-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 20px;
+  padding: 16px 20px;
+  margin-bottom: 16px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.tr-planner-bar__control {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 240px;
+
+  label {
+    font-size: 13.5px;
+    color: var(--ink);
+    white-space: nowrap;
+
+    strong {
+      color: var(--accent);
+      font-family: var(--mono);
+      font-size: 16px;
+    }
+  }
+
+  input[type="range"] {
+    width: 140px;
+    cursor: pointer;
+  }
+}
+
+.tr-planner-bar__modes {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 11px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+}
+
+.tr-mode-btn {
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: 12.5px;
+  font-weight: 600;
+  transition: background .15s ease, color .15s ease;
+
+  &.is-active {
+    background: var(--surface);
+    color: var(--accent);
+    box-shadow: var(--shadow-sm);
+  }
+}
+
+.tr-planner-bar__summary {
+  font-size: 13.5px;
+  color: var(--ink-soft);
+
+  strong {
+    color: var(--ink);
+    font-family: var(--mono);
+  }
+}
+
+// 7 大假期卡片网格
+.tr-holidays-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.tr-holiday-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding: 18px 20px 16px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: var(--studio-elev-1);
+  transition: border-color .16s ease, box-shadow .16s ease;
+
+  &.is-boosted {
+    border-color: color-mix(in srgb, var(--accent) 32%, var(--border));
+  }
+}
+
+.tr-holiday-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.tr-holiday-card__title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+
+  h3 {
+    margin: 0;
+    font-family: var(--display);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  time {
+    display: block;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+}
+
+.tr-holiday-card__icon.material-symbols-rounded {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 19px;
+}
+
+.tr-ratio-badge {
+  flex: none;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--surface-subtle);
+  color: var(--ink-soft);
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+
+  &.is-hot {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+}
+
+.tr-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.tr-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 40px;
+  border-radius: 9px;
+  font-size: 10px;
+  line-height: 1.2;
+
+  span { opacity: 0.75; }
+  strong { font-family: var(--mono); font-size: 12.5px; font-weight: 600; }
+}
+
+.tr-day--official { background: var(--accent); color: #FFFFFF; }
+.tr-day--leave { background: var(--accent-soft); color: var(--accent); border: 1.5px dashed var(--accent); }
+.tr-day--weekend { background: var(--surface-subtle); color: var(--ink-soft); border: 1px solid var(--border); }
+.tr-day--makeup { background: var(--warning-soft); color: var(--warning); border: 1px solid color-mix(in srgb, var(--warning) 40%, transparent); }
+.tr-day--work { background: transparent; color: var(--muted); border: 1px solid var(--border); }
+
+.tr-strat-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tr-strat-pill {
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-subtle);
+  color: var(--ink-soft);
+  font-size: 12px;
+  font-weight: 500;
+  transition: all .15s ease;
+
+  &:hover { border-color: var(--accent); color: var(--accent); }
+
+  &.is-selected {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #FFFFFF;
+    font-weight: 600;
+  }
+}
+
+.tr-holiday-card__note {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.tr-holiday-card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  margin-top: auto;
+}
+
+.tr-fit-tag {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.tr-mini-ics {
+  padding: 4px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink-soft);
+  font-size: 11.5px;
+  font-weight: 600;
+
+  &:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+}
+
+// 10 大目的地汇率雷达
+.tr-fx-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.tr-filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tr-pill {
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink-soft);
+  font-size: 12.5px;
+  font-weight: 600;
+  transition: all .15s ease;
+
+  &:hover { border-color: var(--accent); color: var(--accent); }
+  &.is-active { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+}
+
+.tr-sort-wrap select {
+  height: 36px;
+  padding: 7px 32px 7px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background-color: var(--surface);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%236B7280' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 14px 14px;
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 20px;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  cursor: pointer;
+
+  &::picker-icon { display: none; }
+}
+
+.tr-fx-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.tr-fx-card {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  min-width: 0;
+  padding: 18px 18px 15px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: var(--studio-elev-1);
+  transition: border-color .16s ease, transform .16s ease;
+
+  &:hover {
+    border-color: var(--border-strong);
+    transform: translateY(-2px);
+  }
+}
+
+.tr-fx-card__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.tr-fx-card__place {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+
+  h3 {
+    margin: 0;
+    font-family: var(--display);
+    font-size: 15.5px;
+    font-weight: 700;
+    color: var(--ink);
+
+    em {
+      font-style: normal;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-left: 4px;
+    }
+  }
+
+  p {
+    margin: 2px 0 0;
+    font-size: 11.5px;
+    color: var(--muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+.tr-fx-card__flag { font-size: 24px; line-height: 1; flex: none; }
+
+.tr-visa-badge {
+  flex: none;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--surface-subtle);
+  color: var(--ink-soft);
+
+  &.is-free { background: var(--success-soft); color: var(--success); }
+  &.is-partial { background: var(--accent-soft); color: var(--accent); }
+}
+
+.tr-fx-card__rate-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.tr-fx-card__unit { font-size: 11.5px; color: var(--muted); }
+.tr-fx-card__num {
+  font-family: var(--mono);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.tr-fx-card__spark { width: 110px; height: 34px; flex: none; }
+
+.tr-spark {
+  width: 100%;
+  height: 100%;
+  display: block;
+
+  polyline, line {
+    stroke: var(--accent);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  circle { fill: var(--accent); }
+
+  &.is-low polyline, &.is-low line { stroke: var(--success); }
+  &.is-low circle { fill: var(--success); }
+  &.is-high polyline, &.is-high line { stroke: var(--warning); }
+  &.is-high circle { fill: var(--warning); }
+}
+
+.tr-fx-card__metrics {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tr-signal-pill {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--surface-subtle);
+  color: var(--ink-soft);
+
+  &.is-low { background: var(--success-soft); color: var(--success); }
+  &.is-high { background: var(--warning-soft); color: var(--warning); }
+}
+
+.tr-delta {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--muted);
+
+  &.is-good { color: var(--success); }
+  &.is-warn { color: var(--warning); }
+}
+
+.tr-fx-card__feeling {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--surface-subtle);
+  color: var(--ink-soft);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.tr-fx-card__foot {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11.5px;
+  color: var(--muted);
+  margin-top: auto;
+}
+
+// 极速预算测算条
+.tr-estimator {
+  padding: 22px 24px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: var(--studio-elev-1);
+}
+
+.tr-estimator__form {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+
+  label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+
+  select, input {
+    width: 100%;
+    height: 42px;
+    padding: 10px 13px;
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    background-color: var(--surface-subtle);
+    color: var(--ink);
+    font-size: 13.5px;
+    font-weight: 500;
+    line-height: 20px;
+    transition: border-color .15s ease, background-color .15s ease, box-shadow .15s ease;
+
+    &:focus {
+      outline: none;
+      border-color: var(--accent);
+      background-color: var(--surface);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+  }
+
+  select {
+    padding: 10px 36px 10px 13px;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='%236B7280' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 15px 15px;
+    cursor: pointer;
+
+    &::picker-icon { display: none; }
+  }
+}
+
+.tr-estimator__result {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.tr-est-stat {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--surface-subtle);
+
+  span {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  strong {
+    display: block;
+    margin-top: 4px;
+    font-family: var(--mono);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+}
+
+.tr-estimator__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+
+  a:hover { text-decoration: underline; text-underline-offset: 4px; }
+}
+
+.tr-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: var(--muted);
+  padding: 28px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+@media (max-width: 1080px) {
+  .tr-hero__cards { grid-template-columns: minmax(0, 1fr); }
+  .tr-holidays-grid { grid-template-columns: minmax(0, 1fr); }
+  .tr-fx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tr-estimator__form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 680px) {
+  .tr-hero__head { padding: 18px; }
+  .tr-hero-card { padding: 16px 18px; }
+  .tr-deal-chip {
+    flex-wrap: wrap;
+    gap: 6px 8px;
+    padding: 8px 10px;
+  }
+  .tr-deal-chip__name { min-width: auto; }
+  .tr-deal-chip__rate { flex: 0 1 auto; }
+  .tr-deal-chip__badge { margin-left: auto; }
+  .tr-fx-grid { grid-template-columns: minmax(0, 1fr); }
+  .tr-estimator__form, .tr-estimator__result { grid-template-columns: minmax(0, 1fr); }
+  .tr-planner-bar__control { width: 100%; justify-content: space-between; }
+}

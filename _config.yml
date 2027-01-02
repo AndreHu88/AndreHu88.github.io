@@ -54,6 +54,11 @@ navigation:
     group: 雷达
     icon: radar
     desc: 全球独立产品与热议项目
+  - name: 拼假旅行
+    url: /travel/
+    group: 雷达
+    icon: flight_takeoff
+    desc: 2027 拼假攻略与全球汇率雷达
   - name: AI 专区
     url: /models/
     group: AI 专区

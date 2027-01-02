@@ -1,0 +1,164 @@
+---
+layout: default
+title: 2027 拼假 & 全球汇率旅行雷达
+description: 基于 2027 国务院官方放假调休安排与全球 10 大出境游货币 180 天实时汇率分位，提供年假智能拼假分配、.ics 日历导出、换汇省钱体感与预算速算。
+permalink: /travel/
+---
+{% assign th = site.data.travel_holidays %}
+{% assign tfx = site.data.travel_fx %}
+
+<section class="tr-page section-shell" data-travel-radar>
+  <!-- 1. 首屏双核驾驶舱：下个假期倒计时 × 此刻低位目的地 -->
+  <header class="tr-hero">
+    <div class="tr-hero__head">
+      <div>
+        <div class="tr-hero__kicker">
+          <span class="tr-live-dot" aria-hidden="true"></span>
+          <span>2027 官方放假安排（{{ th.official_notice | escape }}）</span>
+          <span aria-hidden="true">·</span>
+          <span>汇率更新至 {{ tfx.as_of | escape }}</span>
+        </div>
+        <h1>2027 拼假 &amp; 全球汇率旅行雷达</h1>
+        <p class="tr-hero__lead">把「怎么请年假最赚」与「去哪换汇最划算」合二为一，一键规划全年连休并导出日历。</p>
+      </div>
+      <div class="tr-hero__actions">
+        <button type="button" class="tr-btn tr-btn--primary" data-tr-export-plan>
+          <span class="material-symbols-rounded" aria-hidden="true">calendar_add_on</span>
+          <span>导出我的拼假日历 (.ics)</span>
+        </button>
+        <a class="tr-btn tr-btn--ghost" href="{{ site.baseurl }}/tools/travel-budget/">
+          <span class="material-symbols-rounded" aria-hidden="true">account_balance_wallet</span>
+          <span>旅行预算记账</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="tr-hero__cards">
+      <div class="tr-hero-card tr-hero-card--countdown" data-tr-next-holiday>
+        <div class="tr-hero-card__label">下一个法定假期</div>
+        <h2>加载中…</h2>
+        <p>正在计算 2027 拼假方案…</p>
+      </div>
+      <div class="tr-hero-card tr-hero-card--deals" data-tr-top-deals>
+        <div class="tr-hero-card__label">此刻汇率最划算的目的地（近 180 天低位）</div>
+        <div class="tr-deals-list"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. 2027 拼假作战地图 & 年假分配模拟器 -->
+  <section class="tr-section" id="tr-holidays" aria-labelledby="tr-holidays-title">
+    <div class="tr-section__head">
+      <div>
+        <h2 id="tr-holidays-title">2027 拼假作战地图</h2>
+        <p class="tr-section__sub">拖动年假天数自动计算最优组合，点击单张卡片的拼假方案可自由微调。</p>
+      </div>
+      <div class="tr-legend" aria-label="日历色块图例">
+        <span><i class="tr-dot tr-dot--official"></i>法定假</span>
+        <span><i class="tr-dot tr-dot--leave"></i>建议请假</span>
+        <span><i class="tr-dot tr-dot--weekend"></i>周末</span>
+        <span><i class="tr-dot tr-dot--makeup"></i>调休补班</span>
+      </div>
+    </div>
+
+    <div class="tr-planner-bar">
+      <div class="tr-planner-bar__control">
+        <label for="tr-leave-slider">今年可用年假：<strong data-tr-leave-val>5</strong> 天</label>
+        <input id="tr-leave-slider" type="range" min="0" max="15" step="1" value="5" data-tr-leave-slider>
+      </div>
+      <div class="tr-planner-bar__modes" role="group" aria-label="拼假优化偏好">
+        <button type="button" class="tr-mode-btn is-active" data-tr-mode="max_days">总连休最大化</button>
+        <button type="button" class="tr-mode-btn" data-tr-mode="anti_makeup">优先消灭调休补班</button>
+      </div>
+      <div class="tr-planner-bar__summary" data-tr-plan-summary></div>
+    </div>
+
+    <div class="tr-holidays-grid" data-tr-holidays-grid></div>
+  </section>
+
+  <!-- 3. 全球 10 大热门目的地 · 180 天汇率购汇雷达 -->
+  <section class="tr-section" id="tr-fx" aria-labelledby="tr-fx-title">
+    <div class="tr-section__head">
+      <div>
+        <h2 id="tr-fx-title">全球 10 大热门目的地 · 180 天汇率雷达</h2>
+        <p class="tr-section__sub">追踪近 180 天参考汇价与日内水位，按预算 ¥10,000 直观换算相比半年高点的省钱体感。</p>
+      </div>
+      <div class="tr-fx-controls">
+        <div class="tr-filter-pills" role="group" aria-label="目的地筛选">
+          <button type="button" class="tr-pill is-active" data-tr-filter="all">全部 (10)</button>
+          <button type="button" class="tr-pill" data-tr-filter="low">半年低位</button>
+          <button type="button" class="tr-pill" data-tr-filter="visa_free">免签直飞</button>
+          <button type="button" class="tr-pill" data-tr-filter="short_haul">4.5h 内短途</button>
+        </div>
+        <label class="tr-sort-wrap">
+          <span class="sr-only">排序方式</span>
+          <select data-tr-sort aria-label="目的地排序方式">
+            <option value="percentile">按低位分位（越划算越靠前）</option>
+            <option value="flight">按飞行时长（从近到远）</option>
+            <option value="budget">按日均预算（从低到高）</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <div class="tr-fx-grid" data-tr-fx-grid></div>
+  </section>
+
+  <!-- 4. 极速出游预算测算条 -->
+  <section class="tr-section" id="tr-budget" aria-labelledby="tr-budget-title">
+    <div class="tr-section__head">
+      <div>
+        <h2 id="tr-budget-title">极速出游预算 &amp; 换汇速算</h2>
+        <p class="tr-section__sub">选定假期与目的地，按当日最新汇率估算人民币与当地币参考花销。</p>
+      </div>
+    </div>
+
+    <div class="tr-estimator">
+      <div class="tr-estimator__form">
+        <label>
+          <span>选择假期</span>
+          <select data-tr-est-holiday></select>
+        </label>
+        <label>
+          <span>目的地</span>
+          <select data-tr-est-dest></select>
+        </label>
+        <label>
+          <span>消费档次</span>
+          <select data-tr-est-tier>
+            <option value="budget">精打细算 · 穷游</option>
+            <option value="comfort" selected>舒适均衡 · 常规</option>
+            <option value="luxury">品质升级 · 轻奢</option>
+          </select>
+        </label>
+        <label>
+          <span>同行人数</span>
+          <input type="number" min="1" max="12" value="2" data-tr-est-people>
+        </label>
+      </div>
+      <div class="tr-estimator__result" data-tr-est-result></div>
+      <div class="tr-estimator__links">
+        <a href="{{ site.baseurl }}/tools/travel-budget/">前往完整旅行预算分摊工具 →</a>
+        <a href="{{ site.baseurl }}/tools/exchange-rate/">前往多币种即时汇率换算器 →</a>
+      </div>
+    </div>
+  </section>
+</section>
+
+{% capture travel_json %}
+{
+  "baseurl": {{ site.baseurl | default: "" | jsonify }},
+  "year": {{ th.year | jsonify }},
+  "official_notice": {{ th.official_notice | jsonify }},
+  "holidays": {{ th.holidays | jsonify }},
+  "destinations": {{ th.destinations | jsonify }},
+  "fx": {
+    "as_of": {{ tfx.as_of | jsonify }},
+    "source": {{ tfx.source | jsonify }},
+    "window_days": {{ tfx.window_days | default: 180 | jsonify }},
+    "currencies": {{ tfx.currencies | jsonify }}
+  }
+}
+{% endcapture %}
+<script id="travel-radar-data" type="application/json">{{ travel_json | replace: '</', '<\/' | replace: '<!--', '\u003c!--' }}</script>
+<script defer src="{{ site.baseurl }}/assets/js/travel-radar.js?v={{ site.time | date: '%s' }}"></script>

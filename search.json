@@ -45,6 +45,7 @@ layout: null
 {%- for pp_item in site.data.province_population.provinces -%}
 {"title": {{ pp_item.province | append: " · 新生人口与常住总人口" | jsonify }},"url": {{ "/population/?tab=births&province=" | append: pp_item.province | prepend: site.baseurl | jsonify }},"date": {{ site.data.province_population.as_of | jsonify }},"tags": {{ pp_item.province | append: " " | append: pp_item.full_name | append: " 新生人口 出生人口 出生率 常住人口 " | append: pp_item.region | jsonify }},"body": {{ pp_item.province | append: "最新常住总人口 " | append: pp_item.latest_pop | append: " 万人，当年新生人口 " | append: pp_item.latest_births | append: " 万人（出生率 " | append: pp_item.latest_birth_rate | append: "‰，自然增长率 " | append: pp_item.latest_natural_rate | append: "‰）。" | jsonify }},"source": "人口看板"},
 {%- endfor -%}
+{"title": "2027 拼假 & 全球汇率旅行雷达（年假模拟器 / .ics 日历 / 10国出境汇率）","url": {{ "/travel/" | prepend: site.baseurl | jsonify }},"date": {{ site.data.travel_fx.as_of | jsonify }},"tags": "2027 拼假 放假 调休 年假 春节 五一 国庆 旅行 汇率 日元 泰铢 欧元 港币 新加坡 马来西亚 免签 预算 ics","body": "基于 2027 国务院官方放假安排与 10 大出境游货币 180 天实时汇率分位，支持年假智能拼假、一键导出 iPhone 日历与旅行预算速算。","source": "拼假旅行"},
 {"title": "掘金（Show HN & 全球独立开发新作）","url": {{ "/indie/" | prepend: site.baseurl | jsonify }},"date": {{ site.data.indie_radar.as_of | jsonify }},"tags": "掘金 独立开发者 Show HN GitHub Product Hunt 开源平替 一人公司 非AI","body": "每日自动扫描 Show HN、GitHub 个人新项目与 Product Hunt，自动过滤大厂发布，支持只看非 AI、随机逛逛与本地收藏。","source": "掘金"}
 {%- assign featured_indie = site.data.indie_radar.items | where: "is_bigtech", false | slice: 0, 15 -%}
 {%- for indie in featured_indie -%}
