@@ -1,39 +1,39 @@
 {
   "schema_version": 1,
   "as_of": "2027-01-02",
-  "updated_at": "2027-01-02T06:05:17.005Z",
+  "updated_at": "2027-01-02T11:40:02.377Z",
   "finance_news": [
-    {
-      "title": "伊斯兰革命卫队禁止油轮停靠波斯湾和阿曼湾石油码头",
-      "summary": "自德黑兰当地时间17时（北京时间2日21时30分）起，禁止油轮停靠波斯湾和阿曼湾的石油码头。任何违反这一禁令的石油码头都将成为伊方的“合法打击目标”。",
-      "url": "https://wallstreetcn.com/articles/3789422",
-      "source": "华尔街见闻",
-      "time": "14:00",
-      "timestamp": 1798869636
-    },
     {
       "title": "年终礼遇，送礼首选丨迎接2027，为新的一年留一个见闻历的位置！",
       "summary": "投资很贵，这份日历并不贵。让2027每一个重要日子，都有备而来。",
       "url": "https://wallstreetcn.com/articles/3782813",
       "source": "华尔街见闻",
-      "time": "13:50",
-      "timestamp": 1798869058
+      "time": "19:09",
+      "timestamp": 1798888194
     },
     {
-      "title": "驳斥“抄袭”指控！SemiAnalysis实测力挺：Grok 5绝非Claude蒸馏产物",
-      "summary": "在网络安全领域，Grok 5得分达59.3%，而Anthropic表现最好的Claude Opus 5.6仅得11.1%；在所有模型普遍表现不佳的金融领域，Grok 5同样以11.1%领先于C",
-      "url": "https://wallstreetcn.com/articles/3789392",
+      "title": "美军暂停过境安全支持，霍尔木兹“替代航运网”骤然承压！",
+      "summary": "冲突升级的规模将决定周一市场开盘时油价能涨多高。与去年2月不同，如今油市面对的不再是正常运转的霍尔木兹海峡受阻，而是耗时数月搭建起来的替代航运网络可能陷入中断。",
+      "url": "https://wallstreetcn.com/articles/3789433",
       "source": "华尔街见闻",
-      "time": "13:27",
-      "timestamp": 1798867632
+      "time": "18:58",
+      "timestamp": 1798887531
     },
     {
-      "title": "新一届美国国会1月3日中午上任，民主党候任议长已放话：终结伊朗战争、暂停AI研发",
-      "summary": "新一届国会中，民主党在参议院占56席、众议院占260席。不过，任何具有约束力的法案都需两院通过并由总统签署，特朗普有权否决，而推翻否决需参众两院各自达到三分之二多数，民主党仍须争取相当规模的共",
-      "url": "https://wallstreetcn.com/articles/3789388",
+      "title": "最危险的不是算法被破解，而是全世界花十年才能换掉它",
+      "summary": "",
+      "url": "https://wallstreetcn.com/charts/41960486",
       "source": "华尔街见闻",
-      "time": "11:24",
-      "timestamp": 1798860241
+      "time": "18:45",
+      "timestamp": 1798886754
+    },
+    {
+      "title": "中东媒体：穆杰塔巴已身亡；英媒称伊朗最高领袖未在袭击中身亡",
+      "summary": "伊朗已告知地区领导人，伊朗最高领袖穆杰塔巴·哈梅内伊未在美以空袭中身亡。",
+      "url": "https://wallstreetcn.com/articles/3789432",
+      "source": "华尔街见闻",
+      "time": "18:42",
+      "timestamp": 1798886572
     },
     {
       "title": "明年经济、市场与AI将如何演变？大咖齐聚Alpha峰会，解读2027年关键变量",
@@ -44,13 +44,12 @@
       "timestamp": 0
     },
     {
-      "title": "美国驻伊拉克使馆遭袭击",
-      "summary": "当地时间2日，位于伊拉克首都巴格达“绿区”的美国驻伊拉克使馆遭无人机袭击，馆区内升起浓烟。（央视新闻）",
-      "url": "https://wallstreetcn.com/livenews/3224824",
-      "source": "7×24 快讯",
-      "time": "13:57",
-      "timestamp": 1798869478,
-      "important": false
+      "title": "美以再袭伊朗内幕：特朗普押注“最后一击”谋求撤军，暂避能源设施防海湾遭报复",
+      "summary": "据美媒披露，特朗普是此轮行动的核心推手，其意图借“最后一击”确立优势、宣布胜利并留下政治遗产，从而在占据上风的情况下结束这场不受欢迎的战事，并撤回大批驻该地区美军。",
+      "url": "https://wallstreetcn.com/articles/3789430",
+      "source": "华尔街见闻",
+      "time": "17:24",
+      "timestamp": 1798881868
     }
   ],
   "tech_ai_news": [
@@ -108,7 +107,7 @@
       "name": "zhinea/tinydroid",
       "description": "An entire Android emulator in 50 MB of RAM. Runs Android 11 apps in one process, without a virtual machine, on",
       "language": "Rust",
-      "stars": 5626,
+      "stars": 5884,
       "url": "https://github.com/zhinea/tinydroid",
       "created_at": "2026-12-28"
     },
@@ -116,7 +115,7 @@
       "name": "DeadInternetStudios/wet-pixels",
       "description": "Pixel art, solved. With dynamic lighting. An AI agent skill and Python toolkit for any game engine, with real-",
       "language": "Python",
-      "stars": 5479,
+      "stars": 5783,
       "url": "https://github.com/DeadInternetStudios/wet-pixels",
       "created_at": "2026-12-30"
     },
@@ -124,7 +123,7 @@
       "name": "NarYuki/Droidmony",
       "description": "HarmonyOS as an ordinary app on arm64 Android phones: no VM, no root",
       "language": "Kotlin",
-      "stars": 3695,
+      "stars": 3783,
       "url": "https://github.com/NarYuki/Droidmony",
       "created_at": "2026-12-28"
     },
@@ -132,25 +131,25 @@
       "name": "constantterm/gln",
       "description": "",
       "language": "Lean",
-      "stars": 3162,
+      "stars": 3170,
       "url": "https://github.com/constantterm/gln",
-      "created_at": "2026-12-29"
-    },
-    {
-      "name": "mino-minomushi/NatuPy",
-      "description": "自然な乳揺れを、科学する。Natural Breast Motion Physics in Python",
-      "language": "Python",
-      "stars": 2682,
-      "url": "https://github.com/mino-minomushi/NatuPy",
       "created_at": "2026-12-29"
     },
     {
       "name": "colombo-77/Trapman",
       "description": "Endless honeypot maze for AI attack agents",
       "language": "JavaScript",
-      "stars": 2636,
+      "stars": 2893,
       "url": "https://github.com/colombo-77/Trapman",
       "created_at": "2026-12-28"
+    },
+    {
+      "name": "mino-minomushi/NatuPy",
+      "description": "自然な乳揺れを、科学する。Natural Breast Motion Physics in Python",
+      "language": "Python",
+      "stars": 2856,
+      "url": "https://github.com/mino-minomushi/NatuPy",
+      "created_at": "2026-12-29"
     }
   ],
   "fx_board": {
