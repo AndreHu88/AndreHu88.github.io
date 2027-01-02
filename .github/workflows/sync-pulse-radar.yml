@@ -1,0 +1,82 @@
+name: Sync community pulse radar
+
+on:
+  schedule:
+    # 07:35 Asia/Shanghai (23:35 UTC) — morning commute pulse
+    - cron: '35 23 * * *'
+    # 12:45 Asia/Shanghai (04:45 UTC) — midday pulse refresh
+    - cron: '45 4 * * *'
+    # 19:35 Asia/Shanghai (11:35 UTC) — evening reading & culture pulse
+    - cron: '35 11 * * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Force refresh pulse radar snapshot'
+        required: false
+        default: 'false'
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: sync-pulse-radar
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+
+      - name: Sync 8-board community pulse radar snapshot
+        env:
+          FORCE_SYNC: ${{ inputs.force }}
+        run: |
+          if [ "$FORCE_SYNC" = "true" ]; then
+            node scripts/sync-pulse-radar.mjs --force
+          else
+            node scripts/sync-pulse-radar.mjs
+          fi
+
+      - name: Run automated site & pulse radar tests
+        run: node --test tests/*.test.js
+
+      - name: Commit updated pulse radar snapshot if changed
+        id: commit
+        run: |
+          if git diff --quiet -- _data/pulse_radar.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No material changes in _data/pulse_radar.json"
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add _data/pulse_radar.json
+          git commit -m "chore(pulse): refresh daily 8-board community pulse snapshot"
+          git pull --rebase origin master
+          git push origin master
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    needs: sync
+    if: needs.sync.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+    uses: ./.github/workflows/pages.yml
+    with:
+      ref: master
+    permissions:
+      contents: read
+      pages: write
+      id-token: write

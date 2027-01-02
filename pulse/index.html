@@ -1,0 +1,67 @@
+---
+layout: default
+title: 风向
+description: 全网极净热议与话题风向八宫格：聚合 V2EX、少数派、奇客 Solidot、虎嗅、知乎硬核好问、微信读书飙升榜与豆瓣热门书影评，硬规则剔除推广软广与引战水帖。
+permalink: /pulse/
+---
+{% assign pr = site.data.pulse_radar %}
+
+<section class="pl-terminal" data-pulse-radar>
+  <header class="pl-masthead">
+    <div class="pl-masthead__top">
+      <div class="pl-masthead__title-block">
+        <div class="pl-masthead__kicker">
+          <span class="pl-live-dot" aria-hidden="true"></span>
+          <span data-pl-meta>截至 {{ pr.as_of | escape }} · {{ pr.summary.active_boards | default: 8 }} 大社区 {{ pr.summary.total_items | default: 48 }} 条精选 · 早午晚自动同步</span>
+        </div>
+        <h1>风向</h1>
+        <p class="pl-masthead__lead">一屏扫完技术职场真话、商业消费观察、通识好问题与当下书影热读，硬规则滤除推广水帖，看完即走。</p>
+      </div>
+
+      <div class="pl-masthead__actions">
+        <button class="pl-btn" type="button" data-pl-toggle-summary aria-pressed="false">
+          <span class="material-symbols-rounded" aria-hidden="true">subject</span>
+          <span data-pl-summary-label>展开摘要</span>
+        </button>
+        <button class="pl-btn pl-btn--primary" type="button" data-pl-copy-brief>
+          <span class="material-symbols-rounded" aria-hidden="true">content_copy</span>
+          <span data-pl-copy-label>复制速报</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="pl-toolbar">
+      <div class="pl-tabs" role="group" aria-label="风向切面筛选">
+        <button class="pl-tab is-active" type="button" data-pl-cat="all" aria-pressed="true">全部 <em>{{ pr.boards | size | default: 8 }}</em></button>
+        {% for cat in pr.categories %}
+          {% assign cat_boards = pr.boards | where: "category", cat.id %}
+          <button class="pl-tab" type="button" data-pl-cat="{{ cat.id | escape }}" aria-pressed="false">{{ cat.name | escape }} <em>{{ cat_boards | size }}</em></button>
+        {% endfor %}
+        <button class="pl-tab pl-tab--unread" type="button" data-pl-unread-filter aria-pressed="false" hidden>
+          <i class="pl-unread-dot" aria-hidden="true"></i>
+          <span>只看新上榜</span>
+          <em data-pl-unread-count>0</em>
+        </button>
+      </div>
+
+      <div class="pl-toolbar__right">
+        <button class="pl-mark-read" type="button" data-pl-mark-read hidden>全部标为已读</button>
+        <label class="pl-search" aria-label="筛选热议标题或作品名">
+          <span class="material-symbols-rounded" aria-hidden="true">search</span>
+          <input type="search" placeholder="筛话题、节点或书影名…" autocomplete="off" data-pl-search>
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <div class="pl-grid" data-pl-grid aria-label="八宫格社区风向墙"></div>
+
+  <div class="pl-empty" data-pl-empty hidden>
+    <span class="material-symbols-rounded" aria-hidden="true">filter_alt_off</span>
+    <p>当前筛选条件下没有匹配的条目。</p>
+    <button class="pl-btn" type="button" data-pl-reset>重置筛选</button>
+  </div>
+</section>
+
+<script id="pulse-radar-data" type="application/json">{{ site.data.pulse_radar | jsonify | replace: '</', '<\/' | replace: '<!--', '\u003c!--' }}</script>
+<script src="{{ site.baseurl }}/assets/js/pulse-radar.js"></script>

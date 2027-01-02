@@ -31,22 +31,28 @@ navigation:
     pin: 2
     icon: wb_sunny
     desc: 财经要闻、行情与全球汇率
+  - name: 风向
+    url: /pulse/
+    group: 雷达
+    pin: 3
+    icon: explore
+    desc: 8大社区极净热议与读书书影
   - name: 市场看板
     url: /market/
     group: 雷达
-    pin: 3
+    pin: 4
     icon: monitoring
     desc: 中美股债、黄金与宽基估值
   - name: 70城房价
     url: /housing/
     group: 雷达
-    pin: 4
+    pin: 5
     icon: location_city
     desc: 15年全周期对比与 LPR
   - name: 人口看板
     url: /population/
     group: 雷达
-    pin: 5
+    pin: 6
     icon: groups
     desc: 新生儿、31省与36城流入
   - name: 掘金
@@ -62,7 +68,7 @@ navigation:
   - name: AI 专区
     url: /models/
     group: AI 专区
-    pin: 6
+    pin: 7
     icon: hub
     desc: 主流大模型定价与能力图谱
   - name: AI 订阅
@@ -93,7 +99,7 @@ navigation:
   - name: 工具
     url: /tools/
     group: 开发资源
-    pin: 7
+    pin: 8
     icon: build
     desc: 56 款零依赖纯前端工具
   - name: 文章归档

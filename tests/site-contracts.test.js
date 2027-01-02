@@ -161,11 +161,11 @@ test('navigation URLs and pin positions are unique and all frequent destinations
     assert.ok(items.some(item => item.collection === collection), 'missing collection ' + collection);
   }
   for (const url of [
-    '/', '/brief/', '/market/', '/housing/', '/population/', '/models/', '/tools/'
+    '/', '/brief/', '/pulse/', '/market/', '/housing/', '/population/', '/models/', '/tools/'
   ]) {
     assert.ok(pins.some(item => item.url === url), 'missing shortcut ' + url);
   }
-  assert.equal(pins.length, 7, 'top navigation should stay focused on 7 pinned destinations');
+  assert.equal(pins.length, 8, 'top navigation should stay focused on 8 pinned destinations');
   for (const url of ['/indie/', '/models/subscriptions/', '/models/cost/', '/models/jargon/', '/skills/', '/releases/', '/tags/', '/about/']) {
     assert.ok(items.some(item => item.url === url), 'missing directory link ' + url);
   }
