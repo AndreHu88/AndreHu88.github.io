@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T08:21:36.153Z",
-  "as_of": "2027-01-01",
+  "updated_at": "2027-01-02T07:45:34.657Z",
+  "as_of": "2027-01-02",
   "summary": {
     "total_tools": 19,
     "tracked_tools": 19,
-    "released_7d_count": 8,
+    "released_7d_count": 5,
     "released_30d_count": 18,
     "breaking_count": 2,
     "major_minor_count": 5,
@@ -65,14 +65,14 @@
         "Automation",
         "Gateway"
       ],
-      "stars": 397225,
+      "stars": 397283,
       "archived": false,
-      "latest_version": "v2026.12.26",
-      "display_version": "v2026.12.26",
-      "prev_version": "v2026.12.25",
+      "latest_version": "v2026.12.27",
+      "display_version": "v2026.12.27",
+      "prev_version": "v2026.12.26",
       "bump_type": "patch",
-      "published_at": "2027-01-01T05:54:53Z",
-      "release_url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.26",
+      "published_at": "2027-01-01T15:43:47Z",
+      "release_url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.27",
       "latest_prerelease": null,
       "prerelease_url": null,
       "freshness": "hot",
@@ -80,53 +80,53 @@
       "highlights": [
         {
           "kind": "breaking",
-          "text": "`acp-session-sync-read` (2026-12-31): Await readAcpSessionEntryAsync. Migration guide.",
-          "text_zh": "`acp-session-sync-read` (2026-12-31)：等待 readAcpSessionEntryAsync。迁移指南。"
+          "text": "`agent-list-runtime-projection` (2027-01-02): Plugin authors using `cfg.agents.list` should switch to `cfg.agents.entries`, or use `listAgentIds` and `resolveAgentConfig` from…",
+          "text_zh": "`agent-list-runtime-projection` (2027-01-02)：使用 `cfg.agents.list` 的插件作者应该切换到 `cfg.agents.entries`，或者使用来自…的 `listAgentIds` 和 `resolveAgentConfig`。"
         },
         {
-          "kind": "breaking",
-          "text": "`agent-end-sync-side-effects` (2026-12-31): Await runAgentEndSideEffectsAsync before releasing the turn lease. Migration guide.",
-          "text_zh": "`agent-end-sync-side-effects` (2026-12-31)：在释放轮次租约之前等待 runAgentEndSideEffectsAsync。迁移指南。"
+          "kind": "other",
+          "text": "Release notes — formatted for people.",
+          "text_zh": "发行说明——为人们设计的格式。"
         },
         {
-          "kind": "breaking",
-          "text": "`agent-harness-sync-tool-construction` (2026-12-31): Await hostCapabilities.createToolSurfaceAsync, createOpenClawCodingToolsAsync, or createAgentHarnessToolSurfaceRuntimeAsync with the existing…",
-          "text_zh": "`agent-harness-sync-tool-construction` (2026-12-31)：等待与现有..."
+          "kind": "other",
+          "text": "Changelog — plain Markdown for AI agents and tools.",
+          "text_zh": "变更日志 - AI 代理和工具的纯 Markdown。"
         },
         {
-          "kind": "breaking",
-          "text": "`approval-event-sync-publication` (2026-12-31): Await approvalEvents.publishRequestedAsync. Migration guide.",
-          "text_zh": "`approval-event-sync-publication` (2026-12-31)：等待approvalEvents.publishRequestedAsync。迁移指南。"
+          "kind": "other",
+          "text": "npm package: https://www.npmjs.com/package/openclaw/v/2026.12.27",
+          "text_zh": "npm 包：https://www.npmjs.com/package/openclaw/v/2026.12.27"
         },
         {
-          "kind": "breaking",
-          "text": "`approval-routing-sync-preparation` (2026-12-31): Use the Async-suffixed approval factories and resolvers, then await their returned eligibility and routing callbacks. Migration guide.",
-          "text_zh": "`approval-routing-sync-preparation` (2026-12-31)：使用带有异步后缀的批准工厂和解析器，然后等待它们返回的资格和路由回调。迁移指南。"
+          "kind": "other",
+          "text": "registry tarball: https://registry.npmjs.org/openclaw/-/openclaw-2026.12.27.tgz",
+          "text_zh": "注册表压缩包：https://registry.npmjs.org/openclaw/-/openclaw-2026.12.27.tgz"
         }
       ],
-      "notes_excerpt": "## OpenClaw v2026.12.26\n106 commits · 98 pull requests · 73 contributors\n## Changes included in this release\nThe release notes and changelog contain the same content, presented in two formats:\n- Release notes — formatted for people.\n- Changelog — plain Markdown for AI agents and tools.\nComplete contribution record\n## Upcoming deprecations\nPlugin authors: the dates below are compatibility deadlines, not a list of removals in this patch. Migrate affected integrations before upgrading to a release that removes these APIs.\n- `acp-session-sync-read` (2026-12-31): Await readAcpSessionEntryAsync. Migration guide.\n- `agent-end-sync-side-effects` (2026-12-31): Await runAgentEndSideEffectsAsync before releasing the turn lease. Migration guide.\n- `agent-harness-sync-tool-construction` (2026-12-31): Await hostCapabilities.createToolSurfaceAsync, createOpenClawCodingToolsAsync, or createAgentHarnessToolSurfaceRuntimeAsync with the existing arguments. Migration guide.\n- `approval-event-sync-publication` (2026-12-31): Await approvalEvents.publishRequestedAsync. Migration guide.\n- `approval-routing-sync-preparation` (2026-12-31): Use the Async-suffixed approval factories and resolvers, then await their returned eligibility and routing callbacks. Migration guide.\n- `auth-profile-sync-operations` (2026-12-31): Await the Async-suffixed auth-store, snapshot-publication, AuthStorage, profile-upsert, provider-availability, profile-metadata, model-auth, model-header, provider-selection, and TTS methods. Migration guide.\n- `channel-inbound-sync-envelope-timestamps` (2026-12-31): Await readSessionUpdatedAtAsync, createChannelInboundEnvelopeBuilderAsync, or resolveInboundSessionEnvelopeContextAsync at each message's formatting boundary. Migration guide.\n- `channel-pairing-sync-allowlist` (2026-12-31): Await readChannelAllowFromStore from channel-pairing. Migration guide.\n- `channel-policy-sync-preparation` (2026-12-31): Await resolveCommandAuthorizationAsync, resolveStoredModelOverrideAsync, resolveCommandArgMenuAsync, inspectConversationBindingAsync, and loadExecApprovalsReadOnlyAsync. Migration guide.\n- `codex-transcript-sync-validation` (2026-12-31): Await readCodexSessionContextProjection for retained worker projection and final validation. Migration guide.\n- `conversation-binding-sync-mutations` (2026-12-31): Await getSessionBindingService().bind, unbind…",
+      "notes_excerpt": "## OpenClaw v2026.12.27\n101 commits · 95 pull requests · 71 contributors\n## Changes included in this release\nThe release notes and changelog contain the same content, presented in two formats:\n- Release notes — formatted for people.\n- Changelog — plain Markdown for AI agents and tools.\nComplete contribution record\n## Upcoming deprecations\n- `agent-list-runtime-projection` (2027-01-02): Plugin authors using `cfg.agents.list` should switch to `cfg.agents.entries`, or use `listAgentIds` and `resolveAgentConfig` from `openclaw/plugin-sdk/agent-runtime`. This is a review date, not a scheduled removal. Migration guide.\n## Thanks\n@651juan @a9ia @adamamzalag @alanlapid @alexph-dev @Alix-007 @anmol0b @aspalagin @Atlas-45 @azuretek @bartvantuijn @brandon-julio-t @chelsealong @daniel-lxs @dankarization @danmaijun @DimitrisCodes @diregoblin @eleqtrizit @ericcurtin @gangj277 @geekforlife @grootbro @hannesrudolph @huwei-xydt @indra622 @jaimeehenry @jaxonparrott @kitiyeung @Leon-SK668 @lumpen-mya @Marvinthebored @masatohoshino @mcaldas @mikasa0818 @mira-labwitch @myeviltwin @Nola-Northlight @obviyus @orionation @PalenT056 @readapt @RomneyDa @saariuslystoned @saftall @SeashoreShi @sergeythebutcher @sguram @shad0wca7 @shannon0430 @shu-chen-dot-ca @Speculorum9 @Suiah98 @sukhdeepjohar @thatsrue @tibbar213 @titusdecali @tomy-shen @uPagge @VACInc @Vatyzex @vincentkoc @vinny4820 @vyctorbrzezowski @wangmiao0668000666 @WG-Mojo @wr-web @yermukhamed0777 @yousan @yy19971996 @zeroaltitude\n## Release verification\n- npm package: https://www.npmjs.com/package/openclaw/v/2026.12.27\n- registry tarball: https://registry.npmjs.org/openclaw/-/openclaw-2026.12.27.tgz\n- integrity: `sha512-fbh/jwZeoyjOP7TE5dDjgn9h0cj2ONJJgXUu/kMecf8ZC2kLOfMm/rhBHox6FwJa5gfy7xjwVKBgW4M2KubYng==`\n- release SHA: `b93f6a2acf78c6d9ade22814545d6303f463cdae`\n- full release CI report: https://github.com/openclaw/releases/blob/main/evidence/2026.12.27/release-evidence.md\n- release publish: https://github.com/openclaw/openclaw/actions/runs/53153155216\n- npm preflight: https://github.com/openclaw/openclaw/actions/runs/53122138146\n- full release validation: https://github.com/openclaw/openclaw/actions/runs/53149673155\n- plugin npm publish: https://github.com/openclaw/openclaw/actions/runs/53154354401\n- ClawHub registry update: independent publication; see the release publish run summary for its status.\n- OpenClaw npm…",
       "recent_releases": [
+        {
+          "tag": "v2026.12.27",
+          "version": "v2026.12.27",
+          "published_at": "2027-01-01T15:43:47Z",
+          "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.27",
+          "bump_type": "patch",
+          "highlight_count": 5
+        },
         {
           "tag": "v2026.12.26",
           "version": "v2026.12.26",
           "published_at": "2027-01-01T05:54:53Z",
           "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.26",
           "bump_type": "patch",
-          "highlight_count": 5
+          "highlight_count": 3
         },
         {
           "tag": "v2026.12.25",
           "version": "v2026.12.25",
           "published_at": "2026-12-31T12:40:34Z",
           "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.25",
-          "bump_type": "patch",
-          "highlight_count": 3
-        },
-        {
-          "tag": "v2026.12.24",
-          "version": "v2026.12.24",
-          "published_at": "2026-12-31T04:12:57Z",
-          "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.24",
           "bump_type": "patch",
           "highlight_count": 3
         }
@@ -151,7 +151,7 @@
         "Automation",
         "Low-Code"
       ],
-      "stars": 216181,
+      "stars": 216267,
       "archived": false,
       "latest_version": "n8n@3.7.9",
       "display_version": "v3.7.9",
@@ -159,8 +159,8 @@
       "bump_type": "patch",
       "published_at": "2026-12-31T08:22:33Z",
       "release_url": "https://github.com/n8n-io/n8n/releases/tag/n8n%403.7.9",
-      "latest_prerelease": null,
-      "prerelease_url": null,
+      "latest_prerelease": "v3.8.6",
+      "prerelease_url": "https://github.com/n8n-io/n8n/releases/tag/n8n%403.8.6",
       "freshness": "hot",
       "has_breaking": false,
       "highlights": [
@@ -217,7 +217,7 @@
         "CLI",
         "Google"
       ],
-      "stars": 3993,
+      "stars": 4001,
       "archived": false,
       "latest_version": "1.6.7",
       "display_version": "v1.6.7",
@@ -392,7 +392,7 @@
         "Open Source",
         "Multi-Model"
       ],
-      "stars": 238421,
+      "stars": 238792,
       "archived": false,
       "latest_version": "v2.7.0",
       "display_version": "v2.7.0",
@@ -402,7 +402,7 @@
       "release_url": "https://github.com/anomalyco/opencode/releases/tag/v2.7.0",
       "latest_prerelease": null,
       "prerelease_url": null,
-      "freshness": "hot",
+      "freshness": "recent",
       "has_breaking": true,
       "highlights": [
         {
@@ -478,7 +478,7 @@
         "Multi-Modal",
         "Workspace"
       ],
-      "stars": 87040,
+      "stars": 87050,
       "archived": false,
       "latest_version": "v2.3.12",
       "display_version": "v2.3.12",
@@ -486,8 +486,8 @@
       "bump_type": "patch",
       "published_at": "2026-12-26T04:31:02Z",
       "release_url": "https://github.com/lobehub/lobehub/releases/tag/v2.3.12",
-      "latest_prerelease": "v2.3.13-canary.14",
-      "prerelease_url": "https://github.com/lobehub/lobehub/releases/tag/v2.3.13-canary.14",
+      "latest_prerelease": "v2.3.13-canary.20",
+      "prerelease_url": "https://github.com/lobehub/lobehub/releases/tag/v2.3.13-canary.20",
       "freshness": "recent",
       "has_breaking": false,
       "highlights": [
@@ -564,7 +564,7 @@
         "Desktop",
         "Multi-Agent"
       ],
-      "stars": 119790,
+      "stars": 120801,
       "archived": false,
       "latest_version": "v0.1.18",
       "display_version": "v0.1.18",
@@ -573,7 +573,7 @@
       "published_at": "2026-12-26T00:39:33Z",
       "release_url": "https://github.com/pingdotgg/t3code/releases/tag/v0.1.18",
       "latest_prerelease": "v0.1.19-nightly.2027010…",
-      "prerelease_url": "https://github.com/pingdotgg/t3code/releases/tag/v0.1.19-nightly.20270101.7111",
+      "prerelease_url": "https://github.com/pingdotgg/t3code/releases/tag/v0.1.19-nightly.20270102.7157",
       "freshness": "recent",
       "has_breaking": false,
       "highlights": [
@@ -650,7 +650,7 @@
         "Multi-Model",
         "Knowledge Base"
       ],
-      "stars": 55037,
+      "stars": 55071,
       "archived": false,
       "latest_version": "v2.2.12",
       "display_version": "v2.2.12",
@@ -736,7 +736,7 @@
         "LLMOps",
         "RAG"
       ],
-      "stars": 164062,
+      "stars": 164103,
       "archived": false,
       "latest_version": "1.21.1",
       "display_version": "v1.21.1",
@@ -822,7 +822,7 @@
         "CLI",
         "Anthropic"
       ],
-      "stars": 161155,
+      "stars": 161223,
       "archived": false,
       "latest_version": "v2.1.358",
       "display_version": "v2.1.358",
@@ -962,7 +962,7 @@
         "Node Graph",
         "Creative"
       ],
-      "stars": 154172,
+      "stars": 154346,
       "archived": false,
       "latest_version": "v0.50.0",
       "display_version": "v0.50.0",
@@ -1048,7 +1048,7 @@
         "CLI",
         "OpenAI"
       ],
-      "stars": 140904,
+      "stars": 141038,
       "archived": false,
       "latest_version": "rust-v0.180.0",
       "display_version": "v0.180.0",
@@ -1134,7 +1134,7 @@
         "WebUI",
         "RAG"
       ],
-      "stars": 162635,
+      "stars": 162714,
       "archived": false,
       "latest_version": "v0.14.3",
       "display_version": "v0.14.3",
@@ -1144,7 +1144,7 @@
       "release_url": "https://github.com/open-webui/open-webui/releases/tag/v0.14.3",
       "latest_prerelease": null,
       "prerelease_url": null,
-      "freshness": "recent",
+      "freshness": "month",
       "has_breaking": false,
       "highlights": [
         {
@@ -1220,7 +1220,7 @@
         "CLI",
         "Google"
       ],
-      "stars": 110502,
+      "stars": 110530,
       "archived": false,
       "latest_version": "v0.74.1",
       "display_version": "v0.74.1",
@@ -1229,7 +1229,7 @@
       "published_at": "2026-12-17T20:49:21Z",
       "release_url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.74.1",
       "latest_prerelease": "v0.76.0-nightly.2027010…",
-      "prerelease_url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.76.0-nightly.20270101.g4b0312ccb",
+      "prerelease_url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.76.0-nightly.20270102.g4b0312ccb",
       "freshness": "month",
       "has_breaking": false,
       "highlights": [
@@ -1286,7 +1286,7 @@
         "VS Code",
         "Open Source"
       ],
-      "stars": 72480,
+      "stars": 72493,
       "archived": false,
       "latest_version": "v4.1.30",
       "display_version": "v4.1.30",
@@ -1441,7 +1441,7 @@
         "Automation",
         "Python"
       ],
-      "stars": 124786,
+      "stars": 124872,
       "archived": false,
       "latest_version": "1.0.12",
       "display_version": "v1.0.12",
@@ -1522,7 +1522,7 @@
         "Desktop",
         "Privacy"
       ],
-      "stars": 47005,
+      "stars": 47024,
       "archived": false,
       "latest_version": "v0.8.8",
       "display_version": "v0.8.8",
@@ -1598,7 +1598,7 @@
       "name": "sculta",
       "description": "A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server",
       "description_zh": "",
-      "stars": 43257,
+      "stars": 43865,
       "language": "Rust",
       "created_at": "2026-12-02",
       "pushed_at": "2026-12-29",
@@ -1611,28 +1611,11 @@
       ]
     },
     {
-      "repo": "kajisho5/ffmpeg-skill",
-      "name": "ffmpeg-skill",
-      "description": "Video editing for AI agents: say what should change, one call makes it with FFmpeg on your machine and checks the file. Captions, vertical, pauses out, loudness. For Claude Code, Cursor and Codex. No cloud, no API keys.",
-      "description_zh": "",
-      "stars": 19894,
-      "language": "Rust",
-      "created_at": "2026-09-03",
-      "pushed_at": "2027-01-01",
-      "url": "https://github.com/kajisho5/ffmpeg-skill",
-      "topics": [
-        "agent-skills",
-        "ai-agents",
-        "audio-processing",
-        "captions"
-      ]
-    },
-    {
       "repo": "PopostAI/popost",
       "name": "popost",
       "description": "Remake viral videos and image posts with AI agents. Turn links from 10+ platforms, including TikTok, Instagram, and YouTube, into editable projects. 200+ templates and support for 20+ agents including Codex and Claude Co",
       "description_zh": "",
-      "stars": 14135,
+      "stars": 14417,
       "language": "TypeScript",
       "created_at": "2026-11-19",
       "pushed_at": "2026-12-31",
@@ -1649,7 +1632,7 @@
       "name": "openfilm",
       "description": "The open source AI video agent: turns any coding agent into a video agent, with editors to change anything it makes.",
       "description_zh": "",
-      "stars": 12852,
+      "stars": 13092,
       "language": "JavaScript",
       "created_at": "2026-10-04",
       "pushed_at": "2027-01-01",
@@ -1666,10 +1649,10 @@
       "name": "Mika",
       "description": "An on-device AI agent for Android that operates apps and the web to get things done for you.",
       "description_zh": "",
-      "stars": 12395,
+      "stars": 12432,
       "language": "Kotlin",
       "created_at": "2026-10-29",
-      "pushed_at": "2027-01-01",
+      "pushed_at": "2027-01-02",
       "url": "https://github.com/wangzan101/Mika",
       "topics": [
         "accessibility",
@@ -1683,7 +1666,7 @@
       "name": "logo-design-skill",
       "description": "A comprehensive logo-design skill for Claude, Gemini CLI, Codex and other AI agents: principles, process, SVG craft, testing tools and a 1,400+ logo reference library.",
       "description_zh": "",
-      "stars": 10538,
+      "stars": 10639,
       "language": "HTML",
       "created_at": "2026-09-26",
       "pushed_at": "2026-12-07",
@@ -1693,6 +1676,23 @@
         "branding",
         "claude",
         "claude-skills"
+      ]
+    },
+    {
+      "repo": "mdiri-ai/SoduWork",
+      "name": "SoduWork",
+      "description": "The AI-native engine for teams and their agents. Multi-harness, multi-agent, self-hosted.",
+      "description_zh": "",
+      "stars": 10367,
+      "language": "JavaScript",
+      "created_at": "2026-10-29",
+      "pushed_at": "2027-01-01",
+      "url": "https://github.com/mdiri-ai/SoduWork",
+      "topics": [
+        "agent-harness",
+        "agent-orchestration",
+        "agent-workflows",
+        "ai-agents"
       ]
     }
   ]
