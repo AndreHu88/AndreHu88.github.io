@@ -1,39 +1,39 @@
 {
   "schema_version": 1,
   "as_of": "2027-01-02",
-  "updated_at": "2027-01-02T02:19:21.684Z",
+  "updated_at": "2027-01-02T06:05:17.005Z",
   "finance_news": [
     {
-      "title": "美军正在为可能再袭古巴做准备，施压古巴同意“一系列全面要求”",
-      "summary": "知情人士称，美方要求多源自去年谈判，包括国有企业私有化、银行业改革、无限制互联网接入、释放政治犯，以及终止与俄罗斯等美国对手的安全合作。特朗普12月29日称，国务卿鲁比奥受命转达美方条件。",
-      "url": "https://wallstreetcn.com/articles/3789386",
+      "title": "伊斯兰革命卫队禁止油轮停靠波斯湾和阿曼湾石油码头",
+      "summary": "自德黑兰当地时间17时（北京时间2日21时30分）起，禁止油轮停靠波斯湾和阿曼湾的石油码头。任何违反这一禁令的石油码头都将成为伊方的“合法打击目标”。",
+      "url": "https://wallstreetcn.com/articles/3789422",
       "source": "华尔街见闻",
-      "time": "09:55",
-      "timestamp": 1798854943
+      "time": "14:00",
+      "timestamp": 1798869636
     },
     {
-      "title": "华尔街见闻早餐FM-Radio | 2027年1月2日",
-      "summary": "五分钟看懂全球市场，尽在财经早餐。",
-      "url": "https://wallstreetcn.com/articles/3789378",
+      "title": "年终礼遇，送礼首选丨迎接2027，为新的一年留一个见闻历的位置！",
+      "summary": "投资很贵，这份日历并不贵。让2027每一个重要日子，都有备而来。",
+      "url": "https://wallstreetcn.com/articles/3782813",
       "source": "华尔街见闻",
-      "time": "07:23",
-      "timestamp": 1798845833
+      "time": "13:50",
+      "timestamp": 1798869058
     },
     {
-      "title": "美以发动新一轮空袭，预计将持续数天，最高领袖地堡和镐山核设施遭打击，伊朗：将给予“历史性的、难以忘记的教训”",
-      "summary": "据新华社报道，伊朗最高领袖穆杰塔巴位于马什哈德的地堡遭到打击。伊斯兰革命卫队总司令瓦希迪当时与穆杰塔巴在一起。 此次空袭发生在特朗普周五与国家安全团队会面之后，距离民主党控制的新一届国会宣誓就",
-      "url": "https://wallstreetcn.com/articles/3789384",
+      "title": "驳斥“抄袭”指控！SemiAnalysis实测力挺：Grok 5绝非Claude蒸馏产物",
+      "summary": "在网络安全领域，Grok 5得分达59.3%，而Anthropic表现最好的Claude Opus 5.6仅得11.1%；在所有模型普遍表现不佳的金融领域，Grok 5同样以11.1%领先于C",
+      "url": "https://wallstreetcn.com/articles/3789392",
       "source": "华尔街见闻",
-      "time": "06:56",
-      "timestamp": 1798844192
+      "time": "13:27",
+      "timestamp": 1798867632
     },
     {
-      "title": "美国四家情报机构负责人致信国会：古巴无人机能力增强，但项目现状难以评估",
-      "summary": "信中称，过去几个月，情报机构已就古巴发展无人技术的意图及相关进展向决策者和国会情报委员会作简报。但这封信并未表明美方评估认定古巴构成迫在眉睫的威胁。",
-      "url": "https://wallstreetcn.com/articles/3789382",
+      "title": "新一届美国国会1月3日中午上任，民主党候任议长已放话：终结伊朗战争、暂停AI研发",
+      "summary": "新一届国会中，民主党在参议院占56席、众议院占260席。不过，任何具有约束力的法案都需两院通过并由总统签署，特朗普有权否决，而推翻否决需参众两院各自达到三分之二多数，民主党仍须争取相当规模的共",
+      "url": "https://wallstreetcn.com/articles/3789388",
       "source": "华尔街见闻",
-      "time": "04:38",
-      "timestamp": 1798835920
+      "time": "11:24",
+      "timestamp": 1798860241
     },
     {
       "title": "明年经济、市场与AI将如何演变？大咖齐聚Alpha峰会，解读2027年关键变量",
@@ -44,16 +44,24 @@
       "timestamp": 0
     },
     {
-      "title": "美官员称美以对伊朗军事行动预计至少持续两至三天",
-      "summary": "当地时间1月1日，据两名美国官员透露，美国与以色列1日对伊朗展开的联合军事行动预计至少持续两至三天。（央视新闻）",
-      "url": "https://wallstreetcn.com/livenews/3224767",
+      "title": "美国驻伊拉克使馆遭袭击",
+      "summary": "当地时间2日，位于伊拉克首都巴格达“绿区”的美国驻伊拉克使馆遭无人机袭击，馆区内升起浓烟。（央视新闻）",
+      "url": "https://wallstreetcn.com/livenews/3224824",
       "source": "7×24 快讯",
-      "time": "10:19",
-      "timestamp": 1798856349,
+      "time": "13:57",
+      "timestamp": 1798869478,
       "important": false
     }
   ],
   "tech_ai_news": [
+    {
+      "title": "2027年全球人形机器人出货量翻倍？高盛预测15万台，但投行之间差异巨大",
+      "summary": "各家机构预测数据打架的重要原因是统计口径不同，行业至今未能算清2026年究竟交付基数。高盛中国工业科技研究主管Jacqueline Du在报告中预测，2027年增长将由工业应用带动，重点是3C",
+      "url": "https://wallstreetcn.com/articles/3789391",
+      "source": "见闻 AI",
+      "time": "13:42",
+      "timestamp": 1798868536
+    },
     {
       "title": "科技巨头将与美国会对峙最明确信号！民主党候任众议长呼吁暂停先进AI模型开发",
       "summary": "众议院候任议长杰弗里斯称，需要放慢先进模型开发，暂停开发直到美国民众和人类的安全能置于首位为止；他正密切关注市场中正在积聚的“AI泡沫”担忧；近年来AI的无约束发展已导致“反复出现的失控行为事",
@@ -93,14 +101,6 @@
       "source": "见闻 AI",
       "time": "16:29",
       "timestamp": 1798792162
-    },
-    {
-      "title": "全球主权基金2026年减配美国，加码亚洲市场，对华投资翻四倍",
-      "summary": "Global SWF年度报告称，2026年全球国有投资者对美投资降至1070亿美元，占比由48%降至35%；对华投资翻四倍至200亿美元，亚太发达市场增42%，科技与AI投资达623亿美元。主",
-      "url": "https://wallstreetcn.com/articles/3789373",
-      "source": "见闻 AI",
-      "time": "16:25",
-      "timestamp": 1798791915
     }
   ],
   "github_hot": [
@@ -108,7 +108,7 @@
       "name": "zhinea/tinydroid",
       "description": "An entire Android emulator in 50 MB of RAM. Runs Android 11 apps in one process, without a virtual machine, on",
       "language": "Rust",
-      "stars": 5449,
+      "stars": 5626,
       "url": "https://github.com/zhinea/tinydroid",
       "created_at": "2026-12-28"
     },
@@ -116,7 +116,7 @@
       "name": "DeadInternetStudios/wet-pixels",
       "description": "Pixel art, solved. With dynamic lighting. An AI agent skill and Python toolkit for any game engine, with real-",
       "language": "Python",
-      "stars": 5334,
+      "stars": 5479,
       "url": "https://github.com/DeadInternetStudios/wet-pixels",
       "created_at": "2026-12-30"
     },
@@ -124,7 +124,7 @@
       "name": "NarYuki/Droidmony",
       "description": "HarmonyOS as an ordinary app on arm64 Android phones: no VM, no root",
       "language": "Kotlin",
-      "stars": 3648,
+      "stars": 3695,
       "url": "https://github.com/NarYuki/Droidmony",
       "created_at": "2026-12-28"
     },
@@ -132,7 +132,7 @@
       "name": "constantterm/gln",
       "description": "",
       "language": "Lean",
-      "stars": 3148,
+      "stars": 3162,
       "url": "https://github.com/constantterm/gln",
       "created_at": "2026-12-29"
     },
@@ -140,7 +140,7 @@
       "name": "mino-minomushi/NatuPy",
       "description": "自然な乳揺れを、科学する。Natural Breast Motion Physics in Python",
       "language": "Python",
-      "stars": 2546,
+      "stars": 2682,
       "url": "https://github.com/mino-minomushi/NatuPy",
       "created_at": "2026-12-29"
     },
@@ -148,7 +148,7 @@
       "name": "colombo-77/Trapman",
       "description": "Endless honeypot maze for AI attack agents",
       "language": "JavaScript",
-      "stars": 2495,
+      "stars": 2636,
       "url": "https://github.com/colombo-77/Trapman",
       "created_at": "2026-12-28"
     }
