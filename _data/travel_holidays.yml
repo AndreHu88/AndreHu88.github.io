@@ -1,0 +1,342 @@
+year: 2027
+official_notice: 国办发明电〔2026〕10号
+holidays:
+  - id: new-year-2027
+    name: 元旦
+    icon: celebration
+    official_start: "2027-01-01"
+    official_end: "2027-01-03"
+    official_days: 3
+    makeup_workdays: []
+    note: 周五至周日自然连休 3 天，无调休。
+    strategies:
+      - id: ny-none
+        label: 原生 3 天连休
+        leave_days: 0
+        total_days: 3
+        range_start: "2027-01-01"
+        range_end: "2027-01-03"
+        leave_dates: []
+        eliminates_makeup: false
+        fit_radius: 港澳 / 周边短途
+        summary: 零年假轻松跨年，适合周边轻度假。
+
+  - id: spring-festival-2027
+    name: 春节
+    icon: auto_awesome
+    official_start: "2027-02-05"
+    official_end: "2027-02-13"
+    official_days: 9
+    makeup_workdays:
+      - "2027-01-31"
+      - "2027-02-14"
+    note: 除夕（周五）至正月初八（周六）连休 9 天；1月31日、2月14日周日补班。
+    strategies:
+      - id: sf-1-to-10
+        label: 请 1 休 10 · 消灭节后补班
+        leave_days: 1
+        total_days: 10
+        range_start: "2027-02-05"
+        range_end: "2027-02-14"
+        leave_dates:
+          - "2027-02-14"
+        eliminates_makeup: true
+        fit_radius: 欧洲 / 澳新 / 日本深度游
+        summary: 仅请 2月14日（周日补班）1 天年假，杠杆高达 10×，丝滑直通周一复工。
+      - id: sf-5-to-15
+        label: 请 5 休 15 · 超长跨洲假期
+        leave_days: 5
+        total_days: 15
+        range_start: "2027-01-31"
+        range_end: "2027-02-14"
+        leave_dates:
+          - "2027-02-01"
+          - "2027-02-02"
+          - "2027-02-03"
+          - "2027-02-04"
+          - "2027-02-14"
+        eliminates_makeup: true
+        fit_radius: 欧洲多国 / 澳大利亚 / 美国
+        summary: 节前 4 天 + 节后补班 1 天，直接拼出 15 天超长寒假。
+
+  - id: qingming-2027
+    name: 清明节
+    icon: eco
+    official_start: "2027-04-03"
+    official_end: "2027-04-05"
+    official_days: 3
+    makeup_workdays: []
+    note: 周六至周一自然连休 3 天，无调休，正值日韩樱花季。
+    strategies:
+      - id: qm-4-to-9
+        label: 请 4 休 9 · 赏樱黄金周
+        leave_days: 4
+        total_days: 9
+        range_start: "2027-04-03"
+        range_end: "2027-04-11"
+        leave_dates:
+          - "2027-04-06"
+          - "2027-04-07"
+          - "2027-04-08"
+          - "2027-04-09"
+        eliminates_makeup: false
+        fit_radius: 日本赏樱 / 韩国 / 东南亚
+        summary: 节后请周二至周五 4 天，避开五一人潮，独享 4 月初赏樱旺季。
+
+  - id: labor-day-2027
+    name: 劳动节
+    icon: wb_sunny
+    official_start: "2027-05-01"
+    official_end: "2027-05-05"
+    official_days: 5
+    makeup_workdays:
+      - "2027-05-08"
+    note: 周六至周三放假 5 天；5月8日（周六）补班。
+    strategies:
+      - id: ld-3-to-9
+        label: 请 3 休 9 · 顺手消灭周六补班
+        leave_days: 3
+        total_days: 9
+        range_start: "2027-05-01"
+        range_end: "2027-05-09"
+        leave_dates:
+          - "2027-05-06"
+          - "2027-05-07"
+          - "2027-05-08"
+        eliminates_makeup: true
+        fit_radius: 日本 / 东南亚 / 欧洲初夏
+        summary: 请 5月6-8日 3 天，一口气连休 9 天，彻底告别周六单休折磨。
+
+  - id: dragon-boat-2027
+    name: 端午节
+    icon: sailing
+    official_start: "2027-06-09"
+    official_end: "2027-06-09"
+    official_days: 1
+    makeup_workdays: []
+    note: 周三当天放假 1 天，不调休，前后自由拼假极灵活。
+    strategies:
+      - id: db-2-to-5
+        label: 请 2 休 5 · 轻巧错峰短途
+        leave_days: 2
+        total_days: 5
+        range_start: "2027-06-09"
+        range_end: "2027-06-13"
+        leave_dates:
+          - "2027-06-10"
+          - "2027-06-11"
+        eliminates_makeup: false
+        fit_radius: 新加坡 / 泰国 / 马来西亚 / 日韩
+        summary: 请周四、周五 2 天拼出 5 天海岛/都市小长假，机票价格常低于大长假。
+      - id: db-4-to-9
+        label: 请 4 休 9 · 初夏避暑长线
+        leave_days: 4
+        total_days: 9
+        range_start: "2027-06-05"
+        range_end: "2027-06-13"
+        leave_dates:
+          - "2027-06-07"
+          - "2027-06-08"
+          - "2027-06-10"
+          - "2027-06-11"
+        eliminates_makeup: false
+        fit_radius: 英国 / 欧洲 / 北海道
+        summary: 前后各请 2 天，凑满 9 天初夏舒爽长假。
+
+  - id: mid-autumn-2027
+    name: 中秋节
+    icon: nights_stay
+    official_start: "2027-09-15"
+    official_end: "2027-09-15"
+    official_days: 1
+    makeup_workdays: []
+    note: 周三放假 1 天，不调休，紧邻国庆前两周，错峰出游极划算。
+    strategies:
+      - id: ma-2-to-5
+        label: 请 2 休 5 · 错峰低价窗口
+        leave_days: 2
+        total_days: 5
+        range_start: "2027-09-15"
+        range_end: "2027-09-19"
+        leave_dates:
+          - "2027-09-16"
+          - "2027-09-17"
+        eliminates_makeup: false
+        fit_radius: 港澳 / 韩国 / 东南亚
+        summary: 请周四、周五 2 天，国庆前两周机酒处于全年洼地。
+
+  - id: national-day-2027
+    name: 国庆节
+    icon: flag
+    official_start: "2027-10-01"
+    official_end: "2027-10-07"
+    official_days: 7
+    makeup_workdays:
+      - "2027-09-26"
+      - "2027-10-09"
+    note: 周五至下周四连休 7 天；9月26日（周日）、10月9日（周六）补班。
+    strategies:
+      - id: nd-2-to-10
+        label: 请 2 休 10 · 黄金性价比 5.0×
+        leave_days: 2
+        total_days: 10
+        range_start: "2027-10-01"
+        range_end: "2027-10-10"
+        leave_dates:
+          - "2027-10-08"
+          - "2027-10-09"
+        eliminates_makeup: true
+        fit_radius: 欧洲秋色 / 英国 / 澳大利亚 / 美国
+        summary: 请 10月8-9日 2 天直接连休 10 天，顺带避开返程高峰与周六补班。
+
+destinations:
+  - code: JPY
+    country: 日本
+    flag: "🇯🇵"
+    cities: 东京 / 大阪 / 京都 / 北海道
+    region: 东亚
+    flight_hours: 3.5
+    visa_status: visa
+    visa_label: 电子签 / 多次签
+    daily_budget_cny:
+      budget: 700
+      comfort: 1350
+      luxury: 2800
+    fun_item:
+      name: 碗一兰拉面
+      unit_cny: 55
+  - code: THB
+    country: 泰国
+    flag: "🇹🇭"
+    cities: 曼谷 / 清迈 / 普吉岛
+    region: 东南亚
+    flight_hours: 4.0
+    visa_status: visa_free
+    visa_label: 永久免签
+    daily_budget_cny:
+      budget: 450
+      comfort: 900
+      luxury: 2100
+    fun_item:
+      name: 次泰式 SPA
+      unit_cny: 100
+  - code: SGD
+    country: 新加坡
+    flag: "🇸🇬"
+    cities: 滨海湾 / 圣淘沙
+    region: 东南亚
+    flight_hours: 5.0
+    visa_status: visa_free
+    visa_label: 30天互免
+    daily_budget_cny:
+      budget: 850
+      comfort: 1650
+      luxury: 3400
+    fun_item:
+      name: 份海南鸡饭
+      unit_cny: 42
+  - code: MYR
+    country: 马来西亚
+    flag: "🇲🇾"
+    cities: 吉隆坡 / 槟城 / 仙本那
+    region: 东南亚
+    flight_hours: 4.5
+    visa_status: visa_free
+    visa_label: 免签入境
+    daily_budget_cny:
+      budget: 420
+      comfort: 850
+      luxury: 1900
+    fun_item:
+      name: 顿猫山王榴莲
+      unit_cny: 85
+  - code: HKD
+    country: 中国香港
+    flag: "🇭🇰"
+    cities: 维港 / 中环 / 西九龙
+    region: 港澳
+    flight_hours: 2.0
+    visa_status: permit
+    visa_label: 港澳通行证签注
+    daily_budget_cny:
+      budget: 750
+      comfort: 1500
+      luxury: 3200
+    fun_item:
+      name: 顿茶餐厅套餐
+      unit_cny: 68
+  - code: KRW
+    country: 韩国
+    flag: "🇰🇷"
+    cities: 首尔 / 济州岛 / 釜山
+    region: 东亚
+    flight_hours: 2.5
+    visa_status: partial_free
+    visa_label: 济州免签 / 本岛签证
+    daily_budget_cny:
+      budget: 650
+      comfort: 1250
+      luxury: 2500
+    fun_item:
+      name: 顿韩式烤肉
+      unit_cny: 130
+  - code: EUR
+    country: 欧洲申根
+    flag: "🇪🇺"
+    cities: 巴黎 / 罗马 / 巴塞罗那 / 慕尼黑
+    region: 欧洲
+    flight_hours: 11.5
+    visa_status: visa
+    visa_label: 申根签证
+    daily_budget_cny:
+      budget: 1100
+      comfort: 2100
+      luxury: 4200
+    fun_item:
+      name: 张卢浮宫门票
+      unit_cny: 170
+  - code: GBP
+    country: 英国
+    flag: "🇬🇧"
+    cities: 伦敦 / 爱丁堡 / 牛津
+    region: 欧洲
+    flight_hours: 11.5
+    visa_status: visa
+    visa_label: 两年多次签
+    daily_budget_cny:
+      budget: 1200
+      comfort: 2300
+      luxury: 4500
+    fun_item:
+      name: 份英式下午茶
+      unit_cny: 260
+  - code: AUD
+    country: 澳大利亚
+    flag: "🇦🇺"
+    cities: 悉尼 / 墨尔本 / 大堡礁
+    region: 澳新
+    flight_hours: 10.5
+    visa_status: visa
+    visa_label: 电子签
+    daily_budget_cny:
+      budget: 1000
+      comfort: 1950
+      luxury: 3900
+    fun_item:
+      name: 杯澳白咖啡
+      unit_cny: 26
+  - code: USD
+    country: 美国
+    flag: "🇺🇸"
+    cities: 纽约 / 旧金山 / 洛杉矶
+    region: 北美
+    flight_hours: 13.5
+    visa_status: visa
+    visa_label: 十年 B1/B2 签
+    daily_budget_cny:
+      budget: 1300
+      comfort: 2500
+      luxury: 5000
+    fun_item:
+      name: 份 In-N-Out 套餐
+      unit_cny: 75
