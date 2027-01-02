@@ -1,8 +1,16 @@
 {
   "schema_version": 1,
-  "as_of": "2027-01-02",
-  "updated_at": "2027-01-02T11:40:02.377Z",
+  "as_of": "2027-01-03",
+  "updated_at": "2027-01-02T16:55:10.617Z",
   "finance_news": [
+    {
+      "title": "AI把漏洞逆向从几周压到几分钟，“先上线再打补丁”彻底失效",
+      "summary": "",
+      "url": "https://wallstreetcn.com/charts/41960487",
+      "source": "华尔街见闻",
+      "time": "20:02",
+      "timestamp": 1798891377
+    },
     {
       "title": "年终礼遇，送礼首选丨迎接2027，为新的一年留一个见闻历的位置！",
       "summary": "投资很贵，这份日历并不贵。让2027每一个重要日子，都有备而来。",
@@ -28,14 +36,6 @@
       "timestamp": 1798886754
     },
     {
-      "title": "中东媒体：穆杰塔巴已身亡；英媒称伊朗最高领袖未在袭击中身亡",
-      "summary": "伊朗已告知地区领导人，伊朗最高领袖穆杰塔巴·哈梅内伊未在美以空袭中身亡。",
-      "url": "https://wallstreetcn.com/articles/3789432",
-      "source": "华尔街见闻",
-      "time": "18:42",
-      "timestamp": 1798886572
-    },
-    {
       "title": "明年经济、市场与AI将如何演变？大咖齐聚Alpha峰会，解读2027年关键变量",
       "summary": "",
       "url": "https://wallstreetcn.com/themes/1008392",
@@ -44,12 +44,12 @@
       "timestamp": 0
     },
     {
-      "title": "美以再袭伊朗内幕：特朗普押注“最后一击”谋求撤军，暂避能源设施防海湾遭报复",
-      "summary": "据美媒披露，特朗普是此轮行动的核心推手，其意图借“最后一击”确立优势、宣布胜利并留下政治遗产，从而在占据上风的情况下结束这场不受欢迎的战事，并撤回大批驻该地区美军。",
-      "url": "https://wallstreetcn.com/articles/3789430",
+      "title": "中东媒体：穆杰塔巴已身亡；英媒称伊朗最高领袖未在袭击中身亡",
+      "summary": "伊朗已告知地区领导人，伊朗最高领袖穆杰塔巴·哈梅内伊未在美以空袭中身亡。",
+      "url": "https://wallstreetcn.com/articles/3789432",
       "source": "华尔街见闻",
-      "time": "17:24",
-      "timestamp": 1798881868
+      "time": "18:42",
+      "timestamp": 1798886572
     }
   ],
   "tech_ai_news": [
@@ -107,7 +107,7 @@
       "name": "zhinea/tinydroid",
       "description": "An entire Android emulator in 50 MB of RAM. Runs Android 11 apps in one process, without a virtual machine, on",
       "language": "Rust",
-      "stars": 5884,
+      "stars": 6104,
       "url": "https://github.com/zhinea/tinydroid",
       "created_at": "2026-12-28"
     },
@@ -115,7 +115,7 @@
       "name": "DeadInternetStudios/wet-pixels",
       "description": "Pixel art, solved. With dynamic lighting. An AI agent skill and Python toolkit for any game engine, with real-",
       "language": "Python",
-      "stars": 5783,
+      "stars": 6042,
       "url": "https://github.com/DeadInternetStudios/wet-pixels",
       "created_at": "2026-12-30"
     },
@@ -123,31 +123,31 @@
       "name": "NarYuki/Droidmony",
       "description": "HarmonyOS as an ordinary app on arm64 Android phones: no VM, no root",
       "language": "Kotlin",
-      "stars": 3783,
+      "stars": 3863,
       "url": "https://github.com/NarYuki/Droidmony",
+      "created_at": "2026-12-28"
+    },
+    {
+      "name": "colombo-77/Trapman",
+      "description": "Endless honeypot maze for AI attack agents",
+      "language": "JavaScript",
+      "stars": 3219,
+      "url": "https://github.com/colombo-77/Trapman",
       "created_at": "2026-12-28"
     },
     {
       "name": "constantterm/gln",
       "description": "",
       "language": "Lean",
-      "stars": 3170,
+      "stars": 3177,
       "url": "https://github.com/constantterm/gln",
       "created_at": "2026-12-29"
-    },
-    {
-      "name": "colombo-77/Trapman",
-      "description": "Endless honeypot maze for AI attack agents",
-      "language": "JavaScript",
-      "stars": 2893,
-      "url": "https://github.com/colombo-77/Trapman",
-      "created_at": "2026-12-28"
     },
     {
       "name": "mino-minomushi/NatuPy",
       "description": "自然な乳揺れを、科学する。Natural Breast Motion Physics in Python",
       "language": "Python",
-      "stars": 2856,
+      "stars": 2967,
       "url": "https://github.com/mino-minomushi/NatuPy",
       "created_at": "2026-12-29"
     }
