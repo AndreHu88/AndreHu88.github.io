@@ -125,6 +125,19 @@ test('the shared header includes shortcuts and a grouped directory on every layo
   assert.match(header, /include navigation-icon.html group=group.name/);
   assert.doesNotMatch(link, /include navigation-icon\.html/);
 
+  const resetScss = readProjectFile('_sass/_reset.scss');
+  const rootStyleScss = readProjectFile('style.scss');
+  assert.match(
+    resetScss,
+    /\.material-symbols-rounded\s*\{[\s\S]*?display:\s*inline-flex[\s\S]*?align-items:\s*center[\s\S]*?justify-content:\s*center/,
+    'base .material-symbols-rounded in _reset.scss must center icons on both axes'
+  );
+  assert.doesNotMatch(
+    rootStyleScss,
+    /^\s*\.material-symbols-rounded\s*\{/m,
+    'style.scss must not redefine bare .material-symbols-rounded after @use partials'
+  );
+
   assert.doesNotMatch(readProjectFile('_includes/footer.html'), /\/lab\/|\/ai\//);
   assert.match(readProjectFile('_includes/footer.html'), /\/topics\/">知识库/);
   assert.match(readProjectFile('_includes/footer.html'), /\/models\/">模型图谱/);

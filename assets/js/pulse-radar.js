@@ -7,8 +7,8 @@
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   'use strict';
 
-  var SEEN_STORAGE_KEY = 'sohod.pulse.seen.v1';
-  var SUMMARY_STORAGE_KEY = 'sohod.pulse.showSummary.v1';
+  var SEEN_STORAGE_KEY = 'sohod.pulse.seen.v2';
+  var DENSITY_STORAGE_KEY = 'sohod.pulse.density.v2';
   var MAX_SEEN_IDS = 400;
 
   function escapeHtml(value) {
@@ -41,7 +41,6 @@
   function computeUnreadSet(boards, storedIds) {
     var unread = new Set();
     if (!Array.isArray(storedIds) || storedIds.length === 0) {
-      // 首次访问时不制造满屏噪点，将当前快照作为初始已读基线
       return unread;
     }
     var seen = new Set(storedIds.map(String));
@@ -67,117 +66,138 @@
 
   function filterBoards(boards, options) {
     var opts = options || {};
-    var category = opts.category && opts.category !== 'all' ? String(opts.category) : 'all';
-    var query = String(opts.query || '').trim().toLowerCase();
     var unreadOnly = Boolean(opts.unreadOnly);
     var unreadSet = opts.unreadSet instanceof Set ? opts.unreadSet : new Set();
 
     if (!Array.isArray(boards)) return [];
+    if (!unreadOnly) return boards.filter(function (b) { return b && Array.isArray(b.items) && b.items.length > 0; });
 
     var result = [];
     boards.forEach(function (board) {
       if (!board || !Array.isArray(board.items)) return;
-      if (category !== 'all' && board.category !== category) return;
-
-      var filteredItems = board.items.filter(function (item) {
-        if (!item || !item.title) return false;
-        if (unreadOnly && !unreadSet.has(String(item.id))) return false;
-        if (!query) return true;
-        var haystack = [
-          board.name || '',
-          item.title || '',
-          item.badge || '',
-          item.metric || '',
-          item.summary || ''
-        ]
-          .join(' ')
-          .toLowerCase();
-        return haystack.indexOf(query) !== -1;
+      var matched = board.items.filter(function (item) {
+        return item && item.title && unreadSet.has(String(item.id));
       });
-
-      if (filteredItems.length > 0) {
-        result.push(Object.assign({}, board, { items: filteredItems }));
+      if (matched.length > 0) {
+        result.push(Object.assign({}, board, { items: matched }));
       }
     });
-
     return result;
+  }
+
+  function renderSpotlightsHtml(spotlights, options) {
+    if (!Array.isArray(spotlights) || spotlights.length === 0) return '';
+    var opts = options || {};
+    var unreadSet = opts.unreadSet instanceof Set ? opts.unreadSet : new Set();
+
+    return spotlights
+      .slice(0, 3)
+      .map(function (spot) {
+        var tone = escapeHtml(spot.tone || 'blue');
+        var href = escapeHtml(safeUrl(spot.url));
+        var itemId = String(spot.id || '');
+        var isUnread = unreadSet.has(itemId);
+
+        return (
+          '<a class="pl-spot pl-spot--' +
+          tone +
+          '" href="' +
+          href +
+          '" target="_blank" rel="noopener noreferrer" data-pl-item-id="' +
+          escapeHtml(itemId) +
+          '">' +
+          '<div class="pl-spot__top">' +
+          '<span class="pl-spot__kicker">' +
+          escapeHtml(spot.kicker || '今日焦点') +
+          '</span>' +
+          '<span class="pl-spot__source">' +
+          escapeHtml(spot.source_label || spot.board_name || '') +
+          '</span>' +
+          '</div>' +
+          '<h2 class="pl-spot__title">' +
+          (isUnread ? '<i class="pl-new-dot" title="新上榜" aria-label="新上榜"></i>' : '') +
+          escapeHtml(spot.title || '') +
+          '</h2>' +
+          '<p class="pl-spot__summary">' +
+          escapeHtml(spot.summary || '') +
+          '</p>' +
+          '<div class="pl-spot__foot">' +
+          '<span class="pl-spot__meta">' +
+          escapeHtml(spot.meta_label || '') +
+          '</span>' +
+          '<span class="pl-spot__cta">直达原文 <i aria-hidden="true">↗</i></span>' +
+          '</div>' +
+          '</a>'
+        );
+      })
+      .join('');
   }
 
   function renderBoardCardHtml(board, options) {
     var opts = options || {};
-    var showAllSummaries = Boolean(opts.showAllSummaries);
-    var expandedIds = opts.expandedIds instanceof Set ? opts.expandedIds : new Set();
     var unreadSet = opts.unreadSet instanceof Set ? opts.unreadSet : new Set();
-
     var tone = escapeHtml(board.tone || 'blue');
     var icon = escapeHtml(board.icon || 'radar');
     var homeHref = escapeHtml(safeUrl(board.home_url));
     var items = Array.isArray(board.items) ? board.items : [];
+    var isScoreBoard = Array.isArray(board.items) && board.items.some(function (it) {
+      return /^★/.test(String((it && it.compact_meta) || ''));
+    });
 
     var rowsHtml = items
       .map(function (item, idx) {
         var rankNum = String(idx + 1).padStart(2, '0');
         var rankClass = idx < 3 ? 'pl-item__rank pl-item__rank--top' : 'pl-item__rank';
         var itemId = String(item.id || board.id + '-' + idx);
+        var tipId = 'pl-tip-' + itemId.replace(/[^a-zA-Z0-9_-]/g, '-');
         var isUnread = unreadSet.has(itemId);
-        var hasSummary = Boolean(item.summary && String(item.summary).trim());
-        var isExpanded = hasSummary && (showAllSummaries || expandedIds.has(itemId));
+        var summaryText = item.summary ? String(item.summary).trim() : '';
+        var hasSummary = summaryText.length > 0;
         var href = escapeHtml(safeUrl(item.url));
+        var rightMeta = item.compact_meta || item.metric || item.badge || '';
+        var metaClass = isScoreBoard ? 'pl-item__meta pl-item__meta--score' : 'pl-item__meta';
+        var popFlipClass = idx >= 4 ? ' pl-item__popover--up' : '';
 
-        var metaPills = '';
-        if (item.badge) {
-          metaPills += '<span class="pl-item__badge">' + escapeHtml(item.badge) + '</span>';
-        }
-        if (item.metric) {
-          metaPills += '<span class="pl-item__metric">' + escapeHtml(item.metric) + '</span>';
-        }
-
-        var toggleBtn = hasSummary
-          ? '<button class="pl-item__peek' +
-            (isExpanded ? ' is-open' : '') +
-            '" type="button" data-pl-item-toggle="' +
-            escapeHtml(itemId) +
-            '" aria-expanded="' +
-            String(isExpanded) +
-            '" aria-label="展开或收起摘要" title="查看摘要">' +
-            '<span class="material-symbols-rounded" aria-hidden="true">expand_more</span>' +
-            '</button>'
+        var popoverHtml = hasSummary
+          ? '<div id="' +
+            escapeHtml(tipId) +
+            '" class="pl-item__popover' +
+            popFlipClass +
+            '" role="tooltip">' +
+            (item.badge ? '<strong class="pl-item__pop-tag">' + escapeHtml(item.badge) + '</strong>' : '') +
+            escapeHtml(summaryText) +
+            '</div>'
           : '';
 
-        var summaryBlock = hasSummary
-          ? '<p class="pl-item__summary"' +
-            (isExpanded ? '' : ' hidden') +
-            '>' +
-            escapeHtml(item.summary) +
-            '</p>'
+        var digestHtml = hasSummary
+          ? '<p class="pl-item__digest" aria-hidden="true">' + escapeHtml(summaryText) + '</p>'
           : '';
 
         return (
           '<li class="pl-item' +
           (isUnread ? ' is-unread' : '') +
+          (hasSummary ? ' has-summary' : '') +
           '" data-pl-item-id="' +
           escapeHtml(itemId) +
           '">' +
-          '<div class="pl-item__row">' +
+          '<a class="pl-item__link" href="' +
+          href +
+          '"' +
+          (hasSummary ? ' aria-describedby="' + escapeHtml(tipId) + '"' : '') +
+          ' target="_blank" rel="noopener noreferrer">' +
           '<span class="' +
           rankClass +
           '">' +
           rankNum +
           '</span>' +
-          '<div class="pl-item__main">' +
-          '<a class="pl-item__link" href="' +
-          href +
-          '" target="_blank" rel="noopener noreferrer">' +
-          (isUnread ? '<i class="pl-new-dot" title="新上榜" aria-label="新上榜"></i>' : '') +
           '<span class="pl-item__title">' +
+          (isUnread ? '<i class="pl-new-dot" title="新上榜" aria-label="新上榜"></i>' : '') +
           escapeHtml(item.title) +
           '</span>' +
+          (rightMeta ? '<span class="' + metaClass + '">' + escapeHtml(rightMeta) + '</span>' : '') +
           '</a>' +
-          (metaPills ? '<div class="pl-item__meta">' + metaPills + '</div>' : '') +
-          summaryBlock +
-          '</div>' +
-          toggleBtn +
-          '</div>' +
+          popoverHtml +
+          digestHtml +
           '</li>'
         );
       })
@@ -190,8 +210,6 @@
       tone +
       '" data-pl-board="' +
       escapeHtml(board.id) +
-      '" data-pl-board-cat="' +
-      escapeHtml(board.category) +
       '">' +
       '<header class="pl-card__head">' +
       '<div class="pl-card__identity">' +
@@ -202,9 +220,9 @@
       '<h2>' +
       escapeHtml(board.name) +
       '</h2>' +
-      '<p>' +
+      '<span class="pl-card__sub">' +
       escapeHtml(board.subtitle || '') +
-      '</p>' +
+      '</span>' +
       '</div>' +
       '</div>' +
       '<a class="pl-card__ext" href="' +
@@ -222,19 +240,25 @@
     );
   }
 
-  function formatPulseBrief(data, category) {
+  function formatPulseBrief(data) {
     if (!data || !Array.isArray(data.boards)) return '';
-    var boards = filterBoards(data.boards, { category: category || 'all' });
     var lines = ['【风向速报 · ' + (data.as_of || '') + '】'];
 
-    boards.forEach(function (board) {
+    if (Array.isArray(data.spotlights) && data.spotlights.length > 0) {
+      lines.push('');
+      lines.push('▋ 今日焦点');
+      data.spotlights.slice(0, 3).forEach(function (s, idx) {
+        lines.push(idx + 1 + '. [' + (s.kicker || '焦点') + '] ' + s.title + ' (' + (s.source_label || s.board_name || '') + ')');
+      });
+    }
+
+    data.boards.forEach(function (board) {
       if (!board.items || !board.items.length) return;
       lines.push('');
       lines.push('▋ ' + board.name);
       board.items.slice(0, 3).forEach(function (item, idx) {
-        var suffix = item.badge ? ' [' + item.badge + ']' : '';
-        var metric = item.metric ? ' (' + item.metric + ')' : '';
-        lines.push(idx + 1 + '. ' + item.title + suffix + metric);
+        var meta = item.compact_meta || item.metric || '';
+        lines.push(idx + 1 + '. ' + item.title + (meta ? ' (' + meta + ')' : ''));
       });
     });
 
@@ -271,18 +295,15 @@
     }
 
     var boards = Array.isArray(data.boards) ? data.boards : [];
+    var spotlights = Array.isArray(data.spotlights) ? data.spotlights : [];
+    var spotEl = rootEl.querySelector('[data-pl-spotlights]');
     var gridEl = rootEl.querySelector('[data-pl-grid]');
-    var emptyEl = rootEl.querySelector('[data-pl-empty]');
-    var catBtns = Array.from(rootEl.querySelectorAll('[data-pl-cat]'));
+    var densityBtns = Array.from(rootEl.querySelectorAll('[data-pl-density]'));
     var unreadFilterBtn = rootEl.querySelector('[data-pl-unread-filter]');
     var unreadCountEl = rootEl.querySelector('[data-pl-unread-count]');
     var markReadBtn = rootEl.querySelector('[data-pl-mark-read]');
-    var searchInput = rootEl.querySelector('[data-pl-search]');
-    var summaryBtn = rootEl.querySelector('[data-pl-toggle-summary]');
-    var summaryLabel = rootEl.querySelector('[data-pl-summary-label]');
     var copyBtn = rootEl.querySelector('[data-pl-copy-brief]');
     var copyLabel = rootEl.querySelector('[data-pl-copy-label]');
-    var resetBtn = rootEl.querySelector('[data-pl-reset]');
 
     var storedSeen = readJsonStorage(SEEN_STORAGE_KEY);
     var allIds = collectAllItemIds(boards);
@@ -291,15 +312,20 @@
       writeJsonStorage(SEEN_STORAGE_KEY, mergeSeenIds([], allIds));
     }
 
+    var savedDensity = readJsonStorage(DENSITY_STORAGE_KEY);
     var state = {
-      category: 'all',
-      query: '',
-      unreadOnly: false,
-      showAllSummaries: Boolean(readJsonStorage(SUMMARY_STORAGE_KEY)),
-      expandedIds: new Set()
+      density: savedDensity === 'digest' ? 'digest' : 'compact',
+      unreadOnly: false
     };
 
-    function syncUnreadControls() {
+    function syncControls() {
+      rootEl.setAttribute('data-density', state.density);
+      densityBtns.forEach(function (btn) {
+        var active = btn.getAttribute('data-pl-density') === state.density;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+
       var count = unreadSet.size;
       if (unreadFilterBtn) {
         unreadFilterBtn.hidden = count === 0 && !state.unreadOnly;
@@ -310,43 +336,27 @@
       if (markReadBtn) markReadBtn.hidden = count === 0;
     }
 
-    function syncSummaryButton() {
-      if (!summaryBtn) return;
-      summaryBtn.classList.toggle('is-active', state.showAllSummaries);
-      summaryBtn.setAttribute('aria-pressed', String(state.showAllSummaries));
-      if (summaryLabel) {
-        summaryLabel.textContent = state.showAllSummaries ? '收起摘要' : '展开摘要';
-      }
-    }
-
     function render() {
-      if (!gridEl) return;
-      syncUnreadControls();
-      syncSummaryButton();
+      syncControls();
 
+      if (spotEl) {
+        if (state.unreadOnly || spotlights.length === 0) {
+          spotEl.hidden = true;
+        } else {
+          spotEl.hidden = false;
+          spotEl.innerHTML = renderSpotlightsHtml(spotlights, { unreadSet: unreadSet });
+        }
+      }
+
+      if (!gridEl) return;
       var visibleBoards = filterBoards(boards, {
-        category: state.category,
-        query: state.query,
         unreadOnly: state.unreadOnly,
         unreadSet: unreadSet
       });
 
-      if (visibleBoards.length === 0) {
-        gridEl.innerHTML = '';
-        gridEl.hidden = true;
-        if (emptyEl) emptyEl.hidden = false;
-        return;
-      }
-
-      gridEl.hidden = false;
-      if (emptyEl) emptyEl.hidden = true;
       gridEl.innerHTML = visibleBoards
         .map(function (board) {
-          return renderBoardCardHtml(board, {
-            showAllSummaries: state.showAllSummaries,
-            expandedIds: state.expandedIds,
-            unreadSet: unreadSet
-          });
+          return renderBoardCardHtml(board, { unreadSet: unreadSet });
         })
         .join('');
     }
@@ -356,15 +366,13 @@
       writeJsonStorage(SEEN_STORAGE_KEY, mergeSeenIds(prev, allIds));
     }
 
-    catBtns.forEach(function (btn) {
+    densityBtns.forEach(function (btn) {
       btn.addEventListener('click', function () {
-        state.category = btn.getAttribute('data-pl-cat') || 'all';
-        catBtns.forEach(function (b) {
-          var active = b === btn;
-          b.classList.toggle('is-active', active);
-          b.setAttribute('aria-pressed', String(active));
-        });
-        render();
+        var next = btn.getAttribute('data-pl-density') === 'digest' ? 'digest' : 'compact';
+        if (state.density === next) return;
+        state.density = next;
+        writeJsonStorage(DENSITY_STORAGE_KEY, next);
+        syncControls();
       });
     });
 
@@ -384,84 +392,33 @@
       });
     }
 
-    if (searchInput) {
-      searchInput.addEventListener('input', function () {
-        state.query = searchInput.value || '';
-        render();
-      });
-    }
-
-    if (summaryBtn) {
-      summaryBtn.addEventListener('click', function () {
-        state.showAllSummaries = !state.showAllSummaries;
-        if (!state.showAllSummaries) state.expandedIds.clear();
-        writeJsonStorage(SUMMARY_STORAGE_KEY, state.showAllSummaries);
-        render();
-      });
-    }
-
-    if (resetBtn) {
-      resetBtn.addEventListener('click', function () {
-        state.category = 'all';
-        state.query = '';
-        state.unreadOnly = false;
-        if (searchInput) searchInput.value = '';
-        catBtns.forEach(function (b) {
-          var active = b.getAttribute('data-pl-cat') === 'all';
-          b.classList.toggle('is-active', active);
-          b.setAttribute('aria-pressed', String(active));
+    rootEl.addEventListener('click', function (event) {
+      var itemHost = event.target && event.target.closest ? event.target.closest('[data-pl-item-id]') : null;
+      if (!itemHost) return;
+      var clickedId = itemHost.getAttribute('data-pl-item-id');
+      if (clickedId && unreadSet.has(clickedId)) {
+        unreadSet.delete(clickedId);
+        var prev = readJsonStorage(SEEN_STORAGE_KEY) || [];
+        writeJsonStorage(SEEN_STORAGE_KEY, mergeSeenIds(prev, [clickedId]));
+        var matchingHosts =
+          typeof rootEl.querySelectorAll === 'function'
+            ? Array.from(rootEl.querySelectorAll('[data-pl-item-id]'))
+            : [itemHost];
+        matchingHosts.forEach(function (node) {
+          if (node && node.getAttribute('data-pl-item-id') === clickedId) {
+            node.classList.remove('is-unread');
+            var dot = typeof node.querySelector === 'function' ? node.querySelector('.pl-new-dot') : null;
+            if (dot && typeof dot.remove === 'function') dot.remove();
+          }
         });
-        render();
-      });
-    }
-
-    if (gridEl) {
-      gridEl.addEventListener('click', function (event) {
-        var toggle = event.target && event.target.closest ? event.target.closest('[data-pl-item-toggle]') : null;
-        if (toggle) {
-          var id = toggle.getAttribute('data-pl-item-toggle');
-          if (!id) return;
-          if (state.showAllSummaries) {
-            state.showAllSummaries = false;
-            writeJsonStorage(SUMMARY_STORAGE_KEY, false);
-            state.expandedIds.clear();
-            boards.forEach(function (b) {
-              (b.items || []).forEach(function (it) {
-                if (it && it.id && it.summary && String(it.summary).trim() && String(it.id) !== id) {
-                  state.expandedIds.add(String(it.id));
-                }
-              });
-            });
-          } else if (state.expandedIds.has(id)) {
-            state.expandedIds.delete(id);
-          } else {
-            state.expandedIds.add(id);
-          }
-          render();
-          return;
-        }
-
-        var link = event.target && event.target.closest ? event.target.closest('.pl-item__link') : null;
-        if (link) {
-          var li = link.closest('[data-pl-item-id]');
-          var clickedId = li && li.getAttribute('data-pl-item-id');
-          if (clickedId && unreadSet.has(clickedId)) {
-            unreadSet.delete(clickedId);
-            var prev = readJsonStorage(SEEN_STORAGE_KEY) || [];
-            writeJsonStorage(SEEN_STORAGE_KEY, mergeSeenIds(prev, [clickedId]));
-            li.classList.remove('is-unread');
-            var dot = li.querySelector('.pl-new-dot');
-            if (dot) dot.remove();
-            syncUnreadControls();
-          }
-        }
-      });
-    }
+        syncControls();
+      }
+    });
 
     if (copyBtn) {
       var copyTimer = null;
       copyBtn.addEventListener('click', function () {
-        var brief = formatPulseBrief(data, state.category);
+        var brief = formatPulseBrief(data);
         if (!brief) return;
         function showCopied() {
           if (copyLabel) copyLabel.textContent = '已复制';
@@ -476,7 +433,6 @@
       });
     }
 
-    // 浏览满 5 秒后在离开页面时自动推进已读基线，下次打开只高亮真正的新上榜条目
     if (unreadSet.size > 0 && typeof window !== 'undefined') {
       var readyToAutoRead = false;
       setTimeout(function () {
@@ -507,6 +463,7 @@
     computeUnreadSet: computeUnreadSet,
     mergeSeenIds: mergeSeenIds,
     filterBoards: filterBoards,
+    renderSpotlightsHtml: renderSpotlightsHtml,
     renderBoardCardHtml: renderBoardCardHtml,
     formatPulseBrief: formatPulseBrief,
     initPulsePage: initPulsePage

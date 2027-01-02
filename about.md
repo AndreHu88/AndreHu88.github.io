@@ -70,7 +70,7 @@ permalink: /about/
         <h3>数据雷达</h3>
         <nav aria-label="数据雷达">
           <a href="/brief/"><div><strong>今日早报</strong><small>多维晨读看板与一键导出</small></div><span aria-hidden="true">→</span></a>
-          <a href="/pulse/"><div><strong>社区风向</strong><small>8 大社区极净热议与书影热读</small></div><span aria-hidden="true">→</span></a>
+          <a href="/pulse/"><div><strong>社区风向</strong><small>6 大精选热议与高分读书影视</small></div><span aria-hidden="true">→</span></a>
           <a href="/market/"><div><strong>市场看板</strong><small>温度计、中美股债与宽基估值</small></div><span aria-hidden="true">→</span></a>
           <a href="/housing/"><div><strong>70城房价</strong><small>15 年全周期走势与 LPR</small></div><span aria-hidden="true">→</span></a>
           <a href="/population/"><div><strong>人口看板</strong><small>新生儿、31 省与 36 城趋势</small></div><span aria-hidden="true">→</span></a>

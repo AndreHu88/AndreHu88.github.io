@@ -1,66 +1,50 @@
 ---
 layout: default
 title: 风向
-description: 全网极净热议与话题风向八宫格：聚合 V2EX、少数派、奇客 Solidot、虎嗅、知乎硬核好问、微信读书飙升榜与豆瓣热门书影评，硬规则剔除推广软广与引战水帖。
+description: 全网极净热议与口碑风向：首屏 3 大焦点导读 + V2EX 热议、雪球热帖、虎嗅商业、知乎硬核好问（附回答结论）、微信读书飙升榜与豆瓣 ≥7.5 高分近期影视。
 permalink: /pulse/
 ---
 {% assign pr = site.data.pulse_radar %}
 
-<section class="pl-terminal" data-pulse-radar>
-  <header class="pl-masthead">
-    <div class="pl-masthead__top">
-      <div class="pl-masthead__title-block">
-        <div class="pl-masthead__kicker">
-          <span class="pl-live-dot" aria-hidden="true"></span>
-          <span data-pl-meta>截至 {{ pr.as_of | escape }} · {{ pr.summary.active_boards | default: 8 }} 大社区 {{ pr.summary.total_items | default: 48 }} 条精选 · 早午晚自动同步</span>
-        </div>
+<section class="pl-terminal" data-pulse-radar data-density="compact">
+  <!-- 1. 极简一行顶栏（看齐市场与掘金终端，零废话大横幅） -->
+  <header class="pl-topbar">
+    <div class="pl-topbar__left">
+      <div class="pl-topbar__title-row">
         <h1>风向</h1>
-        <p class="pl-masthead__lead">一屏扫完技术职场真话、商业消费观察、通识好问题与当下书影热读，硬规则滤除推广水帖，看完即走。</p>
+        <span class="pl-topbar__pill">极净热议 · 读书影视</span>
       </div>
-
-      <div class="pl-masthead__actions">
-        <button class="pl-btn" type="button" data-pl-toggle-summary aria-pressed="false">
-          <span class="material-symbols-rounded" aria-hidden="true">subject</span>
-          <span data-pl-summary-label>展开摘要</span>
-        </button>
-        <button class="pl-btn pl-btn--primary" type="button" data-pl-copy-brief>
-          <span class="material-symbols-rounded" aria-hidden="true">content_copy</span>
-          <span data-pl-copy-label>复制速报</span>
-        </button>
-      </div>
+      <span class="pl-topbar__meta">
+        <i class="pl-live-dot" aria-hidden="true"></i>
+        <span data-pl-meta>截至 {{ pr.as_of | escape }} · {{ pr.summary.active_boards | default: 6 }} 大榜单 {{ pr.summary.total_items | default: 36 }} 条精选 · 早午晚自动同步</span>
+      </span>
     </div>
 
-    <div class="pl-toolbar">
-      <div class="pl-tabs" role="group" aria-label="风向切面筛选">
-        <button class="pl-tab is-active" type="button" data-pl-cat="all" aria-pressed="true">全部 <em>{{ pr.boards | size | default: 8 }}</em></button>
-        {% for cat in pr.categories %}
-          {% assign cat_boards = pr.boards | where: "category", cat.id %}
-          <button class="pl-tab" type="button" data-pl-cat="{{ cat.id | escape }}" aria-pressed="false">{{ cat.name | escape }} <em>{{ cat_boards | size }}</em></button>
-        {% endfor %}
-        <button class="pl-tab pl-tab--unread" type="button" data-pl-unread-filter aria-pressed="false" hidden>
-          <i class="pl-unread-dot" aria-hidden="true"></i>
-          <span>只看新上榜</span>
-          <em data-pl-unread-count>0</em>
-        </button>
+    <div class="pl-topbar__right">
+      <button class="pl-unread-pill" type="button" data-pl-unread-filter aria-pressed="false" hidden>
+        <i class="pl-unread-dot" aria-hidden="true"></i>
+        <span>新上榜</span>
+        <em data-pl-unread-count>0</em>
+      </button>
+      <button class="pl-mark-read" type="button" data-pl-mark-read hidden>标为已读</button>
+
+      <div class="pl-seg" role="group" aria-label="列表阅读密度">
+        <button class="pl-seg__btn is-active" type="button" data-pl-density="compact" aria-pressed="true">紧凑</button>
+        <button class="pl-seg__btn" type="button" data-pl-density="digest" aria-pressed="false">导读</button>
       </div>
 
-      <div class="pl-toolbar__right">
-        <button class="pl-mark-read" type="button" data-pl-mark-read hidden>全部标为已读</button>
-        <label class="pl-search" aria-label="筛选热议标题或作品名">
-          <span class="material-symbols-rounded" aria-hidden="true">search</span>
-          <input type="search" placeholder="筛话题、节点或书影名…" autocomplete="off" data-pl-search>
-        </label>
-      </div>
+      <button class="pl-copy-btn" type="button" data-pl-copy-brief>
+        <span class="material-symbols-rounded" aria-hidden="true">content_copy</span>
+        <span data-pl-copy-label>复制速报</span>
+      </button>
     </div>
   </header>
 
-  <div class="pl-grid" data-pl-grid aria-label="八宫格社区风向墙"></div>
+  <!-- 2. 首屏 3 张「今日焦点导读卡」（直出核心原话与高赞回答底牌） -->
+  <section class="pl-spotlights" data-pl-spotlights aria-label="今日焦点导读"></section>
 
-  <div class="pl-empty" data-pl-empty hidden>
-    <span class="material-symbols-rounded" aria-hidden="true">filter_alt_off</span>
-    <p>当前筛选条件下没有匹配的条目。</p>
-    <button class="pl-btn" type="button" data-pl-reset>重置筛选</button>
-  </div>
+  <!-- 3. 2×3 高密度紧凑单行六宫格（零折叠箭头，桌面悬停浮出两句看点） -->
+  <div class="pl-grid" data-pl-grid aria-label="六宫格社区与口碑榜单"></div>
 </section>
 
 <script id="pulse-radar-data" type="application/json">{{ site.data.pulse_radar | jsonify | replace: '</', '<\/' | replace: '<!--', '\u003c!--' }}</script>

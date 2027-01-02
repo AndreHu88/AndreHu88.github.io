@@ -36,7 +36,7 @@ navigation:
     group: 雷达
     pin: 3
     icon: explore
-    desc: 8大社区极净热议与读书书影
+    desc: 6大精选热议与高分读书影视
   - name: 市场看板
     url: /market/
     group: 雷达

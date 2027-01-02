@@ -27,7 +27,8 @@ function createSyntheticSnapshot(sync, asOf = '2027-01-01') {
       url: `https://example.com/${spec.id}/${idx + 1}`,
       badge: '基线',
       metric: `${10 + idx} 热度`,
-      summary: `基线摘要 ${idx + 1}`
+      compact_meta: `${10 + idx}评`,
+      summary: `这是用于回归测试的确定性基线摘要文本 ${idx + 1}`
     }));
   }
   return sync.buildPulseSnapshot(map, {
@@ -36,36 +37,47 @@ function createSyntheticSnapshot(sync, asOf = '2027-01-01') {
   });
 }
 
-test('pulse_radar.json production snapshot contains 8 clean boards without raw JSON or ad noise', () => {
+test('pulse_radar.json V2 production snapshot contains 3 spotlights and 6 clean boards (36 items)', () => {
   const snapshot = JSON.parse(readFile('_data/pulse_radar.json'));
-  assert.equal(snapshot.schema_version, 1);
+  assert.equal(snapshot.schema_version, 2);
   assert.match(snapshot.as_of, /^\d{4}-\d{2}-\d{2}$/);
-  assert.equal(snapshot.boards.length, 8);
-  assert.equal(snapshot.summary.total_boards, 8);
-  assert.equal(snapshot.summary.active_boards, 8);
-  assert.equal(snapshot.summary.total_items, 48);
+  assert.equal(snapshot.boards.length, 6);
+  assert.equal(snapshot.summary.total_boards, 6);
+  assert.equal(snapshot.summary.active_boards, 6);
+  assert.equal(snapshot.summary.total_items, 36);
+  assert.equal(snapshot.spotlights.length, 3);
+
+  const spotIds = new Set();
+  for (const spot of snapshot.spotlights) {
+    assert.ok(spot.kicker && spot.title && spot.summary && spot.source_label);
+    assert.match(spot.url, /^https?:\/\//);
+    assert.ok(!spotIds.has(spot.id), `duplicate spotlight id ${spot.id}`);
+    spotIds.add(spot.id);
+  }
 
   for (const board of snapshot.boards) {
-    assert.ok(board.id && board.name && board.category && board.home_url);
+    assert.ok(board.id && board.name && board.home_url);
     assert.match(board.home_url, /^https:\/\//);
     assert.equal(board.items.length, 6, `expected 6 items for board ${board.id}`);
     for (const item of board.items) {
       assert.ok(item.id && item.title, `missing id/title in ${board.id}`);
       assert.match(item.url, /^https?:\/\//, `invalid url in ${board.id}: ${item.url}`);
-      assert.doesNotMatch(item.summary || '', /"entityMap"|"blocks"\s*:|\\u[0-9a-fA-F]{2,4}/);
-      assert.doesNotMatch(item.summary || '', /知乎日报精选问答/);
+      assert.doesNotMatch(item.title, /^派早报[：:｜|\s]/);
+      assert.doesNotMatch(item.summary || '', /Matrix\s*是少数派的写作社区|文章代表作者个人观点/);
+      if (board.id === 'douban_screen') {
+        assert.match(item.compact_meta, /^★\s*[789]\.\d$/);
+      }
     }
   }
 });
 
-test('sync-pulse-radar parsers filter V2EX spam, clean Huxiu/Douban artifacts, and encode WeRead IDs', async () => {
+test('sync-pulse-radar V2 parsers filter spam/morning-roundups, extract Zhihu answers, and screen ≥7.5 Douban works', async () => {
   const sync = await loadSyncModule();
 
-  // 1. WeRead MD5 web bookDetail encoder (numeric & string IDs)
+  // 1. WeRead MD5 web bookDetail encoder
   assert.equal(sync.encodeWereadBookId('35325277'), 'b8b32f90721b055db8bfd61');
-  assert.ok(sync.encodeWereadBookId('CB_abc123').length >= 23);
 
-  // 2. V2EX spam/blocked-node filtering & reply sorting
+  // 2. V2EX spam filtering & compact_meta formatting
   const v2Items = sync.parseV2exTopics([
     [
       {
@@ -77,118 +89,121 @@ test('sync-pulse-radar parsers filter V2EX spam, clean Huxiu/Douban artifacts, a
         content: '新年福利'
       },
       {
-        id: 2,
-        title: '做了一个新工具，回帖送兑换码',
-        replies: 80,
-        node: { name: 'create', title: '分享创造' },
-        url: 'https://www.v2ex.com/t/2',
-        content: '评论抽 20 个码'
-      },
-      {
-        id: 3,
-        title: '大厂转独立开发半年复盘',
-        replies: 42,
-        node: { name: 'career', title: '职场话题' },
-        url: 'https://www.v2ex.com/t/3#reply42',
-        content: '半年真实收入与踩坑记录 https://example.com'
-      }
-    ],
-    [
-      {
         id: 3,
         title: '大厂转独立开发半年复盘',
         replies: 55,
         node: { name: 'career', title: '职场话题' },
-        url: 'https://www.v2ex.com/t/3',
-        content: '半年真实收入与踩坑记录'
-      },
-      {
-        id: 4,
-        title: 'Rust 重写同步盘的架构取舍',
-        replies: 28,
-        node: { name: 'programmer', title: '程序员' },
-        url: 'https://www.v2ex.com/t/4',
-        content: '主要解决了跨平台文件锁冲突'
+        url: 'https://www.v2ex.com/t/3#reply55',
+        content: '半年真实收入与踩坑记录 https://example.com'
       }
     ]
   ]);
-  assert.equal(v2Items.length, 2);
-  assert.equal(v2Items[0].id, 'v2ex-3');
-  assert.equal(v2Items[0].metric, '55 回复');
+  assert.equal(v2Items.length, 1);
+  assert.equal(v2Items[0].compact_meta, '55评');
   assert.equal(v2Items[0].url, 'https://www.v2ex.com/t/3');
-  assert.equal(v2Items[1].id, 'v2ex-4');
 
-  // 3. Huxiu boilerplate cleaner
-  const cleanedHx = sync.cleanHuxiuSummary(
-    '<p>本文来自微信公众号：某某商业评论，作者：张三，原文标题：《AI文案的悖论：越顺滑，越无效》，头图来自：视觉中国</p><p>他们公司花了几万块找外包写详情页。</p>'
-  );
-  assert.match(cleanedHx, /^他们公司花了几万块/);
-  assert.doesNotMatch(cleanedHx, /本文来自微信公众号|视觉中国/);
-
-  // 4. Zhihu Daily merges payloads without duplicating badge/metric in summary
-  const zhItems = sync.parseZhihuDailyStories(
-    [
+  // 3. Xueqiu hot posts parser extracts tickers, synthesizes headlines for titleless posts, and blocks follower-bait spam
+  const xqItems = sync.parseXueqiuHotPosts({
+    items: [
       {
-        date: '20270102',
-        stories: [
-          { id: 101, title: '百草枯致死的原理是什么？', url: 'https://daily.zhihu.com/story/101', hint: '比卡丘 · 2 分钟阅读' },
-          { id: 102, title: '为什么葡萄酒在中国火不起来？', url: 'https://daily.zhihu.com/story/102', hint: '酒客 · 5 分钟阅读' }
-        ]
+        original_status: {
+          id: 901,
+          title: '',
+          description: '$智谱(02513)$ 趁解禁前我来吸粉一波，加V进群领资料',
+          reply_count: 99,
+          like_count: 10,
+          target: '/100/901',
+          user: { screen_name: '引流号' }
+        }
       },
       {
-        date: '20270101',
-        stories: [
-          { id: 102, title: '为什么葡萄酒在中国火不起来？', url: 'https://daily.zhihu.com/story/102', hint: '酒客 · 5 分钟阅读' },
-          { id: 103, title: '0℃到1℃和99℃到100℃的一度为什么相等？', url: 'https://daily.zhihu.com/story/103', hint: '物理君 · 3 分钟阅读' }
-        ]
+        original_status: {
+          id: 902,
+          title: '2026年美团投资感受',
+          description: '文章末有福利 ++++++++++ 2026年是我投资美团的第二年，全年下跌32%，但核心壁垒仍在。',
+          reply_count: 24,
+          like_count: 35,
+          target: '/101/902',
+          user: { screen_name: '水木心台' }
+        }
+      },
+      {
+        original_status: {
+          id: 903,
+          title: '',
+          description: '<a href="#">$长城汽车(02333)$</a> <a href="#">$长城汽车(SH601633)$</a> 12月销量13.5万辆，海外7万国内6.4万。新能源环比大幅增长。',
+          reply_count: 18,
+          like_count: 12,
+          target: '/102/903',
+          user: { screen_name: '老雷' }
+        }
       }
-    ],
-    6
-  );
-  assert.equal(zhItems.length, 3);
-  assert.equal(zhItems[0].badge, '比卡丘');
-  assert.equal(zhItems[0].metric, '2 分钟阅读');
-  assert.equal(zhItems[0].summary, '');
+    ]
+  });
+  assert.equal(xqItems.length, 2);
+  assert.equal(xqItems[0].title, '2026年美团投资感受');
+  assert.equal(xqItems[0].compact_meta, '24评');
+  assert.doesNotMatch(xqItems[0].summary, /文章末有福利|\+{4,}/);
+  assert.equal(xqItems[1].badge, '长城汽车');
+  assert.match(xqItems[1].title, /^长城汽车：12月销量13\.5万辆/);
 
-  // 5. Douban RSS Draft.js JSON & truncated ellipsis + plain braces safety + no redundant fallback summary
-  const doubanXml = `
-    <rss><channel>
-      <item>
-        <title>情绪宣泄一星帖 (评论: 争议电影)</title>
-        <link>https://movie.douban.com/review/1001/</link>
-        <dc:creator>路人甲</dc:creator>
-        <description><![CDATA[路人甲评论: 争议电影 评价: 很差 {&#34;entityMap&#34;: {&#34;0&#34;: {&#34;type&#34;: &#34;SEPARATOR&#34;...]]></description>
-      </item>
-      <item>
-        <title>叙事结构的精密拆解 (评论: 镜子)</title>
-        <link>https://movie.douban.com/review/1002/</link>
-        <dc:creator>影迷乙</dc:creator>
-        <description><![CDATA[影迷乙评论: 镜子 评价: 力荐 {&#34;blocks&#34;:[{&#34;key&#34;:&#34;a1&#34;,&#34;text&#34;:&#34;塔可夫斯基镜头里的时间质感\\u77...]]></description>
-      </item>
-      <item>
-        <title>普通大括号文本不被误判 (评论: 集合论导引)</title>
-        <link>https://movie.douban.com/review/1004/</link>
-        <dc:creator>数学迷</dc:creator>
-        <description><![CDATA[数学迷评论: 集合论导引 评价: 推荐 书中用集合 {a, b, c} 解释了公理化直觉。]]></description>
-      </item>
-    </channel></rss>
-  `;
-  const dbReviews = sync.parseDoubanReviews(doubanXml, 'movie', 3);
-  assert.equal(dbReviews.length, 3);
-  assert.equal(dbReviews[0].badge, '《镜子》');
-  assert.equal(dbReviews[0].summary, '塔可夫斯基镜头里的时间质感…');
-  assert.equal(dbReviews[1].badge, '《集合论导引》');
-  assert.match(dbReviews[1].summary, /\{a, b, c\}/);
-  // Truncated entityMap without blocks yields empty summary rather than repeating badge/metric
-  assert.equal(dbReviews[2].badge, '《争议电影》');
-  assert.equal(dbReviews[2].summary, '');
+  // 4. Zhihu answer excerpt extraction survives nested <div>/<figure> blocks and strips greeting/利益相关 fluff
+  const zhExcerpt = sync.extractZhihuAnswerExcerpt({
+    body: '<div class="main-wrap"><div class="content"><p>谢邀。利益相关：前急诊科医生。</p><figure><img src="a.jpg"><figcaption>这是你的肺泡图注</figcaption></figure><div class="highlight"><pre>code</pre></div><p>肺泡腔与毛细血管之间是极薄的气血屏障。</p><p>百草枯会在此持续产生超氧阴离子破坏肺组织。</p></div><div class="view-more"><a href="#">查看知乎讨论</a></div></div>'
+  });
+  assert.match(zhExcerpt, /^肺泡腔与毛细血管之间/);
+  assert.doesNotMatch(zhExcerpt, /谢邀|利益相关|肺泡图注|查看知乎讨论/);
+  assert.equal(
+    sync.extractZhihuAnswerExcerpt({ body: '<div class="content"><p>谢邀。</p></div>' }),
+    ''
+  );
+
+  // 5. Douban high-rated screen strictly enforces release_year >= minYear and blocks unverified old classics
+  const screenItems = sync.parseDoubanScreenSubjects(
+    [
+      { id: '10', title: '低分烂片', rate: '6.2', is_new: true, url: 'https://movie.douban.com/subject/10/' },
+      { id: '11', title: '以他人之名', rate: '8.4', is_new: false, url: 'https://movie.douban.com/subject/11/' },
+      { id: '12', title: '未拉取年份的9.5分老片', rate: '9.5', is_new: false, url: 'https://movie.douban.com/subject/12/' }
+    ],
+    [
+      { id: '20', title: '2016经典老剧重排', rate: '9.2', is_new: false, url: 'https://movie.douban.com/subject/20/' },
+      { id: '21', title: '库比蒂诺 第一季', rate: '8.7', is_new: true, url: 'https://movie.douban.com/subject/21/' }
+    ],
+    {
+      minRate: 7.5,
+      minYear: 2026,
+      limit: 6,
+      abstractsById: {
+        '11': { subject: { subtype: 'Movie', release_year: '2026', region: '西班牙', types: ['悬疑', '犯罪'], directors: ['保罗'], short_comment: { content: '反转干净利落' } } },
+        '20': { subject: { subtype: 'TV', release_year: '2016', region: '韩国', types: ['犯罪'], directors: ['金元锡'], short_comment: { content: '神剧' } } },
+        '21': { subject: { subtype: 'TV', release_year: '2026', region: '美国', types: ['剧情'], directors: ['罗伯特·金'], short_comment: { content: '年度最佳科技剧' } } }
+      }
+    }
+  );
+  assert.equal(screenItems.length, 2);
+  assert.equal(screenItems[0].title, '库比蒂诺 第一季');
+  assert.equal(screenItems[1].title, '以他人之名');
+  assert.ok(!screenItems.some((x) => x.title.includes('2016经典') || x.title.includes('未拉取年份')));
+
+  // 6. selectPulseSpotlights falls back across boards when primary board has empty summaries
+  const fallbackSpots = sync.selectPulseSpotlights([
+    { id: 'v2ex', name: 'V2EX 热议', tone: 'blue', items: [{ id: 'v1', title: 'V2热帖', url: 'https://www.v2ex.com/t/1', summary: '超过十四个字的一楼完整背景描述文本' }] },
+    { id: 'xueqiu', name: '雪球热帖', tone: 'coral', items: [{ id: 'x1', title: '单句短帖无摘要', url: 'https://xueqiu.com/1/1', summary: '' }] },
+    { id: 'huxiu', name: '虎嗅商业', tone: 'amber', items: [{ id: 'h1', title: '虎嗅深度长文', url: 'https://www.huxiu.com/article/1.html', summary: '包含详实产业调研数据的虎嗅导语摘要' }] },
+    { id: 'zhihu', name: '知乎硬核好问', tone: 'blue', items: [{ id: 'z1', title: '详情超时的知乎问题', url: 'https://daily.zhihu.com/story/1', summary: '' }] },
+    { id: 'douban_screen', name: '豆瓣高分影视', tone: 'emerald', items: [{ id: 'd1', title: '万物生灵特别集', url: 'https://movie.douban.com/subject/1/', compact_meta: '★ 9.0', summary: '2026 · 英国 · 剧情｜热评：“年度最温暖英剧特别篇”' }] }
+  ]);
+  assert.equal(fallbackSpots.length, 3);
+  assert.equal(fallbackSpots[1].id, 'h1');
+  assert.equal(fallbackSpots[2].id, 'd1');
+  assert.equal(fallbackSpots[2].kicker, '高分新片');
 });
 
-test('buildPulseSnapshot & syncPulseRadar preserve as_of on cross-day empty failures, backfill partial boards, and chase Zhihu history', async () => {
+test('buildPulseSnapshot & syncPulseRadar preserve cross-day as_of on empty failure, backfill partial boards, and hydrate Zhihu/Douban details', async () => {
   const sync = await loadSyncModule();
   const baseline = createSyntheticSnapshot(sync, '2027-01-01');
 
-  // 1. Cross-day total network failure (0 fresh items) MUST preserve baseline as_of and stay materially equal
+  // 1. Cross-day total failure preserves baseline as_of
   const crossDayEmpty = sync.buildPulseSnapshot(
     { v2ex: [] },
     { existing: baseline, now: new Date('2099-06-15T08:00:00Z'), offline: false }
@@ -196,39 +211,78 @@ test('buildPulseSnapshot & syncPulseRadar preserve as_of on cross-day empty fail
   assert.equal(crossDayEmpty.as_of, '2027-01-01');
   assert.equal(sync.isMateriallyEqual(baseline, crossDayEmpty), true);
 
-  // 2. Partial degradation (only 2 fresh items returned) backfills 4 non-duplicate items from baseline to keep 6
-  const partialBoard = sync.buildPulseSnapshot(
+  // 2. Partial degradation backfills from historical baseline up to 6
+  const partial = sync.buildPulseSnapshot(
     {
       v2ex: [
-        { id: 'v2ex-new-1', title: '全新热帖 1', url: 'https://www.v2ex.com/t/9001', badge: '程序员', metric: '88 回复', summary: '新摘要' },
-        { id: 'v2ex-seed-1', title: 'V2EX 热议 历史条目 1', url: 'https://example.com/v2ex/1', badge: '基线', metric: '15 热度', summary: '基线摘要 1' }
+        { id: 'v2ex-new-1', title: '全新热帖', url: 'https://www.v2ex.com/t/999', badge: '程序员', metric: '88 回复', compact_meta: '88评', summary: '最新架构复盘与详细实测数据记录' }
       ]
     },
     { existing: baseline, now: new Date('2099-06-15T08:00:00Z'), offline: false }
   );
-  const mergedV2 = partialBoard.boards.find((b) => b.id === 'v2ex');
-  assert.equal(mergedV2.items.length, 6);
-  assert.equal(mergedV2.items[0].id, 'v2ex-new-1');
-  assert.equal(partialBoard.as_of, '2099-06-15');
-  assert.equal(sync.isMateriallyEqual(baseline, partialBoard), false);
+  assert.equal(partial.boards.find((b) => b.id === 'v2ex').items.length, 6);
+  assert.equal(partial.spotlights[0].id, 'v2ex-new-1');
 
-  // 3. Offline mode & online stubbed fetchImpl orchestration (with 2-hop Zhihu backfill & temp dir cleanup)
-  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'pulse-radar-test-'));
+  // 2.5 Field-level monotonic preservation when all 6 list items return but secondary detail fetch fails (summary: '', degraded badge)
+  const degradedFullSix = Array.from({ length: 6 }, (_, idx) => ({
+    id: `douban_screen-seed-${idx + 1}`,
+    title: `豆瓣高分影视 历史条目 ${idx + 1}`,
+    url: `https://example.com/douban_screen/${idx + 1}`,
+    badge: '电影',
+    metric: '豆瓣 8.8',
+    compact_meta: '★ 8.8',
+    summary: ''
+  }));
+  const baselineWithRegion = JSON.parse(JSON.stringify(baseline));
+  baselineWithRegion.boards.find((b) => b.id === 'douban_screen').items[0].badge = '西班牙 · 电影';
+  const fieldPreserved = sync.mergeBoardItems(
+    degradedFullSix,
+    baselineWithRegion.boards.find((b) => b.id === 'douban_screen').items,
+    6
+  );
+  assert.equal(fieldPreserved.length, 6);
+  assert.equal(fieldPreserved[0].badge, '西班牙 · 电影');
+  assert.match(fieldPreserved[0].summary, /^这是用于回归测试的确定性基线摘要文本/);
+
+  // 3. Online stubbed orchestration test with temp cleanup
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'pulse-v2-test-'));
   try {
     const tmpOut = path.join(tmpDir, 'pulse_radar.json');
     fs.writeFileSync(tmpOut, JSON.stringify(baseline, null, 2) + '\n', 'utf8');
 
-    const offlineRes = await sync.syncPulseRadar({
-      offline: true,
-      outputPath: tmpOut,
-      now: new Date('2099-08-01T00:00:00Z')
-    });
-    assert.equal(offlineRes.changed, false);
-    assert.equal(offlineRes.snapshot.as_of, '2027-01-01');
-
-    const requestedUrls = [];
-    const stubFetch = async (url) => {
-      requestedUrls.push(url);
+    let capturedXqCookie = '';
+    const stubFetch = async (url, init = {}) => {
+      if (url === 'https://www.xueqiu.com/today') {
+        return {
+          ok: true,
+          status: 200,
+          headers: { getSetCookie: () => ['xq_a_token=guest_tok_1; Path=/', 'u=123; Path=/'] },
+          text: async () => '<html></html>'
+        };
+      }
+      if (url.includes('xueqiu.com/statuses/hot/listV2.json')) {
+        capturedXqCookie = init.headers?.Cookie || '';
+        return {
+          ok: true,
+          status: 200,
+          text: async () =>
+            JSON.stringify({
+              items: [
+                {
+                  original_status: {
+                    id: 777,
+                    title: '2027年核心资产现金流复盘',
+                    description: '详细拆解自由现金流与分红覆盖率。',
+                    reply_count: 64,
+                    like_count: 40,
+                    target: '/888/777',
+                    user: { screen_name: '价值猎手' }
+                  }
+                }
+              ]
+            })
+        };
+      }
       if (url.includes('news-at.zhihu.com/api/4/news/latest')) {
         return {
           ok: true,
@@ -236,44 +290,33 @@ test('buildPulseSnapshot & syncPulseRadar preserve as_of on cross-day empty fail
           text: async () =>
             JSON.stringify({
               date: '20270103',
-              stories: [
-                { id: 1, title: '知乎问题 1', url: 'https://daily.zhihu.com/story/1', hint: '作者A · 2 分钟' },
-                { id: 2, title: '限时特惠领券立减软广', url: 'https://daily.zhihu.com/story/2', hint: '广告' }
-              ]
+              stories: [{ id: 501, title: '全新知乎科普问题', url: 'https://daily.zhihu.com/story/501', hint: '答主A · 3 分钟阅读' }]
             })
         };
       }
-      if (url.includes('news-at.zhihu.com/api/4/news/before/20270103')) {
+      if (url.includes('news-at.zhihu.com/api/4/news/501')) {
+        return {
+          ok: true,
+          status: 200,
+          text: async () => JSON.stringify({ body: '<div class="content"><p>这是从详情接口抓回来的高赞回答核心结论。</p></div>' })
+        };
+      }
+      // Simulate Douban hot list returning 9.5 classic old films while subject_abstract returns 503:
+      // unverified old classics MUST NOT overwrite baseline verified recent works!
+      if (url.includes('movie.douban.com/j/search_subjects')) {
         return {
           ok: true,
           status: 200,
           text: async () =>
             JSON.stringify({
-              date: '20270102',
-              stories: [
-                { id: 3, title: '知乎问题 3', url: 'https://daily.zhihu.com/story/3', hint: '作者B · 3 分钟' },
-                { id: 4, title: '知乎问题 4', url: 'https://daily.zhihu.com/story/4', hint: '作者C · 3 分钟' }
+              subjects: [
+                { id: '9901', title: '1994肖申克的救赎', rate: '9.7', url: 'https://movie.douban.com/subject/9901/' },
+                { id: '9902', title: '1993霸王别姬', rate: '9.6', url: 'https://movie.douban.com/subject/9902/' }
               ]
             })
         };
       }
-      if (url.includes('news-at.zhihu.com/api/4/news/before/20270102')) {
-        return {
-          ok: true,
-          status: 200,
-          text: async () =>
-            JSON.stringify({
-              date: '20270101',
-              stories: [
-                { id: 5, title: '知乎问题 5', url: 'https://daily.zhihu.com/story/5', hint: '作者D · 4 分钟' },
-                { id: 6, title: '知乎问题 6', url: 'https://daily.zhihu.com/story/6', hint: '作者E · 4 分钟' },
-                { id: 7, title: '知乎问题 7', url: 'https://daily.zhihu.com/story/7', hint: '作者F · 5 分钟' }
-              ]
-            })
-        };
-      }
-      // Simulate transient upstream outage on remaining sources -> must preserve baseline items cleanly
-      return { ok: false, status: 503, text: async () => 'Service Unavailable' };
+      return { ok: false, status: 503, text: async () => 'Unavailable' };
     };
 
     const onlineRes = await sync.syncPulseRadar({
@@ -283,106 +326,91 @@ test('buildPulseSnapshot & syncPulseRadar preserve as_of on cross-day empty fail
     });
     assert.equal(onlineRes.changed, true);
     assert.equal(onlineRes.snapshot.as_of, '2027-01-03');
-    assert.ok(requestedUrls.some((u) => u.endsWith('/before/20270103')));
-    assert.ok(requestedUrls.some((u) => u.endsWith('/before/20270102')));
+    assert.equal(capturedXqCookie, 'xq_a_token=guest_tok_1; u=123');
+    const xqBoard = onlineRes.snapshot.boards.find((b) => b.id === 'xueqiu');
+    assert.equal(xqBoard.items.length, 6);
+    assert.equal(xqBoard.items[0].title, '2027年核心资产现金流复盘');
+    const dbBoard = onlineRes.snapshot.boards.find((b) => b.id === 'douban_screen');
+    assert.equal(dbBoard.items.length, 6);
+    assert.ok(!dbBoard.items.some((x) => x.title.includes('肖申克') || x.title.includes('霸王别姬')));
     const zhBoard = onlineRes.snapshot.boards.find((b) => b.id === 'zhihu');
     assert.equal(zhBoard.items.length, 6);
-    assert.equal(zhBoard.items[0].title, '知乎问题 1');
-    // Outage boards preserved 6 baseline items each
-    assert.equal(onlineRes.snapshot.summary.total_items, 48);
+    assert.equal(zhBoard.items[0].summary, '这是从详情接口抓回来的高赞回答核心结论。');
+    assert.equal(onlineRes.snapshot.summary.total_items, 36);
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
 });
 
-test('pulse-radar client pure helpers & initPulsePage controller handle single-item collapse, unread clearing, and filtering', async () => {
-  const sampleBoards = [
+test('pulse-radar V2 client renders spotlights & arrow-free single-line rows, escapes XSS, and toggles compact/digest density', async () => {
+  const sampleSpotlights = [
     {
-      id: 'v2ex',
-      name: 'V2EX 热议',
-      subtitle: '程序员讨论',
-      category: 'geek',
-      icon: 'forum',
+      slot: 1,
+      kicker: '热议焦点',
       tone: 'blue',
-      home_url: 'javascript:alert(1)',
-      items: [
-        {
-          id: 'v2ex-10',
-          title: '<script>alert("xss")</script>架构讨论',
-          url: 'https://www.v2ex.com/t/10',
-          badge: '程序员',
-          metric: '42 回复',
-          summary: '第一条摘要内容'
-        },
-        {
-          id: 'v2ex-11',
-          title: '第二条技术帖',
-          url: 'https://www.v2ex.com/t/11',
-          badge: '职场话题',
-          metric: '19 回复',
-          summary: '第二条摘要内容'
-        }
-      ]
-    },
-    {
-      id: 'weread',
-      name: '微信读书飙升',
-      subtitle: '热读书籍',
-      category: 'culture',
-      icon: 'menu_book',
-      tone: 'violet',
-      home_url: 'https://weread.qq.com/',
-      items: [
-        {
-          id: 'weread-99',
-          title: '我们生活在南京',
-          url: 'https://weread.qq.com/web/bookDetail/abc',
-          badge: '天瑞说符',
-          metric: '好评 83.2%',
-          summary: '科幻小说简介'
-        }
-      ]
+      board_id: 'v2ex',
+      board_name: 'V2EX 热议',
+      id: 'v2ex-10',
+      title: '<img src=x onerror=alert(1)>架构讨论',
+      url: 'https://www.v2ex.com/t/10',
+      summary: '一楼核心观点摘要',
+      source_label: 'V2EX 热议 · 程序员',
+      meta_label: '42评'
     }
   ];
 
-  // 1. Capacity eviction at MAX_SEEN_IDS = 400
-  const oldIds = Array.from({ length: 399 }, (_, i) => `old-${i}`);
-  const mergedSeen = pulseApp.mergeSeenIds(oldIds, ['fresh-1', 'fresh-2', 'old-0']);
-  assert.equal(mergedSeen.length, 400);
-  assert.equal(mergedSeen[0], 'fresh-1');
-  assert.equal(mergedSeen[1], 'fresh-2');
+  const sampleBoards = [
+    {
+      id: 'douban_screen',
+      name: '豆瓣高分影视',
+      subtitle: '近期热映 · 硬筛 ≥7.5 分',
+      icon: 'movie',
+      tone: 'emerald',
+      home_url: 'javascript:alert(1)',
+      items: Array.from({ length: 6 }, (_, i) => ({
+        id: `db-${i + 1}`,
+        title: `高分作品 ${i + 1}`,
+        url: `https://movie.douban.com/subject/${i + 1}/`,
+        badge: '电影',
+        metric: '豆瓣 8.8',
+        compact_meta: '★ 8.8',
+        summary: `2026 · 剧情｜热评 ${i + 1}`
+      }))
+    }
+  ];
 
-  // 2. XSS & anchor ID checks
-  const html = pulseApp.renderBoardCardHtml(sampleBoards[0], { showAllSummaries: true, unreadSet: new Set(['v2ex-10']) });
-  assert.match(html, /id="pl-board-v2ex"/);
-  assert.doesNotMatch(html, /<script>alert/);
-  assert.doesNotMatch(html, /javascript:alert/);
-  assert.match(html, /&lt;script&gt;alert/);
+  const spotHtml = pulseApp.renderSpotlightsHtml(sampleSpotlights, { unreadSet: new Set(['v2ex-10']) });
+  assert.doesNotMatch(spotHtml, /<img src=x/);
+  assert.match(spotHtml, /&lt;img src=x/);
+  assert.match(spotHtml, /pl-new-dot/);
 
-  // 3. Full DOM controller state machine via lightweight harness
+  const cardHtml = pulseApp.renderBoardCardHtml(sampleBoards[0], { unreadSet: new Set(['db-6']) });
+  assert.match(cardHtml, /id="pl-board-douban_screen"/);
+  assert.doesNotMatch(cardHtml, /javascript:alert/);
+  assert.doesNotMatch(cardHtml, /data-pl-item-toggle/);
+  assert.match(cardHtml, /pl-item__meta--score/);
+  assert.match(cardHtml, /pl-item__popover--up/);
+  assert.match(cardHtml, /aria-describedby="pl-tip-db-1"/);
+  assert.match(cardHtml, /id="pl-tip-db-1"/);
+
+  // Controller state machine test (compact <-> digest density + unread clearing + brief copy)
   function makeClassList(initial = []) {
     const set = new Set(initial);
     return {
       add(c) { set.add(c); },
       remove(c) { set.delete(c); },
       toggle(c, force) {
-        if (force === undefined) {
-          if (set.has(c)) { set.delete(c); return false; }
-          set.add(c); return true;
-        }
         if (force) set.add(c); else set.delete(c);
         return Boolean(force);
       },
       contains(c) { return set.has(c); }
     };
   }
-
   function makeStubEl(attrs = {}) {
     const listeners = {};
     const attrMap = { ...attrs };
     return {
       hidden: Boolean(attrs.hidden),
-      value: '',
       textContent: attrs.textContent || '',
       innerHTML: '',
       classList: makeClassList(attrs.classes || []),
@@ -393,44 +421,39 @@ test('pulse-radar client pure helpers & initPulsePage controller handle single-i
     };
   }
 
-  const storage = new Map([
-    ['sohod.pulse.seen.v1', JSON.stringify(['v2ex-10', 'v2ex-11'])] // weread-99 is unread!
-  ]);
+  const storage = new Map([['sohod.pulse.seen.v2', JSON.stringify(['db-1', 'db-2', 'db-3', 'db-4', 'db-5'])]]);
   let copiedText = '';
 
+  const spotEl = makeStubEl();
   const gridEl = makeStubEl();
-  const emptyEl = makeStubEl({ hidden: true });
-  const catAllBtn = makeStubEl({ 'data-pl-cat': 'all', classes: ['is-active'] });
-  const catCultureBtn = makeStubEl({ 'data-pl-cat': 'culture' });
+  const compactBtn = makeStubEl({ 'data-pl-density': 'compact', classes: ['is-active'] });
+  const digestBtn = makeStubEl({ 'data-pl-density': 'digest' });
   const unreadFilterBtn = makeStubEl({ hidden: true });
   const unreadCountEl = makeStubEl();
   const markReadBtn = makeStubEl({ hidden: true });
-  const searchInput = makeStubEl();
-  const summaryBtn = makeStubEl();
-  const summaryLabel = makeStubEl({ textContent: '展开摘要' });
   const copyBtn = makeStubEl();
   const copyLabel = makeStubEl({ textContent: '复制速报' });
-  const resetBtn = makeStubEl();
 
+  const rootListeners = {};
+  const rootAttrs = { 'data-density': 'compact' };
   const rootEl = {
+    setAttribute(k, v) { rootAttrs[k] = String(v); },
+    getAttribute(k) { return rootAttrs[k] ?? null; },
+    addEventListener(type, fn) { rootListeners[type] = fn; },
     querySelector(sel) {
       const map = {
+        '[data-pl-spotlights]': spotEl,
         '[data-pl-grid]': gridEl,
-        '[data-pl-empty]': emptyEl,
         '[data-pl-unread-filter]': unreadFilterBtn,
         '[data-pl-unread-count]': unreadCountEl,
         '[data-pl-mark-read]': markReadBtn,
-        '[data-pl-search]': searchInput,
-        '[data-pl-toggle-summary]': summaryBtn,
-        '[data-pl-summary-label]': summaryLabel,
         '[data-pl-copy-brief]': copyBtn,
-        '[data-pl-copy-label]': copyLabel,
-        '[data-pl-reset]': resetBtn
+        '[data-pl-copy-label]': copyLabel
       };
       return map[sel] || null;
     },
     querySelectorAll(sel) {
-      if (sel === '[data-pl-cat]') return [catAllBtn, catCultureBtn];
+      if (sel === '[data-pl-density]') return [compactBtn, digestBtn];
       return [];
     }
   };
@@ -440,92 +463,102 @@ test('pulse-radar client pure helpers & initPulsePage controller handle single-i
     querySelector(sel) { return sel === '[data-pulse-radar]' ? rootEl : null; },
     getElementById(id) {
       if (id === 'pulse-radar-data') {
-        return { textContent: JSON.stringify({ as_of: '2027-01-02', boards: sampleBoards }) };
+        return { textContent: JSON.stringify({ as_of: '2027-01-02', spotlights: sampleSpotlights, boards: sampleBoards }) };
       }
       return null;
     }
   };
 
+  const timers = [];
+  const winListeners = {};
   const sandbox = {
     module: { exports: {} },
     exports: {},
+    window: {
+      addEventListener(type, fn) { winListeners[type] = fn; }
+    },
     localStorage: {
       getItem(k) { return storage.has(k) ? storage.get(k) : null; },
       setItem(k, v) { storage.set(k, String(v)); }
     },
     navigator: {
       clipboard: {
-        writeText(t) {
-          copiedText = t;
-          return Promise.resolve();
-        }
+        writeText(t) { copiedText = t; return Promise.resolve(); }
       }
     },
-    setTimeout() { return 1; },
+    setTimeout(fn, ms) { timers.push({ fn, ms }); return timers.length; },
     clearTimeout() {}
   };
   vm.runInNewContext(readFile('assets/js/pulse-radar.js'), sandbox);
   sandbox.module.exports.initPulsePage(doc);
 
-  // Initial state: 1 unread item (weread-99) detected
   assert.equal(unreadCountEl.textContent, '1');
-  assert.equal(unreadFilterBtn.hidden, false);
+  assert.equal(rootEl.getAttribute('data-density'), 'compact');
 
-  // Click global "展开摘要" -> all 3 summaries visible (none have `<p class="pl-item__summary" hidden>`)
-  summaryBtn.dispatch('click');
-  assert.equal(summaryLabel.textContent, '收起摘要');
-  assert.equal((gridEl.innerHTML.match(/class="pl-item__summary">/g) || []).length, 3);
+  // Leaving before 5s timer MUST NOT auto-mark unread items as seen
+  if (winListeners.pagehide) winListeners.pagehide();
+  assert.ok(!JSON.parse(storage.get('sohod.pulse.seen.v2')).includes('db-6'));
+  // After 5s dwell timer fires, pagehide advances seen baseline automatically
+  const dwellTimer = timers.find((t) => t.ms === 5000);
+  assert.ok(dwellTimer);
+  dwellTimer.fn();
+  winListeners.pagehide();
+  assert.ok(JSON.parse(storage.get('sohod.pulse.seen.v2')).includes('db-6'));
+  // Reset storage for subsequent twin-node click test
+  storage.set('sohod.pulse.seen.v2', JSON.stringify(['db-1', 'db-2', 'db-3', 'db-4', 'db-5']));
 
-  // Click single item toggle on `v2ex-10` -> ONLY `v2ex-10` collapses; `v2ex-11` and `weread-99` remain expanded!
-  gridEl.dispatch('click', {
+  // Switch to digest mode
+  digestBtn.dispatch('click');
+  assert.equal(rootEl.getAttribute('data-density'), 'digest');
+  assert.equal(JSON.parse(storage.get('sohod.pulse.density.v2')), 'digest');
+
+  // Copy brief includes 今日焦点
+  copyBtn.dispatch('click');
+  await Promise.resolve();
+  assert.match(copiedText, /▋ 今日焦点/);
+  assert.equal(copyLabel.textContent, '已复制');
+
+  // Single-item click clears twin unread nodes across BOTH spotlight card & board row
+  let spotDotRemoved = false;
+  let rowDotRemoved = false;
+  const twinSpotNode = makeStubEl({ 'data-pl-item-id': 'db-6', classes: ['is-unread'] });
+  twinSpotNode.querySelector = (s) => (s === '.pl-new-dot' ? { remove() { spotDotRemoved = true; } } : null);
+  const twinRowNode = makeStubEl({ 'data-pl-item-id': 'db-6', classes: ['is-unread'] });
+  twinRowNode.querySelector = (s) => (s === '.pl-new-dot' ? { remove() { rowDotRemoved = true; } } : null);
+  rootEl.querySelectorAll = (sel) => {
+    if (sel === '[data-pl-density]') return [compactBtn, digestBtn];
+    if (sel === '[data-pl-item-id]') return [twinSpotNode, twinRowNode];
+    return [];
+  };
+  rootListeners.click({
     target: {
       closest(sel) {
-        if (sel === '[data-pl-item-toggle]') return { getAttribute: () => 'v2ex-10' };
-        return null;
+        return sel === '[data-pl-item-id]' ? twinSpotNode : null;
       }
     }
   });
-  assert.equal(summaryLabel.textContent, '展开摘要');
-  assert.equal((gridEl.innerHTML.match(/class="pl-item__summary">/g) || []).length, 2);
-  assert.equal((gridEl.innerHTML.match(/class="pl-item__summary" hidden>/g) || []).length, 1);
-
-  // Copy brief copies formatted digest
-  copyBtn.dispatch('click');
-  await Promise.resolve();
-  assert.match(copiedText, /【风向速报 · 2027-01-02】/);
-  assert.equal(copyLabel.textContent, '已复制');
-
-  // Search non-matching text -> empty state shown, then reset restores all boards
-  searchInput.value = '不存在的关键词xyz';
-  searchInput.dispatch('input');
-  assert.equal(gridEl.hidden, true);
-  assert.equal(emptyEl.hidden, false);
-
-  resetBtn.dispatch('click');
-  assert.equal(gridEl.hidden, false);
-  assert.equal(emptyEl.hidden, true);
-
-  // Mark all read clears unread count and persists all IDs
-  markReadBtn.dispatch('click');
+  assert.equal(spotDotRemoved, true);
+  assert.equal(rowDotRemoved, true);
+  assert.equal(twinSpotNode.classList.contains('is-unread'), false);
+  assert.equal(twinRowNode.classList.contains('is-unread'), false);
   assert.equal(unreadCountEl.textContent, '0');
   assert.equal(markReadBtn.hidden, true);
-  assert.ok(JSON.parse(storage.get('sohod.pulse.seen.v1')).includes('weread-99'));
 });
 
-test('pulse route, navigation pin, homepage, about, footer, search index, styles, and workflow are wired cleanly', () => {
+test('pulse V2 route, navigation pin, homepage, about, footer, search index, styles, and workflow are wired cleanly', () => {
   const page = readFile('pulse/index.html');
   assert.match(page, /permalink: \/pulse\//);
   assert.match(page, /data-pulse-radar/);
-  assert.match(page, /for cat in pr\.categories/);
-  assert.match(page, /id="pulse-radar-data"/);
-  assert.match(page, /assets\/js\/pulse-radar\.js/);
+  assert.match(page, /data-pl-spotlights/);
+  assert.match(page, /data-pl-density="compact"/);
+  assert.match(page, /data-pl-density="digest"/);
+  assert.doesNotMatch(page, /data-pl-search/);
   assert.doesNotMatch(page, /hs-source-note/);
 
   const nav = readNavigation();
   const pulseNav = nav.find((item) => item.url === '/pulse/');
   assert.ok(pulseNav, 'missing /pulse/ in _config.yml navigation');
   assert.equal(pulseNav.name, '风向');
-  assert.equal(pulseNav.group, '雷达');
   assert.equal(pulseNav.pin, 3);
 
   assert.match(readFile('index.html'), /\/pulse\/">社区风向</);

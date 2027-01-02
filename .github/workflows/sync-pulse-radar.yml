@@ -40,7 +40,7 @@ jobs:
         with:
           node-version: 24
 
-      - name: Sync 8-board community pulse radar snapshot
+      - name: Sync 6-board community & culture pulse radar snapshot
         env:
           FORCE_SYNC: ${{ inputs.force }}
         run: |
@@ -65,7 +65,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add _data/pulse_radar.json
-          git commit -m "chore(pulse): refresh daily 8-board community pulse snapshot"
+          git commit -m "chore(pulse): refresh daily 6-board pulse radar snapshot"
           git pull --rebase origin master
           git push origin master
           echo "changed=true" >> "$GITHUB_OUTPUT"
