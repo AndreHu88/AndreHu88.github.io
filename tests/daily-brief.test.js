@@ -148,7 +148,7 @@ test('computeFreshness evaluates all 9 radar sources including daily feed and fl
   assert.ok(fresh.items.some((item) => item.id === 'feed' && item.label === '今日要闻'));
   assert.match(fresh.latestDate, /^\d{4}-\d{2}-\d{2}$/);
 
-  const aged = brief.computeFreshness(payload, new Date('2027-03-01T12:00:00Z'));
+  const aged = brief.computeFreshness(payload, new Date('2099-03-01T12:00:00Z'));
   assert.equal(aged.staleCount, 9);
   assert.ok(aged.items.every((item) => item.status === 'stale'));
 });
@@ -349,7 +349,11 @@ test('home stories prioritize daily_brief_feed for news and live USD/CNY for FX 
 
   const fxStory = home.querySelector('[data-signal="sig-fx"]');
   assert.match(fxStory.querySelector('h2').textContent, /^1 USD = \d+\.\d{4} CNY$/);
-  assert.equal(fxStory.querySelector('time').dateTime, payload.fx.as_of);
+  const feedFxDate = payload.feed.fx_board && payload.feed.fx_board.as_of;
+  const expectedFxDate = feedFxDate && (!payload.fx.as_of || feedFxDate > payload.fx.as_of)
+    ? feedFxDate
+    : payload.fx.as_of;
+  assert.equal(fxStory.querySelector('time').dateTime, expectedFxDate);
 
   // When feed.fx_board has a newer date than fx_radar, homepage FX uses the fresher feed date & rate
   const newerPayload = {
