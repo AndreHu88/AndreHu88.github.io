@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T07:25:59.533Z",
-  "snapshot_date": "2027-01-01",
+  "updated_at": "2027-01-02T06:55:01.230Z",
+  "snapshot_date": "2027-01-02",
   "summary": {
     "total_repos": 30,
     "tracked_repos": 30,
-    "total_stars": 1673281,
-    "new_release_count": 3,
+    "total_stars": 1679011,
+    "new_release_count": 5,
     "active_7d_count": 12,
     "stale_count": 4,
     "archived_count": 1,
-    "top_release_id": "context7-mcp",
-    "top_rising_id": "ui-ux-pro-max",
+    "top_release_id": "shadcn-ui-skills",
+    "top_rising_id": "cursor-pstack",
     "top_starred_id": "obra-superpowers"
   },
   "repos": {
@@ -19,8 +19,8 @@
       "id": "anthropic-skills",
       "repo": "anthropics/skills",
       "subpath": null,
-      "stars": 214113,
-      "stars_7d_delta": 2061,
+      "stars": 214351,
+      "stars_7d_delta": 2051,
       "delta_days": 7,
       "last_commit_at": "2026-12-22T19:50:01Z",
       "latest_release": null,
@@ -36,15 +36,16 @@
         "2026-12-29": 213284,
         "2026-12-30": 213590,
         "2026-12-31": 213859,
-        "2027-01-01": 214113
+        "2027-01-01": 214113,
+        "2027-01-02": 214351
       }
     },
     "google-skills": {
       "id": "google-skills",
       "repo": "google/skills",
       "subpath": null,
-      "stars": 28042,
-      "stars_7d_delta": 472,
+      "stars": 28081,
+      "stars_7d_delta": 403,
       "delta_days": 7,
       "last_commit_at": "2026-12-31T00:07:53Z",
       "latest_release": null,
@@ -60,15 +61,16 @@
         "2026-12-29": 27919,
         "2026-12-30": 27964,
         "2026-12-31": 28022,
-        "2027-01-01": 28042
+        "2027-01-01": 28042,
+        "2027-01-02": 28081
       }
     },
     "google-gemini-skills": {
       "id": "google-gemini-skills",
       "repo": "google-gemini/gemini-skills",
       "subpath": null,
-      "stars": 8910,
-      "stars_7d_delta": 814,
+      "stars": 9003,
+      "stars_7d_delta": 761,
       "delta_days": 7,
       "last_commit_at": "2026-12-18T16:38:38Z",
       "latest_release": null,
@@ -84,7 +86,8 @@
         "2026-12-29": 8590,
         "2026-12-30": 8691,
         "2026-12-31": 8807,
-        "2027-01-01": 8910
+        "2027-01-01": 8910,
+        "2027-01-02": 9003
       }
     },
     "firebase-agent-skills": {
@@ -92,7 +95,7 @@
       "repo": "firebase/agent-skills",
       "subpath": null,
       "stars": 575,
-      "stars_7d_delta": 14,
+      "stars_7d_delta": 11,
       "delta_days": 7,
       "last_commit_at": "2026-12-24T19:50:40Z",
       "latest_release": null,
@@ -108,15 +111,16 @@
         "2026-12-29": 569,
         "2026-12-30": 572,
         "2026-12-31": 574,
-        "2027-01-01": 575
+        "2027-01-01": 575,
+        "2027-01-02": 575
       }
     },
     "openai-skills": {
       "id": "openai-skills",
       "repo": "openai/skills",
       "subpath": null,
-      "stars": 30950,
-      "stars_7d_delta": 173,
+      "stars": 30957,
+      "stars_7d_delta": 164,
       "delta_days": 7,
       "last_commit_at": "2026-10-28T17:31:41Z",
       "latest_release": null,
@@ -132,20 +136,21 @@
         "2026-12-29": 30877,
         "2026-12-30": 30905,
         "2026-12-31": 30935,
-        "2027-01-01": 30950
+        "2027-01-01": 30950,
+        "2027-01-02": 30957
       }
     },
     "impeccable-design": {
       "id": "impeccable-design",
       "repo": "pbakaus/impeccable",
       "subpath": null,
-      "stars": 134782,
-      "stars_7d_delta": 4059,
+      "stars": 135205,
+      "stars_7d_delta": 4221,
       "delta_days": 7,
-      "last_commit_at": "2027-01-01T04:33:26Z",
-      "latest_release": "engine-v0.1.58",
-      "release_published_at": "2026-12-29T14:05:36Z",
-      "release_url": "https://github.com/pbakaus/impeccable/releases/tag/engine-v0.1.58",
+      "last_commit_at": "2027-01-02T04:12:33Z",
+      "latest_release": "skill-v4.13.24",
+      "release_published_at": "2027-01-01T13:42:24Z",
+      "release_url": "https://github.com/pbakaus/impeccable/releases/tag/skill-v4.13.24",
       "archived": false,
       "status": "new_release",
       "star_history": {
@@ -156,17 +161,18 @@
         "2026-12-29": 132343,
         "2026-12-30": 133280,
         "2026-12-31": 134268,
-        "2027-01-01": 134782
+        "2027-01-01": 134782,
+        "2027-01-02": 135205
       }
     },
     "ui-ux-pro-max": {
       "id": "ui-ux-pro-max",
       "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
       "subpath": null,
-      "stars": 177517,
-      "stars_7d_delta": 6860,
+      "stars": 178123,
+      "stars_7d_delta": 6098,
       "delta_days": 7,
-      "last_commit_at": "2026-12-29T04:06:52Z",
+      "last_commit_at": "2027-01-02T04:04:27Z",
       "latest_release": "v2.15.0",
       "release_published_at": "2026-08-13T17:10:40Z",
       "release_url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/releases/tag/v2.15.0",
@@ -180,17 +186,18 @@
         "2026-12-29": 175110,
         "2026-12-30": 176036,
         "2026-12-31": 176861,
-        "2027-01-01": 177517
+        "2027-01-01": 177517,
+        "2027-01-02": 178123
       }
     },
     "taste-skill": {
       "id": "taste-skill",
       "repo": "Leonxlnx/taste-skill",
       "subpath": null,
-      "stars": 136015,
-      "stars_7d_delta": 2647,
+      "stars": 136379,
+      "stars_7d_delta": 2720,
       "delta_days": 7,
-      "last_commit_at": "2026-12-28T16:57:34Z",
+      "last_commit_at": "2027-01-02T03:47:37Z",
       "latest_release": "v2.6.0",
       "release_published_at": "2026-12-17T20:32:50Z",
       "release_url": "https://github.com/Leonxlnx/taste-skill/releases/tag/v2.6.0",
@@ -204,22 +211,23 @@
         "2026-12-29": 134733,
         "2026-12-30": 135139,
         "2026-12-31": 135625,
-        "2027-01-01": 136015
+        "2027-01-01": 136015,
+        "2027-01-02": 136379
       }
     },
     "emilkowalski-skills": {
       "id": "emilkowalski-skills",
       "repo": "emilkowalski/skills",
       "subpath": null,
-      "stars": 69761,
-      "stars_7d_delta": 1744,
+      "stars": 69990,
+      "stars_7d_delta": 1748,
       "delta_days": 7,
-      "last_commit_at": "2026-12-28T05:56:09Z",
-      "latest_release": null,
-      "release_published_at": null,
-      "release_url": null,
+      "last_commit_at": "2027-01-01T19:28:50Z",
+      "latest_release": "v2.1.0",
+      "release_published_at": "2027-01-01T11:55:45Z",
+      "release_url": "https://github.com/emilkowalski/skills/releases/tag/v2.1.0",
       "archived": false,
-      "status": "active",
+      "status": "new_release",
       "star_history": {
         "2026-12-25": 68017,
         "2026-12-26": 68242,
@@ -228,15 +236,16 @@
         "2026-12-29": 69043,
         "2026-12-30": 69264,
         "2026-12-31": 69521,
-        "2027-01-01": 69761
+        "2027-01-01": 69761,
+        "2027-01-02": 69990
       }
     },
     "google-stitch-skills": {
       "id": "google-stitch-skills",
       "repo": "google-labs-code/stitch-skills",
       "subpath": null,
-      "stars": 19244,
-      "stars_7d_delta": 294,
+      "stars": 19302,
+      "stars_7d_delta": 292,
       "delta_days": 7,
       "last_commit_at": "2026-12-22T04:53:56Z",
       "latest_release": "v1.0",
@@ -252,17 +261,18 @@
         "2026-12-29": 19136,
         "2026-12-30": 19170,
         "2026-12-31": 19210,
-        "2027-01-01": 19244
+        "2027-01-01": 19244,
+        "2027-01-02": 19302
       }
     },
     "jakubkrehel-skills": {
       "id": "jakubkrehel-skills",
       "repo": "jakubkrehel/skills",
       "subpath": null,
-      "stars": 14837,
-      "stars_7d_delta": 247,
+      "stars": 14873,
+      "stars_7d_delta": 257,
       "delta_days": 7,
-      "last_commit_at": "2026-12-30T13:02:22Z",
+      "last_commit_at": "2027-01-01T18:55:01Z",
       "latest_release": null,
       "release_published_at": null,
       "release_url": null,
@@ -276,15 +286,16 @@
         "2026-12-29": 14720,
         "2026-12-30": 14749,
         "2026-12-31": 14801,
-        "2027-01-01": 14837
+        "2027-01-01": 14837,
+        "2027-01-02": 14873
       }
     },
     "interface-design": {
       "id": "interface-design",
       "repo": "Dammyjay93/interface-design",
       "subpath": null,
-      "stars": 6290,
-      "stars_7d_delta": 37,
+      "stars": 6302,
+      "stars_7d_delta": 45,
       "delta_days": 7,
       "last_commit_at": "2026-06-20T11:32:45Z",
       "latest_release": "v2026.6.12.1248",
@@ -300,15 +311,16 @@
         "2026-12-29": 6272,
         "2026-12-30": 6277,
         "2026-12-31": 6282,
-        "2027-01-01": 6290
+        "2027-01-01": 6290,
+        "2027-01-02": 6302
       }
     },
     "ibelick-skills": {
       "id": "ibelick-skills",
       "repo": "ibelick/skills",
       "subpath": null,
-      "stars": 3935,
-      "stars_7d_delta": 129,
+      "stars": 3945,
+      "stars_7d_delta": 124,
       "delta_days": 7,
       "last_commit_at": "2026-12-22T14:21:31Z",
       "latest_release": null,
@@ -324,22 +336,23 @@
         "2026-12-29": 3879,
         "2026-12-30": 3897,
         "2026-12-31": 3916,
-        "2027-01-01": 3935
+        "2027-01-01": 3935,
+        "2027-01-02": 3945
       }
     },
     "shadcn-ui-skills": {
       "id": "shadcn-ui-skills",
       "repo": "shadcn-ui/ui",
       "subpath": "skills",
-      "stars": 132195,
-      "stars_7d_delta": 638,
+      "stars": 132278,
+      "stars_7d_delta": 641,
       "delta_days": 7,
       "last_commit_at": "2026-12-07T19:03:56Z",
-      "latest_release": "shadcn@4.24.1",
-      "release_published_at": "2026-12-04T12:07:21Z",
-      "release_url": "https://github.com/shadcn-ui/ui/releases/tag/shadcn%404.24.1",
+      "latest_release": "shadcn@4.24.2",
+      "release_published_at": "2027-01-01T19:46:48Z",
+      "release_url": "https://github.com/shadcn-ui/ui/releases/tag/shadcn%404.24.2",
       "archived": false,
-      "status": "steady",
+      "status": "new_release",
       "star_history": {
         "2026-12-25": 131557,
         "2026-12-26": 131637,
@@ -348,15 +361,16 @@
         "2026-12-29": 131899,
         "2026-12-30": 132021,
         "2026-12-31": 132108,
-        "2027-01-01": 132195
+        "2027-01-01": 132195,
+        "2027-01-02": 132278
       }
     },
     "figma-mcp-guide": {
       "id": "figma-mcp-guide",
       "repo": "figma/mcp-server-guide",
       "subpath": null,
-      "stars": 2690,
-      "stars_7d_delta": 29,
+      "stars": 2693,
+      "stars_7d_delta": 31,
       "delta_days": 7,
       "last_commit_at": "2026-12-17T19:42:08Z",
       "latest_release": null,
@@ -372,15 +386,16 @@
         "2026-12-29": 2679,
         "2026-12-30": 2679,
         "2026-12-31": 2684,
-        "2027-01-01": 2690
+        "2027-01-01": 2690,
+        "2027-01-02": 2693
       }
     },
     "obra-superpowers": {
       "id": "obra-superpowers",
       "repo": "obra/superpowers",
       "subpath": null,
-      "stars": 346661,
-      "stars_7d_delta": 3214,
+      "stars": 347095,
+      "stars_7d_delta": 3307,
       "delta_days": 7,
       "last_commit_at": "2027-01-01T00:50:39Z",
       "latest_release": "v7.1.0",
@@ -396,15 +411,16 @@
         "2026-12-29": 345230,
         "2026-12-30": 345688,
         "2026-12-31": 346294,
-        "2027-01-01": 346661
+        "2027-01-01": 346661,
+        "2027-01-02": 347095
       }
     },
     "cursor-pstack": {
       "id": "cursor-pstack",
       "repo": "cursor/plugins",
       "subpath": "pstack",
-      "stars": 34055,
-      "stars_7d_delta": 6410,
+      "stars": 34566,
+      "stars_7d_delta": 6755,
       "delta_days": 7,
       "last_commit_at": "2026-12-04T02:00:21Z",
       "latest_release": null,
@@ -420,15 +436,16 @@
         "2026-12-29": 28527,
         "2026-12-30": 31140,
         "2026-12-31": 33273,
-        "2027-01-01": 34055
+        "2027-01-01": 34055,
+        "2027-01-02": 34566
       }
     },
     "backnotprop-pstack": {
       "id": "backnotprop-pstack",
       "repo": "backnotprop/pstack",
       "subpath": null,
-      "stars": 10533,
-      "stars_7d_delta": 1336,
+      "stars": 10689,
+      "stars_7d_delta": 1364,
       "delta_days": 7,
       "last_commit_at": "2026-12-31T16:11:09Z",
       "latest_release": null,
@@ -444,15 +461,16 @@
         "2026-12-29": 9815,
         "2026-12-30": 10041,
         "2026-12-31": 10339,
-        "2027-01-01": 10533
+        "2027-01-01": 10533,
+        "2027-01-02": 10689
       }
     },
     "poteto-how": {
       "id": "poteto-how",
       "repo": "poteto/how",
       "subpath": null,
-      "stars": 1638,
-      "stars_7d_delta": 394,
+      "stars": 1703,
+      "stars_7d_delta": 447,
       "delta_days": 7,
       "last_commit_at": "2026-04-14T22:14:28Z",
       "latest_release": null,
@@ -468,15 +486,16 @@
         "2026-12-29": 1293,
         "2026-12-30": 1361,
         "2026-12-31": 1514,
-        "2027-01-01": 1638
+        "2027-01-01": 1638,
+        "2027-01-02": 1703
       }
     },
     "poteto-noodle": {
       "id": "poteto-noodle",
       "repo": "poteto/noodle",
       "subpath": null,
-      "stars": 4440,
-      "stars_7d_delta": 3346,
+      "stars": 4897,
+      "stars_7d_delta": 3795,
       "delta_days": 7,
       "last_commit_at": "2026-03-19T07:46:39Z",
       "latest_release": "v0.1.5",
@@ -492,15 +511,16 @@
         "2026-12-29": 1168,
         "2026-12-30": 1925,
         "2026-12-31": 3241,
-        "2027-01-01": 4440
+        "2027-01-01": 4440,
+        "2027-01-02": 4897
       }
     },
     "poteto-brainmaxxing": {
       "id": "poteto-brainmaxxing",
       "repo": "poteto/brainmaxxing",
       "subpath": null,
-      "stars": 2390,
-      "stars_7d_delta": 1821,
+      "stars": 4080,
+      "stars_7d_delta": 3499,
       "delta_days": 7,
       "last_commit_at": "2026-02-27T19:47:29Z",
       "latest_release": null,
@@ -516,15 +536,16 @@
         "2026-12-29": 619,
         "2026-12-30": 661,
         "2026-12-31": 1337,
-        "2027-01-01": 2390
+        "2027-01-01": 2390,
+        "2027-01-02": 4080
       }
     },
     "vercel-agent-skills": {
       "id": "vercel-agent-skills",
       "repo": "vercel-labs/agent-skills",
       "subpath": null,
-      "stars": 36605,
-      "stars_7d_delta": 264,
+      "stars": 36642,
+      "stars_7d_delta": 266,
       "delta_days": 7,
       "last_commit_at": "2026-12-28T20:39:10Z",
       "latest_release": "agent-skills-18e8440f8e9eebe072fe1617bf19af957e942a97",
@@ -540,15 +561,16 @@
         "2026-12-29": 36494,
         "2026-12-30": 36531,
         "2026-12-31": 36575,
-        "2027-01-01": 36605
+        "2027-01-01": 36605,
+        "2027-01-02": 36642
       }
     },
     "chrome-devtools-mcp": {
       "id": "chrome-devtools-mcp",
       "repo": "ChromeDevTools/chrome-devtools-mcp",
       "subpath": null,
-      "stars": 65073,
-      "stars_7d_delta": 410,
+      "stars": 65136,
+      "stars_7d_delta": 389,
       "delta_days": 7,
       "last_commit_at": "2026-12-30T12:28:44Z",
       "latest_release": "chrome-devtools-mcp-v1.17.0",
@@ -564,15 +586,16 @@
         "2026-12-29": 64927,
         "2026-12-30": 64986,
         "2026-12-31": 65042,
-        "2027-01-01": 65073
+        "2027-01-01": 65073,
+        "2027-01-02": 65136
       }
     },
     "android-skills": {
       "id": "android-skills",
       "repo": "android/skills",
       "subpath": null,
-      "stars": 11249,
-      "stars_7d_delta": 83,
+      "stars": 11257,
+      "stars_7d_delta": 81,
       "delta_days": 7,
       "last_commit_at": "2026-12-24T14:35:37Z",
       "latest_release": "v1.0.29",
@@ -588,7 +611,8 @@
         "2026-12-29": 11215,
         "2026-12-30": 11226,
         "2026-12-31": 11241,
-        "2027-01-01": 11249
+        "2027-01-01": 11249,
+        "2027-01-02": 11257
       }
     },
     "flutter-agent-plugins": {
@@ -596,7 +620,7 @@
       "repo": "flutter/agent-plugins",
       "subpath": null,
       "stars": 3296,
-      "stars_7d_delta": 19,
+      "stars_7d_delta": 15,
       "delta_days": 7,
       "last_commit_at": "2026-12-21T23:27:52Z",
       "latest_release": "dart_skills_lint-v0.4.0",
@@ -612,7 +636,8 @@
         "2026-12-29": 3285,
         "2026-12-30": 3290,
         "2026-12-31": 3296,
-        "2027-01-01": 3296
+        "2027-01-01": 3296,
+        "2027-01-02": 3296
       }
     },
     "dart-agent-skills": {
@@ -636,17 +661,18 @@
         "2026-12-29": 580,
         "2026-12-30": 583,
         "2026-12-31": 584,
-        "2027-01-01": 584
+        "2027-01-01": 584,
+        "2027-01-02": 584
       }
     },
     "playwright-cli": {
       "id": "playwright-cli",
       "repo": "microsoft/playwright-cli",
       "subpath": null,
-      "stars": 16307,
-      "stars_7d_delta": 109,
+      "stars": 16313,
+      "stars_7d_delta": 96,
       "delta_days": 7,
-      "last_commit_at": "2026-12-29T00:14:07Z",
+      "last_commit_at": "2027-01-01T23:35:26Z",
       "latest_release": "v0.1.27",
       "release_published_at": "2026-12-17T23:28:33Z",
       "release_url": "https://github.com/microsoft/playwright-cli/releases/tag/v0.1.27",
@@ -660,15 +686,16 @@
         "2026-12-29": 16265,
         "2026-12-30": 16281,
         "2026-12-31": 16296,
-        "2027-01-01": 16307
+        "2027-01-01": 16307,
+        "2027-01-02": 16313
       }
     },
     "context7-mcp": {
       "id": "context7-mcp",
       "repo": "upstash/context7",
       "subpath": null,
-      "stars": 67224,
-      "stars_7d_delta": 295,
+      "stars": 67269,
+      "stars_7d_delta": 299,
       "delta_days": 7,
       "last_commit_at": "2027-01-01T02:01:28Z",
       "latest_release": "@upstash/context7-sdk@0.7.2",
@@ -684,15 +711,16 @@
         "2026-12-29": 67107,
         "2026-12-30": 67142,
         "2026-12-31": 67190,
-        "2027-01-01": 67224
+        "2027-01-01": 67224,
+        "2027-01-02": 67269
       }
     },
     "googleworkspace-cli": {
       "id": "googleworkspace-cli",
       "repo": "googleworkspace/cli",
       "subpath": null,
-      "stars": 32986,
-      "stars_7d_delta": 55,
+      "stars": 32991,
+      "stars_7d_delta": 57,
       "delta_days": 7,
       "last_commit_at": "2026-12-15T16:08:39Z",
       "latest_release": "v0.22.5",
@@ -708,15 +736,16 @@
         "2026-12-29": 32957,
         "2026-12-30": 32965,
         "2026-12-31": 32986,
-        "2027-01-01": 32986
+        "2027-01-01": 32986,
+        "2027-01-02": 32991
       }
     },
     "obsidian-skills": {
       "id": "obsidian-skills",
       "repo": "obsidianmd/obsidian-skills",
       "subpath": null,
-      "stars": 60384,
-      "stars_7d_delta": 515,
+      "stars": 60436,
+      "stars_7d_delta": 496,
       "delta_days": 7,
       "last_commit_at": "2026-12-14T17:54:00Z",
       "latest_release": "1.2.4",
@@ -732,7 +761,8 @@
         "2026-12-29": 60186,
         "2026-12-30": 60259,
         "2026-12-31": 60321,
-        "2027-01-01": 60384
+        "2027-01-01": 60384,
+        "2027-01-02": 60436
       }
     }
   }
